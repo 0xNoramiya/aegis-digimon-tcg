@@ -1,0 +1,127 @@
+name: Sealed B full API cards and conformance runtime
+
+on:
+  push:
+    branches:
+      - ci/sealed-c-full-runtime-v5-358f637afcbe
+
+permissions:
+  contents: read
+
+jobs:
+  b-full-runtime:
+    if: github.repository == '0xNoramiya/aegis-digimon-tcg' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: b_disposable_only
+          POSTGRES_DB: aegis_sealed_test
+        ports:
+          - "127.0.0.1:55439:5432"
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres -d aegis_sealed_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 24
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26.10.0"
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10.30.1
+          run_install: false
+      - name: Original helper regressions and tiny owned SQL-free Docker lifecycle preflight
+        shell: bash
+        env:
+          FULL_RUNTIME_PREFLIGHT_OUT: ${{ runner.temp }}/sealed-b-full-runtime/cleanup-preflight
+          TMPDIR: ${{ runner.temp }}/sealed-b-full-runtime/preflight-temp
+        run: |
+          set -o pipefail
+          mkdir -p "$TMPDIR"
+          trap 'rc=$?; printf "%s\n" "$rc" > "$RUNNER_TEMP/sealed-b-full-runtime/preflight.exit"' EXIT
+          python3 -B tools/ci/sealed-b-full-runtime.test.py 2>&1 | tee "$RUNNER_TEMP/sealed-b-full-runtime/preflight-tests.log"
+          python3 -B - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import runpy
+          import subprocess
+
+          ROOT = Path(os.environ.get("FULL_RUNTIME_CANDIDATE_ROOT", ".")).resolve()
+          OUT = Path(os.environ["FULL_RUNTIME_PREFLIGHT_OUT"])
+
+          def main():
+              OUT.mkdir(parents=True, mode=0o700, exist_ok=False)
+              gate = runpy.run_path(str(ROOT / "tools/ci/sealed-b-full-runtime.py"), run_name="cleanup_preflight_only")
+              gate["save"].__globals__["OUT"] = OUT
+              image = "postgres:16-alpine"
+              create = ["docker", "create", "--network", "none", "--memory", "64m", "--pids-limit", "16", "--label", "aegis.scope=full-runtime-cleanup-preflight", "--entrypoint", "/bin/sh", image, "-c", "exit 0"]
+              result = subprocess.run(create, capture_output=True, text=True, timeout=25)
+              gate["save"]("preflight-create", dict(argv=create, returncode=result.returncode, stdout=result.stdout, stderr=result.stderr))
+              if result.returncode != 0:
+                  raise RuntimeError("Tiny owned Docker fixture create failed")
+              container = result.stdout.strip()
+              if not re.fullmatch(r"[a-f0-9]{64}", container):
+                  raise RuntimeError("Unqualified fixture ID; no cleanup authority inferred")
+              inspected = subprocess.run(["docker", "inspect", container], capture_output=True, text=True, timeout=15)
+              if inspected.returncode != 0:
+                  raise RuntimeError("Created fixture inspect failed")
+              row = json.loads(inspected.stdout)[0]
+              if row["Id"] != container or row["Config"]["Image"] != image or row["Config"]["Labels"].get("aegis.scope") != "full-runtime-cleanup-preflight" or row["HostConfig"]["NetworkMode"] != "none" or row["Config"]["Entrypoint"] != ["/bin/sh"] or row["Config"]["Cmd"] != ["-c", "exit 0"]:
+                  raise RuntimeError("Owned fixture identity/SQL-free command mismatch")
+              gate["save"]("preflight-owned-identity", dict(id=container, image=image, entrypoint=row["Config"]["Entrypoint"], argv=row["Config"]["Cmd"], network="none", sqlExecuted=False, applicationExecuted=False))
+              primary = None
+              try:
+                  started = subprocess.run(["docker", "start", "-a", container], capture_output=True, text=True, timeout=20)
+                  gate["save"]("preflight-start", dict(returncode=started.returncode, stdout=started.stdout, stderr=started.stderr))
+                  if started.returncode != 0:
+                      raise RuntimeError("Tiny owned SQL-free fixture failed")
+              except BaseException as error:
+                  primary = error
+              primary, errors = gate["close_independently"](primary, [lambda:gate["retire_owned_container"](container)])
+              gate["save"]("preflight-result", dict(accepted=primary is None and not errors, primaryError=repr(primary) if primary else None, finalizerErrors=errors, applicationExecuted=False, sqlExecuted=False, historicalAcceptanceEstablished=False))
+              if primary:
+                  raise primary
+              if errors:
+                  raise RuntimeError("; ".join(errors))
+
+          if __name__ == "__main__":
+              main()
+          PY
+      - name: Run original full public API command under named parent-approved profile
+        shell: bash
+        env:
+          B_EVIDENCE_ROOT: ${{ runner.temp }}/sealed-b-full-runtime/evidence
+          B_PG_CONTAINER: ${{ job.services.postgres.id }}
+          POSTGRES_TEST_URL: postgres://postgres:b_disposable_only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/aegis_sealed_test
+          POSTGRES_TESTS: "1"
+          STORY_BALANCE: "1"
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/sealed-b-full-runtime"
+          trap 'rc=$?; printf "%s\n" "$rc" > "$RUNNER_TEMP/sealed-b-full-runtime/bootstrap.exit"' EXIT
+          python3 -B tools/ci/sealed-b-full-runtime.py 2>&1 | tee "$RUNNER_TEMP/sealed-b-full-runtime/bootstrap.log"
+      - name: Retain actual exits reports restoration and conventional input ledgers
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: sealed-b-full-runtime-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/sealed-b-full-runtime/evidence
+            ${{ runner.temp }}/sealed-b-full-runtime/bootstrap.log
+            ${{ runner.temp }}/sealed-b-full-runtime/bootstrap.exit
+            ${{ runner.temp }}/sealed-b-full-runtime/cleanup-preflight
+            ${{ runner.temp }}/sealed-b-full-runtime/preflight-tests.log
+            ${{ runner.temp }}/sealed-b-full-runtime/preflight.exit
+          if-no-files-found: error
+          retention-days: 14
