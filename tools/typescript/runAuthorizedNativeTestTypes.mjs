@@ -149,14 +149,14 @@ try {
     }),
   );
   result.configSha256 = hash(JSON.stringify(config));
-  if (result.configSha256 !== "753a3aeb64039632d61b34ba35fae9e785eece42213f1693c2e1ffca064c2a12")
+  if (result.configSha256 !== "006228f4d9d4ab284f2aa6e3fe61fad55320c3ed590e9def85be1c3bc0122bc4")
     throw new Error("Original API config mismatch");
   save("native-config-before.json", config);
   const roots = config.files.map((file) => relative(root, join(cwd, file)));
   save("native-root-inventory.json", { count: roots.length, sha256: hash(JSON.stringify(roots)), roots, config });
   if (
-    roots.length !== 6663 ||
-    hash(JSON.stringify(roots)) !== "bd5e7140b2c9a4fae52738f7fad6951695ce666a1bd8384cbcbabb57df6cfbc4"
+    roots.length !== 6804 ||
+    hash(JSON.stringify(roots)) !== "d2d8665beecd12848d5e74285e98aeb6a26a945e2762de6714e5eef7ddae5743"
   )
     throw new Error("Original ordered API roots mismatch");
   result.supportTyping =

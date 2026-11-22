@@ -44,7 +44,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          (cd apps/api && node node_modules/typescript/bin/tsc --showConfig -p tsconfig.tests.json) > "$RUNNER_TEMP/native-api-test-types/discovery-config.json"
+          node tools/typescript/runAuthorizedNativeTestTypes.mjs 2>&1 | tee "$RUNNER_TEMP/native-api-test-types/compiler.log"
       - name: Retain native verification evidence
         if: always()
         uses: actions/upload-artifact@v6
