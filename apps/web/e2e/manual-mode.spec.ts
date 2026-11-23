@@ -4,6 +4,8 @@ let BLUE_DECK: typeof import("../../api/dist/engine/testDecks.js").BLUE_DECK;
 import { startManualBrowserServer } from "./startManualBrowserServer";
 import type {} from "./harness";
 
+import { manualDragDiagnostic } from "./manualDragDiagnostic";
+
 type ManualSnapshot = ReturnType<Window["browserTestSnapshot"]>;
 type ManualPlayer = ManualSnapshot["players"][number];
 
@@ -13,6 +15,12 @@ declare global {
     manualTestFixture: <T>(value: T | undefined, label: string) => T;
   }
 }
+
+test.use({
+  page: async ({ page }, use, testInfo) => {
+    await manualDragDiagnostic({ page, use, testInfo });
+  },
+});
 
 test.describe("manual table", () => {
   let server: Awaited<ReturnType<typeof startManualBrowserServer>>;
@@ -731,6 +739,14 @@ test.describe("manual table", () => {
     const target = page.locator(".game-utility-slot--you-raising .game-breeding-slot__box");
     const origin = (await handCard.boundingBox())!;
     const destination = (await target.boundingBox())!;
+    await page.evaluate(
+      ({ instanceId, origin, destination }) => {
+        const probe = (window as Window & { __manualDragDiagnostic?: { bind: (value: unknown) => void } })
+          .__manualDragDiagnostic;
+        probe?.bind({ instanceId, origin, destination });
+      },
+      { instanceId: agumon.instanceId, origin, destination },
+    );
     await page.mouse.move(origin.x + origin.width / 2, origin.y + origin.height / 2);
     await page.mouse.down();
     await page.mouse.move(origin.x + origin.width / 2, origin.y - 30, { steps: 5 });
