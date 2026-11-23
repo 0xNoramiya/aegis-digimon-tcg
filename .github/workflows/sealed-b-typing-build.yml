@@ -1,0 +1,205 @@
+name: C final-source PostgreSQL migrations v2
+on:
+  push:
+    branches: [verify/sealed-c-final-api-web-repair-v2]
+permissions:
+  contents: read
+jobs:
+  migrations:
+    if: github.repository == '0xNoramiya/aegis-digimon-tcg' && github.ref == 'refs/heads/verify/sealed-c-final-api-web-repair-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26.10.0"
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10.30.1
+          run_install: false
+      - name: Original guarded frozen install and fresh shared prerequisite
+        shell: bash
+        env:
+          B_EVIDENCE_ROOT: ${{ runner.temp }}/sealed-b-typing-build/evidence
+        run: |
+          set -o pipefail
+          python3 -B - <<'PY'
+          import ast, hashlib, os, runpy, subprocess
+          from pathlib import Path
+          root = Path.cwd()
+          gate = runpy.run_path(str(root / "tools/ci/sealed-b-typing-build.py"), run_name="adapter_original_guard")
+          policy = gate["strict_json"]((root / "tools/ci/sealed-b-typing-build.json").read_text())
+          if os.environ.get("GITHUB_ACTIONS") != "true" or os.environ.get("GITHUB_REPOSITORY") != "0xNoramiya/aegis-digimon-tcg" or os.environ.get("GITHUB_REF") != "refs/heads/verify/sealed-c-final-api-web-repair-v2":
+              raise RuntimeError("Exact fork/ref remote adapter only")
+          if gate["SOURCE"] != "358f637afcbe4463c3fa5e5f62ae2d7f830095d3" or policy["source"] != gate["SOURCE"]:
+              raise RuntimeError("Exact source required")
+          if subprocess.check_output(["node", "--version"], text=True).strip() != "v26.10.0" or subprocess.check_output(["pnpm", "--version"], text=True).strip() != "10.30.1":
+              raise RuntimeError("Original toolchain required")
+          raw = (root / "tools/ci/sealed-b-typing-build.py").read_text()
+          for name, expected in policy["exactFunctions"].items():
+              function = next(n for n in ast.parse(raw).body if isinstance(n, ast.FunctionDef) and n.name == name)
+              if hashlib.sha256(ast.get_source_segment(raw, function).encode()).hexdigest() != expected:
+                  raise RuntimeError("Original guard function differs: " + name)
+          out = gate["OUT"]
+          out.mkdir(parents=True, exist_ok=False)
+          head = os.environ["GITHUB_SHA"]
+          gate["source_checkpoint"](out, "bootstrap", head)
+          runtime = out.parent / "runtime"
+          runtime.mkdir(exist_ok=False)
+          env = dict(os.environ, GIT_OPTIONAL_LOCKS="0", TMPDIR=str(runtime), PYTHONDONTWRITEBYTECODE="1")
+          env.pop("NODE_OPTIONS", None)
+          env.pop("NODE_COMPILE_CACHE", None)
+          store = Path(subprocess.check_output(["pnpm", "store", "path"], cwd=root, env=env, text=True, timeout=20).strip())
+          if not store.is_absolute() or store.name != "v10" or store.parent.name != "store" or store.is_relative_to(root) or root.is_relative_to(store):
+              raise RuntimeError("Unexpected original pnpm store")
+          gate["save"]("pnpm-store-path", dict(path=str(store), argv=["pnpm", "store", "path"]))
+          gate["stage"]("install", ["pnpm", "install", "--frozen-lockfile", "--ignore-scripts"], head, env, (3072, 1024, 4096, 300))
+          if any((root / p).exists() for p in ["apps/api/dist", "packages/shared/dist", "apps/web/dist"]):
+              raise RuntimeError("Original fresh output prerequisite failed")
+          gate["stage"]("shared-build", ["pnpm", "--filter", "@aegis/shared", "build"], head, env, (3072, 1024, 4096, 600))
+          gate["source_checkpoint"](out, "bootstrap-final", head)
+          PY
+      - name: Original guarded migrations
+        shell: bash
+        env:
+          B_EVIDENCE_ROOT: ${{ runner.temp }}/sealed-b-typing-build/evidence
+        run: |
+          set -o pipefail
+          python3 -B - <<'PY'
+          import ast
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import runpy
+          import secrets
+          import subprocess
+          import time
+
+          SOURCE = "358f637afcbe4463c3fa5e5f62ae2d7f830095d3"
+          REF = "refs/heads/verify/sealed-c-final-api-web-repair-v2"
+          ROOT = Path.cwd()
+          URL = "postgres://postgres@127.0.0.1:55439/aegis_sealed_test"
+          TEST = "src/rooms/sealed/sealedMigrationCoexistence.test.ts"
+          QUERY = "SELECT json_build_object('schemas',(SELECT COALESCE(json_agg(row_to_json(s) ORDER BY s.name), '[]'::json) FROM (SELECT oid,nspname AS name,nspowner AS owner,obj_description(oid,'pg_namespace') AS marker FROM pg_namespace) s),'relations',(SELECT COALESCE(json_agg(row_to_json(r) ORDER BY r.schema,r.name), '[]'::json) FROM (SELECT c.oid,n.nspname AS schema,c.relname AS name,c.relkind,c.relowner,c.relpersistence FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace) r),'sessions',(SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() AND pid<>pg_backend_pid()))"
+
+
+          def main():
+              if os.environ.get("GITHUB_ACTIONS") != "true" or os.environ.get("GITHUB_REPOSITORY") != "0xNoramiya/aegis-digimon-tcg" or os.environ.get("GITHUB_REF") != REF:
+                  raise RuntimeError("Remote-only reviewed build-allowlist adapter required")
+              driver = ROOT / "tools/ci/sealed-b-typing-build.py"
+              gate = runpy.run_path(str(driver), run_name="migration_adapter")
+              policy = gate["strict_json"]((ROOT / "tools/ci/sealed-b-typing-build.json").read_text())
+              if gate["SOURCE"] != SOURCE or policy["source"] != SOURCE:
+                  raise RuntimeError("Wrong source-bound original controller")
+              for name, expected in policy["exactFunctions"].items():
+                  function = next(n for n in ast.parse(driver.read_text()).body if isinstance(n, ast.FunctionDef) and n.name == name)
+                  if hashlib.sha256(ast.get_source_segment(driver.read_text(), function).encode()).hexdigest() != expected:
+                      raise RuntimeError("Original controller function drift: " + name)
+              old_out = gate["OUT"]
+              head = os.environ["GITHUB_SHA"]
+              gate["source_checkpoint"](old_out, "migrations-parent", head)
+              out = old_out.parent / "migration-evidence"
+              out.mkdir(mode=0o700, exist_ok=False)
+              (out / "pnpm-store-path.json").write_bytes((old_out / "pnpm-store-path.json").read_bytes())
+              gate["stage"].__globals__["OUT"] = out
+              password = secrets.token_hex(24)
+              env = dict(os.environ, NODE_OPTIONS="--max-old-space-size=2048", PGPASSWORD=password, SEALED_TEST_DATABASE_URL=URL, POSTGRES_TESTS="1", PYTHONDONTWRITEBYTECODE="1")
+              container = subprocess.check_output(["docker", "run", "-d", "--rm", "--memory", "256m", "--cpus", "1", "--pids-limit", "128", "--label", "aegis.scope=sealed-c-migrations", "-p", "127.0.0.1:55439:5432", "-e", "POSTGRES_PASSWORD", "-e", "POSTGRES_DB=aegis_sealed_test", "postgres:17"], env=dict(env, POSTGRES_PASSWORD=password), text=True).strip()
+              if not re.fullmatch("[0-9a-f]{64}", container):
+                  raise RuntimeError("Invalid owned container identifier")
+              gate["save"]("owned-container", dict(id=container, image="postgres:17", source=SOURCE, scope="Original migration tests only; Docker RSS outside CLI descendant sampler, covered by reserve"))
+              before = None
+              primary = None
+              errors = []
+              accepted = False
+
+              def snapshot():
+                  return json.loads(subprocess.check_output(["docker", "exec", container, "psql", "-X", "-U", "postgres", "-d", "aegis_sealed_test", "-Atc", QUERY], text=True, timeout=20))
+
+              try:
+                  for _ in range(60):
+                      if subprocess.run(["docker", "exec", container, "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "aegis_sealed_test"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10).returncode == 0:
+                          break
+                      time.sleep(1)
+                  else:
+                      raise RuntimeError("Original owned PostgreSQL TCP readiness bound exceeded")
+                  before = snapshot()
+                  gate["save"]("database-before", before)
+                  if before["sessions"] != 0 or any(row["name"].startswith("sealed_migrations_") for row in before["schemas"]):
+                      raise RuntimeError("Disposable namespace is not empty")
+                  report = out / "migrations.json"
+                  argv = ["pnpm", "--filter", "@aegis/api", "test", TEST, "--maxWorkers=1", "--no-file-parallelism", "--reporter=default", "--reporter=json", "--outputFile=" + str(report), "--fsModuleCachePath=" + str(out / "vitest-module-cache")]
+                  gate["save"]("contract", dict(source=SOURCE, head=head, argv=argv, expectedOriginalRegistryAssertions=1, expectedOriginalRealPGScenarios=3, totalOriginalCases=4, profileMiB=[3072, 1024, 4096], heapMiB=2048, workers=1, retries=0, outerSeconds=4800, cleanupSeconds=10, testClocks="Unmodified source test/Vitest defaults", oracle="Original Vitest JSON reporter; source tests unchanged"))
+                  import base64, zlib
+                  support = out / "cache-support"
+                  support.mkdir(mode=0o700, exist_ok=False)
+                  producer_text, library_text = json.loads(zlib.decompress(base64.b85decode('c-qZ9i+0<_mA?X|IRQ|Cpq*`-Em<_R6T9`+v3xAIJza^*g2Yfl1Og}q)FYDqeeY`q0|=DtKK5)=OTawu+_~?$1D$*^oqDhHGH;c)&Ci;&&8u><PS@wktD7p@tyL3y$8CD1JYA->KCfCGd1cjl7pf^$;pN-yu1!~Yk+(PTX_;^9s%gEA_BKtm_58BR)NG^uxvjd@H|6@}E-%`=e0BW8t7|OP_ip<wOk60p&$>}*tNxJc^IpSsb5pmK+ptl(DlS!&<xQDxRkTXA!iQeBI&IJ0PMf??fBNwDWAz>?dM$TNfeqJHsavmV^0T~5iv(s#GgwuOzh6V=V^~sj)c_W;lpbtxL-TWMe4@f#S>)vf7V=Y6+unfoZLXCw%)N!+91xJKlHYdd2z-5>e*Mc|`C+`PGbjvJVVvb>O1FW3uCD#icHX9CzJYRFWCF9SmDaH;FXI=le*flp`NNyve|Yin&C$E%4=>)mdHw46BVuUd1qW`&&}+||>dJf7G*uJ$Kjd2H<(an`kdU2hWd4^ot<s4>CgCvXO+oVpxYnT8Cp<_#3GU_bA6@`T9)LQ8jnL_3`DUXU?E;$o*YVN2xK10b1`sf4+gJmGY*T>8A8^g&^0|L^w~di{9B?mT257Svq!%yWOq*TV=36xaP*YWHvW@Xq<fV0<2$cs^;-_`3r%>$lP?ve8%C&-C<`L>PyK+s_>2#w4<N~11zwh!!WyvNjv<h!eOApKK3^i>?p;~XfYk+{;#GfKZcpF#%&jok_-q=vTSl1v30%#M)z*Vhkf|pfQsI&}eY&(h>U*01e1i|;bwz;|Gfpr4xQ0O*ok!MWPa1J}5<6Ix#Y*$s0uipay1mOU+ud7DoXRy+nEpeLXAKL!+1W4Mh&jVO7jHco>Y*zxi`Rd)#t9KuLDmADHd0;iaSAZhVzQHK?uTkx;VXOiC_YRg(tS|y^JA}8*PKEQ)1v0K-<^x<Fa()or-RYPl1Q646eA(rhLsw@od7g1IkeceNXVvrP&%+)n{#4@Z-kB;DP@BpKF2Dy*$B?WB{K$2(wA&TZ{%jSosF@LGuEI#?KdIR&E>w923&ZJW7K(4a`6kNLB^1EVC@(8`f}i(@wvKd8m<Fq>1rpHF>PNM1fwkKvR~oo1FY8^anQ}e@gV1`2L;`tai6~NF`j}UCcNe$|FqK%+N9oIIS7si8XV}#ulxP67>UR~aqbds3c)<PnCI`%?E6_%*hiX9A=^Ayc%D13gwYO4$7UdNwP|rDv)U>?u;Hk)B8tyG@UE^I<%>_=Dm*+5M3&faf9HgjH7=43HT2$RBQaZ{vuTW<>h!yBv+<5hFRpk0y;g}8sBl5TL26z(WJ0lv`K~F|}2-=N+L6i?@#-AcpPPHmFQ>^wQf7fpQ6C{BMh0w!i;8+zr591%JyfkH8?>Pdj&NEBo@Eo=I`a&l-?8)<AFGwJ1;7^iq&ulLQwFN^Yxy3%vx@kXR#~F2xYABuAQL)L+DKNYgscW@Ho2F2<4vWY*=u1%$U}R-nrUfA9*5ZRycVJ|kMIp8gBT_CJXuLejH#Y(IjczwZdN%W~u6^dDXVtHsJ-a7iB`lhk8FWc*S@+D05{h)SYt{<i=^<LD&=5@lD6-Fpj5BJ4zoW7$sSEv%jE-ZyIUCWukue6{CjIU28Bqb7R`FJ~X$(eG7>4&mQGkxWeTlnsKl$>OcIAFT`?Ra$A9Yp!ExL{4Sk@ZBquJ8?jyBe54RQ%|R;jMMAJRGq-Ce1!K+f^Dz`*MZk{+TJuWJx6&~Y16D}92^7Diy0>btuG>Iw2^UF<RtMW!YkO4bz#0{;-lIrKf+_r^COXaq~$NFZE{ggY^%3lT*9Y5qc^dL)HK-0&14pH1(9`dJq#7-v9Xtb!OMQtpXWzhE^)Wa%#1=GN1g%$VsVOgRCI1h6#0oz=8Eei+J}z6R3r=bt(#4o72xMHqo4qx7z5^&izu<jeDLd?_|lh&|71`IH5$(<alC6>JZ965&^0Aulx9(XK^=cROqR15pQddg}fUOip-f)waetr~kuCK0O5kquk_Y@X%`f0d^jc*tVXWo@R%WlXS9qHu?495URF6>My4;_Sz2{jpaKOQ0|Iixckf`tTI>81#pzZ4_2F!y|F<7m+Mw{O7!l|a9IpgED-dl@_nPI6Y%LY+kpfJi%PMES+h~wX+#g@H8Y2x6yZUGi^zygLr`)bL3d$^$0AsvqSGJ&ygx%%UwdhROmt%<fMe7!QeragSV~Yqaso2ME`?;R4#EW(r)3s2$#0w3Kq6TE>Z<|oH!&}sj8ha7+^~;~V+6W@e!7E=+p#<Xe&yu@&vQ8r#|EWTu-tO?X>R2fSvl6o;r6s~BLYThd*X%5#)ZofP78)cTAr!QcPCYUPYw@_k|o`hJP_Sq-a>=>zjeKu^y(e9WPupNt3Q8AElQsd$aJ3;6bap5>fV9E7@!7!28`4p&9W9lFg+Y&1&HoBTxJ<+t@64}_9&wWR?RF$?8W$%U!o!RAV1>LK_h;R*44HKS=$ZKFNln_I75E72>Qh@9yiQktuw()RMm<-&Y5rMbi$VB#Nk|@DG)VwXXL<cl8BB3H(-Jrw$iFK-lSBCT$1;JXtGvlVA^*oI$gK0a|yXlQX9KgJ=Y5|(LR?p#(+2VfC0A_UTxi$U2{|S(7Jy??Ruh&bng_K_7w2AJ@e(Qofnv6(iz=i;NW^@?&6S~W=<copZ&$%i*M13Bqau`0Y<H&wsLUUbL5Z7;0&NaNR*rO&4YnhX7wj7yD|9J7i4iUmcp1yj8v525eN#?z?eWVpaJr1Xfqje#luNF)Rk3}Ha7$=qgAHdFd4W*8^6!+XHUy*V%nx?AVU$n&C|R79YW*mu<pUa=7{U@kY+YWpFgDOjt8*kydN#tI}YsdoVK_ZMC^8%777M^3apF;+THJ@y{VN%Vo13X=KODa!JL^G3uL%`^;Jg(;Xogo$iT}Tq63_1eh6^(@LT*jlPZLsiX#C)U~^%RqM7{u7To-Gg>v=oPTa&Ewg=k_s)0d^9#CLM68#-wW%CeU|L|7r9nkLC!_aM#Vzk@)S8pG4aQ&^bdG59jOq#npQ(%nh|Cbv~Z2Q#qrdMg+MdD))n}dN@6oIn=(Z6upKVu3@2prTOa4n9o>N}+MP&~7#88wO3t!JoPjd*Up9h$4|PKvy&*`{}N<f!5I9h;|O`I-1r3Ht6*f$yl&a#zcq4N=0&<5ejfE&1&&InekV?p2Dc4ta)&%+S+`H7mlN3hb1h!C%1B%-Jj)+cFnEi*?zZ(bFf2Abb&dU!2l^av-*;cFly%H|J!d$Tw<z1K`iWOMxnw5WEzaP<d$vyN1>@m~B-Free(FotE~jDb;O+W?GT2B3yb@X|S4LwYxSiP-(T1-mN6;6rrCO?RI&FBhaxFt_k{jG91QQu<qrH<5vj<UY1KFg5@%d4QYijhXb))rZyfR6pX}~AWeV~G~?;fxw@7Eq|kIBRtC<ww%ri+INNP&9b88mKv`a>8=ZV?cCZ))6Q*s|=p^tX_;2Q;Nls&QW1`$xw*gqD;SBZ=i|RCQz~QQ{G!=PSa!av#piJ)~x&$<PSV?uj4&DWpWMJF^LwX<h_(Z7td+U(`T;Pdbgw!cJxmYBZ4oznr`OuOukg5@=sG?}}l3-e%SJg#Aj}aXUEs5jOvQ3I~yUJ2;IrD-g0lGw>0$4C{ThIsV9Wose7e)aAEgd>I?22ovc_%AP#$lYUH2#Llkk4Jb6r3Fm_{Et{e%>fNU4q@IWuq}%x0uOU%1kGwIS0xE!i2hBtGe}2N4=}s*BHhk5NEJ3V2zz(!-?X&@$vG_@!NNQ4A2Q(lI1jt^TC-5U>){2FtZc%=CH)98Zl%RZ353asU1iG20U%HaC~_6`={W51;IpTyCQ7_hT5GxL$YIXPmmXC@+OyLJHoz^_mt2S_(X12Vy6G$==)dB^mg~ai9;PmE4j+sb7D-GHU@{Q4E*br9|G%po7qOph*db>#G7IV4qG^fo!+2a0-=q}TUJ3ROE<%~5FR9}(Ph5@NMJT}QN6TTpQ9YNKJF%kfio8!0(gVWDkq86u8oF4WDXoh951yVDhU}KZNTPOvgV+r(?KQeBR;{xcJc}j^cHU~vb+fhr_ZWyo;`~whO`9kdQAtAFbExRLicHRusNr*iR1*Hr(@ARKN_jQ*xTL;j?pcIp=#tLnuFLzC{b9Tmf%=0PHj#c%;Us~?s&(gK60rN6qU%T-LwHgsGIdvoUZt+s8)gh^Xbpw|1nx?h6(BzhXzTSX(X~B@F`G;Z6ba=-qjR$$6homxaM}!Tcq@Y)bFyb9?pwru=?cLqJxcU?u8c9@+K&WwPM`&EghgX{>h8Uf2Wh5o=tweoGcFgNQcxPLw7X$IM(D)lBo^b`2;PHU8ynyumur-YXmEH#k4#WjIchikqFd78Q_p9g`=+$a3d_a#d4O`m1F5dGX|$PU0O_FXfRT?KaRG+IVV)ILS%s9zo%iVC#YD!lBNbs-9RB1z*-Vjp-#P`g<arXa@z?4QR>bn^?36B&a~}XF!S2zC+bv=J0-VFpEH)jT@OR1I6JksHB>}g@-y%Iie)p(thTrT%BTw@dpv^7J848UZ3-4rW^FXDKEKhRpbL8hN}<~(aYPE)z8wQ04T8$k9w<=-19=TKun8~+iA3DE%i_e;ES$zDdB&Pj`C^Y;#baJRx}9=t07WdBV+gH>aeA`<ddeof0!f#E%!6%}u%kcc(g#uyJ8TnHOmwI>npYCBc!eoQx<)q1gNkV6P~>+q6ywQ2peN2bAoWKpGsYjkKpj|;(zAwW3=pg@mKB|z1Scd<LF7y(lGoxdq85x{GXFw4+pL37bVhP}F~bQiL)VTIk_1lNB1J|LttW$FlyyUioXXDi;;5v?jg4xO1_sg8UK=9&2P_rN9IAL&yV%QeFc}iUdm-tUM7<-^y6O_TkWK@iv<<dtjfBoc2zqx^m7M59pTtIAtS%0LXyuGn<VDmSt0j(E|2$ave$T8IBKeLqlJLMl=r5$rN9ZupM&vAuC?E+U^FBC{Sv5xOY#T(u#PGg^o(JuFSTa8P))*`Z9iSb2)}{uR8PxKYOpl*=?+XwyARID9)*@i3$<reL$s~P|geKX<r?zrftHBmd*DV<2Ub)+@z<t}mtBy$>H5jBg{X+a}ok&hlVDlPHc!Cv?lQ%ZV4h)`|YzRPxFqLjIG>O<C9ApL1crnsN4bJu0F;H!BQy==L@V{pue&Q_(t{=2hf<`RAmi|2&1>lZ?LwCvIrlM53ys64?jyZL8Rf7QyR_^lXJtoy1`w@!UVdZy6KfHhQ7Jk3@?hmh|32F(%Tq2&`)8YeuFp3w<&WR-%klh`Lf+ma*VE9KKF<O<+pOKU$F~aT=^kJdmgE(JHzn<X?h*z8ZI$03_U;oNKqz?16C@8VA$1~hEoUd+x+t?39!_-WL5*WsJY*eEpDH4qY1;qFh$id-Ss8SqUnc1XnVvY5a!#N$fu^hs%(5D%1qA0O1Dd!vyFJK8X`pF3oqbtRZPMdL<Ixp(h2gll<nH9Lw#b4bVgF!a~!GGyixbmN7vf}^Va5pl239<pW8od$1630+JkOe`eIi21a<p&Q6=%5r2XPTENoD0>G6o856UWpDe!VR43orCtaVHpoeiJfh9P{eCurENf&NU3kCpY&mXFV_``*2R32qC|!#*M>6YZQnQu5giQ<9fsC>r>MoaXY4)U8>7`jZ<0Uw+!jy{Vbx_kJ!YXBG;|1etsEekq#iICu()7q$_@+o#RerYunQQ40m&YUb4wG)AD08n1dK|2e$@YVV;L{O40}b7DDT1Bra0k@ci`c~ya<V3g5}ysT#?57nfIC<W)jYLsE;`e>7@;jcE?s^0+{eACEq#ch8Q=BX}lNWkyj;{!-Uy3)fW?#K$(mIl!5(?i45%|Ur<6u)~_Vxgw)h|nmKB?nyi)xBn}x8AfINAIG~1cu9p&@fqj1rH@1txk-uY#=q8ncd_I<Q!$wG!-JI5cc3ZKqq~zaBM;lr`(BxHGTy%3so2n?PE1X3OcQH$t)l&peB7!Dx#-oN)tmg{y;y-!i^>D>qmI-jDTDKK!d$;xn@NAxh$8z?5-u~Bdx2@<Bgdbyg6s}ILuwj2BQQv^}fayt9`L^2xWCU<BBeT;UCLzQX5l;#T*%2d~pO6;261-gUbF$Y0`Vnv(dnN+@zd>Gf_N~zx=AgN6+tP4GJ;?7!bOis3SWjh4?NPc$0L^P?;)2|EZxohxj4=itwloI8O<?n@tIGutYhr`7x!WpM!Q{nd>@+U*ZcXPBU@|Nj&MhYMllj-F>Oad4plWVz%vs+Q2@C1P15ebmN_r^Uj3mYMXFkW-r>%{<v4nw>F%P6~{W0RiHg)@k2g!C6lTHS=y)t4GrDQnAy92Sy{v*g;9MinABlu`=K~jtc7gCJL5K*At8Q$1UM!IwK<{)Xt1C%+sY7%Oj8rRiiuQ&Oo#Y{b%%>*)x1^<-G)<^INO3Z+Qk9|(^9^Aa{1y>A?T=W>*X&7ed8FEe}>ho>6Q=7y@<{YIeYj6kVj+Uo)InShLAS#XwP-HS3G5ze_x`D~JM;rWK7<vXIYv}o109@}j=r|=Tzh`!Rahl<=6XmrJO#svDAd$qeJ(FLQAYr=MJ3Z4FGOQnv8IRu&hWouda$oEOdm|udPW(F0FiHXrnY|gnQC1qzG^K5#eMUU;GzZDXzim!Vzknf5zgXN)=%pKm%6juZekwWL<{HP%x`j(`(XkA`iGgX6G-T-(qYLk6n8DIr;yjV|AgilO#d|W+=kXav4((wYL-Tv480}=|(aPkvS!El5sFPC*&N?M-(n^)gNOMen5T=^5{z0bPX_cW4Fy(Ti?bhd5sy{;)oF5mFIOAN%k5Fi%qg39#VSChk+?<{knDSl92>b*^{VNpy45eUC$wYqt3I#U_@Zi3aTomUUNL3Sk59~FVkQD-x$WRxMnUZIrasJuCK!E@i^m1aFEI=yLfO|NTyIKN$|K|HC&1nS#o(OSV{Q`!%?48rgE*S7gNCD^VkOd!@r=--Ow!3-5u^S1!9<bKuB#HRyJYS!41P=2GY^yz|bA9$2RU?j;H6+RCd|G(SF-;l^)!+Ta{6gJ)ilCsRX<v|N#g1%PCwe{yy`zi&z>DEP$drOzqw6Od!tTvb^hkwlU|sKP#Wm8*-N~`WZvCUMO9-(;(-3gXNDBa=VXg&*Es?wW`){7_F}cV^==teJ;P9wc{9tA?Sj1>B2R8Tn1V~c^7EasYj}llH9H3X_6KN@(i^X}bJg+KArP{$*<RO9KZ=^7kfYb(`!a2DnhJ8$*Cj*uC%FvRANBiAqRm?bHhc!v|9k=%{*N{C={fq;=<p8XlV890Vr<3Sxr*0_Uaqnb%t|AQwrS#CJ$8>KZO%Xr#%*0<z`<Ic1Gnnkj-XxD9t4lN>91RZ6|Dn4<eq=EnK0qs{1j<fg*+J54f_y>0MbzBNPMF+UyTZtfb^oZ**3mGB_L+*!MVAvZ$ijeQ@{39Pdv3rUYZo0S$<Yi*4oSabq2gY!z)Hs@GS@5yhrUA}Y{V^-cKy>rX*nz$#RlD=v3}K5QW`*5pMm#l#T0LctUtBKPi8AvudFZj%pq3*F_}@LyF3(vJ?y5k!>B*1_FP%%(WQ-28>u6)oh0VTt#VZzwQvi14N?9527dMiw(_uB9jC}e)WX%b`&<(~s_O`iZikuNS4Z?p5`n)EEnss5%+dZqLRV#^%-(~+ibt=)JnAwz8pJ>_<qQJ>&3La}Dg!0>nq3bN%;=W4XXbOb*S~){(TMqtf{m_|?4krcHCP;&BocOWy%{du@2GrmVm9NNmx3<FHk_LI1_y3pnH!zPO$0;?*m3j)sU!bMF)N}~+!YHikHZMC$<96C2iF0jV@p^tpHd!xUqFO8v)d67`OYxw*vvR{CLfo9=F2A%5`%4UCuKm~IHy@YUdI|eBpLB?f97V<n6Mm0&9y=@FDIQDB_x3#=b_^+P7v1a4at;JlpKk{I$$9C?>#xiB(U%cC%vE=yVV3jmN+@QHYb-Qkr|ETLBJQpunXbeWQ{zS6kD9wYGln{#?RvCM7qQ>fO1T`U8}$}HX|$|%%s?B2vZ}Ey}&-T48`Zn1c~LY_#juLcLW<cDG}D6q?8FD8+-K7TfM#gBnJLqS(m&FtVIU742`7tkLVXvO6Kn6$=3^G@2;w<ASf<5Jqzctsb1sgpxdgVr?P5`=c*4-@)QL;SQsA&o5SD87b}RjwrhDJ4bb`IOtlg-hSZjiP{zzh3V$68!MHa>;f`%4U4*}(aKM8^g7H8vUHvj4-p3H*xtS-)ST0I;;3Oa+R)CV-W>V<VydY)RPKx(K?KB^E?L6<Ssdlw8x%7Ng#cRYp?vbuw$(~KAw#z~2x_n|L!dxbHohTWx=R<Ylj=>k<=U{F+(suT^7y9_8!R=1nkZ@>LqH0alY|kg)S@ES2ra)?VLaorzWe}W-t|N-GEgzl>W=^CztOP{-wF`4NBJyNJGyS3y6(fS=I)aH<JY6I9hMgbd1VZrMNP!4TF~Vj&fniR1tq$oOx{fC6%Y`Gkjl{7+ugl`-B$A0X{(JQ~8=U1BR16A5E(xZlN$BK-?$2tv^Eyn=Xc{7+hd@MZ^31I56S18-vj*$^KN;44O=-4+uRirf1BXz%=qp`C#tHD7P4tkLRn#>0;)w~2aE!wQNsO|wAxJ*sFb!afD9N$Gle6G?gnG@^9X{WqqhvqaPfLLRZ=ylHc+J4xLo^v$!Dlf-!Jst97NZlsx^A1)+m)OsnDve=#muDHtVhiW{kJw{^~pfVv<&wvxqDv7ZRa<!r_}S3#I*0cIg(-bj+;*<#?RMCeE*n>KlrepIIHUlY%_GTI7j9?bBNoW-eUU33<Q_QS!MVkk1ZXr<3}UCOhI${NY4f^%|Qg6!`78&dWwM(&TQ$9&gNO(IN4K_*79VoOVx72$M0>J6^<l#Fnc_fphDyCO-_-otMJ$6a0Q0N+;os|ERThHK1dpQG{xkxE~5vB_GIzXZgYvNiFRja1evqHE)xus60rEd+$oT#`V#+R8b)Drzn}N;Ol+_tB(u=yHQ81KL5f%hS|{4L{j57dBV76T4WZAzSY*F)^qH|o;eVuhTo(vUcbP`X_wwK#ZX^adzWL=ZJEw$(dNhV-iM|V5*kl%)N;8(l($7qZ?6p{v{gKIKP&|7$W+yp8UnS_Jl7#Zr6njaD<W?B<j@KzvU;;%Z6X=6nZR2UWY?K$f_PlC9r)Fc**$f(Ci>_+sUJo2BZXCv5rjAiWz08<d|224=HSWk`k*ff-bCQer9%N~epPjefi??qjUA>of_~PAPy>6O0$XU*-u9}IleI=QO#Bj518$}mxHkn9Qlaa=d$u}E8^>^U)Q&Be=8X$DL(Of%?px|iv;rpX^Z~uBn&)>iK@ansdM<3+%-O=l#w{MUBg2qzCne380fU8}?kef_osxcaMhg=e7!2|OIXg&~d`Ha!z!Zb6OV_j63i=Tz_@vwkFSr_DT6MQ_xk2Q|~I7xM|>H&(ZL<Z?ynVbJXe^F#UaZ2aR>AH0KSwKgUMUWICJX(~y#`UZ)Xm5!O>HaULxXtRg*-}D@%g7yVjBzp%)O)(XaPk;|E+W+BH}Cn9asTEDldEM3PPZFgy0u(IEc-Z9(Fisz9IO!hCZUs%1}^Uw6at-HMMh99VXutX;F^(4wTNyb=tOdEdg<jds-y^#r9#)hDU8*>(w4TUAX-Usqy1y&0s40-Ym_5MsYCJs3pr~;ej6sclX3Z2Y9bG22$Itejo4wh&FwgI1i(G|+2qiC3}3Uc!oWBR1p8QGAZ=wI%b$>xZFY~|gyd;k=mHY$j|G}ugHITA4|;G6<OG{JIQ6Zvn()dV)o+jEmR?EG@KB+l%vW8asFZ~6PSFt<k)u|C*Ua<)TH)kUW<ruJJk!GRhBKWUEaKyduz800hvC17n#@@W?S_=c>=Z05;7g(M7JN0uBWV*Y5DGM1!Dw8<n2P*U^epUFcy_p9!m11?#||jQWi*D?p>g`~2C!h#m-BB&=8#^)Ip$`FPhTX1Wcs;TwYV!rgxUL?OR_qGGrWqKHfNX7IT$i{zX`vwidvnnd769pV@&CYtvB@Hk%{^6h*s%#-rcd~ypL@K3#pnZnAjj~_{-GtVH%B1ZYV2v!WwX$7M<{-`=*>+V6XEd+%^>|UM~5bv|cVx{G&g8q#N}Nx?JHi9k`5mxvuiE^%uyC(Sv)gwXt=4LJaA{?n0o9X0lOXkbc1u0o6P<5lm67@k=E34xjubfe)NNb3eGyCx3XrUg{fE%NNSzgG5PhDA33BMPqyA?Fv67Y_l$=y{p~!J7(+*B#q5tlB|G1b2H`TU`}rQX*UXQxiJ_B=5wafJHp>iadX*+W(fK{ehU-HgMuvfCLuh8b5pec9^pufJ(me(+RwXBDEqyL0RQwA3A#CGCbicGzjm$<Y8xb(^*=i?eQ?>|IE|c%VPh#XalaYf6WPOF3ft7rz+9TH&v#(dPAS|QfB#dp+I+mZihp#%F=Jzmjf879!{IXya!=lZL{wW)5@5`tJ_XwZ4@p5g!>he#WK;0%Rs2F_XZZI%-b)J>fix&!iau~*vd0a8zBnT48pTsihLQHJR8h<+;A8L0<XU1u^zm`ie_5j$)s(<!=3|#Z<4=2T^XX|^m-TiUd^`Ic{A1+aRo83$HzBD8qG5Z7srnhfd8hPhmlq&9P7m+84*1Jd4SFg);mIZiz}VQ4!rz7D2bfiZZti_sfrE4I7YpP>g5q@i!2ycZg-PO5VzcB*_0}GP)CQLpzeC{8)r%QDk@`rI&L}zL3(kCJiE1nS`8Mf&@1@tpXdF^Uj#!pIOW_Yc0n`8b3x;KOXK4L_ePZN6wC^u;&}Ew5><{j4L{I#654!yG#2AAQ`?%sLLHKxw`clgG!$aSjO!)jf;q#iYEM5DZ14>wK@f!<!b))?R?h>#`ml>fQJd(OZ>wwt{YuR-KB*R)VlwzT4df8MxG-};JA9nkEBiw$K4{<5qe4VK4+@Nz#7QdV$B8AHpCmUwvdXp3&wY@z!@vD_q&85oT=h-nP6H&Sw;eilAxmip0hWYCw)@k{CL!xs@#F#ipdbY`)TR$QeJ2Q%J&XCadx{2*yevlxHGaGwN=5L*Rmd!HfN>brV7RaBpLVH8UkIWxB;Y^LD`jHbEh%0+_=DvFWyDs)LZy?-eb}0I@9SiqUEnFg*6L>&o+mfEAlO?0qd3;lU;12VN8)6lf++mWFdb-NAXESUBp)d1#v4l}$J8~$J&3*cs8Q}ACO;KhU?)*=!TGq?oV&d`SZ+~!TkiSATz<?`sl1|)+f83K?!I<>#Too(ldk%{m<Lb}lNU78Ei^cx}G@{Dx')))
+                  producer_bytes, library_bytes = producer_text.encode(), library_text.encode()
+                  if hashlib.sha256(producer_bytes).hexdigest() != '7fa85ca5a039cfe407c930d40e36d08cdafbdba7954b54cdcafed8fd038a9308' or hashlib.sha256(library_bytes).hexdigest() != '77ede41373e85a848ebba087c1f69cb27443720f637e7366ef08a03aa95a1261':
+                      raise RuntimeError("Reviewed finite cache support hash differs")
+                  for filename, payload in [("producer.mjs", producer_bytes), ("lifecycle.py", library_bytes)]:
+                      with (support / filename).open("xb") as stream:
+                          stream.write(payload)
+                      if (support / filename).read_bytes() != payload:
+                          raise RuntimeError("Finite support readback differs")
+                  finite = {"__name__": "finite_migration_adapter", "__file__": str(support / "lifecycle.py")}
+                  exec(compile(library_bytes, str(support / "lifecycle.py"), "exec"), finite)
+                  def original_native_acceptance():
+                      result = gate["strict_json"](report.read_text())
+                      if any(result.get(key) != wanted for key, wanted in dict(numTotalTests=4, numPassedTests=4, numFailedTests=0, numPendingTests=0).items()) or not result.get("success"):
+                          raise RuntimeError("Original migration reporter totals rejected")
+                      assertions = []
+                      for suite in result["testResults"]:
+                          if not suite["name"].endswith("/" + TEST) or suite["status"] != "passed":
+                              raise RuntimeError("Unexpected original migration suite")
+                          assertions.extend(suite["assertionResults"])
+                      if len(assertions) != 4 or any(row["status"] != "passed" for row in assertions):
+                          raise RuntimeError("Original four-case reporter status rejected")
+                  finite["migration_stage"](gate, argv, head, env, (3072, 1024, 4096, 4800), ROOT, SOURCE, original_native_acceptance)
+                  accepted = True
+              except BaseException as error:
+                  primary = error
+              finally:
+                  try:
+                      after = snapshot()
+                      gate["save"]("database-after", after)
+                      if before is None or after != before or after["sessions"] != 0:
+                          raise RuntimeError("Original migration namespace/relations/sessions not exactly restored")
+                  except BaseException as error:
+                      errors.append(repr(error))
+                  try:
+                      gate["source_checkpoint"](out, "migrations-final", head)
+                  except BaseException as error:
+                      errors.append(repr(error))
+                  try:
+                      subprocess.run(["docker", "stop", "--time", "10", container], check=True, stdout=subprocess.DEVNULL, timeout=20)
+                      present = subprocess.check_output(["docker", "ps", "-aq", "--no-trunc", "--filter", "id=" + container], text=True, timeout=20).strip()
+                      gate["save"]("container-cleanup", dict(id=container, absent=not present))
+                      if present:
+                          raise RuntimeError("Owned migration container remains")
+                  except BaseException as error:
+                      errors.append(repr(error))
+                  gate["save"]("result", dict(source=SOURCE, head=head, accepted=accepted and primary is None and not errors, primaryError=repr(primary) if primary else None, finalizerErrors=errors, strongerProvenance="NOT_ESTABLISHED"))
+              if primary:
+                  raise primary
+              if errors:
+                  raise RuntimeError("; ".join(errors))
+
+
+          if __name__ == "__main__":
+              main()
+          PY
+      - name: Retain original guard and source receipts
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: c-final-migrations-v2-${{ github.sha }}
+          path: ${{ runner.temp }}/sealed-b-typing-build
+          if-no-files-found: error
+          retention-days: 14
