@@ -1,0 +1,189 @@
+{
+  "source": "b0b8cbb0d84dccaf79be2191bf940a7a6accc4eb",
+  "sourceEntries": 20453,
+  "ciPaths": [
+    ".github/workflows/sealed-b-typing-build.yml",
+    "tools/ci/sealed-b-typing-build.py",
+    "tools/ci/sealed-b-typing-build.json"
+  ],
+  "ref": "verify/sealed-d-final-api-web-repair-v2",
+  "nativeTemplate": {
+    "commit": "61b702f9ce3bc783d2371e019a5dd32d25158b91",
+    "path": "tools/typescript/runAuthorizedE2eFullTypes.mjs",
+    "sha256": "efd2069a33fba518ecd2283073194c712ef18c3cda555c591734864d3d4a6341"
+  },
+  "controllerTemplate": {
+    "commit": "64a4fd5a39c828e55cf57cd8bd6cc4a4c28d2b6a",
+    "path": "tools/ci/sealed-b-full-runtime.py",
+    "sha256": "0734a5bf9616669d5f2c74e141efcf2b1e09da5f2f2d86edaa8b4d5758f72849"
+  },
+  "nativeMonitor": {
+    "path": "tools/typescript/runBoundedTsc.mjs",
+    "sha256": "7e12664d40d6ec9e08802855434960dafb764432b733e58b664f8f7e5081d66e"
+  },
+  "exactFunctions": {
+    "save": "9325dd3bd710c57ad1324340582e221c533c0e6673de21a75ed338c0add5c533",
+    "identity": "1bb992d7fcbb68f9cf14f5fd4c251ec9a7bf3bae4139b92c6a78ee3a8d8951df",
+    "direct_children": "e04733f05bc12e906248736f7108f3280e635ff57a26455414e0ae55a3363f6b",
+    "prepare_ownership": "10ecbaa88310db206156bc1303ccb45bb873a0bdc79f40a5e9e9e63988100de4",
+    "processes": "1444205b90d0010d12f894f680d9171854b2ad6a6a81681848d35229f532b6a4",
+    "signal_identity": "973a4eaf96daf5aaa9c04ca4bd2091563a1ee68b6fa0ce505d83105e03c168b8",
+    "terminate": "6bf7c79f05d1d85975c8291cffc546b139b1c5223b1aa5113192781ff9d5fd42",
+    "reap_owned": "d7eb65a0ee2f9ece7097df61a9470eb4e7b04b657333ceee1b499bcf1a3b4fac",
+    "available": "7757544838e424455d696194d1000f5c3cb3e8eed7651ef25b7ec52e49ab5a98",
+    "run": "1211b2c5275765522ba9bb6077107f245fedb853b4ef0f8ae57b5d36197ae840",
+    "run_owned": "41cdea62903aca7c35ab92fded9f433f0a32bc80e5eb7248c3da83a913eb236f",
+    "close_independently": "eff5bf3519572f3e20d1528aceb46a9056109138eb0004c85adf2bf8c7f6e10e",
+    "digest": "7cae4bfc8c3cf52979aff7e17b43069cbaaa72560544581ce66a4a7af08d6911",
+    "git": "70615bdf4a7666a674cf8e77b415e510abe87c2bc4ecfcfd6c2753e9d07fff05",
+    "physical": "f7cfcde05ca43573928f3286cb3bdb5a6470206bb4133e20b028bbda22aedeaf",
+    "write_ledger": "b127468a5a675137f95bb40137e066bc247458e538781752dab1041a44eed126",
+    "source_checkpoint": "a0a9d75a187f9f4ebc10fe25856b096d3c90cb377688519de45fd9570ce1a9b7",
+    "physical_roots": "dbd0efba9659d3da25542f81761abbda27982aad29b38a8e9e10ea1a4bd6bcf7",
+    "strict_json": "e5a535cfdc6e75d5dd475772b2de2983434f1a586cfae4828cb69579d5cf371a"
+  },
+  "rootBuild": {
+    "name": "new-explicit-outer-rootbuild-3072-1024-600",
+    "rssMiB": 3072,
+    "reserveMiB": 1024,
+    "admissionMiB": 4096,
+    "deadlineSeconds": 600,
+    "cleanupSeconds": 10,
+    "command": ["pnpm", "build"],
+    "approval": "One authorized root-only 1792-MiB heap attempt; all original RSS/reserve/admission/deadline/cleanup and public build outputs retained",
+    "GOGC": "50",
+    "previousGOGC": "unset/default 100; inspected workflow, environment propagation and installed esbuild service",
+    "outputQualification": "Exact fresh .local parent and card-translation-coverage.json; pinned producer/input hashes and raw JSON archive; no existing report overwrite",
+    "heapMiB": 1792,
+    "NODE_OPTIONS": "--max-old-space-size=1792"
+  },
+  "native": {
+    "rssMiB": 11264,
+    "reserveMiB": 1024,
+    "admissionMiB": 13056,
+    "heapMiB": 4096,
+    "GOGC": "50",
+    "GOMAXPROCS": "2",
+    "deadlineSeconds": null
+  },
+  "apiDeclarations": {
+    "rssMiB": 1536,
+    "heapMiB": 768,
+    "GOGC": "50",
+    "GOMAXPROCS": "2"
+  },
+  "support": {
+    "rssMiB": 1536,
+    "heapMiB": 768,
+    "GOGC": "50",
+    "GOMAXPROCS": "2"
+  },
+  "originalE2e": {
+    "count": 346,
+    "rootsSHA256": "51b2d347df83070545b8b0c6779130be47a67b85de6d1a3af2ecc61b75bd69ea",
+    "configSHA256": "55f498d30329c7f5d41cc4e8ad173bb669239e8b58b7223b277dba269e7d8a93"
+  },
+  "supportRoots": ["apps/api/test-support/createBrowserHttpApp.ts"],
+  "integrity": "Conventional physical stage checkpoints, not immutable executable provenance",
+  "rootBuildNoCheck": "Original API build uses noCheck. It is NOT API semantic coverage; separate fresh semantic declaration gate is mandatory.",
+  "internalDefaults": "No script, original compiler guard, case deadline or native profile raised; native deadline remains absent, bounded by original 90-minute CI job.",
+  "selection": "migration-only; inherited semantic/support/discovery metadata is historical and UNSELECTED",
+  "passiveRSS": "EXTERNAL REVIEW PROPOSAL: bounded synchronous callback component; not accepted-D byte-identical reuse",
+  "migrationRebind": {
+    "sourceInventorySHA256": "416a490f78ffd0558a3ca5eebda55ab0f49e9c1fdfdb82710a34e864998b7683",
+    "apiScanSHA256": "e7271a499970fb5d58f4c8a20b657fbdbd292f7189bd5631d0209855e5c5daab",
+    "apiScanFiles": 6809,
+    "oldPRParent": "b847606cd3644aa7e8c2a3343da739e7cf9672d1",
+    "sourceAddedUnit": ["apps/web/src/game/input/sealedBreedingGuidance.test.tsx"],
+    "changedAPIInputs": {
+      "apps/api/src/cards/BT27/BT27-018.test.ts": [
+        "100644",
+        "8a139bea063d3f7f8bddc08f513c136b20ae129a",
+        "d3e00d61f5c05c3881f4d87a7e69364ddff74dfb815c917186a5713133e4dc5f"
+      ],
+      "apps/api/src/cards/BT27/BT27-026.test.ts": [
+        "100644",
+        "2c834064232411cb08957898b54d58db0824889e",
+        "f70ab3e2a1439c534b905995889df6bbdc9a09ca53dc837a7697131ff65db45a"
+      ],
+      "apps/api/src/cards/BT27/BT27-027.test.ts": [
+        "100644",
+        "22c019831ee0e7c9a63079e4d52064f49ddfeb83",
+        "86d3df07dd4147ac8d3248b8d8aa1f0deff473f21fd95652c2858e821be3c727"
+      ],
+      "apps/api/src/cards/BT27/BT27-033.test.ts": [
+        "100644",
+        "10fdffabaedaa6d562e509b5a95cbf378cc46dfc",
+        "2fa1aead3ea8d6805ef8e658cd3ce166a54eb747e004b212efca8db2487935c3"
+      ],
+      "apps/api/src/cards/BT27/BT27-034.test.ts": [
+        "100644",
+        "f6d6f926db2a6717ebd43daa447ea573ad520b03",
+        "c333b26e4b8f4b9f1db724242020cea08cca1ff50429a7f0378148b6f3a037df"
+      ],
+      "apps/api/src/cards/BT27/BT27-067.test.ts": [
+        "100644",
+        "cd050e546914a94f37f5e1685c71865d942a3a59",
+        "803d9f4ac064335f168415709759614957545221abf7df6a3f8f1e4864f24e08"
+      ],
+      "apps/api/src/cards/BT27/BT27-070.test.ts": [
+        "100644",
+        "c61c6273f0da8ad231878e35da4461676293071e",
+        "8a42f9a32a6f681d4835892ab0203193e84bcbe2d9d69674ddd5c2560fe23c8d"
+      ],
+      "apps/api/src/cards/BT27/BT27-071.test.ts": [
+        "100644",
+        "67462d4d9e31712bfaaca49a503b2be0353619c1",
+        "e167ed22528439d452556b71113627c245df289701618c060644293d0ea43cda"
+      ],
+      "apps/api/src/cards/BT27/BT27-086.test.ts": [
+        "100644",
+        "1372d00d7dc7b32b282fa8f0adf8cd58448bb00b",
+        "0803d2677cbe04c785d38da341f22ae33da2b214dae6e2bbf1214e09804a7267"
+      ],
+      "apps/api/src/cards/BT27/BT27-088.test.ts": [
+        "100644",
+        "d33d08f9c2f45fb45477d5efbf39371ec2e17a8f",
+        "e18c7c5328cf57afcf2b67d4c0cc1f8cd0eb826e3522f9446916bc7d458d380c"
+      ],
+      "apps/api/src/engine/scenarios/alliance-without-ally.test.ts": [
+        "100644",
+        "43a0f625b53139e13e51af4fed31a309e54b5b29",
+        "89e050905b6cbf44a272de09aa3f84cc1c537932d1a8c8d3c3a5ccd0f203bded"
+      ],
+      "apps/api/src/engine/scenarios/arts-digivolve-entry-effects-before-opponent-digivolve-watcher.test.ts": [
+        "100644",
+        "1bdb8b075a154636175190a108e35f025d1ee2cf",
+        "260555a51517dfd6ec09d120eea65fe7fd58c2caba597e7682a4eec558342225"
+      ],
+      "apps/api/src/engine/scenarios/borrowed-clause-activates-lender-option-main.test.ts": [
+        "100644",
+        "39fffc655ecb99776b66c51ada142d0639357c42",
+        "bc1ea8953a986cbd8c385a8069d7a02eac0be917da72fcbf28273c0d35fef40a"
+      ],
+      "apps/api/src/engine/scenarios/inherited-on-deletion-survives-source-replay.test.ts": [
+        "100644",
+        "7ae0c45b21383e215a43e8bfc63e85c08ba91ea8",
+        "74550b6edf4f8398d4c9b39b4f65bf79f615100cb37c5c22798f17803c44ec5e"
+      ],
+      "apps/api/src/ranked/RankedMetaStore.test.ts": [
+        "100644",
+        "b138b69710ceafb19dea16fe3db48fdf37e73a8e",
+        "2205e8e408ea8e5acda2d4dd601ecf986930a1d54595e480cdd03ae8e34220c5"
+      ]
+    },
+    "historicalUnselectedMetadataSource": "520149cb32cfa4011c917e0b12266c0b33ec3518",
+    "nativeFiles": {
+      "apps/api/src/rooms/sealed/sealedMigrationCoexistence.test.ts": [
+        "100644",
+        "001ec1f0849753ce988e504341b00f044fb42493"
+      ],
+      "apps/api/src/rooms/sealed/sealedMigrationGap.test.ts": ["100644", "98afa6091a55978b92061e96a5ac5ddb8aa99b44"]
+    },
+    "expectedNativeCases": 6,
+    "newNativeAcceptance": false,
+    "producerSHA256": "7fa85ca5a039cfe407c930d40e36d08cdafbdba7954b54cdcafed8fd038a9308",
+    "librarySHA256": "77ede41373e85a848ebba087c1f69cb27443720f637e7366ef08a03aa95a1261",
+    "samplerChange": "identity already approved-fixed; processes replaced by exact approved fixed function; one-line inverse; no PermissionError suppression"
+  }
+}
