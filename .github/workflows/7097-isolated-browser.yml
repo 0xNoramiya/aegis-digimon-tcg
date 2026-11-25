@@ -1,0 +1,74 @@
+name: Friends browser acceptance
+on:
+  push:
+    branches: [ci/7097-isolated-browser]
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 1935b657e1e8e29ac4c7b50b89c7e05d92167739
+      AEGIS_E2E_WEB_PORT: "18791"
+      AEGIS_E2E_EDGE_PORT: "18792"
+      AEGIS_E2E_SERVER_PORT: "18793"
+      AEGIS_CARD_IMAGE_ORIGIN: http://127.0.0.1:18878
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: 1935b657e1e8e29ac4c7b50b89c7e05d92167739
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10.30.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26.12.1
+      - name: Build pinned dependencies and install Chromium
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          nproc; free -h; df -h .
+          pnpm install --frozen-lockfile
+          pnpm --filter @aegis/shared build
+          pnpm --filter @aegis/api build
+          pnpm --filter @aegis/web exec playwright install --with-deps chromium
+      - name: Prepare original deck artwork on loopback
+        run: |
+          mkdir "$RUNNER_TEMP/7097-art"
+          cd "$RUNNER_TEMP/7097-art"
+          cat > checksums <<'EOF'
+          0bdf550afbaeda60d5e9a64656dfe48ff2e3c6ca05f19967000447c5959cde0f  BT22-008.webp
+          f2bcfeb173c58e86d35ced0fba2bb172556011f96c1b3da84d272cfc72a6de9e  BT22-017.webp
+          80720195a30e45a1967319afdf925564ce9d7cda32a63e02b65488c2f63c0566  EX13-017.webp
+          2381a5946b766f1c2279d8ff3ca2f16e9991665b680aee03a002a459d6c63974  BT23-008.webp
+          c4d3909eb7a4aaf98cd19276b68d971ccc9b7c46444e8a64db122c149b0129dc  BT23-018.webp
+          f25d5b65af104a6d6487a0dab221c1be120641d6122c41027b0c4d9e604d8bd1  BT22-012.webp
+          5064554315b01b4837cc99936a5a8bb91e07fa9eec9160f5d8bbdb00f7a78e4a  BT23-056.webp
+          79b8c4d97e89242008484693c571d74a9d2ddcf4747082f7827baa21cb9fa8b5  BT22-013.webp
+          cb1a91857b39dedbb5963f2b4faf2733b7459581c8eeda677a2d75acd37e123f  BT22-026.webp
+          3a7c65da123eb38afbc681eeb5e9b4a1d042ef966f7acd449084817a01f4a235  EX13-016.webp
+          1fab9820e30850cfdfed6c30e8a625552180ee2996d74e9e88a68a298e1dab86  BT22-015.webp
+          84c6c484dac1711b8dbef99e7852fd41d09c38dece1ef7032e32c0cab0772743  BT23-054.webp
+          712929422c3975817e8384fa9cbc34be0f214d8e324b736893dc0f59e24b0b15  EX13-067.webp
+          2383d0cc8f34a2ab5df491b87a0b39300f8f02fc32eadaa54cd851bfba400938  BT22-084.webp
+          733b3ef20fc806a4dabac976a2e1d68d2ecb0f968a9b387f06d145d825423e39  BT22-094.webp
+          643ae66021101f423832c1df22284a1403d73a1867ad69cb0420c98bf9cc9ae4  BT22-005.webp
+          EOF
+          while read -r digest file; do curl -fsSL --retry 2 --max-time 30 "https://web-garage.takaotaku.de/$file" -o "$file"; done < checksums
+          sha256sum -c checksums
+      - name: Ten native browser cases, one worker, no retries
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          git diff --exit-code
+          python3 -m http.server 18878 --bind 127.0.0.1 --directory "$RUNNER_TEMP/7097-art" > "$RUNNER_TEMP/art.log" 2>&1 & art=$!
+          trap 'kill "$art" || true' EXIT
+          export PLAYWRIGHT_JSON_OUTPUT_FILE="$RUNNER_TEMP/native.json"
+          rc=0
+          pnpm --filter @aegis/web exec playwright test e2e/profile-win-rate.spec.ts e2e/friendships.spec.ts e2e/social-challenges.spec.ts --workers=1 --reporter=line,json > "$RUNNER_TEMP/native.log" 2>&1 || rc=$?
+          python3 - <<'PY'
+          import json,os,pathlib
+          d=pathlib.Path(os.environ['RUNNER_TEMP']); r=json.loads((d/'native.json').read_text()); rows=[(f['file'],s['title'],t['projectName'],v['status'],v['retry'],v['duration']) for f in r['suites'] for s in f['specs'] for t in s['tests'] for v in t['results']]; print('Application source:',os.environ['SOURCE']); print(json.dumps(rows,indent=2)); assert len(rows)==len(set(x[:3] for x in rows))==10 and all(x[2:5]==('chromium','passed',0) for x in rows); assert ' 404 ' not in (d/'art.log').read_text()
+          PY
+          exit "$rc"
