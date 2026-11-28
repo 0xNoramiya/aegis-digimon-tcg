@@ -40,6 +40,7 @@ export type CommunityDeckQuery = {
   colors: string[];
   withGuide: boolean;
   search: string;
+  searchCards: boolean;
   page: number;
   viewerId?: string;
 };
@@ -234,8 +235,8 @@ export class CommunityDeckStore {
     const search = query.search.trim().toLowerCase();
     if (search) {
       const pattern = param(`%${escapeLike(search)}%`);
-      const matches = [`lower(p.name) LIKE ${pattern}`, `lower(a.display_name) LIKE ${pattern}`];
-      const cardIds = cardIdsNamed(search);
+      const matches = [`lower(p.name) LIKE ${pattern}`];
+      const cardIds = query.searchCards ? cardIdsNamed(search) : [];
       if (cardIds.length) {
         const ids = param(cardIds);
         matches.push(`jsonb_exists_any(p.main_deck, ${ids}::text[])`, `jsonb_exists_any(p.egg_deck, ${ids}::text[])`);

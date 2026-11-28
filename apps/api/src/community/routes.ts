@@ -362,6 +362,7 @@ function parseListQuery(query: Request["query"]): {
   colors: string[];
   withGuide: boolean;
   search: string;
+  searchCards: boolean;
   page: number;
 } {
   const text = (key: string) => (typeof query[key] === "string" ? query[key] : "");
@@ -377,6 +378,7 @@ function parseListQuery(query: Request["query"]): {
     colors: [...new Set(colors)],
     withGuide: text("guide") === "1",
     search: text("q").slice(0, MAX_SEARCH),
+    searchCards: text("cards") === "1",
     page,
   };
 }

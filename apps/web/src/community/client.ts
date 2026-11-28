@@ -22,6 +22,7 @@ export type CommunityBrowseQuery = {
   colors: readonly string[];
   withGuide?: boolean;
   search: string;
+  searchCards?: boolean;
   page: number;
 };
 
@@ -48,6 +49,7 @@ export const communityApi = {
   browse: (query: CommunityBrowseQuery) => {
     const params = new URLSearchParams({ sort: query.sort, period: query.period, page: String(query.page) });
     if (query.search.trim()) params.set("q", query.search.trim());
+    if (query.searchCards) params.set("cards", "1");
     if (query.colors.length > 0) params.set("colors", query.colors.join(","));
     if (query.withGuide) params.set("guide", "1");
     return request<CommunityDeckPage>(`/community/decks?${params}`);

@@ -217,21 +217,32 @@ describe("browsing", () => {
     expect((await browse("?sort=new")).decks.map((deck) => deck.name)).toEqual(["Newer deck", "Older deck"]);
   });
 
-  it("filters by name, author and color", async () => {
+  it("searches deck titles only by default and filters by color", async () => {
     const author = await signIn("Gotsumon");
     await saveAndPublish(author, "one", "Jesmon Blitz", redList);
     await saveAndPublish(author, "two", "Something else", otherList);
     expect((await browse("?q=jesmon")).decks.map((deck) => deck.name)).toEqual(["Jesmon Blitz"]);
-    expect((await browse("?q=gotsu")).decks).toHaveLength(2);
+    expect((await browse("?q=gotsu")).decks).toEqual([]);
     expect((await browse("?q=100%25")).decks).toEqual([]);
-    expect((await browse("?q=wargreymon")).decks.map((deck) => deck.name)).toEqual(["Jesmon Blitz"]);
-    expect((await browse("?q=volcanicdramon")).decks.map((deck) => deck.name)).toEqual(["Something else"]);
-    expect((await browse("?q=koromon")).decks).toHaveLength(2);
-    expect((await browse("?q=ag")).decks).toEqual([]);
+    expect((await browse("?q=wargreymon")).decks).toEqual([]);
+    expect((await browse("?q=koromon")).decks).toEqual([]);
     const [color] = (await browse("?q=jesmon")).decks[0]!.colors;
     const byColor = await browse(`?colors=${color}`);
     expect(byColor.decks.every((deck) => deck.colors.includes(color!))).toBe(true);
     expect(byColor.decks.map((deck) => deck.name)).toContain("Jesmon Blitz");
+  });
+
+  it("also searches card names in the main and egg decks when asked", async () => {
+    const author = await signIn("Gotsumon");
+    await saveAndPublish(author, "one", "Jesmon Blitz", redList);
+    await saveAndPublish(author, "two", "Something else", otherList);
+    expect((await browse("?q=jesmon&cards=1")).decks.map((deck) => deck.name)).toEqual(["Jesmon Blitz"]);
+    expect((await browse("?q=wargreymon&cards=1")).decks.map((deck) => deck.name)).toEqual(["Jesmon Blitz"]);
+    expect((await browse("?q=volcanicdramon&cards=1")).decks.map((deck) => deck.name)).toEqual(["Something else"]);
+    expect((await browse("?q=koromon&cards=1")).decks).toHaveLength(2);
+    expect((await browse("?q=gotsu&cards=1")).decks).toEqual([]);
+    expect((await browse("?q=ag&cards=1")).decks).toEqual([]);
+    expect((await browse("?q=wargreymon&cards=yes")).decks).toEqual([]);
   });
 });
 
