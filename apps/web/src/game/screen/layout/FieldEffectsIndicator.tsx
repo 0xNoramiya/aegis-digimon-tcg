@@ -41,6 +41,20 @@ function fieldEffectSignature(effect: FieldEffectView): string {
   return [effect.kind, effect.sourceCardId, effect.value, effect.amount].join("|");
 }
 
+const SEEN_EFFECT_GRACE = 4000;
+const seenEffectsBySide = new Map<boolean, Map<string, number>>();
+
+function recordFieldEffects(ownField: boolean, signatures: string[], now: number): boolean {
+  const seen = seenEffectsBySide.get(ownField) ?? new Map<string, number>();
+  seenEffectsBySide.set(ownField, seen);
+  const arrived = signatures.some((signature) => !seen.has(signature));
+  for (const [signature, lastPresent] of seen) {
+    if (now - lastPresent > SEEN_EFFECT_GRACE) seen.delete(signature);
+  }
+  for (const signature of signatures) seen.set(signature, now);
+  return arrived;
+}
+
 type Surge = { key: string; left: number; top: number; width: number; height: number };
 
 type BadgeCorner = { right: number; top: number; opensRight: boolean };
@@ -134,11 +148,8 @@ export function FieldEffectsIndicator({
   }, [ownField, effects.length]);
   const harmful = effects.some(isHarmfulFieldEffect);
   const [surge, setSurge] = useState<Surge>();
-  const seenEffects = useRef<Set<string>>(new Set());
   useEffect(() => {
-    const signatures = new Set(readFieldEffects(json).map(fieldEffectSignature));
-    const arrived = [...signatures].some((signature) => !seenEffects.current.has(signature));
-    seenEffects.current = signatures;
+    const arrived = recordFieldEffects(ownField, readFieldEffects(json).map(fieldEffectSignature), Date.now());
     if (!json || !arrived || motionPreference.isReduced()) return;
     const board = anchor.current?.closest<HTMLElement>(".game-board");
     const field = anchor.current?.closest(".game-field");
