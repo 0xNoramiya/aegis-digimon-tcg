@@ -16,7 +16,9 @@ type TriageBody = {
 
 export function validateTriage(body: unknown): FeedbackTriageUpdate | { error: FeedbackTriageFailure } {
   const input = (body ?? {}) as TriageBody;
-  if (!isFeedbackStatus(input.status)) return { error: "invalid_status" };
+  if (!isFeedbackStatus(input.status) || input.status === FeedbackStatus.WITHDRAWN.value) {
+    return { error: "invalid_status" };
+  }
   const revision = input.revision;
   if (typeof revision !== "number" || !Number.isSafeInteger(revision) || revision < 0) {
     return { error: "invalid_revision" };

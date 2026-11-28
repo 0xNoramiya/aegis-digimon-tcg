@@ -115,7 +115,7 @@ class RoadmapPage {
           json: {
             items: [report],
             nextBefore: null,
-            counts: { new: 1, triaged: 0, in_progress: 0, resolved: 0, wont_fix: 0, duplicate: 0 },
+            counts: { new: 1, triaged: 0, in_progress: 0, resolved: 0, wont_fix: 0, duplicate: 0, withdrawn: 0 },
             reopenedCount: 0,
           },
         });

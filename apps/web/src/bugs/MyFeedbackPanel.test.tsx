@@ -195,3 +195,72 @@ describe("reopening a closed report", () => {
     expect(within(card).queryByRole("button", { name: "This didn't solve it" })).toBeNull();
   });
 });
+
+describe("withdrawing an open report", () => {
+  const withdrawn: OwnFeedbackReport = {
+    ...open,
+    status: "withdrawn",
+    reopenDeadline: Date.now() + 30 * 24 * 60 * 60 * 1000,
+    history: [...open.history, { from: "triaged", to: "withdrawn", at: Date.now(), byReporter: true, comment: null }],
+  };
+
+  async function expandOpen() {
+    const card = (await screen.findByRole("heading", { name: open.summary })).closest("article")!;
+    fireEvent.click(within(card).getByRole("button", { name: /Show details/ }));
+    return card;
+  }
+
+  it("asks for confirmation, then closes the report and offers to restore it", async () => {
+    const fetchMock = mockApi((url, init) =>
+      init?.method === "POST" ? [200, withdrawn] : [200, { items: [open], nextBefore: null }],
+    );
+    show();
+    const card = await expandOpen();
+
+    fireEvent.click(within(card).getByRole("button", { name: "Withdraw report" }));
+    expect(within(card).getByText(/Withdraw this report\?/)).toBeTruthy();
+    fireEvent.click(within(card).getByRole("button", { name: "Cancel" }));
+    expect(fetchMock.mock.calls.some(([, init]) => init?.method === "POST")).toBe(false);
+
+    fireEvent.click(within(card).getByRole("button", { name: "Withdraw report" }));
+    fireEvent.click(within(card).getByRole("button", { name: "Withdraw" }));
+
+    expect(await within(card).findByText("You withdrew this report. The team will not work on it.")).toBeTruthy();
+    expect(within(card).getByText(/You withdrew it/)).toBeTruthy();
+    expect(within(card).getAllByText("Withdrawn").length).toBeGreaterThan(0);
+    expect(within(card).queryByRole("button", { name: "Withdraw report" })).toBeNull();
+    expect(within(card).getByRole("button", { name: "Restore report" })).toBeTruthy();
+    const post = fetchMock.mock.calls.find(([, init]) => init?.method === "POST")!;
+    expect(String(post[0])).toContain("/feedback/mine/10/withdraw");
+  });
+
+  it("explains a refused withdrawal", async () => {
+    mockApi((url, init) =>
+      init?.method === "POST" ? [409, { error: "not_withdrawable" }] : [200, { items: [open], nextBefore: null }],
+    );
+    show();
+    const card = await expandOpen();
+    fireEvent.click(within(card).getByRole("button", { name: "Withdraw report" }));
+    fireEvent.click(within(card).getByRole("button", { name: "Withdraw" }));
+    expect(await within(card).findByText("This report can no longer be withdrawn.")).toBeTruthy();
+  });
+
+  it("offers no withdrawal once work started or the bug was confirmed", async () => {
+    mockApi(() => [
+      200,
+      {
+        items: [
+          { ...open, status: "in_progress" },
+          { ...resolved, id: 11, status: "triaged" },
+        ],
+        nextBefore: null,
+      },
+    ]);
+    show();
+    for (const summary of [open.summary, resolved.summary]) {
+      const card = (await screen.findByRole("heading", { name: summary })).closest("article")!;
+      fireEvent.click(within(card).getByRole("button", { name: /Show details/ }));
+      expect(within(card).queryByRole("button", { name: "Withdraw report" })).toBeNull();
+    }
+  });
+});

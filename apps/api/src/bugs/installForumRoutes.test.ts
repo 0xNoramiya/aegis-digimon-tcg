@@ -176,6 +176,19 @@ describe("forum routes", () => {
     expect(await coins(harness.skeptic)).toBe(0);
   });
 
+  it("pays nobody when the reporter withdraws, and closes voting", async () => {
+    const id = await report("Misread my own card");
+    await vote(id, harness.believer, "yes");
+    await vote(id, harness.skeptic, "no", "That is how the card is printed.");
+
+    expect((await call("POST", `/feedback/mine/${id}/withdraw`, harness.reporter)).status).toBe(200);
+
+    for (const cookie of [harness.believer, harness.skeptic, harness.reporter]) expect(await coins(cookie)).toBe(0);
+    expect((await vote(id, harness.believer, "no")).status).toBe(409);
+    const decided = await json<ForumPage>(await call("GET", "/feedback/bugs?state=decided", harness.skeptic));
+    expect(decided.items.find((item) => item.id === id)).toMatchObject({ status: "withdrawn", outcome: null });
+  });
+
   it("pays nobody for a duplicate", async () => {
     const original = await report("Original");
     const id = await report("Same thing");

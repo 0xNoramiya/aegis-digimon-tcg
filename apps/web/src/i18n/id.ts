@@ -503,6 +503,7 @@ const interfaceMessages = {
   "feedback.status.resolved": "Terselesaikan",
   "feedback.status.wont_fix": "Tidak akan diperbaiki",
   "feedback.status.duplicate": "Duplikat",
+  "feedback.status.withdrawn": "Ditarik",
   "feedback.triage.statusFilter": "Saring berdasarkan status",
   "feedback.triage.all": "Semua",
   "feedback.triage.kind": "Jenis",
@@ -539,6 +540,8 @@ const interfaceMessages = {
   "feedback.triage.failure.internal_note_too_long": "Catatan internal terlalu panjang.",
   "feedback.triage.failure.duplicate_target_required": "Masukkan nomor laporan asli.",
   "feedback.triage.failure.invalid_duplicate_target": "Masukkan nomor laporan lain yang ada.",
+  "feedback.triage.failure.reporter_withdrawal":
+    "Hanya pelapor yang bisa menarik laporan. Pilih status lain untuk menyimpan.",
   "notifications.open": "Notifikasi",
   "notifications.openUnread": "Notifikasi, {count} belum dibaca",
   "notifications.title": "Notifikasi",
@@ -555,6 +558,7 @@ const interfaceMessages = {
   "notifications.feedback.resolved": "Laporan Anda “{summary}” telah diselesaikan",
   "notifications.feedback.wont_fix": "Laporan Anda “{summary}” tidak akan diperbaiki",
   "notifications.feedback.duplicate": "Laporan Anda “{summary}” ditandai sebagai duplikat",
+  "notifications.feedback.withdrawn": "Laporanmu “{summary}” telah ditarik",
   "myFeedback.title": "Masukan saya",
   "myFeedback.subtitle": "Lacak apa yang terjadi pada laporan yang Anda kirim.",
   "myFeedback.signInTitle": "Masuk untuk mengikuti masukan Anda",
@@ -596,6 +600,7 @@ const interfaceMessages = {
   "feedback.triage.reopened": "Dibuka kembali",
   "feedback.triage.reopenedBadge": "Dibuka kembali",
   "feedback.triage.historyReopened": "{actor} membukanya kembali: “{comment}”",
+  "feedback.triage.historyWithdrawn": "{actor} menariknya",
   "feedback.triage.reopenedTitle": "{actor} membuka kembali laporan ini {when}",
   "feedback.triage.reopenedHint":
     "Mereka menyatakan balasan tersebut tidak menyelesaikan masalah. Simpan status baru untuk memberi tahu mereka.",
@@ -615,6 +620,17 @@ const interfaceMessages = {
   "myFeedback.reopenFailure.reopen_window_closed":
     "Waktu untuk membuka kembali laporan ini telah berakhir. Kirimkan masukan baru sebagai gantinya.",
   "myFeedback.reopenFailure.generic": "Tidak bisa membuka kembali laporan. Coba lagi.",
+  "myFeedback.withdraw": "Tarik laporan",
+  "myFeedback.withdrawConfirm":
+    "Tarik laporan ini? Tim akan berhenti meninjaunya. Kamu bisa memulihkannya sekali dalam 30 hari.",
+  "myFeedback.withdrawSubmit": "Tarik",
+  "myFeedback.withdrawSending": "Menarik...",
+  "myFeedback.withdrawFailure.not_withdrawable": "Laporan ini tidak bisa ditarik lagi.",
+  "myFeedback.withdrawFailure.generic": "Tidak bisa menarik laporan. Coba lagi.",
+  "myFeedback.historyWithdrawn": "Kamu menariknya",
+  "myFeedback.withdrawnNote": "Kamu menarik laporan ini. Tim tidak akan mengerjakannya.",
+  "myFeedback.restore": "Pulihkan laporan",
+  "myFeedback.restoreLabel": "Kenapa tim perlu meninjaunya lagi?",
   "bugReport.successTracked":
     "Terima kasih. Lacak di Masukan saya; ikon lonceng memberi tahu Anda saat statusnya berubah.",
   "privacy.title": "Kebijakan privasi",
