@@ -139,7 +139,7 @@
 
 .deck-card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
   align-items: start;
   gap: 14px 12px;
 }
@@ -162,7 +162,28 @@
   text-align: center;
 }
 
-.deck-pool-card,
+.deck-pool-card {
+  display: flex;
+  width: max-content;
+  flex-direction: column;
+  justify-self: center;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-sheet);
+  transition:
+    border-color var(--ds-motion-fast) var(--ds-ease-standard),
+    box-shadow var(--ds-motion-fast) var(--ds-ease-standard);
+}
+
+.deck-pool-card:hover,
+.deck-pool-card:focus-within,
+.deck-pool-card[data-in-deck="true"] {
+  border-color: var(--ds-accent);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--ds-accent) 18%, transparent);
+}
+
 .deck-pool-card__art {
   position: relative;
   display: grid;
@@ -209,85 +230,59 @@
   background: var(--ds-accent);
 }
 
-.deck-pool-card__info {
-  position: absolute;
-  z-index: 2;
-  top: 6px;
-  left: 6px;
+.deck-pool-card__bar {
   display: grid;
-  width: 28px;
-  height: 28px;
+  grid-template-columns: 30px 1fr;
+  align-items: center;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--ds-line);
+}
+
+.deck-pool-card__info {
+  display: grid;
+  width: 30px;
+  height: 30px;
   place-items: center;
   padding: 0;
-  color: #fff;
-  border: 1px solid rgb(255 255 255 / 35%);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--ds-ink) 72%, transparent);
-  backdrop-filter: blur(6px);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 30%);
+  color: var(--ds-text-2);
+  border: 0;
+  border-right: 1px solid var(--ds-line);
+  border-radius: 0;
+  background: transparent;
   cursor: pointer;
-  opacity: 0;
-  transition:
-    opacity var(--ds-motion-fast) var(--ds-ease-standard),
-    transform var(--ds-motion-fast) var(--ds-ease-standard),
-    background var(--ds-motion-fast) var(--ds-ease-standard);
+  transition: color var(--ds-motion-fast) var(--ds-ease-standard);
 }
 
-.deck-pool-card__info:hover {
-  background: var(--ds-accent);
-  transform: scale(1.08);
-}
-
-.deck-pool-card__info[data-shifted="true"] {
-  top: 30px;
-}
-
-.deck-pool-card-actions {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: var(--ds-space-2);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity var(--ds-motion-fast) var(--ds-ease-standard);
-}
-
-.deck-pool-card[data-hover="true"] .deck-pool-card__info,
-.deck-pool-card[data-hover="true"] .deck-pool-card-actions,
-.deck-pool-card__info:focus-visible,
-.deck-pool-card-actions:focus-within {
-  opacity: 1;
-}
-
-/* Touch screens have no hover to reveal these, and a tap would hit them while invisible. */
-@media (hover: none) {
-  .deck-pool-card__info,
-  .deck-pool-card-actions {
-    opacity: 1;
-  }
+.deck-pool-card__info:hover,
+.deck-pool-card__info:focus-visible {
+  color: var(--ds-accent);
 }
 
 .deck-pool-card__add {
   display: flex;
-  align-items: center;
-  gap: 5px;
   height: 30px;
-  padding: 0 12px;
-  color: var(--ds-on-accent);
-  font: 700 12px / 1 var(--ds-font-body);
-  border: 1px solid rgb(255 255 255 / 30%);
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 10px;
+  color: var(--ds-text);
+  font: 700 12.5px / 1 var(--ds-font-body);
+  border: 1px solid var(--ds-line-strong);
   border-radius: var(--ds-radius-md);
-  background: var(--ds-accent);
-  box-shadow: 0 4px 12px rgb(0 0 0 / 28%);
+  background: var(--ds-sheet);
   cursor: pointer;
-  pointer-events: auto;
-  transition: transform var(--ds-motion-fast) var(--ds-ease-standard);
+  transition:
+    color var(--ds-motion-fast) var(--ds-ease-standard),
+    background var(--ds-motion-fast) var(--ds-ease-standard),
+    border-color var(--ds-motion-fast) var(--ds-ease-standard);
 }
 
-.deck-pool-card__add:not(:disabled):hover {
-  transform: translateY(-1px);
+.deck-pool-card:hover .deck-pool-card__add:not(:disabled),
+.deck-pool-card__add:not(:disabled):focus-visible {
+  color: var(--ds-on-accent);
+  border-color: var(--ds-accent);
+  background: var(--ds-accent);
 }
 
 .deck-pool-card__add:disabled {
@@ -297,49 +292,50 @@
 }
 
 .deck-pool-card-stepper {
-  pointer-events: auto;
   display: grid;
-  grid-template-columns: 30px 28px 30px;
-  align-items: stretch;
+  grid-template-columns: 30px 1fr 30px;
+  align-items: center;
+  gap: 4px;
   height: 30px;
-  overflow: hidden;
-  color: #fff;
-  border: 1px solid rgb(255 255 255 / 30%);
-  border-radius: var(--ds-radius-md);
-  background: color-mix(in srgb, var(--ds-ink) 80%, transparent);
-  backdrop-filter: blur(6px);
-  box-shadow: 0 4px 12px rgb(0 0 0 / 28%);
 }
 
 .deck-pool-card-stepper button {
   display: grid;
+  height: 30px;
   place-items: center;
-  height: 100%;
   padding: 0;
-  color: inherit;
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1;
-  border: 0;
-  background: transparent;
+  color: var(--ds-text);
+  border: 1px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-sheet);
   cursor: pointer;
-  transition: background var(--ds-motion-fast) var(--ds-ease-standard);
+  transition:
+    color var(--ds-motion-fast) var(--ds-ease-standard),
+    background var(--ds-motion-fast) var(--ds-ease-standard),
+    border-color var(--ds-motion-fast) var(--ds-ease-standard);
+}
+
+.deck-pool-card-stepper button:last-child:not(:disabled) {
+  color: var(--ds-accent);
+  border-color: color-mix(in srgb, var(--ds-accent) 45%, transparent);
+  background: var(--ds-accent-soft);
 }
 
 .deck-pool-card-stepper button:not(:disabled):hover {
+  color: var(--ds-on-accent);
+  border-color: var(--ds-accent);
   background: var(--ds-accent);
 }
 
 .deck-pool-card-stepper button:disabled {
-  color: rgb(255 255 255 / 35%);
+  color: var(--ds-text-off);
+  background: var(--ds-fill);
   cursor: not-allowed;
 }
 
 .deck-pool-card-stepper span {
-  display: grid;
-  place-items: center;
-  font: 800 13px / 1 var(--ds-font-mono);
-  border-inline: 1px solid rgb(255 255 255 / 18%);
+  font: 800 14px / 1 var(--ds-font-mono);
+  text-align: center;
 }
 
 /* ---------- current deck ---------- */
@@ -1346,10 +1342,6 @@
 
   .deck-current__footer {
     padding-bottom: calc(var(--ds-space-2) + env(safe-area-inset-bottom));
-  }
-
-  .deck-pool-card-actions {
-    opacity: 1;
   }
 
   .deck-stepper > button {

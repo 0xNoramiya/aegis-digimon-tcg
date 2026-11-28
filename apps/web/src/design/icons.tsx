@@ -306,6 +306,11 @@ const Search = (p: IconProps) => (
     <line x1="21" y1="21" x2="16.65" y2="16.65" />
   </Svg>
 );
+const Minus = (p: IconProps) => (
+  <Svg {...p}>
+    <line x1="5" y1="12" x2="19" y2="12" />
+  </Svg>
+);
 const Plus = (p: IconProps) => (
   <Svg {...p}>
     <line x1="12" y1="5" x2="12" y2="19" />
@@ -710,6 +715,7 @@ const Eye = (p: IconProps) => (
   </Svg>
 );
 export const Icons = {
+  Minus,
   Copy,
   Music,
   Eye,
