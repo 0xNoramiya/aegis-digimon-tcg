@@ -406,18 +406,20 @@ describe("AegisRoom ready-gated match start", () => {
     room.onJoin(human, { displayName: "Human", deck: RED_DECK });
     const addBot = vi.spyOn(room, "addBot").mockReturnValue(true);
     for (const reconnectionToken of ["", "casual-room:human", "other-room:private-token", "casual-room:wrong-token"]) {
-      expect(room.requestBot({ reconnectionToken })).toBe(403);
+      expect(room.requestBot({ reconnectionToken }).status).toBe(403);
     }
     expect(addBot).not.toHaveBeenCalled();
-    expect(room.requestBot({ reconnectionToken: "casual-room:private-token", botDeckId: "chosen-deck" })).toBe(200);
+    expect(room.requestBot({ reconnectionToken: "casual-room:private-token", botDeckId: "chosen-deck" }).status).toBe(
+      200,
+    );
     expect(addBot).toHaveBeenCalledWith({ botDeckId: "chosen-deck", botDifficulty: undefined, botStyle: undefined });
     addBot.mockReturnValue(false);
-    expect(room.requestBot({ reconnectionToken: "casual-room:private-token" })).toBe(409);
+    expect(room.requestBot({ reconnectionToken: "casual-room:private-token" }).status).toBe(409);
     human.reconnectionToken = "rotated-token";
-    expect(room.requestBot({ reconnectionToken: "casual-room:private-token" })).toBe(403);
-    expect(room.requestBot({ reconnectionToken: "casual-room:rotated-token" })).toBe(409);
+    expect(room.requestBot({ reconnectionToken: "casual-room:private-token" }).status).toBe(403);
+    expect(room.requestBot({ reconnectionToken: "casual-room:rotated-token" }).status).toBe(409);
     room.clients.splice(0);
-    expect(room.requestBot({ reconnectionToken: "casual-room:rotated-token" })).toBe(403);
+    expect(room.requestBot({ reconnectionToken: "casual-room:rotated-token" }).status).toBe(403);
   });
 
   it("refuses bot requests from a connected client without a player seat", () => {
@@ -427,7 +429,7 @@ describe("AegisRoom ready-gated match start", () => {
     observer.reconnectionToken = "observer-token";
     room.clients.push(observer);
     const addBot = vi.spyOn(room, "addBot");
-    expect(room.requestBot({ reconnectionToken: "casual-room:observer-token" })).toBe(403);
+    expect(room.requestBot({ reconnectionToken: "casual-room:observer-token" }).status).toBe(403);
     expect(addBot).not.toHaveBeenCalled();
   });
 
@@ -552,6 +554,26 @@ describe("AegisRoom ready-gated match start", () => {
     expect(bot.eggDeck.length).toBe(requested!.decklist.eggDeck.length);
     const dealtIds = [...bot.deck, ...bot.hand, ...bot.security].map((card) => card.cardId).sort();
     expect(dealtIds).toEqual([...requested!.decklist.mainDeck].sort());
+  });
+
+  it("reports the randomly drawn bot preset so a rematch can face the same deck", () => {
+    const room = makeRoom({ botRoom: true });
+    room.roomId = "random-bot-room";
+    const human = fakeClient("random-bot-human");
+    human.reconnectionToken = "random-bot-token";
+    room.clients.push(human);
+    room.onJoin(human, { displayName: "Human", deck: RED_DECK });
+
+    const { status, botDeckId } = room.requestBot({ reconnectionToken: "random-bot-room:random-bot-token" });
+
+    expect(status).toBe(200);
+    const drawn = ALL_FAMOUS_DECKS.find((preset) => preset.deckId === botDeckId);
+    expect(drawn).toBeDefined();
+    const bot = room.state.players[1]!;
+    expect([...bot.deck, ...bot.hand, ...bot.security].map((card) => card.cardId).sort()).toEqual(
+      [...drawn!.decklist.mainDeck].sort(),
+    );
+    expect(room.requestBot({ reconnectionToken: "random-bot-room:random-bot-token" }).botDeckId).toBe(botDeckId);
   });
 
   it("advances past mulligan after the human keeps and the bot answers", async () => {
