@@ -245,6 +245,7 @@ export type SeriesScoreView = {
    * rather than being left to infer a mistake from an opponent whose record does not match theirs.
    */
   pairingReason?: PairingReason | null;
+  replayGameIds?: readonly string[];
 };
 
 export type RoundView = {

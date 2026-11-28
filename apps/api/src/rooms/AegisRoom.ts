@@ -3367,6 +3367,11 @@ export class AegisRoom extends Room<{
       if (this.state.gameOver) {
         this.replayFinished = true;
         for (const client of this.clients) this.sendReplayDownload(client);
+        if (this.tournamentGameId) {
+          void this.saveTournamentGameReplay(this.tournamentGameId).catch((error: unknown) =>
+            this.debugError("[AegisRoom] failed to save tournament replay", error),
+          );
+        }
       }
     }
     this.broadcast(EVENT_CHANNEL, this.stampClose(closed, batch), { afterNextPatch: true });
@@ -3481,6 +3486,31 @@ export class AegisRoom extends Room<{
     ) {
       return;
     }
+    const message = await this.spectatorReplayDownload();
+    if (!message) {
+      if (this.clients.includes(client)) {
+        client.send(REPLAY_CHANNEL, { kind: "unavailable", reason: "recording_limit" });
+      }
+      return;
+    }
+    if (
+      message.kind !== "ready" ||
+      !(await canSpectatePlayers({
+        accounts: this.accounts(),
+        ownerIds: [this.deckOwnerBySeat.get(0), this.deckOwnerBySeat.get(1)],
+        viewerId: owner,
+      }))
+    ) {
+      return;
+    }
+    const indexId = owner ? await this.replayIndex(SPECTATOR_REPLAY_SEAT, owner, message) : undefined;
+    if (this.clients.includes(client)) {
+      client.send(REPLAY_CHANNEL, { ...message, ...(indexId ? { indexId } : {}) });
+    }
+  }
+
+  private async spectatorReplayDownload(): Promise<ReplayDownloadMessage | undefined> {
+    if (!this.replayRecording) return undefined;
     const preferences: AccountPreferences[] = await Promise.all(
       ([0, 1] as const).map(async (seat): Promise<AccountPreferences> => {
         const id = this.deckOwnerBySeat.get(seat);
@@ -3499,30 +3529,17 @@ export class AegisRoom extends Room<{
         hiddenIdentities,
         decks: buildReplayDecks({ decks: this.initialDeckBySeat, sharedSeats }),
       });
-      if (!file) {
-        if (this.clients.includes(client)) {
-          client.send(REPLAY_CHANNEL, { kind: "unavailable", reason: "recording_limit" });
-        }
-        return;
-      }
+      if (!file) return undefined;
       pending = replayDownload(file, SPECTATOR_REPLAY_SEAT);
       this.spectatorReplayDownloads.set(key, pending);
     }
-    const message = await pending;
-    if (
-      message.kind !== "ready" ||
-      !(await canSpectatePlayers({
-        accounts: this.accounts(),
-        ownerIds: [this.deckOwnerBySeat.get(0), this.deckOwnerBySeat.get(1)],
-        viewerId: owner,
-      }))
-    ) {
-      return;
-    }
-    const indexId = owner ? await this.replayIndex(SPECTATOR_REPLAY_SEAT, owner, message) : undefined;
-    if (this.clients.includes(client)) {
-      client.send(REPLAY_CHANNEL, { ...message, ...(indexId ? { indexId } : {}) });
-    }
+    return pending;
+  }
+
+  private async saveTournamentGameReplay(gameId: string): Promise<void> {
+    const message = await this.spectatorReplayDownload();
+    if (message?.kind !== "ready") return;
+    await this.series().saveGameReplay(gameId, Buffer.from(message.data, "base64"));
   }
 
   protected replays(): Pick<ReplayLibrary, "record"> {

@@ -21,6 +21,7 @@ import { replayFeaturedDeckIcons } from "#api/db/migrations/061-replay-featured-
 import { feedbackForum } from "#api/db/migrations/062-feedback-forum";
 import { replayFrameLimit } from "#api/db/migrations/063-replay-frame-limit";
 import { feedbackReportReplayFiles } from "#api/db/migrations/064-feedback-report-replay-files";
+import { tournamentGameReplays } from "#api/db/migrations/065-tournament-game-replays";
 import type { Migration } from "../migrator.js";
 import { initialSchema } from "./001-initial-schema.js";
 import { tournamentProgramColumns } from "./002-tournament-program-columns.js";
@@ -133,4 +134,5 @@ export const migrations: readonly Migration[] = [
   feedbackForum,
   replayFrameLimit,
   feedbackReportReplayFiles,
+  tournamentGameReplays,
 ];
