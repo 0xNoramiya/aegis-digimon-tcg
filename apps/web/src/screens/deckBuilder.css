@@ -1774,6 +1774,7 @@
   background: var(--ds-sheet);
 }
 
+.deck-draw-odds__table tr[data-kind="any"] th[scope="row"],
 .deck-draw-odds__table tr[data-kind="combo"] th[scope="row"],
 .deck-draw-odds__table tr[data-kind="rookies"] th[scope="row"] {
   color: var(--ds-text-2);
