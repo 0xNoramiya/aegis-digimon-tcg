@@ -224,6 +224,10 @@ describe("browsing", () => {
     expect((await browse("?q=jesmon")).decks.map((deck) => deck.name)).toEqual(["Jesmon Blitz"]);
     expect((await browse("?q=gotsu")).decks).toHaveLength(2);
     expect((await browse("?q=100%25")).decks).toEqual([]);
+    expect((await browse("?q=wargreymon")).decks.map((deck) => deck.name)).toEqual(["Jesmon Blitz"]);
+    expect((await browse("?q=volcanicdramon")).decks.map((deck) => deck.name)).toEqual(["Something else"]);
+    expect((await browse("?q=koromon")).decks).toHaveLength(2);
+    expect((await browse("?q=ag")).decks).toEqual([]);
     const [color] = (await browse("?q=jesmon")).decks[0]!.colors;
     const byColor = await browse(`?colors=${color}`);
     expect(byColor.decks.every((deck) => deck.colors.includes(color!))).toBe(true);
