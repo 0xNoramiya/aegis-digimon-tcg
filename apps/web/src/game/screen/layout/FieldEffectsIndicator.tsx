@@ -283,7 +283,6 @@ export function FieldEffectsIndicator({
                   {harmful ? "−" : "+"}
                 </span>
               ))}
-              <strong className="game-field-surge__label">{summary}</strong>
             </div>,
             portalHost,
           )

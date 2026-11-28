@@ -258,22 +258,6 @@
   opacity: 0;
   animation: game-field-surge-glyph 1500ms ease-in var(--surge-delay) both;
 }
-.game-field-surge__label {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  padding: 6px 16px;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--surge-tone) 88%, #000);
-  color: #fff;
-  font-family: var(--ds-font-mono);
-  font-size: clamp(18px, 2.4vw, 30px);
-  font-weight: 900;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  box-shadow: 0 6px 24px color-mix(in srgb, var(--surge-tone) 55%, transparent);
-  animation: game-field-surge-label 2600ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
-}
 @keyframes game-field-surge-wash {
   0% {
     opacity: 0;
@@ -302,25 +286,6 @@
   100% {
     opacity: 0;
     transform: translateY(calc(70px * var(--surge-direction))) scale(1.1);
-  }
-}
-@keyframes game-field-surge-label {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.4);
-  }
-  14% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1.12);
-  }
-  24%,
-  78% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, calc(-50% + 18px * var(--surge-direction))) scale(0.96);
   }
 }
 @media (prefers-reduced-motion: reduce) {
