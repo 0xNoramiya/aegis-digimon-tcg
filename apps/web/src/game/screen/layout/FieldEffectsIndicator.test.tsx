@@ -269,3 +269,19 @@ it("moves the compact viewer indicator below the end-turn orb instead of coverin
   const badge = screen.getByLabelText("Your field: DP −4,000").closest("details")!;
   expect(badge.style.top).toBe("588px");
 });
+it("surges the field when an effect arrives or changes value, not when its details shift", () => {
+  function onBoard(effects: FieldEffectView[]) {
+    return <div className="game-board">{indicator(effects, false)}</div>;
+  }
+  const surges = () => document.querySelectorAll(".game-field-surge--harmful").length;
+  const view = render(onBoard([reduction]));
+  expect(surges()).toBe(1);
+  cleanup();
+  const settled = render(onBoard([reduction]));
+  const firstSurge = document.querySelector(".game-field-surge");
+  settled.rerender(onBoard([{ ...reduction, effectText: "Updated wording." }]));
+  expect(document.querySelector(".game-field-surge")).toBe(firstSurge);
+  settled.rerender(onBoard([{ ...reduction, value: -8000 }]));
+  expect(document.querySelector(".game-field-surge")).not.toBe(firstSurge);
+  view.unmount();
+});

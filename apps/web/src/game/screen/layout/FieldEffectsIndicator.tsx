@@ -37,6 +37,10 @@ const LIST_EDGE_GAP = 8;
 const SURGE_DURATION = 2600;
 const SURGE_GLYPHS = 14;
 
+function fieldEffectSignature(effect: FieldEffectView): string {
+  return [effect.kind, effect.sourceCardId, effect.value, effect.amount].join("|");
+}
+
 type Surge = { key: string; left: number; top: number; width: number; height: number };
 
 type BadgeCorner = { right: number; top: number; opensRight: boolean };
@@ -130,8 +134,12 @@ export function FieldEffectsIndicator({
   }, [ownField, effects.length]);
   const harmful = effects.some(isHarmfulFieldEffect);
   const [surge, setSurge] = useState<Surge>();
+  const seenEffects = useRef<Set<string>>(new Set());
   useEffect(() => {
-    if (!json || readFieldEffects(json).length === 0 || motionPreference.isReduced()) return;
+    const signatures = new Set(readFieldEffects(json).map(fieldEffectSignature));
+    const arrived = [...signatures].some((signature) => !seenEffects.current.has(signature));
+    seenEffects.current = signatures;
+    if (!json || !arrived || motionPreference.isReduced()) return;
     const board = anchor.current?.closest<HTMLElement>(".game-board");
     const field = anchor.current?.closest(".game-field");
     const row =
