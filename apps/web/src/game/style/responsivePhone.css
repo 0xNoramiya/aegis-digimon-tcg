@@ -264,7 +264,6 @@
     scrollbar-width: thin;
     border: 1px solid color-mix(in srgb, var(--ds-accent) 15%, transparent);
     border-radius: var(--ds-radius-sm);
-    background: color-mix(in srgb, var(--ds-sheet) 42%, transparent);
   }
   .game-battle-zones > div:first-child > div,
   .game-battle-zones > div:last-child > div {
