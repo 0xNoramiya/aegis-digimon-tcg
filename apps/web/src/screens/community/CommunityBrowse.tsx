@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CommunityDeckSummary, CommunityPeriod, CommunitySort } from "@aegis/shared/decks/community";
 import { CardColor } from "@aegis/shared/schema/enums";
 import { communityApi } from "@/community/client";
@@ -6,8 +6,11 @@ import { Icons } from "@/design/icons";
 import { Button, ColorDot } from "@/design/primitives";
 import type { TranslationKey } from "@/i18n/translationTypes";
 import { useTranslation } from "@/i18n/useTranslation";
+import type { CommunityBrowseFilters } from "@/screens/community/CommunityBrowseFilters";
 import { CommunityDeckTile } from "@/screens/community/CommunityDeckTile";
 import { CommunityTrending } from "@/screens/community/CommunityTrending";
+import { parseCommunityBrowseFilters } from "@/screens/community/parseCommunityBrowseFilters";
+import { serializeCommunityBrowseFilters } from "@/screens/community/serializeCommunityBrowseFilters";
 
 const SEARCH_DELAY_MS = 300;
 const COLORS = Object.values(CardColor).filter((color) => color !== CardColor.None);
@@ -26,6 +29,8 @@ type Results =
   | { status: "failed" }
   | { status: "ready"; decks: CommunityDeckSummary[]; hasMore: boolean; page: number; loadingMore: boolean };
 
+type HistoryMode = "push" | "replace";
+
 type CommunityBrowseParams = {
   signedIn: boolean;
   accountId: string | undefined;
@@ -36,17 +41,51 @@ type CommunityBrowseParams = {
 
 export function CommunityBrowse({ signedIn, accountId, onOpenDeck, onPlay, onCopy }: CommunityBrowseParams) {
   const { t } = useTranslation();
-  const [sort, setSort] = useState<CommunitySort>("top");
-  const [period, setPeriod] = useState<CommunityPeriod>("week");
-  const [colors, setColors] = useState<string[]>([]);
-  const [withGuide, setWithGuide] = useState(false);
-  const [searchInput, setSearchInput] = useState("");
-  const [search, setSearch] = useState("");
+  const [filters, setFilters] = useState(() => parseCommunityBrowseFilters(window.location.search));
+  const [searchInput, setSearchInput] = useState(filters.search);
   const [results, setResults] = useState<Results>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
+  const historyMode = useRef<HistoryMode>("replace");
+  const { sort, period, colors, withGuide, searchCards } = filters;
+
+  const updateFilters = (update: (current: CommunityBrowseFilters) => CommunityBrowseFilters, mode: HistoryMode) => {
+    historyMode.current = mode;
+    setFilters(update);
+  };
 
   useEffect(() => {
-    const timer = setTimeout(() => setSearch(searchInput), SEARCH_DELAY_MS);
+    const query = serializeCommunityBrowseFilters(filters);
+    if (query === window.location.search) {
+      return;
+    }
+    const url = `${window.location.pathname}${query}${window.location.hash}`;
+    if (historyMode.current === "push") {
+      window.history.pushState(null, "", url);
+    } else {
+      window.history.replaceState(null, "", url);
+    }
+  }, [filters]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const next = parseCommunityBrowseFilters(window.location.search);
+      historyMode.current = "replace";
+      setFilters(next);
+      setSearchInput(next.search);
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  useEffect(() => {
+    const timer = setTimeout(
+      () =>
+        updateFilters(
+          (current) => (current.search === searchInput ? current : { ...current, search: searchInput }),
+          "replace",
+        ),
+      SEARCH_DELAY_MS,
+    );
     return () => clearTimeout(timer);
   }, [searchInput]);
 
@@ -54,7 +93,7 @@ export function CommunityBrowse({ signedIn, accountId, onOpenDeck, onPlay, onCop
     let current = true;
     setResults({ status: "loading" });
     communityApi
-      .browse({ sort, period, colors, withGuide, search, page: 0 })
+      .browse({ ...filters, page: 0 })
       .then((page) => {
         if (current) {
           setResults({ status: "ready", ...page, page: 0, loadingMore: false });
@@ -68,7 +107,7 @@ export function CommunityBrowse({ signedIn, accountId, onOpenDeck, onPlay, onCop
     return () => {
       current = false;
     };
-  }, [sort, period, colors, withGuide, search, attempt]);
+  }, [filters, attempt]);
 
   const loadMore = async () => {
     if (results.status !== "ready" || results.loadingMore) {
@@ -77,7 +116,7 @@ export function CommunityBrowse({ signedIn, accountId, onOpenDeck, onPlay, onCop
     const page = results.page + 1;
     setResults({ ...results, loadingMore: true });
     try {
-      const next = await communityApi.browse({ sort, period, colors, withGuide, search, page });
+      const next = await communityApi.browse({ ...filters, page });
       setResults({
         status: "ready",
         decks: [...results.decks, ...next.decks],
@@ -90,9 +129,17 @@ export function CommunityBrowse({ signedIn, accountId, onOpenDeck, onPlay, onCop
     }
   };
 
+  const changeFilters = (changes: Partial<CommunityBrowseFilters>) =>
+    updateFilters((current) => ({ ...current, ...changes }), "push");
   const toggleColor = (color: string) =>
-    setColors((current) =>
-      current.includes(color) ? current.filter((entry) => entry !== color) : [...current, color],
+    updateFilters(
+      (current) => ({
+        ...current,
+        colors: current.colors.includes(color)
+          ? current.colors.filter((entry) => entry !== color)
+          : [...current.colors, color],
+      }),
+      "push",
     );
 
   return (
@@ -110,13 +157,22 @@ export function CommunityBrowse({ signedIn, accountId, onOpenDeck, onPlay, onCop
               onChange={(event) => setSearchInput(event.target.value)}
             />
           </label>
+          <button
+            type="button"
+            className="community-chip"
+            aria-pressed={searchCards}
+            onClick={() => changeFilters({ searchCards: !searchCards })}
+          >
+            <Icons.Cards size={12} />
+            {t("community.searchCards")}
+          </button>
           <div className="community-switch" role="group" aria-label={t("community.sortLabel")}>
             {SORTS.map((option) => (
               <button
                 key={option.key}
                 type="button"
                 aria-pressed={sort === option.key}
-                onClick={() => setSort(option.key)}
+                onClick={() => changeFilters({ sort: option.key })}
               >
                 {t(option.label)}
               </button>
@@ -129,7 +185,7 @@ export function CommunityBrowse({ signedIn, accountId, onOpenDeck, onPlay, onCop
                   key={option.key}
                   type="button"
                   aria-pressed={period === option.key}
-                  onClick={() => setPeriod(option.key)}
+                  onClick={() => changeFilters({ period: option.key })}
                 >
                   {t(option.label)}
                 </button>
@@ -140,7 +196,7 @@ export function CommunityBrowse({ signedIn, accountId, onOpenDeck, onPlay, onCop
             type="button"
             className="community-chip"
             aria-pressed={withGuide}
-            onClick={() => setWithGuide((value) => !value)}
+            onClick={() => changeFilters({ withGuide: !withGuide })}
           >
             <Icons.BookOpen size={12} />
             {t("community.guide.badge")}
