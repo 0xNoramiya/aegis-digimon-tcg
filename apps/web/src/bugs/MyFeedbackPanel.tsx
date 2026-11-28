@@ -225,18 +225,20 @@ function OwnFeedbackCard({
         </button>
       </header>
 
-      <ol className="my-feedback-progress" aria-label={t("myFeedback.progress")}>
-        {FEEDBACK_PROGRESS_STEPS.map((step, index) => (
-          <li
-            key={step}
-            data-state={index < currentIndex ? "done" : index === currentIndex ? "current" : "todo"}
-            aria-current={index === currentIndex ? "step" : undefined}
-          >
-            <span className="my-feedback-progress__dot" />
-            <span>{t(`myFeedback.step.${step}`)}</span>
-          </li>
-        ))}
-      </ol>
+      {report.status === FeedbackStatus.WITHDRAWN.value ? null : (
+        <ol className="my-feedback-progress" aria-label={t("myFeedback.progress")}>
+          {FEEDBACK_PROGRESS_STEPS.map((step, index) => (
+            <li
+              key={step}
+              data-state={index < currentIndex ? "done" : index === currentIndex ? "current" : "todo"}
+              aria-current={index === currentIndex ? "step" : undefined}
+            >
+              <span className="my-feedback-progress__dot" />
+              <span>{t(`myFeedback.step.${step}`)}</span>
+            </li>
+          ))}
+        </ol>
+      )}
 
       {expanded ? (
         <div id={bodyId} className="my-feedback-card__body">

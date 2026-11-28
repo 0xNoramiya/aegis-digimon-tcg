@@ -230,6 +230,7 @@ describe("withdrawing an open report", () => {
     expect(within(card).getAllByText("Withdrawn").length).toBeGreaterThan(0);
     expect(within(card).queryByRole("button", { name: "Withdraw report" })).toBeNull();
     expect(within(card).getByRole("button", { name: "Restore report" })).toBeTruthy();
+    expect(within(card).queryByRole("list", { name: "Progress" })).toBeNull();
     const post = fetchMock.mock.calls.find(([, init]) => init?.method === "POST")!;
     expect(String(post[0])).toContain("/feedback/mine/10/withdraw");
   });
