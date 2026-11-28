@@ -70,8 +70,6 @@ export const tournamentDetailPtBR = {
   "tournaments.catalog.mineOrganized": "Organizados por você",
   "tournaments.catalog.mineEmpty":
     "Você ainda não entrou nem organizou nenhum evento. Explore a lista para encontrar um.",
-  "tournaments.detail.copyLink": "Copiar link",
-  "tournaments.detail.linkCopied": "Link copiado",
   "tournaments.detail.spotsLeft": "restam {count}",
   "tournaments.detail.passwordNote": "Este evento tem senha. Peça ao organizador antes de se inscrever.",
   "tournaments.detail.registrationCloses": "Inscrições fecham {time}",
