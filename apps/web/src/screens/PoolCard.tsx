@@ -84,7 +84,7 @@ export function PoolCard({
         aria-label={t("deck.cardInfo")}
         title={t("deck.cardDetails")}
       >
-        <Icons.Info size={20} />
+        <Icons.InfoMark size={15} />
       </button>
       <div className="deck-pool-card-actions">
         {hasCopies ? (

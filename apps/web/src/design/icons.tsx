@@ -306,6 +306,12 @@ const Search = (p: IconProps) => (
     <line x1="21" y1="21" x2="16.65" y2="16.65" />
   </Svg>
 );
+const InfoMark = (p: IconProps) => (
+  <Svg {...p}>
+    <line x1="12" y1="10.5" x2="12" y2="19" strokeWidth={3} />
+    <circle cx="12" cy="5.5" r="1.6" fill="currentColor" stroke="none" />
+  </Svg>
+);
 const Plus = (p: IconProps) => (
   <Svg {...p}>
     <line x1="12" y1="5" x2="12" y2="19" />
@@ -710,6 +716,7 @@ const Eye = (p: IconProps) => (
   </Svg>
 );
 export const Icons = {
+  InfoMark,
   Copy,
   Music,
   Eye,
