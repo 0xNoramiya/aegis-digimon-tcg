@@ -139,7 +139,7 @@
 
 .deck-card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
   align-items: start;
   gap: 14px 12px;
 }
@@ -162,28 +162,7 @@
   text-align: center;
 }
 
-.deck-pool-card {
-  display: flex;
-  width: max-content;
-  flex-direction: column;
-  justify-self: center;
-  gap: 6px;
-  padding: 6px;
-  border: 1px solid var(--ds-line);
-  border-radius: var(--ds-radius-lg);
-  background: var(--ds-sheet);
-  transition:
-    border-color var(--ds-motion-fast) var(--ds-ease-standard),
-    box-shadow var(--ds-motion-fast) var(--ds-ease-standard);
-}
-
-.deck-pool-card:hover,
-.deck-pool-card:focus-within,
-.deck-pool-card[data-in-deck="true"] {
-  border-color: var(--ds-accent);
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--ds-accent) 18%, transparent);
-}
-
+.deck-pool-card,
 .deck-pool-card__art {
   position: relative;
   display: grid;
@@ -230,59 +209,103 @@
   background: var(--ds-accent);
 }
 
-.deck-pool-card__bar {
-  display: grid;
-  grid-template-columns: 30px 1fr;
-  align-items: center;
-  gap: 6px;
-  padding-top: 6px;
-  border-top: 1px solid var(--ds-line);
-}
-
 .deck-pool-card__info {
+  position: absolute;
+  z-index: 2;
+  top: 5px;
+  left: 5px;
   display: grid;
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
+  min-height: 0;
   place-items: center;
   padding: 0;
-  color: var(--ds-text-2);
-  border: 0;
-  border-right: 1px solid var(--ds-line);
-  border-radius: 0;
-  background: transparent;
+  color: var(--ds-accent);
+  border: 1px solid color-mix(in srgb, var(--ds-accent) 35%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ds-sheet) 88%, transparent);
+  backdrop-filter: blur(6px);
+  box-shadow:
+    0 2px 6px rgb(0 0 0 / 22%),
+    inset 0 1px 0 rgb(255 255 255 / 60%);
   cursor: pointer;
-  transition: color var(--ds-motion-fast) var(--ds-ease-standard);
+  opacity: 0;
+  transition:
+    opacity var(--ds-motion-fast) var(--ds-ease-standard),
+    transform var(--ds-motion-fast) var(--ds-ease-standard),
+    color var(--ds-motion-fast) var(--ds-ease-standard),
+    background var(--ds-motion-fast) var(--ds-ease-standard);
 }
 
 .deck-pool-card__info:hover,
 .deck-pool-card__info:focus-visible {
-  color: var(--ds-accent);
-}
-
-.deck-pool-card__add {
-  display: flex;
-  height: 30px;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  padding: 0 10px;
-  color: var(--ds-text);
-  font: 700 12.5px / 1 var(--ds-font-body);
-  border: 1px solid var(--ds-line-strong);
-  border-radius: var(--ds-radius-md);
-  background: var(--ds-sheet);
-  cursor: pointer;
-  transition:
-    color var(--ds-motion-fast) var(--ds-ease-standard),
-    background var(--ds-motion-fast) var(--ds-ease-standard),
-    border-color var(--ds-motion-fast) var(--ds-ease-standard);
-}
-
-.deck-pool-card:hover .deck-pool-card__add:not(:disabled),
-.deck-pool-card__add:not(:disabled):focus-visible {
   color: var(--ds-on-accent);
   border-color: var(--ds-accent);
   background: var(--ds-accent);
+  transform: scale(1.1);
+}
+
+.deck-pool-card__info[data-shifted="true"] {
+  left: 48px;
+}
+
+.deck-pool-card__info::after,
+.deck-pool-card__add::after,
+.deck-pool-card-stepper button::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+}
+
+.deck-pool-card-actions {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--ds-space-2);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--ds-motion-fast) var(--ds-ease-standard);
+}
+
+.deck-pool-card[data-hover="true"] .deck-pool-card__info,
+.deck-pool-card[data-hover="true"] .deck-pool-card-actions,
+.deck-pool-card__info:focus-visible,
+.deck-pool-card-actions:focus-within {
+  opacity: 1;
+}
+
+/* Touch screens have no hover to reveal these, and a tap would hit them while invisible. */
+@media (hover: none) {
+  .deck-pool-card__info,
+  .deck-pool-card-actions {
+    opacity: 1;
+  }
+}
+
+.deck-pool-card__add {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 0;
+  height: 26px;
+  padding: 0 11px 0 9px;
+  color: var(--ds-on-accent);
+  font: 600 11.5px / 1 var(--ds-font-body);
+  letter-spacing: 0.01em;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ds-accent) 92%, transparent);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--ds-accent) 35%, transparent);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform var(--ds-motion-fast) var(--ds-ease-standard);
+}
+
+.deck-pool-card__add:not(:disabled):hover {
+  transform: translateY(-1px);
 }
 
 .deck-pool-card__add:disabled {
@@ -292,49 +315,45 @@
 }
 
 .deck-pool-card-stepper {
+  pointer-events: auto;
   display: grid;
-  grid-template-columns: 30px 1fr 30px;
+  grid-template-columns: 26px 24px 26px;
   align-items: center;
-  gap: 4px;
-  height: 30px;
+  height: 26px;
+  color: var(--ds-text);
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ds-sheet) 92%, transparent);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
 }
 
 .deck-pool-card-stepper button {
-  display: grid;
-  height: 30px;
-  place-items: center;
+  position: relative;
+  min-height: 0;
+  height: 24px;
   padding: 0;
-  color: var(--ds-text);
-  border: 1px solid var(--ds-line-strong);
-  border-radius: var(--ds-radius-md);
-  background: var(--ds-sheet);
+  color: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
   cursor: pointer;
-  transition:
-    color var(--ds-motion-fast) var(--ds-ease-standard),
-    background var(--ds-motion-fast) var(--ds-ease-standard),
-    border-color var(--ds-motion-fast) var(--ds-ease-standard);
-}
-
-.deck-pool-card-stepper button:last-child:not(:disabled) {
-  color: var(--ds-accent);
-  border-color: color-mix(in srgb, var(--ds-accent) 45%, transparent);
-  background: var(--ds-accent-soft);
 }
 
 .deck-pool-card-stepper button:not(:disabled):hover {
-  color: var(--ds-on-accent);
-  border-color: var(--ds-accent);
-  background: var(--ds-accent);
+  color: var(--ds-accent);
 }
 
 .deck-pool-card-stepper button:disabled {
   color: var(--ds-text-off);
-  background: var(--ds-fill);
   cursor: not-allowed;
 }
 
 .deck-pool-card-stepper span {
-  font: 800 14px / 1 var(--ds-font-mono);
+  font: 700 11.5px / 1 var(--ds-font-mono);
   text-align: center;
 }
 
@@ -1342,6 +1361,10 @@
 
   .deck-current__footer {
     padding-bottom: calc(var(--ds-space-2) + env(safe-area-inset-bottom));
+  }
+
+  .deck-pool-card-actions {
+    opacity: 1;
   }
 
   .deck-stepper > button {
