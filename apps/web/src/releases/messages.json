@@ -1,4 +1,16 @@
 {
+  "releases.1.85.1-beta.summary": {
+    "en": "This patch shows the chosen color when an effect changes a Digimon's color.",
+    "pt-BR": "Este patch mostra a cor escolhida quando um efeito muda a cor de um Digimon.",
+    "es": "Este parche muestra el color elegido cuando un efecto cambia el color de un Digimon.",
+    "it": "Questa patch mostra il colore scelto quando un effetto cambia il colore di un Digimon."
+  },
+  "releases.1.85.1-beta.fix.colorChange": {
+    "en": "When an effect such as BT18-078 Duskmon changes a Digimon's color, the card details now show the new color instead of an empty \"Counts as\" label.",
+    "pt-BR": "Quando um efeito como BT18-078 Duskmon muda a cor de um Digimon, os detalhes da carta agora mostram a nova cor em vez de um rótulo \"Conta como\" vazio.",
+    "es": "Cuando un efecto como BT18-078 Duskmon cambia el color de un Digimon, los detalles de la carta ahora muestran el nuevo color en lugar de una etiqueta \"Cuenta como\" vacía.",
+    "it": "Quando un effetto come BT18-078 Duskmon cambia il colore di un Digimon, i dettagli della carta ora mostrano il nuovo colore invece di un'etichetta \"Conta come\" vuota."
+  },
   "releases.1.85.0-beta.summary": {
     "en": "This release lets you choose how many packs to open, shows famous deck lists and match duration, keeps live turns open when you have nothing left to play, and fixes several cards and replay screens.",
     "pt-BR": "Esta versão permite escolher quantos pacotes abrir, mostra listas de decks famosos e a duração da partida, mantém o turno aberto em partidas ao vivo quando não há mais jogadas, e corrige várias cartas e telas de replay.",
