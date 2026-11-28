@@ -2564,7 +2564,7 @@ const interfaceMessages = {
   "community.eyebrow": "Community",
   "community.title": "Mazzi della community",
   "community.subtitle": "Mazzi resi pubblici da altri giocatori. Metti Mi piace a quelli che funzionano.",
-  "community.search": "Cerca mazzi o giocatori",
+  "community.search": "Cerca mazzi, giocatori o carte",
   "community.sortLabel": "Ordina",
   "community.sortTop": "Popolari",
   "community.sortNew": "Nuovi",

@@ -2276,7 +2276,7 @@ export const es: Record<keyof typeof en, string> = {
   "community.eyebrow": "Comunidad",
   "community.title": "Decks de la comunidad",
   "community.subtitle": "Decks que otros jugadores hicieron públicos. Dale me gusta a los que funcionan.",
-  "community.search": "Buscar decks o jugadores",
+  "community.search": "Buscar decks, jugadores o cartas",
   "community.sortLabel": "Ordenar",
   "community.sortTop": "Más gustados",
   "community.sortNew": "Nuevos",

@@ -2666,7 +2666,7 @@ const interfaceMessages = {
   "community.eyebrow": "커뮤니티",
   "community.title": "커뮤니티 덱",
   "community.subtitle": "다른 플레이어가 공개한 덱입니다. 좋은 덱에 좋아요를 눌러 주세요.",
-  "community.search": "덱 또는 플레이어 검색",
+  "community.search": "덱, 플레이어 또는 카드 검색",
   "community.sortLabel": "정렬",
   "community.sortTop": "인기순",
   "community.sortNew": "최신순",

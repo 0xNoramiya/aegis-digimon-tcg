@@ -2749,7 +2749,7 @@ const interfaceMessages = {
   "community.eyebrow": "Communauté",
   "community.title": "Decks communautaires",
   "community.subtitle": "Les decks que d'autres joueurs ont rendus publics. Aimez ceux qui fonctionnent.",
-  "community.search": "Rechercher des decks ou des joueurs",
+  "community.search": "Rechercher des decks, des joueurs ou des cartes",
   "community.sortLabel": "Trier",
   "community.sortTop": "Populaires",
   "community.sortNew": "Nouveau",

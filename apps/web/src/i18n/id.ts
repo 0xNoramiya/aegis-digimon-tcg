@@ -2705,7 +2705,7 @@ const interfaceMessages = {
   "community.eyebrow": "Komunitas",
   "community.title": "Deck komunitas",
   "community.subtitle": "Deck yang dipublikasikan pemain lain. Beri suka pada deck yang ampuh.",
-  "community.search": "Cari deck atau pemain",
+  "community.search": "Cari deck, pemain, atau kartu",
   "community.sortLabel": "Urutkan",
   "community.sortTop": "Teratas",
   "community.sortNew": "Baru",

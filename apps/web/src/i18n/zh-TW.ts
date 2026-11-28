@@ -2596,7 +2596,7 @@ const interfaceMessages = {
   "community.eyebrow": "社群",
   "community.title": "社群卡組",
   "community.subtitle": "其他玩家公開的卡組。為好用的卡組按讚吧。",
-  "community.search": "搜尋卡組或玩家",
+  "community.search": "搜尋卡組、玩家或卡牌",
   "community.sortLabel": "排序",
   "community.sortTop": "最熱門",
   "community.sortNew": "最新",

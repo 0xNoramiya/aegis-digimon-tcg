@@ -2759,7 +2759,7 @@ const interfaceMessages = {
   "community.eyebrow": "Community",
   "community.title": "Community-Decks",
   "community.subtitle": "Decks, die andere Spieler veröffentlicht haben. Liken Sie die, die funktionieren.",
-  "community.search": "Decks oder Spieler suchen",
+  "community.search": "Decks, Spieler oder Karten suchen",
   "community.sortLabel": "Sortieren",
   "community.sortTop": "Top",
   "community.sortNew": "Neu",

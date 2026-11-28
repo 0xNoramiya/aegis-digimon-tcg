@@ -28,7 +28,7 @@ export const communityPtBR: Record<keyof typeof communityEn, string> = {
   "community.eyebrow": "Comunidade",
   "community.title": "Decks da comunidade",
   "community.subtitle": "Decks que outros jogadores tornaram públicos. Curta os que funcionam.",
-  "community.search": "Buscar decks ou jogadores",
+  "community.search": "Buscar decks, jogadores ou cartas",
   "community.sortLabel": "Ordenar",
   "community.sortTop": "Mais curtidos",
   "community.sortNew": "Novos",

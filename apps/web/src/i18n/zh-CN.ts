@@ -2590,7 +2590,7 @@ const interfaceMessages = {
   "community.eyebrow": "社区",
   "community.title": "社区卡组",
   "community.subtitle": "其他玩家公开的卡组。给好用的点个赞。",
-  "community.search": "搜索卡组或玩家",
+  "community.search": "搜索卡组、玩家或卡牌",
   "community.sortLabel": "排序",
   "community.sortTop": "热门",
   "community.sortNew": "最新",

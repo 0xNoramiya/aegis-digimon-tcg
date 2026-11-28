@@ -26,7 +26,7 @@ export const communityEn = {
   "community.eyebrow": "Community",
   "community.title": "Community decks",
   "community.subtitle": "Decks other players made public. Like the ones that work.",
-  "community.search": "Search decks or players",
+  "community.search": "Search decks, players or cards",
   "community.sortLabel": "Sort",
   "community.sortTop": "Top",
   "community.sortNew": "New",
