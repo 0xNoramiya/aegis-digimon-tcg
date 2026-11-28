@@ -396,14 +396,6 @@ export function Settings({
                   onSelect={motionPreference.setMode}
                 />
               </SettingRow>
-              <div className="settings-row">
-                <Switch
-                  checked={finaleZoomEnabled}
-                  label={t("settings.finaleZoom")}
-                  description={t("settings.finaleZoomDesc")}
-                  onChange={finaleZoomPreference.setEnabled}
-                />
-              </div>
             </SettingsCard>
 
             <SettingsCard id="settings-language" title={t("redesign.settings.languageText")}>
@@ -613,6 +605,14 @@ export function Settings({
                   onSelect={cardConfirmationPreference.setMode}
                 />
               </SettingRow>
+              <div className="settings-row">
+                <Switch
+                  checked={finaleZoomEnabled}
+                  label={t("settings.finaleZoom")}
+                  description={t("settings.finaleZoomDesc")}
+                  onChange={finaleZoomPreference.setEnabled}
+                />
+              </div>
               <div className="settings-row">
                 <Switch
                   checked={effectConfirmationHold}
