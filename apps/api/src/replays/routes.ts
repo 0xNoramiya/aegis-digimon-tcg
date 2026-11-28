@@ -4,6 +4,7 @@ import { ReplayVisibility } from "@aegis/shared/replays/ReplayVisibility";
 import { isDeckFormat } from "@aegis/shared/deckFormat";
 import type { Express, Request, Response, NextFunction } from "express";
 import type { AuthSession } from "../accounts/AccountStore.js";
+import type { SeriesStore } from "#api/tournaments/series/SeriesStore";
 import { tokenBucketLimiter } from "../http/rateLimit.js";
 import { DRIVE_FILE_ID, ReplayLibraryError, UUID, type ReplayLibrary } from "./ReplayLibrary.js";
 
@@ -27,10 +28,12 @@ export function installReplayRoutes({
   app,
   library,
   session,
+  series,
 }: {
   app: Express;
   library: ReplayLibrary;
   session: (req: Request) => Promise<AuthSession | undefined>;
+  series: Pick<SeriesStore, "finishedGameReplay">;
 }): void {
   const friendFiles = library.friendFiles;
   const limit = tokenBucketLimiter({ capacity: 30, refillMs: 2000 });
@@ -174,6 +177,17 @@ export function installReplayRoutes({
         }),
       );
     }, false),
+  );
+  app.get(
+    "/replays/tournament/:id/file",
+    publicRoute(async (_req, res, id) => {
+      const archive = await series.finishedGameReplay(id);
+      if (!archive) {
+        res.sendStatus(404);
+        return;
+      }
+      res.type("application/gzip").send(archive);
+    }),
   );
   app.get(
     "/replays/:id",

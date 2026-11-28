@@ -1,4 +1,5 @@
-import { Badge, Panel } from "@/design/primitives";
+import { Badge, Button, Panel } from "@/design/primitives";
+import { Icons } from "@/design/icons";
 import { useTranslation } from "@/i18n/useTranslation";
 import { describePresence } from "@/tournaments/describePresence";
 import { matchStatusKey } from "@/tournaments/labels";
@@ -11,9 +12,10 @@ type Props = {
   detail: Pick<TournamentDetail, "matches" | "series" | "participants"> &
     Partial<Pick<TournamentDetail, "id" | "canSpectate">>;
   onWatchMatch?: (target: TournamentSpectateTarget) => void;
+  onOpenReplay?: (gameId: string) => void;
 };
 
-export function TournamentMatchHistory({ detail, onWatchMatch }: Props) {
+export function TournamentMatchHistory({ detail, onWatchMatch, onOpenReplay }: Props) {
   const { t, locale } = useTranslation();
   return (
     <Panel>
@@ -79,6 +81,23 @@ export function TournamentMatchHistory({ detail, onWatchMatch }: Props) {
                     onWatch={onWatchMatch}
                   />
                 ) : null}
+                {onOpenReplay
+                  ? series?.replayGameIds?.map((gameId, index) => (
+                      <Button
+                        key={gameId}
+                        variant="secondary"
+                        size="sm"
+                        icon={Icons.Play}
+                        aria-label={t("tournaments.history.replayGameFor", {
+                          game: index + 1,
+                          players: `${names[0]} · ${names[1]}`,
+                        })}
+                        onClick={() => onOpenReplay(gameId)}
+                      >
+                        {t("tournaments.history.replayGame", { game: index + 1 })}
+                      </Button>
+                    ))
+                  : null}
               </li>
             );
           })}

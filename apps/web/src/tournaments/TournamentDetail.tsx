@@ -64,6 +64,7 @@ export function TournamentDetail({
   onBack,
   onJoinGame,
   onWatchMatch,
+  onOpenReplay,
   onMyTournaments,
   tab: requestedTabProp,
   onTabChange,
@@ -79,6 +80,7 @@ export function TournamentDetail({
   onDecks?: () => void;
   onJoinGame?: (ticket: TournamentGameTicket) => void;
   onWatchMatch?: (target: TournamentSpectateTarget) => void;
+  onOpenReplay?: (gameId: string) => void;
   onMyTournaments?: () => void;
 }) {
   const { t, locale } = useTranslation();
@@ -453,7 +455,11 @@ export function TournamentDetail({
               <>
                 {entryProgress}
                 <MyMatchPanel detail={detail} accountId={accountId} onJoinGame={onJoinGame} onChanged={refresh} />
-                {isElimination ? bracketPanel : <TournamentMatchHistory detail={detail} onWatchMatch={onWatchMatch} />}
+                {isElimination ? (
+                  bracketPanel
+                ) : (
+                  <TournamentMatchHistory detail={detail} onWatchMatch={onWatchMatch} onOpenReplay={onOpenReplay} />
+                )}
                 {isElimination ? null : (
                   <TopCutBracket detail={detail} accountId={accountId} onWatchMatch={onWatchMatch} />
                 )}
@@ -473,7 +479,7 @@ export function TournamentDetail({
         <div className="tournaments-detail__stack">
           {isElimination ? bracketPanel : null}
           {isElimination ? null : <TopCutBracket detail={detail} accountId={accountId} onWatchMatch={onWatchMatch} />}
-          <TournamentMatchHistory detail={detail} onWatchMatch={onWatchMatch} />
+          <TournamentMatchHistory detail={detail} onWatchMatch={onWatchMatch} onOpenReplay={onOpenReplay} />
           {isElimination ? null : standingsPanel}
         </div>
       ) : null}

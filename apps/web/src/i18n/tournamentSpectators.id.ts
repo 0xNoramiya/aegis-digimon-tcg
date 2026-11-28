@@ -21,6 +21,8 @@ export const tournamentSpectatorsId = {
   "tournaments.spectators.error.generic": "Tidak bisa menyimpan penonton. Coba lagi.",
   "tournaments.spectators.watch": "Tonton",
   "tournaments.spectators.watchMatch": "Tonton {players}",
+  "tournaments.history.replayGame": "Replay game {game}",
+  "tournaments.history.replayGameFor": "Replay game {game}: {players}",
   "tournaments.spectators.live": "Langsung",
   "tournaments.spectators.publicOnly": "Penonton hanya melihat informasi publik. Kartu di tangan tetap tersembunyi.",
   "tournaments.spectators.youCanWatch": "Anda bisa menonton pertandingan langsung.",

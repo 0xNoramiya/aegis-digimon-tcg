@@ -21,6 +21,8 @@ export const tournamentSpectatorsEs = {
   "tournaments.spectators.error.generic": "No se pudieron guardar los espectadores. Inténtalo de nuevo.",
   "tournaments.spectators.watch": "Ver",
   "tournaments.spectators.watchMatch": "Ver {players}",
+  "tournaments.history.replayGame": "Repetición partida {game}",
+  "tournaments.history.replayGameFor": "Repetición partida {game}: {players}",
   "tournaments.spectators.live": "En directo",
   "tournaments.spectators.publicOnly": "Los espectadores solo ven información pública. Las manos quedan ocultas.",
   "tournaments.spectators.youCanWatch": "Puedes ver las partidas en directo.",

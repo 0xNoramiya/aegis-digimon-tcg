@@ -21,6 +21,8 @@ export const tournamentSpectatorsZhCN = {
   "tournaments.spectators.error.generic": "无法保存观战者设置，请重试。",
   "tournaments.spectators.watch": "观战",
   "tournaments.spectators.watchMatch": "观战 {players}",
+  "tournaments.history.replayGame": "第 {game} 局回放",
+  "tournaments.history.replayGameFor": "第 {game} 局回放：{players}",
   "tournaments.spectators.live": "直播中",
   "tournaments.spectators.publicOnly": "观战者只能看到公开信息。手牌保持隐藏。",
   "tournaments.spectators.youCanWatch": "你可以观看直播对局。",

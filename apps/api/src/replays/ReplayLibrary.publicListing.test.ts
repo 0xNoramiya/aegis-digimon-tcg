@@ -84,7 +84,12 @@ async function listIds(library: ReplayLibrary, viewerId?: string): Promise<strin
 async function serve(accounts: AccountStore, library: ReplayLibrary) {
   const app = express();
   app.use(express.json());
-  installReplayRoutes({ app, library, session: (req) => accounts.session(req.headers.cookie?.split("=")[1]) });
+  installReplayRoutes({
+    app,
+    library,
+    session: (req) => accounts.session(req.headers.cookie?.split("=")[1]),
+    series: { finishedGameReplay: async () => undefined },
+  });
   const server = createServer(app);
   servers.push(server);
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));

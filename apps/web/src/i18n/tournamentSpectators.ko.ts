@@ -21,6 +21,8 @@ export const tournamentSpectatorsKo = {
   "tournaments.spectators.error.generic": "관전자를 저장하지 못했습니다. 다시 시도하세요.",
   "tournaments.spectators.watch": "관전",
   "tournaments.spectators.watchMatch": "{players} 관전",
+  "tournaments.history.replayGame": "{game}게임 리플레이",
+  "tournaments.history.replayGameFor": "{game}게임 리플레이: {players}",
   "tournaments.spectators.live": "라이브",
   "tournaments.spectators.publicOnly": "관전자는 공개 정보만 봅니다. 손패는 숨겨집니다.",
   "tournaments.spectators.youCanWatch": "라이브 대전을 관전할 수 있습니다.",
