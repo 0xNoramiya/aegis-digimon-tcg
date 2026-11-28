@@ -1,5 +1,62 @@
 [
   {
+    "version": "1.85.0-beta",
+    "releasedAt": "2026-11-28",
+    "summaryKey": "releases.1.85.0-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.85.0-beta.feature.packCount"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.feature.famousDecks"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.feature.matchDuration"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.feature.replayCopy"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.feature.watchLinks"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.feature.fullscreen"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.feature.emptyTurns"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.85.0-beta.fix.craniamon"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.fix.bt27035"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.fix.ex3063"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.fix.reductionPrompt"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.fix.revealedPicks"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.fix.linkOrder"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.fix.concede"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.fix.voidedTournament"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.fix.screens"
+      }
+    ]
+  },
+  {
     "version": "1.84.0-beta",
     "releasedAt": "2026-11-26",
     "summaryKey": "releases.1.84.0-beta.summary",

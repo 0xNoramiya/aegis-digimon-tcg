@@ -112224,7 +112224,6 @@
             "kind": "Restrict",
             "target": {
               "filter": { "controller": "mine", "kind": ["Digimon"], "keywords": ["Blocker"] },
-              "orFilters": [{ "controller": "mine", "kind": ["Digimon"], "stackKeywords": ["Blocker"] }],
               "count": "all"
             },
             "restriction": "beDeleted",
@@ -162727,9 +162726,7 @@
             },
             "from": ["hand"],
             "payCost": true,
-            "ignoreReqs": true,
             "useAlternateCost": true,
-            "costOverride": 2,
             "optional": true
           }
         ],
@@ -241434,6 +241431,7 @@
             "to": "deckBottom",
             "condition": { "kind": "handAtLeast", "controller": "opponent", "value": 8 },
             "optional": true,
+            "allowCostWithoutTarget": true,
             "cost": {
               "kind": "return",
               "target": { "filter": { "controller": "opponent", "zone": "hand" }, "count": "all" },
@@ -241454,6 +241452,7 @@
             "to": "deckBottom",
             "condition": { "kind": "handAtLeast", "controller": "opponent", "value": 8 },
             "optional": true,
+            "allowCostWithoutTarget": true,
             "cost": {
               "kind": "return",
               "target": { "filter": { "controller": "opponent", "zone": "hand" }, "count": "all" },

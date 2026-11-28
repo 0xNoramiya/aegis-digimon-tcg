@@ -1,4 +1,106 @@
 {
+  "releases.1.85.0-beta.summary": {
+    "en": "This release lets you choose how many packs to open, shows famous deck lists and match duration, keeps live turns open when you have nothing left to play, and fixes several cards and replay screens.",
+    "pt-BR": "Esta versão permite escolher quantos pacotes abrir, mostra listas de decks famosos e a duração da partida, mantém o turno aberto em partidas ao vivo quando não há mais jogadas, e corrige várias cartas e telas de replay.",
+    "es": "Esta versión permite elegir cuántos sobres abrir, muestra listas de mazos famosos y la duración de la partida, mantiene el turno abierto en partidas en vivo cuando no te quedan jugadas, y corrige varias cartas y pantallas de repetición.",
+    "it": "Questa versione permette di scegliere quante buste aprire, mostra le liste dei mazzi famosi e la durata della partita, mantiene il turno aperto nelle partite dal vivo quando non hai più giocate, e corregge diverse carte e schermate dei replay."
+  },
+  "releases.1.85.0-beta.feature.packCount": {
+    "en": "Pack opening has new controls: choose how many packs to open at once, or open them all.",
+    "pt-BR": "A abertura de pacotes tem novos controles: escolha quantos pacotes abrir de uma vez ou abra todos.",
+    "es": "La apertura de sobres tiene nuevos controles: elige cuántos sobres abrir a la vez o ábrelos todos.",
+    "it": "L'apertura delle buste ha nuovi controlli: scegli quante buste aprire alla volta o aprile tutte."
+  },
+  "releases.1.85.0-beta.feature.famousDecks": {
+    "en": "You can now view a famous deck's full list from the deck list.",
+    "pt-BR": "Agora você pode ver a lista completa de um deck famoso pela lista de decks.",
+    "es": "Ahora puedes ver la lista completa de un mazo famoso desde la lista de mazos.",
+    "it": "Ora puoi vedere la lista completa di un mazzo famoso dall'elenco dei mazzi."
+  },
+  "releases.1.85.0-beta.feature.matchDuration": {
+    "en": "The result screen now shows how long the match lasted.",
+    "pt-BR": "A tela de resultado agora mostra quanto tempo a partida durou.",
+    "es": "La pantalla de resultado ahora muestra cuánto duró la partida.",
+    "it": "La schermata del risultato ora mostra quanto è durata la partita."
+  },
+  "releases.1.85.0-beta.feature.replayCopy": {
+    "en": "Replays let you copy either player's deck and the action history, and add a 1.5x speed. Replays and the result screen share the same deck view.",
+    "pt-BR": "Os replays permitem copiar o deck de qualquer jogador e o histórico de ações, e ganharam a velocidade 1,5x. Replays e a tela de resultado usam a mesma visualização de deck.",
+    "es": "Las repeticiones permiten copiar el mazo de cualquier jugador y el historial de acciones, y añaden la velocidad 1,5x. Las repeticiones y la pantalla de resultado usan la misma vista de mazo.",
+    "it": "I replay permettono di copiare il mazzo di entrambi i giocatori e la cronologia delle azioni, e aggiungono la velocità 1,5x. Replay e schermata del risultato usano la stessa vista del mazzo."
+  },
+  "releases.1.85.0-beta.feature.watchLinks": {
+    "en": "Shared watch links now open straight into the match.",
+    "pt-BR": "Links de assistir compartilhados agora abrem direto na partida.",
+    "es": "Los enlaces para ver compartidos ahora abren directamente la partida.",
+    "it": "I link condivisi per guardare ora aprono direttamente la partita."
+  },
+  "releases.1.85.0-beta.feature.fullscreen": {
+    "en": "The installed app now opens in fullscreen when the device allows it.",
+    "pt-BR": "O app instalado agora abre em tela cheia quando o dispositivo permite.",
+    "es": "La app instalada ahora se abre en pantalla completa cuando el dispositivo lo permite.",
+    "it": "L'app installata ora si apre a schermo intero quando il dispositivo lo consente."
+  },
+  "releases.1.85.0-beta.feature.emptyTurns": {
+    "en": "In live matches, your turn no longer ends by itself when you have no actions left. End it yourself when you are ready.",
+    "pt-BR": "Em partidas ao vivo, o seu turno não termina mais sozinho quando não há ações disponíveis. Encerre quando estiver pronto.",
+    "es": "En partidas en vivo, tu turno ya no termina solo cuando no te quedan acciones. Termínalo tú cuando estés listo.",
+    "it": "Nelle partite dal vivo il tuo turno non termina più da solo quando non hai azioni disponibili. Terminalo tu quando sei pronto."
+  },
+  "releases.1.85.0-beta.fix.craniamon": {
+    "en": "BT3-075 Craniamon now protects only Digimon with Blocker. A Digimon whose stacked cards only mention Blocker is no longer protected.",
+    "pt-BR": "BT3-075 Craniamon agora protege só Digimon com Blocker. Um Digimon cujas cartas embaixo apenas mencionam Blocker não fica mais protegido.",
+    "es": "BT3-075 Craniamon ahora protege solo a Digimon con Blocker. Un Digimon cuyas cartas debajo solo mencionan Blocker ya no queda protegido.",
+    "it": "BT3-075 Craniamon ora protegge solo i Digimon con Blocker. Un Digimon le cui carte sotto menzionano soltanto Blocker non è più protetto."
+  },
+  "releases.1.85.0-beta.fix.bt27035": {
+    "en": "BT27-035 now returns the opponent's hand down to seven cards even when their security is empty.",
+    "pt-BR": "BT27-035 agora devolve a mão do oponente até sete cartas mesmo com a segurança dele vazia.",
+    "es": "BT27-035 ahora devuelve la mano del oponente hasta siete cartas aunque su seguridad esté vacía.",
+    "it": "BT27-035 ora riporta la mano dell'avversario a sette carte anche quando la sua sicurezza è vuota."
+  },
+  "releases.1.85.0-beta.fix.ex3063": {
+    "en": "EX3-063's When Attacking digivolve now pays each Fighter Mode's printed cost.",
+    "pt-BR": "A digievolução de When Attacking do EX3-063 agora paga o custo impresso de cada Fighter Mode.",
+    "es": "La digievolución de When Attacking de EX3-063 ahora paga el coste impreso de cada Fighter Mode.",
+    "it": "La digievoluzione When Attacking di EX3-063 ora paga il costo stampato di ogni Fighter Mode."
+  },
+  "releases.1.85.0-beta.fix.reductionPrompt": {
+    "en": "Play cost reduction prompts now name the cost you pay, such as deleting a Digimon for EX10-048 Myotismon.",
+    "pt-BR": "Os avisos de redução de custo de jogo agora dizem o custo que você paga, como deletar um Digimon para o EX10-048 Myotismon.",
+    "es": "Los avisos de reducción del coste de juego ahora indican el coste que pagas, como eliminar un Digimon para EX10-048 Myotismon.",
+    "it": "Le richieste di riduzione del costo di gioco ora indicano il costo da pagare, come eliminare un Digimon per EX10-048 Myotismon."
+  },
+  "releases.1.85.0-beta.fix.revealedPicks": {
+    "en": "Revealed and chosen cards stay visible in the card column instead of being pushed out by the next effect.",
+    "pt-BR": "Cartas reveladas e escolhidas continuam visíveis na coluna de cartas em vez de serem empurradas pelo próximo efeito.",
+    "es": "Las cartas reveladas y elegidas siguen visibles en la columna de cartas en lugar de ser desplazadas por el siguiente efecto.",
+    "it": "Le carte rivelate e scelte restano visibili nella colonna delle carte invece di essere spinte via dall'effetto successivo."
+  },
+  "releases.1.85.0-beta.fix.linkOrder": {
+    "en": "Link cards now stack in rule order, with the oldest link nearest the Digimon.",
+    "pt-BR": "Cartas de link agora empilham na ordem da regra, com o link mais antigo mais perto do Digimon.",
+    "es": "Las cartas de enlace ahora se apilan en el orden de la regla, con el enlace más antiguo más cerca del Digimon.",
+    "it": "Le carte collegamento ora si impilano nell'ordine delle regole, con il collegamento più vecchio più vicino al Digimon."
+  },
+  "releases.1.85.0-beta.fix.concede": {
+    "en": "The result screen now appears at once after you concede.",
+    "pt-BR": "A tela de resultado agora aparece na hora depois que você desiste.",
+    "es": "La pantalla de resultado ahora aparece al instante después de rendirte.",
+    "it": "La schermata del risultato ora appare subito dopo che ti arrendi."
+  },
+  "releases.1.85.0-beta.fix.voidedTournament": {
+    "en": "A tournament game that ends after its series was voided no longer causes an error.",
+    "pt-BR": "Um jogo de torneio que termina depois que a série foi anulada não causa mais erro.",
+    "es": "Una partida de torneo que termina después de anular su serie ya no provoca un error.",
+    "it": "Una partita di torneo che finisce dopo l'annullamento della sua serie non causa più un errore."
+  },
+  "releases.1.85.0-beta.fix.screens": {
+    "en": "The result screen stats, replay options and deck lists have a cleaner layout.",
+    "pt-BR": "As estatísticas da tela de resultado, as opções de replay e as listas de deck têm um layout mais limpo.",
+    "es": "Las estadísticas de la pantalla de resultado, las opciones de repetición y las listas de mazos tienen un diseño más limpio.",
+    "it": "Le statistiche della schermata del risultato, le opzioni dei replay e le liste dei mazzi hanno un layout più pulito."
+  },
   "releases.1.84.0-beta.summary": {
     "en": "This release lets you attach a saved match to a bug report, allows BD01 and BD02 cards in tabletop formats, and fixes which card a pending On Deletion effect points to.",
     "pt-BR": "Esta versão permite anexar uma partida salva a um report de bug, libera as cartas BD01 e BD02 nos formatos de mesa e corrige qual carta um efeito de On Deletion pendente indica.",
