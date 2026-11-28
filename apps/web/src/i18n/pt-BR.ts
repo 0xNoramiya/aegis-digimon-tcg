@@ -883,6 +883,8 @@ export const ptBR: Record<keyof typeof en, string> = {
   "settings.motionReduced": "Reduzir movimento",
   "settings.sound": "Efeitos sonoros",
   "settings.soundDesc": "Cliques, seleções e sinais de combate",
+  "settings.finaleZoom": "Zoom no ataque final",
+  "settings.finaleZoomDesc": "Aproxima a câmera no ataque que encerra a partida.",
   "settings.decisionPing": "Aviso de decisão",
   "settings.decisionPingDesc": "Toca um som quando uma ação do oponente pede sua resposta, mesmo em outra aba",
   "settings.music": "Ambiente de fundo",

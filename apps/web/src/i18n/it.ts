@@ -1039,6 +1039,8 @@ const interfaceMessages = {
   "settings.motionReduced": "Riduci il movimento",
   "settings.sound": "Effetti sonori",
   "settings.soundDesc": "Clic, selezioni e suoni di combattimento",
+  "settings.finaleZoom": "Zoom sull'attacco finale",
+  "settings.finaleZoomDesc": "Ingrandisce l'attacco che chiude la partita.",
   "settings.decisionPing": "Avviso di decisione",
   "settings.decisionPingDesc":
     "Riproduce un suono quando un'azione dell'avversario richiede la tua risposta, anche in un'altra scheda",

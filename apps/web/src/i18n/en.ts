@@ -880,6 +880,8 @@ export const en = {
   "settings.motionReduced": "Reduce motion",
   "settings.sound": "Sound effects",
   "settings.soundDesc": "Clicks, selections and combat cues",
+  "settings.finaleZoom": "Final attack zoom",
+  "settings.finaleZoomDesc": "Zoom in on the attack that ends the match.",
   "settings.decisionPing": "Decision ping",
   "settings.decisionPingDesc": "Play a sound when the opponent's action needs your input, even in another tab",
   "settings.music": "Background ambience",

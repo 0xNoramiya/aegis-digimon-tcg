@@ -1152,6 +1152,8 @@ const interfaceMessages = {
   "settings.motionReduced": "Réduire les animations",
   "settings.sound": "Effets sonores",
   "settings.soundDesc": "Clics, sélections et signaux de combat",
+  "settings.finaleZoom": "Zoom sur l'attaque finale",
+  "settings.finaleZoomDesc": "Zoome sur l'attaque qui termine la partie.",
   "settings.decisionPing": "Alerte de décision",
   "settings.decisionPingDesc":
     "Joue un son quand une action de l'adversaire demande votre réponse, même dans un autre onglet",

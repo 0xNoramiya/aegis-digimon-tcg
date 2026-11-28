@@ -1079,6 +1079,8 @@ const interfaceMessages = {
   "settings.motionReduced": "减少动态效果",
   "settings.sound": "音效",
   "settings.soundDesc": "点击、选择与战斗提示音",
+  "settings.finaleZoom": "最终攻击放大",
+  "settings.finaleZoomDesc": "放大显示结束对局的那次攻击。",
   "settings.decisionPing": "决策提示音",
   "settings.decisionPingDesc": "对手的行动需要你操作时播放提示音，即使在其他标签页中",
   "settings.music": "背景音乐",

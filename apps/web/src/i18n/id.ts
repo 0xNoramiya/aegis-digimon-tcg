@@ -1133,6 +1133,8 @@ const interfaceMessages = {
   "settings.motionReduced": "Kurangi gerakan",
   "settings.sound": "Efek suara",
   "settings.soundDesc": "Klik, pilihan, dan efek suara pertarungan",
+  "settings.finaleZoom": "Zoom serangan terakhir",
+  "settings.finaleZoomDesc": "Memperbesar tampilan pada serangan yang mengakhiri pertandingan.",
   "settings.decisionPing": "Ping keputusan",
   "settings.decisionPingDesc": "Putar suara saat aksi lawan membutuhkan tanggapan Anda, bahkan di tab lain",
   "settings.music": "Suara latar",

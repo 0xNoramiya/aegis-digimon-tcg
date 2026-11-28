@@ -1135,6 +1135,8 @@ const interfaceMessages = {
   "settings.motionReduced": "動きを減らす",
   "settings.sound": "効果音",
   "settings.soundDesc": "クリック、選択、バトルの効果音",
+  "settings.finaleZoom": "最後の攻撃のズーム",
+  "settings.finaleZoomDesc": "試合を決める攻撃をズームで表示します。",
   "settings.decisionPing": "判断の通知音",
   "settings.decisionPingDesc": "相手の行動で自分の操作が必要になったとき、別のタブにいても音で知らせます",
   "settings.music": "BGM",

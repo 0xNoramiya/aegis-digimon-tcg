@@ -1158,6 +1158,8 @@ const interfaceMessages = {
   "settings.motionReduced": "Bewegung reduzieren",
   "settings.sound": "Soundeffekte",
   "settings.soundDesc": "Klicks, Auswahl und Kampfsignale",
+  "settings.finaleZoom": "Zoom beim letzten Angriff",
+  "settings.finaleZoomDesc": "Zoomt auf den Angriff, der das Match beendet.",
   "settings.decisionPing": "Entscheidungs-Ping",
   "settings.decisionPingDesc":
     "Spielt einen Ton, wenn eine Aktion des Gegners Ihre Eingabe erfordert, auch in einem anderen Tab",

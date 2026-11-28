@@ -39,6 +39,7 @@ import {
 } from "../design/sound";
 import { MUSIC_TRACK_LABEL_KEYS, MUSIC_TRACKS } from "../design/musicTracks";
 import { setEffectConfirmationHoldEnabled, useEffectConfirmationHold } from "../game/effectConfirmationHold";
+import { finaleZoomPreference } from "../game/overlay/match/finaleZoomPreference";
 import { isKeepAwakeEnabled, setKeepAwakeEnabled } from "../design/keepAwake";
 import { isDecisionPingEnabled, setDecisionPingEnabled } from "@/design/decisionPing";
 import { FieldLayout, setFieldLayout, useFieldLayout } from "../design/fieldLayout";
@@ -300,6 +301,7 @@ export function Settings({
   const cardConfirmationMode = cardConfirmationPreference.useMode();
   const motionMode = motionPreference.useMode();
   const effectConfirmationHold = useEffectConfirmationHold();
+  const finaleZoomEnabled = finaleZoomPreference.useEnabled();
   const [keepAwakeOn, setKeepAwakeOn] = useState(isKeepAwakeEnabled());
   const [decisionPingOn, setDecisionPingOn] = useState(isDecisionPingEnabled());
   const [effectSpeed, setEffectSpeedChoice] = useState<EffectSpeed>(getEffectSpeed);
@@ -394,6 +396,14 @@ export function Settings({
                   onSelect={motionPreference.setMode}
                 />
               </SettingRow>
+              <div className="settings-row">
+                <Switch
+                  checked={finaleZoomEnabled}
+                  label={t("settings.finaleZoom")}
+                  description={t("settings.finaleZoomDesc")}
+                  onChange={finaleZoomPreference.setEnabled}
+                />
+              </div>
             </SettingsCard>
 
             <SettingsCard id="settings-language" title={t("redesign.settings.languageText")}>

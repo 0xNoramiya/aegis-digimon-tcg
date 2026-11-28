@@ -1124,6 +1124,8 @@ const interfaceMessages = {
   "settings.motionReduced": "동작 줄이기",
   "settings.sound": "음향 효과",
   "settings.soundDesc": "클릭, 선택, 배틀 효과음",
+  "settings.finaleZoom": "마지막 공격 확대",
+  "settings.finaleZoomDesc": "경기를 끝내는 공격을 확대해서 보여줍니다.",
   "settings.decisionPing": "결정 알림음",
   "settings.decisionPingDesc": "상대의 행동으로 내 입력이 필요할 때 다른 탭에 있어도 소리로 알립니다",
   "settings.music": "배경 음악",
