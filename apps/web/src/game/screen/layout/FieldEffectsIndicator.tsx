@@ -7,6 +7,7 @@ import { Layers, Clock } from "lucide-react";
 import { fieldEffectExpiry } from "@/game/fieldEffectExpiry";
 import { isHarmfulFieldEffect } from "@/game/isHarmfulFieldEffect";
 import { readFieldEffects } from "@/game/readFieldEffects";
+import { motionPreference } from "@/design/motion/motionPreference";
 import { useTranslation, type TranslationKey } from "../../../i18n";
 import "./fieldEffects.css";
 
@@ -32,6 +33,7 @@ const ORB_GAP = 4;
 const LIST_WIDTH = 320;
 const LIST_VIEWPORT_GAP = 40;
 const LIST_EDGE_GAP = 8;
+const HARMFUL_SWEEP_COLOR = "#f59e0b";
 
 type BadgeCorner = { right: number; top: number; opensRight: boolean };
 
@@ -122,6 +124,31 @@ export function FieldEffectsIndicator({
       window.removeEventListener("scroll", measure, true);
     };
   }, [ownField, effects.length]);
+  const harmful = effects.some(isHarmfulFieldEffect);
+  useEffect(() => {
+    if (!json || readFieldEffects(json).length === 0 || motionPreference.isReduced()) return;
+    const board = anchor.current?.closest(".game-board");
+    if (!board) return;
+    const tone = harmful ? HARMFUL_SWEEP_COLOR : getComputedStyle(board).getPropertyValue("--ds-accent").trim();
+    const field = anchor.current?.closest(".game-field");
+    const row =
+      field?.querySelector<HTMLElement>(`[data-field-effects-anchor="${ownField ? "you" : "opp"}"]`) ??
+      field?.querySelector<HTMLElement>(ownField ? ".game-battle-row--you" : ".game-battle-row--opp");
+    if (typeof row?.animate !== "function") return;
+    const glow = row.animate(
+      [
+        { boxShadow: `inset 0 0 0 0 transparent`, backgroundColor: "transparent" },
+        {
+          boxShadow: `inset 0 0 70px 18px color-mix(in srgb, ${tone} 55%, transparent)`,
+          backgroundColor: `color-mix(in srgb, ${tone} 14%, transparent)`,
+          offset: 0.3,
+        },
+        { boxShadow: `inset 0 0 0 0 transparent`, backgroundColor: "transparent" },
+      ],
+      { duration: 1400, easing: "ease-out", iterations: 2 },
+    );
+    return () => glow.cancel();
+  }, [json, ownField, harmful]);
   useEffect(() => {
     if (effects.length === 0) return;
     function dismissOutside(event: PointerEvent) {
@@ -189,7 +216,6 @@ export function FieldEffectsIndicator({
     }
   }
   const summary = effects.length === 1 ? label(effects[0]!) : t("game.fieldEffects.count", { count: effects.length });
-  const harmful = effects.some(isHarmfulFieldEffect);
   if (effects.length === 0) return null;
   const badge = (
     <details
