@@ -59,33 +59,33 @@ export function PoolCard({
           }}
         />
         {blocked ? <div className="deck-pool-card__tint" /> : null}
+        {banLabel || beta ? (
+          <div className="deck-pool-card__badges">
+            {banLabel ? (
+              <div className="deck-pool-card__restriction" data-tone={blocked ? "danger" : "warning"}>
+                {banLabel}
+              </div>
+            ) : null}
+            {beta ? (
+              <div className="deck-pool-card__restriction" data-tone="beta" title={t("beta.cardHint")}>
+                {t("beta.tag")}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+        <button
+          className="deck-pool-card__info"
+          data-shifted={Boolean(banLabel || beta)}
+          onClick={(e) => {
+            e.stopPropagation();
+            onOpen();
+          }}
+          aria-label={t("deck.cardInfo")}
+          title={t("deck.cardDetails")}
+        >
+          <Icons.InfoMark size={15} />
+        </button>
       </div>
-      {banLabel || beta ? (
-        <div className="deck-pool-card__badges">
-          {banLabel ? (
-            <div className="deck-pool-card__restriction" data-tone={blocked ? "danger" : "warning"}>
-              {banLabel}
-            </div>
-          ) : null}
-          {beta ? (
-            <div className="deck-pool-card__restriction" data-tone="beta" title={t("beta.cardHint")}>
-              {t("beta.tag")}
-            </div>
-          ) : null}
-        </div>
-      ) : null}
-      <button
-        className="deck-pool-card__info"
-        data-shifted={Boolean(banLabel || beta)}
-        onClick={(e) => {
-          e.stopPropagation();
-          onOpen();
-        }}
-        aria-label={t("deck.cardInfo")}
-        title={t("deck.cardDetails")}
-      >
-        <Icons.InfoMark size={15} />
-      </button>
       <div className="deck-pool-card-actions">
         {hasCopies ? (
           <div className="deck-pool-card-stepper">
