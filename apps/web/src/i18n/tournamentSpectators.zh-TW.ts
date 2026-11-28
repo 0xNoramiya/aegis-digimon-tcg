@@ -21,7 +21,7 @@ export const tournamentSpectatorsZhTW = {
   "tournaments.spectators.error.generic": "無法儲存觀戰者設定，請再試一次。",
   "tournaments.spectators.watch": "觀戰",
   "tournaments.spectators.watchMatch": "觀戰 {players}",
-  "tournaments.history.replayGame": "第 {game} 局重播",
+  "tournaments.history.replays": "重播",
   "tournaments.history.replayGameFor": "第 {game} 局重播：{players}",
   "tournaments.spectators.live": "直播中",
   "tournaments.spectators.publicOnly": "觀戰者只能看到公開資訊。手牌保持隱藏。",

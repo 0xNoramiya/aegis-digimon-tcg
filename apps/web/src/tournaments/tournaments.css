@@ -1309,6 +1309,80 @@
   flex-basis: 100%;
 }
 
+.tournaments-match-replays {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin-left: auto;
+}
+
+.tournaments-match-replays__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  color: var(--ds-text-3);
+  font-size: var(--ds-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tournaments-match-replays__games {
+  display: inline-flex;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-pill);
+  overflow: hidden;
+}
+
+.tournaments-match-replays__game {
+  min-width: 2.25rem;
+  min-height: 0;
+  height: 1.875rem;
+  padding: 0 var(--ds-space-2);
+  border: 0;
+  background: transparent;
+  color: var(--ds-text);
+  font: 600 var(--ds-text-sm) / 1 var(--ds-font-mono);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.tournaments-match-replays__game + .tournaments-match-replays__game {
+  border-left: 1px solid var(--ds-line);
+}
+
+.tournaments-match-replays__game:hover {
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent);
+}
+
+.tournaments-match-replays__game:focus-visible {
+  position: relative;
+  outline: 2px solid var(--ds-focus);
+  outline-offset: -2px;
+}
+
+@media (max-width: 599px) {
+  .tournaments-match-replays {
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+
+  .tournaments-match-replays__game {
+    min-width: 2.75rem;
+    height: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tournaments-match-replays__game {
+    transition: none;
+  }
+}
+
 .tournaments-my-match__presence {
   display: flex;
   flex-wrap: wrap;

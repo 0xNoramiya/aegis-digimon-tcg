@@ -1,4 +1,4 @@
-import { Badge, Button, Panel } from "@/design/primitives";
+import { Badge, Panel } from "@/design/primitives";
 import { Icons } from "@/design/icons";
 import { useTranslation } from "@/i18n/useTranslation";
 import { describePresence } from "@/tournaments/describePresence";
@@ -81,23 +81,34 @@ export function TournamentMatchHistory({ detail, onWatchMatch, onOpenReplay }: P
                     onWatch={onWatchMatch}
                   />
                 ) : null}
-                {onOpenReplay
-                  ? series?.replayGameIds?.map((gameId, index) => (
-                      <Button
-                        key={gameId}
-                        variant="secondary"
-                        size="sm"
-                        icon={Icons.Play}
-                        aria-label={t("tournaments.history.replayGameFor", {
+                {onOpenReplay && series?.replayGameIds?.length ? (
+                  <div className="tournaments-match-replays" role="group" aria-label={t("tournaments.history.replays")}>
+                    <span className="tournaments-match-replays__label" aria-hidden="true">
+                      <Icons.Play size={14} />
+                      {t("tournaments.history.replays")}
+                    </span>
+                    <span className="tournaments-match-replays__games">
+                      {series.replayGameIds.map((gameId, index) => {
+                        const label = t("tournaments.history.replayGameFor", {
                           game: index + 1,
                           players: `${names[0]} · ${names[1]}`,
-                        })}
-                        onClick={() => onOpenReplay(gameId)}
-                      >
-                        {t("tournaments.history.replayGame", { game: index + 1 })}
-                      </Button>
-                    ))
-                  : null}
+                        });
+                        return (
+                          <button
+                            key={gameId}
+                            type="button"
+                            className="tournaments-match-replays__game"
+                            aria-label={label}
+                            title={label}
+                            onClick={() => onOpenReplay(gameId)}
+                          >
+                            {index + 1}
+                          </button>
+                        );
+                      })}
+                    </span>
+                  </div>
+                ) : null}
               </li>
             );
           })}

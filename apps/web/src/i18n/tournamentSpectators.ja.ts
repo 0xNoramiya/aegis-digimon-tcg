@@ -21,7 +21,7 @@ export const tournamentSpectatorsJa = {
   "tournaments.spectators.error.generic": "観戦者を保存できませんでした。もう一度お試しください。",
   "tournaments.spectators.watch": "観戦",
   "tournaments.spectators.watchMatch": "{players}を観戦",
-  "tournaments.history.replayGame": "第{game}戦のリプレイ",
+  "tournaments.history.replays": "リプレイ",
   "tournaments.history.replayGameFor": "第{game}戦のリプレイ: {players}",
   "tournaments.spectators.live": "ライブ",
   "tournaments.spectators.publicOnly": "観戦者には公開情報のみが表示されます。手札は見えません。",

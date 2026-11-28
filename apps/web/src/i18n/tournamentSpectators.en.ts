@@ -21,7 +21,7 @@ export const tournamentSpectatorsEn = {
   "tournaments.spectators.error.generic": "Could not save the spectator settings. Try again.",
   "tournaments.spectators.watch": "Watch",
   "tournaments.spectators.watchMatch": "Watch {players}",
-  "tournaments.history.replayGame": "Replay game {game}",
+  "tournaments.history.replays": "Replays",
   "tournaments.history.replayGameFor": "Replay game {game}: {players}",
   "tournaments.spectators.live": "Live",
   "tournaments.spectators.publicOnly": "Spectators see public information only. Hands stay hidden.",

@@ -1118,9 +1118,14 @@ it("opens each archived game replay of a finished match in play order", () => {
       />
     </I18nProvider>,
   );
-  fireEvent.click(screen.getByRole("button", { name: "Replay game 2: Alice · Bob" }));
+  const replays = screen.getByRole("group", { name: "Replays" });
+  expect(
+    within(replays)
+      .getAllByRole("button")
+      .map((button) => button.textContent),
+  ).toEqual(["1", "2"]);
+  fireEvent.click(within(replays).getByRole("button", { name: "Replay game 2: Alice · Bob" }));
   expect(onOpenReplay).toHaveBeenCalledWith("game-2");
-  expect(screen.getByRole("button", { name: "Replay game 1: Alice · Bob" })).toBeTruthy();
 });
 
 it("refuses an HTML authorization response instead of joining a casual game", async () => {

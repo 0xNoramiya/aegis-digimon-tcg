@@ -21,7 +21,7 @@ export const tournamentSpectatorsPtBR = {
   "tournaments.spectators.error.generic": "Não foi possível salvar os espectadores. Tente de novo.",
   "tournaments.spectators.watch": "Assistir",
   "tournaments.spectators.watchMatch": "Assistir {players}",
-  "tournaments.history.replayGame": "Replay da partida {game}",
+  "tournaments.history.replays": "Replays",
   "tournaments.history.replayGameFor": "Replay da partida {game}: {players}",
   "tournaments.spectators.live": "Ao vivo",
   "tournaments.spectators.publicOnly": "Espectadores veem só informações públicas. As mãos ficam ocultas.",

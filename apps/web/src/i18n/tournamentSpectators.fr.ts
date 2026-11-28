@@ -21,7 +21,7 @@ export const tournamentSpectatorsFr = {
   "tournaments.spectators.error.generic": "Impossible d'enregistrer les spectateurs. Réessayez.",
   "tournaments.spectators.watch": "Regarder",
   "tournaments.spectators.watchMatch": "Regarder {players}",
-  "tournaments.history.replayGame": "Replay partie {game}",
+  "tournaments.history.replays": "Replays",
   "tournaments.history.replayGameFor": "Replay partie {game} : {players}",
   "tournaments.spectators.live": "En direct",
   "tournaments.spectators.publicOnly":
