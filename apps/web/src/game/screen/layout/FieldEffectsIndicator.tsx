@@ -198,8 +198,8 @@ export function FieldEffectsIndicator({
       style={{ position: "fixed", right: corner?.right, top: corner?.top }}
     >
       <summary aria-label={`${title}: ${summary}`}>
-        <span className="game-field-effects__chip">
-          <Layers size={15} aria-hidden="true" />
+        <span key={json} className="game-field-effects__chip">
+          <Layers size={17} aria-hidden="true" />
           <span key={json} className="game-field-effects__count" aria-hidden="true">
             {effects.length}
           </span>

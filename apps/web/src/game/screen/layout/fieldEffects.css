@@ -28,17 +28,29 @@
   outline-offset: 2px;
 }
 .game-field-effects__chip {
+  --field-effects-tone: var(--ds-accent);
   display: flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 7px;
-  border: 1px solid var(--ds-line);
-  border-radius: 7px;
-  background: var(--ds-sheet);
-  box-shadow: 0 2px 8px #00000012;
+  padding: 5px 8px;
+  border: 1.5px solid var(--field-effects-tone);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--field-effects-tone) 14%, var(--ds-sheet));
+  color: var(--field-effects-tone);
+  box-shadow:
+    0 2px 10px #0000002e,
+    0 0 0 3px color-mix(in srgb, var(--field-effects-tone) 18%, transparent);
+  transition: transform 120ms ease-out;
+}
+.game-field-effects > summary:hover .game-field-effects__chip {
+  transform: scale(1.06);
 }
 .game-field-effects--warning .game-field-effects__chip {
-  border-color: #ca912d;
+  --field-effects-tone: var(--ds-warning);
+}
+.game-field-effects--warning .game-field-effects__count {
+  background: var(--ds-warning-soft);
+  color: var(--ds-warning);
 }
 .game-field-effects__count {
   display: grid;
@@ -145,6 +157,21 @@
 .game-field-effects__count {
   animation: game-field-effect-change 320ms ease-out;
 }
+@keyframes game-field-effect-ping {
+  0% {
+    box-shadow:
+      0 2px 10px #0000002e,
+      0 0 0 0 color-mix(in srgb, var(--field-effects-tone) 60%, transparent);
+  }
+  100% {
+    box-shadow:
+      0 2px 10px #0000002e,
+      0 0 0 12px color-mix(in srgb, var(--field-effects-tone) 0%, transparent);
+  }
+}
+.game-field-effects__chip {
+  animation: game-field-effect-ping 900ms ease-out 3;
+}
 .game-field-effects[open] .game-field-effects__list {
   animation: game-field-effect-arrive 160ms ease-out both;
   transform-origin: top right;
@@ -155,9 +182,16 @@
 @media (prefers-reduced-motion: reduce) {
   .game-field-effects > summary,
   .game-field-effects__count,
+  .game-field-effects__chip,
   .game-field-effects[open] .game-field-effects__list {
     animation: none;
   }
+}
+:root[data-motion="reduced"] .game-field-effects > summary,
+:root[data-motion="reduced"] .game-field-effects__count,
+:root[data-motion="reduced"] .game-field-effects__chip,
+:root[data-motion="reduced"] .game-field-effects[open] .game-field-effects__list {
+  animation: none;
 }
 .game-field-effects--opens-right .game-field-effects__list {
   right: auto;
