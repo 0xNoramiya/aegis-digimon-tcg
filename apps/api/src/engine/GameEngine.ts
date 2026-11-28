@@ -516,6 +516,7 @@ export class GameEngine {
           // An earlier action in the same effect can grant a restriction before its next
           // choice. Publish the live ledger before humans or policies observe that choice.
           this.projection.syncRestrictions();
+          if (!this.searchRollout) this.projection.syncFieldEffects();
           this.hooks.requestDecision(seat, req);
         },
       },
