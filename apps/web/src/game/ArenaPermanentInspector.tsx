@@ -206,7 +206,9 @@ export function ArenaPermanentInspector({
             {detail.transformation ? (
               <span data-warning="true">
                 {t("overlay.transformedBadge", {
-                  name: detail.transformation.name,
+                  name:
+                    detail.transformation.name ||
+                    detail.transformation.colors.map((color) => t(`game.color.${color}`)).join(" / "),
                 })}
               </span>
             ) : null}

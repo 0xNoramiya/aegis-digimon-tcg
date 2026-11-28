@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.85.1-beta",
+    "releasedAt": "2026-11-28",
+    "summaryKey": "releases.1.85.1-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.85.1-beta.fix.colorChange"
+      }
+    ]
+  },
+  {
     "version": "1.85.0-beta",
     "releasedAt": "2026-11-28",
     "summaryKey": "releases.1.85.0-beta.summary",
