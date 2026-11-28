@@ -8,6 +8,7 @@ import { fieldEffectExpiry } from "@/game/fieldEffectExpiry";
 import { isHarmfulFieldEffect } from "@/game/isHarmfulFieldEffect";
 import { readFieldEffects } from "@/game/readFieldEffects";
 import { motionPreference } from "@/design/motion/motionPreference";
+import type { CSSProperties } from "react";
 import { useTranslation, type TranslationKey } from "../../../i18n";
 import "./fieldEffects.css";
 
@@ -33,7 +34,10 @@ const ORB_GAP = 4;
 const LIST_WIDTH = 320;
 const LIST_VIEWPORT_GAP = 40;
 const LIST_EDGE_GAP = 8;
-const HARMFUL_SWEEP_COLOR = "#f59e0b";
+const SURGE_DURATION = 2600;
+const SURGE_GLYPHS = 14;
+
+type Surge = { key: string; left: number; top: number; width: number; height: number };
 
 type BadgeCorner = { right: number; top: number; opensRight: boolean };
 
@@ -125,30 +129,27 @@ export function FieldEffectsIndicator({
     };
   }, [ownField, effects.length]);
   const harmful = effects.some(isHarmfulFieldEffect);
+  const [surge, setSurge] = useState<Surge>();
   useEffect(() => {
     if (!json || readFieldEffects(json).length === 0 || motionPreference.isReduced()) return;
-    const board = anchor.current?.closest(".game-board");
-    if (!board) return;
-    const tone = harmful ? HARMFUL_SWEEP_COLOR : getComputedStyle(board).getPropertyValue("--ds-accent").trim();
+    const board = anchor.current?.closest<HTMLElement>(".game-board");
     const field = anchor.current?.closest(".game-field");
     const row =
-      field?.querySelector<HTMLElement>(`[data-field-effects-anchor="${ownField ? "you" : "opp"}"]`) ??
-      field?.querySelector<HTMLElement>(ownField ? ".game-battle-row--you" : ".game-battle-row--opp");
-    if (typeof row?.animate !== "function") return;
-    const glow = row.animate(
-      [
-        { boxShadow: `inset 0 0 0 0 transparent`, backgroundColor: "transparent" },
-        {
-          boxShadow: `inset 0 0 70px 18px color-mix(in srgb, ${tone} 55%, transparent)`,
-          backgroundColor: `color-mix(in srgb, ${tone} 14%, transparent)`,
-          offset: 0.3,
-        },
-        { boxShadow: `inset 0 0 0 0 transparent`, backgroundColor: "transparent" },
-      ],
-      { duration: 1400, easing: "ease-out", iterations: 2 },
-    );
-    return () => glow.cancel();
-  }, [json, ownField, harmful]);
+      field?.querySelector(`[data-field-effects-anchor="${ownField ? "you" : "opp"}"]`) ??
+      field?.querySelector(ownField ? ".game-battle-row--you" : ".game-battle-row--opp");
+    if (!board || !row) return;
+    const boardRect = board.getBoundingClientRect();
+    const rowRect = row.getBoundingClientRect();
+    setSurge({
+      key: json,
+      left: rowRect.left - boardRect.left,
+      top: rowRect.top - boardRect.top,
+      width: rowRect.width,
+      height: rowRect.height,
+    });
+    const timer = window.setTimeout(() => setSurge(undefined), SURGE_DURATION);
+    return () => window.clearTimeout(timer);
+  }, [json, ownField]);
   useEffect(() => {
     if (effects.length === 0) return;
     function dismissOutside(event: PointerEvent) {
@@ -258,6 +259,35 @@ export function FieldEffectsIndicator({
     <>
       <span ref={anchor} hidden />
       {corner && portalHost ? createPortal(badge, portalHost) : null}
+      {surge && portalHost
+        ? createPortal(
+            <div
+              key={surge.key}
+              className={`game-field-surge${harmful ? " game-field-surge--harmful" : ""}`}
+              style={{ left: surge.left, top: surge.top, width: surge.width, height: surge.height }}
+              aria-hidden="true"
+            >
+              <span className="game-field-surge__wash" />
+              {Array.from({ length: SURGE_GLYPHS }, (_, index) => (
+                <span
+                  key={index}
+                  className="game-field-surge__glyph"
+                  style={
+                    {
+                      "--surge-x": `${((index * 37) % 100) + 2}%`,
+                      "--surge-delay": `${(index % 7) * 110}ms`,
+                      "--surge-size": `${18 + ((index * 13) % 22)}px`,
+                    } as CSSProperties
+                  }
+                >
+                  {harmful ? "−" : "+"}
+                </span>
+              ))}
+              <strong className="game-field-surge__label">{summary}</strong>
+            </div>,
+            portalHost,
+          )
+        : null}
     </>
   );
 }
