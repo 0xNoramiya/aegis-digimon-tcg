@@ -182,6 +182,7 @@ const PROMO_PRODUCTS: ReadonlyArray<Readonly<PromoProduct>> = [
   // Announced (event window 2026-10-01–12-31), not yet distributed as of this table's
   // last verification (2026-09-11).
   { date: "2026-10-01", cardIds: "245 246 247 248 249 250" }, // Store Tournament 2026 Vol. 4
+  { date: "2027-01-01", cardIds: "251 252 253 254 255 256" },
 ];
 
 const PROMO_RELEASE_DATES: Readonly<Record<string, ReleaseDate>> = Object.freeze(
