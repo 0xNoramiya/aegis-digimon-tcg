@@ -119,6 +119,45 @@ describe("revealShowcasesFromEvents", () => {
         outcome: true,
       },
     ]);
+    expect(recentReveals.get(OPPONENT)?.outcome).toBe(true);
+  });
+
+  it("covers the rest going to the deck bottom in a later batch with no new row", () => {
+    const recentReveals = new Map();
+    const nextKey = keys();
+    const take: ServerEvent = {
+      kind: "cardsMoved",
+      instanceIds: ["taken"],
+      from: "deck",
+      to: "hand",
+      handAddition: "transfer",
+      seat: OPPONENT,
+      cardIds: ["BT17-077"],
+    };
+    const firstCovered = new Set<number>();
+    revealShowcasesFromEvents([...opponentReveal, take], VIEWER, nextKey, recentReveals, firstCovered);
+    const laterCovered = new Set<number>();
+    const later = revealShowcasesFromEvents(
+      [
+        { kind: "phaseChanged", phase: "main", turnSeat: OPPONENT } as ServerEvent,
+        {
+          kind: "cardsMoved",
+          instanceIds: ["rest"],
+          from: "various",
+          to: "deckBottom",
+          seat: OPPONENT,
+          cardIds: ["BT4-109"],
+        },
+      ],
+      VIEWER,
+      nextKey,
+      recentReveals,
+      laterCovered,
+    );
+
+    expect([...firstCovered]).toEqual([2]);
+    expect(later).toEqual([]);
+    expect([...laterCovered]).toEqual([1]);
     expect(recentReveals.size).toBe(0);
   });
 
@@ -150,6 +189,32 @@ describe("revealShowcasesFromEvents", () => {
       [false, [undefined, undefined]],
       [true, [true, true]],
     ]);
+  });
+
+  it("covers the rest of the row going to the deck bottom, but not other deck moves", () => {
+    const take: ServerEvent = {
+      kind: "cardsMoved",
+      instanceIds: ["taken"],
+      from: "deck",
+      to: "hand",
+      handAddition: "transfer",
+      seat: OPPONENT,
+      cardIds: ["BT17-077"],
+    };
+    const bottom = (cardIds: string[]): ServerEvent => ({
+      kind: "cardsMoved",
+      instanceIds: cardIds.map((_, index) => `rest-${index}`),
+      from: "various",
+      to: "deckBottom",
+      seat: OPPONENT,
+      cardIds,
+    });
+    const outcomeIndices = (fresh: ServerEvent[]) =>
+      revealShowcasesFromEvents(fresh, VIEWER, keys(), new Map()).find((showcase) => showcase.outcome)?.eventIndices;
+
+    expect(outcomeIndices([...opponentReveal, take, bottom(["BT4-109"])])).toEqual([2, 3]);
+    expect(outcomeIndices([...opponentReveal, take, bottom(["BT17-077"])])).toEqual([2]);
+    expect(outcomeIndices([...opponentReveal, take, bottom(["BT4-109", "BT4-109"])])).toEqual([2]);
   });
 
   it("shows taken cards alone when no reveal of theirs matches", () => {

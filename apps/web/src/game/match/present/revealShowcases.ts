@@ -47,6 +47,24 @@ function takenCards(event: ServerEvent, viewerSeat: Seat): { seat: Seat; cards: 
   return { seat: event.seat, cards };
 }
 
+function returnedRest(event: ServerEvent, row: RevealShowcase): boolean {
+  if (
+    event.kind !== "cardsMoved" ||
+    (event.to !== "deckBottom" && event.to !== "deckTop" && event.to !== "deck") ||
+    event.seat !== row.seat ||
+    event.cardIds === undefined ||
+    event.cardIds.length === 0
+  )
+    return false;
+  const rest = row.cards.filter((card) => !card.taken).map((card) => card.cardId);
+  return event.cardIds.every((cardId) => {
+    const index = rest.indexOf(cardId);
+    if (index === -1) return false;
+    rest.splice(index, 1);
+    return true;
+  });
+}
+
 function markTaken(
   row: readonly RevealShowcaseCard[],
   taken: readonly RevealShowcaseCard[],
@@ -71,16 +89,36 @@ function markTaken(
  *
  * The opponent usually picks from a reveal in a later batch, so `recentReveals` carries each
  * seat's last revealed row across batches. A public hand addition matching that row replays
- * it as an outcome row; one that matches no reveal shows the taken cards alone.
+ * it as an outcome row; one that matches no reveal shows the taken cards alone. The outcome
+ * row stays remembered until the rest of it goes back to the deck, usually after the
+ * opponent orders it in a later batch.
+ *
+ * `coveredEventIndices` collects every event an outcome row stands in for, including that later
+ * return, so the caller can leave those events out of the narration panels.
  */
 export function revealShowcasesFromEvents(
   fresh: readonly ServerEvent[],
   viewerSeat: Seat,
   nextKey: () => number,
   recentReveals: Map<Seat, RevealShowcase> = new Map(),
+  coveredEventIndices: Set<number> = new Set(),
 ): RevealShowcase[] {
   const showcases: RevealShowcase[] = [];
   for (const [eventIndex, event] of fresh.entries()) {
+    const previous = showcases.at(-1);
+    if (previous?.outcome && returnedRest(event, previous)) {
+      showcases[showcases.length - 1] = { ...previous, eventIndices: [...previous.eventIndices, eventIndex] };
+      recentReveals.delete(previous.seat);
+      coveredEventIndices.add(eventIndex);
+      continue;
+    }
+    const earlierOutcome =
+      event.kind === "cardsMoved" && event.seat !== undefined ? recentReveals.get(event.seat) : undefined;
+    if (earlierOutcome?.outcome && returnedRest(event, earlierOutcome)) {
+      recentReveals.delete(earlierOutcome.seat);
+      coveredEventIndices.add(eventIndex);
+      continue;
+    }
     const taken = takenCards(event, viewerSeat);
     if (taken !== undefined) {
       const last = showcases.at(-1);
@@ -91,19 +129,23 @@ export function revealShowcasesFromEvents(
           cards: extended,
           eventIndices: [...last.eventIndices, eventIndex],
         };
+        if (recentReveals.get(taken.seat)?.key === last.key) recentReveals.set(taken.seat, showcases.at(-1)!);
+        coveredEventIndices.add(eventIndex);
         continue;
       }
       const reveal = recentReveals.get(taken.seat);
       const outcomeRow = reveal ? markTaken(reveal.cards, taken.cards) : undefined;
-      if (reveal && outcomeRow) recentReveals.delete(taken.seat);
-      showcases.push({
+      const outcome: RevealShowcase = {
         key: nextKey(),
         seat: taken.seat,
         ...(reveal && outcomeRow && reveal.sourceCardId !== undefined ? { sourceCardId: reveal.sourceCardId } : {}),
         cards: outcomeRow ?? taken.cards,
         eventIndices: [eventIndex],
         outcome: true,
-      });
+      };
+      if (outcomeRow) recentReveals.set(taken.seat, outcome);
+      showcases.push(outcome);
+      coveredEventIndices.add(eventIndex);
       continue;
     }
     if (event.kind !== "cardRevealed" || event.seat === viewerSeat) continue;
