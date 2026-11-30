@@ -90,6 +90,50 @@ describe("revealShowcasesFromEvents", () => {
     ];
     expect(revealShowcasesFromEvents(fresh, VIEWER, keys())).toEqual([]);
   });
+
+  it("shows the cards the opponent took into hand from a reveal", () => {
+    const fresh: ServerEvent[] = [
+      {
+        kind: "cardsMoved",
+        instanceIds: ["taken"],
+        from: "deck",
+        to: "hand",
+        handAddition: "transfer",
+        seat: OPPONENT,
+        cardIds: ["BT17-077"],
+        artIds: ["BT17-077"],
+      },
+    ];
+    expect(revealShowcasesFromEvents(fresh, VIEWER, keys())).toEqual([
+      { key: 1, seat: OPPONENT, cards: [{ cardId: "BT17-077", artId: "BT17-077" }], eventIndices: [0], taken: true },
+    ]);
+  });
+
+  it("leaves private hand additions, the viewer's own and field bounces out of the taken showcase", () => {
+    const fresh: ServerEvent[] = [
+      { kind: "cardsMoved", instanceIds: ["draw"], from: "deck", to: "hand", handAddition: "draw", seat: OPPONENT },
+      {
+        kind: "cardsMoved",
+        instanceIds: ["mine"],
+        from: "deck",
+        to: "hand",
+        handAddition: "transfer",
+        seat: VIEWER,
+        cardIds: ["BT1-009"],
+      },
+      {
+        kind: "cardsMoved",
+        instanceIds: ["bounced"],
+        from: "battleArea",
+        to: "hand",
+        handAddition: "transfer",
+        seat: OPPONENT,
+        cardIds: ["BT1-009"],
+        returnedPermanents: [{ permanentId: "p1", instanceId: "bounced", cardId: "BT1-009", seat: OPPONENT }],
+      },
+    ];
+    expect(revealShowcasesFromEvents(fresh, VIEWER, keys())).toEqual([]);
+  });
 });
 
 describe("enqueueRevealShowcases", () => {

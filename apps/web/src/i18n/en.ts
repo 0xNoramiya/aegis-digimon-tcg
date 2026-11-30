@@ -1698,6 +1698,7 @@ export const en = {
   "showcase.opponentDigivolved": "Opponent digivolved into {card}",
   "showcase.opponentRevealed": "Opponent revealed",
   "showcase.opponentRevealedWith": "Opponent revealed with {source}",
+  "showcase.opponentTook": "Opponent took",
 
   "panel.discardedCards": "Discarded cards from hand",
   "panel.cardsAddedToHand": "Cards added to hand",

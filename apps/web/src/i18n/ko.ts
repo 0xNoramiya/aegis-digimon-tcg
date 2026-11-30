@@ -1929,6 +1929,7 @@ const interfaceMessages = {
   "showcase.opponentDigivolved": "상대가 {card}(으)로 진화했습니다",
   "showcase.opponentRevealed": "상대가 공개",
   "showcase.opponentRevealedWith": "상대가 {source}의 효과로 공개",
+  "showcase.opponentTook": "상대가 패에 추가",
   "panel.discardedCards": "패에서 버린 카드",
   "panel.cardsAddedToHand": "패에 추가된 카드",
   "panel.selectedCards": "선택한 카드",

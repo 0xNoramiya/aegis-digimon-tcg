@@ -20,6 +20,31 @@ export interface RevealShowcase {
   cards: readonly RevealShowcaseCard[];
   /** Positions of the physical reveal occurrences in this batch. */
   eventIndices: readonly number[];
+  /** The cards an effect added to the opponent's hand with their identity public. */
+  taken?: true;
+}
+
+function takenShowcaseCards(
+  event: ServerEvent,
+  viewerSeat: Seat,
+): { seat: Seat; cards: RevealShowcaseCard[] } | undefined {
+  if (
+    event.kind !== "cardsMoved" ||
+    event.to !== "hand" ||
+    event.handAddition === "staging" ||
+    event.seat === undefined ||
+    event.seat === viewerSeat ||
+    event.cardIds === undefined ||
+    event.returnedPermanents !== undefined ||
+    event.fromSecurityCheck === true ||
+    event.from === "security"
+  )
+    return undefined;
+  const cards = event.cardIds.map((cardId, index) => {
+    const artId = event.artIds?.[index];
+    return { cardId, ...(artId ? { artId } : {}) };
+  });
+  return { seat: event.seat, cards };
 }
 
 /**
@@ -38,6 +63,11 @@ export function revealShowcasesFromEvents(
 ): RevealShowcase[] {
   const showcases: RevealShowcase[] = [];
   for (const [eventIndex, event] of fresh.entries()) {
+    const taken = takenShowcaseCards(event, viewerSeat);
+    if (taken !== undefined && taken.cards.length > 0) {
+      showcases.push({ key: nextKey(), ...taken, eventIndices: [eventIndex], taken: true });
+      continue;
+    }
     if (event.kind !== "cardRevealed" || event.seat === viewerSeat) continue;
     const card = { cardId: event.cardId, ...(event.artId ? { artId: event.artId } : {}) };
     const last = showcases.at(-1);

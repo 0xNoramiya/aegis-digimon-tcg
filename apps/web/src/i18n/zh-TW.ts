@@ -1878,6 +1878,7 @@ const interfaceMessages = {
   "showcase.opponentDigivolved": "對手進化為{card}",
   "showcase.opponentRevealed": "對手公開了",
   "showcase.opponentRevealedWith": "對手透過{source}公開了",
+  "showcase.opponentTook": "對手加入手牌",
   "panel.discardedCards": "從手牌廢棄的卡片",
   "panel.cardsAddedToHand": "加入手牌的卡片",
   "panel.selectedCards": "已選擇的卡片",

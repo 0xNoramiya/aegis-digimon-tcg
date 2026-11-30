@@ -15,8 +15,9 @@ const REVEAL_CARD_WIDTH = 150;
 export function RevealShowcase({ showcase }: { showcase: RevealShowcaseModel }) {
   const getCardName = useTranslatedCardName();
   const { t } = useTranslation();
-  const caption =
-    showcase.sourceCardId === undefined
+  const caption = showcase.taken
+    ? t("showcase.opponentTook")
+    : showcase.sourceCardId === undefined
       ? t("showcase.opponentRevealed")
       : t("showcase.opponentRevealedWith", { source: getCardName(showcase.sourceCardId) });
   return (

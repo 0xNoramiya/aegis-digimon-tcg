@@ -1954,6 +1954,7 @@ const interfaceMessages = {
   "showcase.opponentDigivolved": "Lawan digivolve menjadi {card}",
   "showcase.opponentRevealed": "Lawan membuka",
   "showcase.opponentRevealedWith": "Lawan membuka dengan {source}",
+  "showcase.opponentTook": "Lawan mengambil",
   "panel.discardedCards": "Kartu yang dibuang dari tangan",
   "panel.cardsAddedToHand": "Kartu ditambahkan ke tangan",
   "panel.selectedCards": "Kartu yang Dipilih",

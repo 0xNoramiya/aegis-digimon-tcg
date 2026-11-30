@@ -1944,6 +1944,7 @@ const interfaceMessages = {
   "showcase.opponentDigivolved": "相手は{card}に進化しました",
   "showcase.opponentRevealed": "相手が公開",
   "showcase.opponentRevealedWith": "相手が{source}で公開",
+  "showcase.opponentTook": "相手が手札に加えた",
   "panel.discardedCards": "手札から捨てられたカード",
   "panel.cardsAddedToHand": "手札に加えたカード",
   "panel.selectedCards": "選択されたカード",

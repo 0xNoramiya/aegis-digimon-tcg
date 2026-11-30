@@ -1982,6 +1982,7 @@ const interfaceMessages = {
   "showcase.opponentDigivolved": "L'adversaire a digivolué en {card}",
   "showcase.opponentRevealed": "L'adversaire a révélé",
   "showcase.opponentRevealedWith": "L'adversaire a révélé avec {source}",
+  "showcase.opponentTook": "L'adversaire a pris",
   "panel.discardedCards": "Cartes défaussées de la main",
   "panel.cardsAddedToHand": "Cartes ajoutées à la main",
   "panel.selectedCards": "Cartes sélectionnées",
