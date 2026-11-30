@@ -19,4 +19,10 @@ export function registerMemoryDatabaseFunctions(db: IMemoryDb): void {
     returns: DataType.integer,
     implementation: (value: string, part: string) => value.indexOf(part) + 1,
   });
+  db.public.registerFunction({
+    name: "jsonb_exists_any",
+    args: [DataType.jsonb, db.public.getType(DataType.text).asArray()],
+    returns: DataType.bool,
+    implementation: (value: unknown[], keys: string[]) => value.some((element) => keys.includes(element as string)),
+  });
 }

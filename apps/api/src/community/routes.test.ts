@@ -217,17 +217,32 @@ describe("browsing", () => {
     expect((await browse("?sort=new")).decks.map((deck) => deck.name)).toEqual(["Newer deck", "Older deck"]);
   });
 
-  it("filters by name, author and color", async () => {
+  it("searches deck titles only by default and filters by color", async () => {
     const author = await signIn("Gotsumon");
     await saveAndPublish(author, "one", "Jesmon Blitz", redList);
     await saveAndPublish(author, "two", "Something else", otherList);
     expect((await browse("?q=jesmon")).decks.map((deck) => deck.name)).toEqual(["Jesmon Blitz"]);
-    expect((await browse("?q=gotsu")).decks).toHaveLength(2);
+    expect((await browse("?q=gotsu")).decks).toEqual([]);
     expect((await browse("?q=100%25")).decks).toEqual([]);
+    expect((await browse("?q=wargreymon")).decks).toEqual([]);
+    expect((await browse("?q=koromon")).decks).toEqual([]);
     const [color] = (await browse("?q=jesmon")).decks[0]!.colors;
     const byColor = await browse(`?colors=${color}`);
     expect(byColor.decks.every((deck) => deck.colors.includes(color!))).toBe(true);
     expect(byColor.decks.map((deck) => deck.name)).toContain("Jesmon Blitz");
+  });
+
+  it("also searches card names in the main and egg decks when asked", async () => {
+    const author = await signIn("Gotsumon");
+    await saveAndPublish(author, "one", "Jesmon Blitz", redList);
+    await saveAndPublish(author, "two", "Something else", otherList);
+    expect((await browse("?q=jesmon&scope=cards")).decks.map((deck) => deck.name)).toEqual(["Jesmon Blitz"]);
+    expect((await browse("?q=wargreymon&scope=cards")).decks.map((deck) => deck.name)).toEqual(["Jesmon Blitz"]);
+    expect((await browse("?q=volcanicdramon&scope=cards")).decks.map((deck) => deck.name)).toEqual(["Something else"]);
+    expect((await browse("?q=koromon&scope=cards")).decks).toHaveLength(2);
+    expect((await browse("?q=gotsu&scope=cards")).decks).toEqual([]);
+    expect((await browse("?q=ag&scope=cards")).decks).toEqual([]);
+    expect((await browse("?q=wargreymon&cards=yes")).decks).toEqual([]);
   });
 });
 

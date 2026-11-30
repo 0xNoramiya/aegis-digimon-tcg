@@ -131,6 +131,7 @@ import type { BotExperimentRecord } from "#api/bot/experiment/BotExperimentRecor
 import { createBotArmOptions } from "#api/bot/experiment/createBotArmOptions";
 import type { DefaultBotDeck } from "#api/bot/defaultBotProgram";
 import { playableBotDeck } from "../engine/botDeck.js";
+import { playableBotPreset } from "../engine/playableBotPreset.js";
 import { accountStore } from "../accounts/runtime.js";
 import type { AccountStore, DeckSnapshot, Tournament } from "#api/accounts/AccountStore";
 import { seriesStore } from "../tournaments/runtime.js";
@@ -496,6 +497,7 @@ export class AegisRoom extends Room<{
   private isBetaBattleRoom = false;
   private isUnlimitedRoom = false;
   private customBotDeck?: SeatJoinOptions["deck"];
+  private botPresetId?: string;
   private isTournamentRoom = false;
   private tournamentMatchId: string | undefined;
   private tournamentGameId: string | undefined;
@@ -2959,12 +2961,12 @@ export class AegisRoom extends Room<{
     botDeckId?: string;
     botDifficulty?: BotDifficulty;
     botStyle?: BotStyle;
-  }): number {
+  }): { status: number; botDeckId?: string } {
     if (
       (botDifficulty !== undefined && !isBotDifficulty(botDifficulty)) ||
       (botStyle !== undefined && !isBotStyle(botStyle))
     ) {
-      return 400;
+      return { status: 400 };
     }
     const player = this.clients.find(
       (client) =>
@@ -2972,8 +2974,10 @@ export class AegisRoom extends Room<{
         `${this.roomId}:${client.reconnectionToken}` === reconnectionToken &&
         this.seatByClient.has(client.sessionId),
     );
-    if (!player) return 403;
-    return this.addBot({ botDeckId, botDifficulty, botStyle }) ? 200 : 409;
+    if (!player) return { status: 403 };
+    return this.addBot({ botDeckId, botDifficulty, botStyle })
+      ? { status: 200, botDeckId: this.botPresetId }
+      : { status: 409 };
   }
 
   private assignBotExperimentArm(): BotExperimentRecord | undefined {
@@ -3038,8 +3042,10 @@ export class AegisRoom extends Room<{
     // random pool inside playableBotDeck, and any remaining failure must leave the room
     // exactly as it was rather than half-seated.
     let deck;
+    let preset;
     try {
-      deck = this.customBotDeck ?? playableBotDeck(botDeckId, this.state.format as DeckFormat);
+      preset = this.customBotDeck ? undefined : playableBotPreset(botDeckId, this.state.format as DeckFormat);
+      deck = this.customBotDeck ?? playableBotDeck(botDeckId, this.state.format as DeckFormat, preset);
     } catch (error) {
       logError("[AegisRoom] addBot could not resolve a legal bot deck", error);
       return false;
@@ -3151,6 +3157,7 @@ export class AegisRoom extends Room<{
       return false;
     }
     this.botExperimentRecord = experimentRecord;
+    this.botPresetId = preset?.deckId;
 
     // The bot never sends its own `ready` intent (it isn't a Colyseus client, so it
     // has no seatByClient entry for applyIntent to route through) — starting the

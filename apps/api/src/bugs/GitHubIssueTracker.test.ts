@@ -252,6 +252,7 @@ describe("closing an issue", () => {
     ["resolved", "completed"],
     ["wont_fix", "not_planned"],
     ["duplicate", "duplicate"],
+    ["withdrawn", "not_planned"],
   ] as const)("closes the issue of a %s report as %s", async (status, reason) => {
     const fetchMock = vi.fn<typeof globalThis.fetch>(async () => new Response("{}", { status: 200 }));
     const tracker = new GitHubIssueTracker({ repository: "example/repo", token: "secret", fetch: fetchMock });

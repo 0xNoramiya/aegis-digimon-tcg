@@ -57,7 +57,7 @@ describe("authorized bot joins", () => {
   );
 
   it.each([200, 403, 409])("propagates authorization and eligibility from the local owner: %i", async (status) => {
-    const requestBot = vi.fn<AegisRoom["requestBot"]>(() => status);
+    const requestBot = vi.fn<AegisRoom["requestBot"]>(() => ({ status }));
     roomRegistry.set("local-room", { requestBot } as unknown as AegisRoom);
     const response = await request({
       roomId: "local-room",
@@ -73,12 +73,21 @@ describe("authorized bot joins", () => {
     vi.mocked(matchMaker.query).mockResolvedValue([{ roomId: "remote-room" }] as Awaited<
       ReturnType<typeof matchMaker.query>
     >);
-    vi.mocked(matchMaker.remoteRoomCall).mockResolvedValue(status);
+    vi.mocked(matchMaker.remoteRoomCall).mockResolvedValue({ status });
     const response = await request({ roomId: "remote-room", reconnectionToken: "remote-room:secret" });
     expect(response.status).toBe(status);
     expect(matchMaker.remoteRoomCall).toHaveBeenCalledWith("remote-room", "requestBot", [
       { reconnectionToken: "remote-room:secret", botDeckId: undefined },
     ]);
+  });
+
+  it("tells the client which preset the bot was seated with so a rematch can keep it", async () => {
+    vi.mocked(matchMaker.query).mockResolvedValue([{ roomId: "remote-room" }] as Awaited<
+      ReturnType<typeof matchMaker.query>
+    >);
+    vi.mocked(matchMaker.remoteRoomCall).mockResolvedValue({ status: 200, botDeckId: "seated-preset" });
+    const response = await request({ roomId: "remote-room", reconnectionToken: "remote-room:secret" });
+    expect(await response.json()).toEqual({ ok: true, botDeckId: "seated-preset" });
   });
 
   it("keeps credentials out of responses when a remote call fails", async () => {
@@ -109,7 +118,7 @@ describe("authorized bot joins", () => {
 
 describe("bot difficulty and style boundary", () => {
   it("forwards selected settings to the room owner", async () => {
-    const requestBot = vi.fn<AegisRoom["requestBot"]>(() => 200);
+    const requestBot = vi.fn<AegisRoom["requestBot"]>(() => ({ status: 200 }));
     roomRegistry.set("local-room", { requestBot } as unknown as AegisRoom);
     const response = await request({
       roomId: "local-room",

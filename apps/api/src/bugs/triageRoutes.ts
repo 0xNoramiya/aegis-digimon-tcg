@@ -1,3 +1,4 @@
+import { FeedbackStatus } from "@aegis/shared/feedback/FeedbackStatus";
 import { isFeedbackStatus } from "@aegis/shared/feedback/isFeedbackStatus";
 import { FEEDBACK_KINDS, type FeedbackKind } from "@aegis/shared/feedback/types";
 import { MAX_FEEDBACK_SEARCH } from "@aegis/shared/feedback/limits";
@@ -199,6 +200,30 @@ export function installFeedbackTriageRoutes({ app, store, session, tracker }: Fe
         return;
       }
       res.json(result);
+    }),
+  );
+
+  app.post(
+    ["/feedback/mine/:id/withdraw", "/account/feedback/mine/:id/withdraw"],
+    route(async (req, res) => {
+      const auth = await signedIn(req, res);
+      if (!auth) return;
+      if (!limitReopen(auth.account.id)) {
+        res.status(429).json({ error: "too_many_requests" });
+        return;
+      }
+      const id = parseId(req.params.id);
+      const result = id === undefined ? { error: "not_found" as const } : await store.withdraw(auth.account.id, id);
+      if ("error" in result) {
+        res.status(result.error === "not_found" ? 404 : 409).json({ error: result.error });
+        return;
+      }
+      if (tracker?.close && result.githubNumber !== null) {
+        await tracker.close(result.githubNumber, FeedbackStatus.WITHDRAWN.value).catch((failure: unknown) => {
+          console.error("[feedback] withdrew the report but could not close the GitHub issue", id, failure);
+        });
+      }
+      res.json(result.report);
     }),
   );
 }

@@ -1,12 +1,14 @@
 import { FeedbackStatus, CLOSED_FEEDBACK_STATUSES, FEEDBACK_STATUSES } from "@aegis/shared/feedback/FeedbackStatus";
 import { FEEDBACK_REOPEN_WINDOW_MS } from "@aegis/shared/feedback/limits";
 import { isClosedFeedbackStatus } from "@aegis/shared/feedback/isClosedFeedbackStatus";
+import { isWithdrawableFeedbackStatus } from "@aegis/shared/feedback/isWithdrawableFeedbackStatus";
 import {
   type FeedbackKind,
   type FeedbackReopenFailure,
   type FeedbackStatusChange,
   type FeedbackTriageFailure,
   type FeedbackTriageUpdate,
+  type FeedbackWithdrawFailure,
   type OwnFeedbackPage,
   type OwnFeedbackReport,
 } from "@aegis/shared/feedback/types";
@@ -325,6 +327,37 @@ export class FeedbackStore {
         [id, accountId, current.status, comment, at, FeedbackStatus.TRIAGED.value],
       );
       return (await this.readOwnWith(client, accountId, id))!;
+    });
+  }
+
+  async withdraw(
+    accountId: string,
+    id: number,
+    at = Date.now(),
+  ): Promise<{ report: OwnFeedbackReport; githubNumber: number | null } | { error: FeedbackWithdrawFailure }> {
+    return this.transaction(async (client) => {
+      const { rows } = await client.query<FeedbackRow>(
+        `SELECT ${FEEDBACK_COLUMNS} FROM feedback_reports WHERE id=$1 AND reporter_account_id=$2 FOR UPDATE`,
+        [id, accountId],
+      );
+      const current = rows[0];
+      if (!current) return { error: "not_found" as const };
+      if (!isWithdrawableFeedbackStatus(current.status) || current.confirmed_bug) {
+        return { error: "not_withdrawable" as const };
+      }
+
+      await client.query("UPDATE feedback_reports SET status=$3, closed_at=$2, revision=revision+1 WHERE id=$1", [
+        id,
+        at,
+        FeedbackStatus.WITHDRAWN.value,
+      ]);
+      await settleForumVotes(client, { feedbackId: id, previous: current.vote_payout, next: null });
+      await client.query(
+        `INSERT INTO feedback_status_events (feedback_id, actor_account_id, from_status, to_status, by_reporter, created_at)
+         VALUES ($1,$2,$3,$4,true,$5)`,
+        [id, accountId, current.status, FeedbackStatus.WITHDRAWN.value, at],
+      );
+      return { report: (await this.readOwnWith(client, accountId, id))!, githubNumber: current.github_number };
     });
   }
 

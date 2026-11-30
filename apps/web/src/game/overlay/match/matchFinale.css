@@ -191,7 +191,9 @@
 }
 
 :root[data-motion="reduced"] .game-board[data-finale] > .game-field,
-:root[data-motion="reduced"] .game-board[data-finale] > .arena-3d-scene {
+:root[data-motion="reduced"] .game-board[data-finale] > .arena-3d-scene,
+.game-board[data-finale][data-finale-calm] > .game-field,
+.game-board[data-finale][data-finale-calm] > .arena-3d-scene {
   animation: none;
 }
 

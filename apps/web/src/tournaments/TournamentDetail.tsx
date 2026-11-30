@@ -24,7 +24,7 @@ import { TournamentBracket } from "@/tournaments/TournamentBracket";
 import { TournamentBotPortrait } from "@/tournaments/TournamentBotPortrait";
 import { TournamentTab } from "@/tournaments/TournamentTab";
 import { TournamentReportButton } from "@/tournaments/TournamentReportButton";
-import { TournamentCopyLinkButton } from "@/tournaments/TournamentCopyLinkButton";
+import { CopyLinkButton } from "@/screens/CopyLinkButton";
 import { TournamentCrumb } from "@/tournaments/TournamentCrumb";
 import { TournamentScheduleTimeline } from "@/tournaments/TournamentScheduleTimeline";
 import { TournamentStandingsTable } from "@/tournaments/TournamentStandingsTable";
@@ -368,7 +368,10 @@ export function TournamentDetail({
             <Badge tone={isTournamentClosed(detail) ? "neutral" : "success"}>{t(statusKey(detail.status))}</Badge>
           </div>
           <div className="tournaments-detail__head-actions">
-            <TournamentCopyLinkButton tournamentId={detail.id} />
+            <CopyLinkButton
+              size="sm"
+              route={{ screen: "tournaments", tournament: { kind: "detail", id: detail.id } }}
+            />
             {detail.discordUrl ? (
               <a
                 className="aegis-button aegis-button--secondary aegis-button--sm"

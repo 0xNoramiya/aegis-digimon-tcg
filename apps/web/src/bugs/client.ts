@@ -108,4 +108,15 @@ export const ownFeedbackApi = {
     }
     return response.json() as Promise<OwnFeedbackReport>;
   },
+  withdraw: async (id: number): Promise<OwnFeedbackReport> => {
+    const response = await fetch(`${accountApi.base}/account/feedback/mine/${id}/withdraw`, {
+      method: "POST",
+      credentials: "include",
+    });
+    if (!response.ok) {
+      const body = (await response.json().catch(() => ({}))) as { error?: string };
+      throw new BugReportApiError(response.status, body.error);
+    }
+    return response.json() as Promise<OwnFeedbackReport>;
+  },
 };

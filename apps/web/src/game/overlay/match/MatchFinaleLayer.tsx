@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { CardFull } from "@/design/cards";
 import { motionPreference } from "@/design/motion/motionPreference";
+import { finaleZoomPreference } from "@/game/overlay/match/finaleZoomPreference";
 import type { MatchFinale } from "@/game/match/finale/MatchFinale";
 import type { MatchFinaleTone } from "@/game/match/finale/MatchFinaleTone";
 import "@/game/overlay/match/matchFinale.css";
@@ -79,6 +80,7 @@ function measureStriker({ attacker, target, origin }: StrikerParams): Striker | 
 export function MatchFinaleLayer({ finale, tone, board, field, defender, permanents, arena3d }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const reducedMotion = motionPreference.useReduced();
+  const zoomEnabled = finaleZoomPreference.useEnabled();
   const [striker, setStriker] = useState<Striker | undefined>(undefined);
   const attackerId = finale.attacker?.permanentId;
 
@@ -99,9 +101,12 @@ export function MatchFinaleLayer({ finale, tone, board, field, defender, permane
     setOrigin({ element: fieldElement, point });
     setOrigin({ element: scene, point });
     boardElement.dataset.finale = tone;
+    if (!zoomEnabled) {
+      boardElement.dataset.finaleCalm = "true";
+    }
     const attacker = attackerId ? permanents.current?.[attackerId] : null;
     const measured =
-      !arena3d && !reducedMotion && attacker
+      !arena3d && !reducedMotion && zoomEnabled && attacker
         ? measureStriker({ attacker, target: point, origin: boardOrigin })
         : undefined;
     setStriker(measured);
@@ -113,10 +118,11 @@ export function MatchFinaleLayer({ finale, tone, board, field, defender, permane
         attacker.style.visibility = "";
       }
       delete boardElement.dataset.finale;
+      delete boardElement.dataset.finaleCalm;
       fieldElement?.style.removeProperty(ORIGIN_PROPERTY);
       scene?.style.removeProperty(ORIGIN_PROPERTY);
     };
-  }, [finale, tone, board, field, defender, permanents, arena3d, reducedMotion, attackerId]);
+  }, [finale, tone, board, field, defender, permanents, arena3d, reducedMotion, zoomEnabled, attackerId]);
 
   function releaseAttacker() {
     const attacker = attackerId ? permanents.current?.[attackerId] : null;

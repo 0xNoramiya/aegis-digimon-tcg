@@ -33,3 +33,20 @@ it.each([
     );
   },
 );
+
+it("publishes a field-wide DP reduction before the same effect asks for its next choice", async () => {
+  const s = setupEngine(
+    { 0: { hand: [{ card: "BT25-018", as: "apollomon" }] }, 1: { battleArea: ["BT25-018", "BT25-018"] } },
+    {
+      autoOrderTriggers: true,
+    },
+  );
+  s.state.memory = 20;
+  expect(s.engine.applyIntent(0, { type: "playCard", instanceId: s.inst("apollomon").instanceId })).toEqual({
+    ok: true,
+  });
+  await settle(() => Boolean(s.state.pendingDecision));
+  expect(JSON.parse(s.state.players[1]!.fieldEffectsJson)).toEqual(
+    expect.arrayContaining([expect.objectContaining({ kind: "dp", sourceCardId: "BT25-018" })]),
+  );
+});

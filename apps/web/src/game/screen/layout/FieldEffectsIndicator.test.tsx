@@ -269,3 +269,19 @@ it("moves the compact viewer indicator below the end-turn orb instead of coverin
   const badge = screen.getByLabelText("Your field: DP −4,000").closest("details")!;
   expect(badge.style.top).toBe("588px");
 });
+it("surges the field when an effect arrives or changes value, not when it is re-sent or remounted", () => {
+  const fresh = { ...reduction, sourceCardId: "BT25-017", value: -6000 };
+  function onBoard(effects: FieldEffectView[]) {
+    return <div className="game-board">{indicator(effects, false)}</div>;
+  }
+  const first = render(onBoard([fresh]));
+  const firstSurge = document.querySelector(".game-field-surge--harmful");
+  expect(firstSurge).toBeTruthy();
+  first.rerender(onBoard([{ ...fresh, effectText: "Updated wording." }]));
+  expect(document.querySelector(".game-field-surge--harmful")).toBe(firstSurge);
+  cleanup();
+  const remounted = render(onBoard([fresh]));
+  expect(document.querySelector(".game-field-surge--harmful")).toBeNull();
+  remounted.rerender(onBoard([{ ...fresh, value: -8000 }]));
+  expect(document.querySelector(".game-field-surge--harmful")).toBeTruthy();
+});
