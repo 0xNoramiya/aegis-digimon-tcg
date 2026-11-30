@@ -12,10 +12,10 @@ const pCards = allCards()
 const collectionDirectory = fileURLToPath(new URL(".", import.meta.url));
 
 describe("P collection audit ledger guards", () => {
-  it("covers every committed P catalog entry from P-001 through P-254", () => {
-    expect(pCards).toHaveLength(253);
+  it("covers every committed P catalog entry from P-001 through P-255", () => {
+    expect(pCards).toHaveLength(254);
     expect(pCards[0]?.cardId).toBe("P-001");
-    expect(pCards.at(-1)?.cardId).toBe("P-254");
+    expect(pCards.at(-1)?.cardId).toBe("P-255");
     expect(pCards.some((card) => card.cardId === "P-226")).toBe(false);
   });
 

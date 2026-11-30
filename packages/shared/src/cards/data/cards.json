@@ -100433,6 +100433,25 @@
     "imageId": "P-254"
   },
   {
+    "cardId": "P-255",
+    "set": "P",
+    "rarity": "P",
+    "maxCountInDeck": 4,
+    "nameEn": "Omnimon Incursion",
+    "nameJp": "オメガモン襲来",
+    "colors": ["White"],
+    "kinds": ["Option"],
+    "playCost": 6,
+    "dp": 0,
+    "evoCosts": [],
+    "forms": ["-"],
+    "attributes": ["-"],
+    "types": ["Royal Knight"],
+    "effectText": "[Main] You may play 1 play cost 6 or lower card with [Omnimon] or [Royal Knight] in its text from your hand without paying the cost. Then, place this card in the battle area.\n[Opponent's Turn] When any of your [Royal Knight] trait Digimon leave the battle area other than by your effects, ＜Delay＞\n・You may play 1 [Omnimon] from your hand or under any of your [King Drasil_7D6] on the field without paying the cost.",
+    "securityEffectText": "[Security] 1 of your opponent's Digimon can't attack for the turn. Then, add this card or 1 [Omnimon] from your trash to the hand.",
+    "imageId": "P-255"
+  },
+  {
     "cardId": "RB1-001",
     "set": "RB1",
     "nameEn": "Gurimon",
