@@ -611,6 +611,7 @@ export function useMatchCues({
   const topResolutions = useMemo(createStackTopResolutions, []);
   const showcaseKeyRef = useRef(0);
   const revealShowcaseKeyRef = useRef(0);
+  const recentRevealsRef = useRef(new Map<Seat, RevealShowcase>());
   const dpPulseKeyRef = useRef(0);
   const freezePulseKeyRef = useRef(0);
   const effectSourceKeyRef = useRef(0);
@@ -1009,6 +1010,7 @@ export function useMatchCues({
       securityClausesReadRef,
       showcaseKeyRef,
       revealShowcaseKeyRef,
+      recentRevealsRef,
       cardSiteRef,
       effectSourceKeyRef,
       deckRiffleKeyRef,

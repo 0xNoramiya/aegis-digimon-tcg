@@ -1706,6 +1706,9 @@ export const ptBR: Record<keyof typeof en, string> = {
   "showcase.opponentRevealed": "O oponente revelou",
   "showcase.opponentRevealedWith": "O oponente revelou com {source}",
   "showcase.opponentTook": "O oponente pegou",
+  "showcase.opponentTookWith": "O oponente adicionou à mão com {source}",
+  "showcase.addedToHand": "Para a mão",
+  "showcase.notTaken": "Não escolhida",
 
   "panel.discardedCards": "Cartas descartadas da mão",
   "panel.cardsAddedToHand": "Cartas adicionadas à mão",

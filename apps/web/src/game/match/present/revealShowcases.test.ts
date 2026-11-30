@@ -91,21 +91,81 @@ describe("revealShowcasesFromEvents", () => {
     expect(revealShowcasesFromEvents(fresh, VIEWER, keys())).toEqual([]);
   });
 
-  it("shows the cards the opponent took into hand from a reveal", () => {
+  it("replays an earlier reveal as an outcome row once the opponent takes from it", () => {
+    const takenMove: ServerEvent = {
+      kind: "cardsMoved",
+      instanceIds: ["taken"],
+      from: "deck",
+      to: "hand",
+      handAddition: "transfer",
+      seat: OPPONENT,
+      cardIds: ["BT17-077"],
+      artIds: ["BT17-077"],
+    };
+    const recentReveals = new Map();
+    const nextKey = keys();
+    revealShowcasesFromEvents(opponentReveal, VIEWER, nextKey, recentReveals);
+
+    expect(revealShowcasesFromEvents([takenMove], VIEWER, nextKey, recentReveals)).toEqual([
+      {
+        key: 2,
+        seat: OPPONENT,
+        sourceCardId: "P-104",
+        cards: [
+          { cardId: "BT4-109", artId: "BT4-109", taken: false },
+          { cardId: "BT17-077", artId: "BT17-077", taken: true },
+        ],
+        eventIndices: [0],
+        outcome: true,
+      },
+    ]);
+    expect(recentReveals.size).toBe(0);
+  });
+
+  it("marks each card of a two-part pick in the same outcome row", () => {
     const fresh: ServerEvent[] = [
+      ...opponentReveal,
       {
         kind: "cardsMoved",
-        instanceIds: ["taken"],
+        instanceIds: ["first"],
+        from: "deck",
+        to: "hand",
+        handAddition: "transfer",
+        seat: OPPONENT,
+        cardIds: ["BT4-109"],
+      },
+      {
+        kind: "cardsMoved",
+        instanceIds: ["second"],
         from: "deck",
         to: "hand",
         handAddition: "transfer",
         seat: OPPONENT,
         cardIds: ["BT17-077"],
-        artIds: ["BT17-077"],
       },
     ];
-    expect(revealShowcasesFromEvents(fresh, VIEWER, keys())).toEqual([
-      { key: 1, seat: OPPONENT, cards: [{ cardId: "BT17-077", artId: "BT17-077" }], eventIndices: [0], taken: true },
+    const showcases = revealShowcasesFromEvents(fresh, VIEWER, keys(), new Map());
+
+    expect(showcases.map((showcase) => [showcase.outcome ?? false, showcase.cards.map((card) => card.taken)])).toEqual([
+      [false, [undefined, undefined]],
+      [true, [true, true]],
+    ]);
+  });
+
+  it("shows taken cards alone when no reveal of theirs matches", () => {
+    const fresh: ServerEvent[] = [
+      {
+        kind: "cardsMoved",
+        instanceIds: ["taken"],
+        from: "trash",
+        to: "hand",
+        handAddition: "transfer",
+        seat: OPPONENT,
+        cardIds: ["BT1-009"],
+      },
+    ];
+    expect(revealShowcasesFromEvents(fresh, VIEWER, keys(), new Map())).toEqual([
+      { key: 1, seat: OPPONENT, cards: [{ cardId: "BT1-009", taken: true }], eventIndices: [0], outcome: true },
     ]);
   });
 

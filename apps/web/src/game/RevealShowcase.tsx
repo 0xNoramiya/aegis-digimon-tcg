@@ -15,20 +15,43 @@ const REVEAL_CARD_WIDTH = 150;
 export function RevealShowcase({ showcase }: { showcase: RevealShowcaseModel }) {
   const getCardName = useTranslatedCardName();
   const { t } = useTranslation();
-  const caption = showcase.taken
-    ? t("showcase.opponentTook")
-    : showcase.sourceCardId === undefined
+  const source = showcase.sourceCardId === undefined ? undefined : getCardName(showcase.sourceCardId);
+  const caption = showcase.outcome
+    ? source === undefined
+      ? t("showcase.opponentTook")
+      : t("showcase.opponentTookWith", { source })
+    : source === undefined
       ? t("showcase.opponentRevealed")
-      : t("showcase.opponentRevealedWith", { source: getCardName(showcase.sourceCardId) });
+      : t("showcase.opponentRevealedWith", { source });
   return (
-    <div className="battle-showcase battle-showcase--reveal" data-testid="reveal-showcase" role="status">
+    <div
+      className="battle-showcase battle-showcase--reveal"
+      data-outcome={showcase.outcome || undefined}
+      data-testid="reveal-showcase"
+      role="status"
+    >
       <figure className="battle-showcase__frame">
         <ol className="battle-showcase__row">
-          {showcase.cards.map((card, index) => (
-            <li key={`${index}-${card.cardId}`} className="battle-showcase__art" aria-label={getCardName(card.cardId)}>
-              <CardFull cardId={card.cardId} artId={card.artId} width={REVEAL_CARD_WIDTH} zoomOnHover={false} />
-            </li>
-          ))}
+          {showcase.cards.map((card, index) => {
+            const outcomeLabel = showcase.outcome
+              ? t(card.taken ? "showcase.addedToHand" : "showcase.notTaken")
+              : undefined;
+            return (
+              <li
+                key={`${index}-${card.cardId}`}
+                className="battle-showcase__art"
+                data-taken={showcase.outcome ? Boolean(card.taken) : undefined}
+                aria-label={outcomeLabel ? `${getCardName(card.cardId)}: ${outcomeLabel}` : getCardName(card.cardId)}
+              >
+                <CardFull cardId={card.cardId} artId={card.artId} width={REVEAL_CARD_WIDTH} zoomOnHover={false} />
+                {outcomeLabel ? (
+                  <span className="battle-showcase__outcome" aria-hidden="true">
+                    {outcomeLabel}
+                  </span>
+                ) : null}
+              </li>
+            );
+          })}
         </ol>
         <figcaption className="battle-showcase__caption">{caption}</figcaption>
       </figure>

@@ -208,6 +208,7 @@ export function presentServerBatch({
   securityClausesReadRef,
   showcaseKeyRef,
   revealShowcaseKeyRef,
+  recentRevealsRef,
   cardSiteRef,
   effectSourceKeyRef,
   deckRiffleKeyRef,
@@ -332,6 +333,7 @@ export function presentServerBatch({
   securityClausesReadRef: MutableRefObject<Set<string>>;
   showcaseKeyRef: MutableRefObject<number>;
   revealShowcaseKeyRef: MutableRefObject<number>;
+  recentRevealsRef: MutableRefObject<Map<Seat, RevealShowcase>>;
   cardSiteRef: MutableRefObject<{
     locate: EffectSourceLookup;
     seatOf: (instanceId: string) => Seat | undefined;
@@ -770,7 +772,12 @@ export function presentServerBatch({
     // so a reveal it causes stays in the narration panel instead of competing for the stage.
     const revealShowcases =
       showcasePlays && !securityPresentation && revealOnStageRef.current === null
-        ? revealShowcasesFromEvents(fresh, viewerSeat, () => (revealShowcaseKeyRef.current += 1))
+        ? revealShowcasesFromEvents(
+            fresh,
+            viewerSeat,
+            () => (revealShowcaseKeyRef.current += 1),
+            recentRevealsRef.current,
+          )
         : [];
     const arrivalPresentations = new Map<ServerEvent, ArrivalPresentation>();
     const revealCompletionGates = new Map(

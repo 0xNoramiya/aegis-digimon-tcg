@@ -816,6 +816,43 @@
   aspect-ratio: 5 / 7;
 }
 
+/* After the pick, the same row reads as the outcome: taken cards lift and glow, the rest recede. */
+.battle-showcase--reveal[data-outcome] .battle-showcase__row {
+  padding-bottom: 0.75rem;
+}
+
+.battle-showcase__art[data-taken="true"] {
+  translate: 0 -0.5rem;
+  border-radius: var(--ds-radius-sm);
+  box-shadow:
+    0 0 0 3px var(--arena-opponent, #b892ff),
+    0 0 28px color-mix(in srgb, var(--arena-opponent, #b892ff) 70%, transparent);
+}
+
+.battle-showcase__art[data-taken="false"] > div {
+  opacity: 0.4;
+  filter: grayscale(0.85) brightness(0.85);
+}
+
+.battle-showcase__outcome {
+  position: absolute;
+  bottom: -0.75rem;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  color: var(--ds-on-ink, #fff);
+  background: var(--battle-panel);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.battle-showcase__art[data-taken="true"] .battle-showcase__outcome {
+  border: 2px solid var(--arena-opponent, #b892ff);
+  box-shadow: 0 2px 10px rgb(6 12 28 / 45%);
+}
+
 @keyframes battle-showcase-in {
   from {
     scale: 0.78;
