@@ -100320,6 +100320,40 @@
     "nameJp": "オーガモンX抗体"
   },
   {
+    "cardId": "P-251",
+    "set": "P",
+    "rarity": "P",
+    "maxCountInDeck": 4,
+    "nameEn": "OmniShoutmon (X Antibody)",
+    "nameJp": "オメガシャウトモンX抗体/フレアロックダマシー",
+    "colors": ["Red", "Yellow"],
+    "kinds": ["Digimon", "Option"],
+    "level": 5,
+    "playCost": 4,
+    "dp": 9000,
+    "evoCosts": [
+      {
+        "color": "Red",
+        "level": 4,
+        "memoryCost": 4
+      },
+      {
+        "color": "Yellow",
+        "level": 4,
+        "memoryCost": 4
+      }
+    ],
+    "forms": ["Ultimate"],
+    "attributes": ["Vaccine"],
+    "types": ["Dragonkin", "X Antibody"],
+    "effectText": "[Digivolve] [OmniShoutmon]: Cost 1/Lv.4 w/[Xros Heart] trait: Cost 4 \n\n＜Raid＞ \n＜Armor Purge＞ \n[When Digivolving] You may play 1 [Xros Heart] trait Tamer card from your hand without paying the cost. Then, if [OmniShoutmon] or [X Antibody] is in this Digimon's digivolution cards, by attacking with this Digimon, this Digimon gains ＜Piercing＞ and ＜Security A. +1＞ for the turn.\n[Rule] Trait: Has [Xros Heart].",
+    "isDualCard": true,
+    "dualEffect": "Flare Rock Soul",
+    "optionEffect": "＜Use Req. ([Xros Heart] trait)＞\n[Main] Delete 1 of your opponent's Digimon with the highest DP.\n＜Arts Digivolve＞",
+    "optionColorRequirements": ["Red"],
+    "imageId": "P-251"
+  },
+  {
     "cardId": "RB1-001",
     "set": "RB1",
     "nameEn": "Gurimon",
