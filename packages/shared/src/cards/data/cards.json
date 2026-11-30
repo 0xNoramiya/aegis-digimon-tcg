@@ -100452,6 +100452,25 @@
     "imageId": "P-255"
   },
   {
+    "cardId": "P-256",
+    "set": "P",
+    "rarity": "P",
+    "maxCountInDeck": 4,
+    "nameEn": "Folder Continent",
+    "nameJp": "フォルダ大陸",
+    "colors": ["White"],
+    "kinds": ["Option"],
+    "playCost": 2,
+    "dp": 0,
+    "evoCosts": [],
+    "forms": ["-"],
+    "attributes": ["-"],
+    "types": ["NSp", "DS", "NSo", "WG", "ME", "VB"],
+    "effectText": "While you have no face-up [Folder Continent] security cards, you can ignore this card's color requirements.\n[Security] [All Turns] All of your level 3 or higher Digimon get +2000 DP.\n[Main] Add your top security card to the hand and place this card face up as the top security card. Then, if it's your turn, you may play 1 [NSp], [DS], [NSo], [WG], [ME] or [VB] trait card from your hand with the play cost reduced by 3.",
+    "securityEffectText": "[Security] You may play 1 play cost 5 or lower card with the [NSp], [DS], [NSo], [WG], [ME] or [VB] trait from your hand or trash without paying the cost.",
+    "imageId": "P-256"
+  },
+  {
     "cardId": "RB1-001",
     "set": "RB1",
     "nameEn": "Gurimon",
