@@ -388,7 +388,9 @@ export async function runBoardAction(ctx: EffectContext, action: Action, scope: 
             attackTargetScope: AttackTargetScope.ANY.value,
             afterAttackDeclaration: async () => {
               declared = true;
-              ctx.fx.grantKeyword(id, kw, duration, keyword.amount, grantProvenance);
+              for (const granted of action.keywords ?? [keyword]) {
+                ctx.fx.grantKeyword(id, granted.keyword, duration, granted.amount, grantProvenance);
+              }
             },
           });
         }
