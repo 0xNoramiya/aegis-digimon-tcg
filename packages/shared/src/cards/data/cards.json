@@ -100414,6 +100414,25 @@
     "imageId": "P-253"
   },
   {
+    "cardId": "P-254",
+    "set": "P",
+    "rarity": "P",
+    "maxCountInDeck": 4,
+    "nameEn": "Matrix Conversion",
+    "nameJp": "マトリクスコンバージョン!!",
+    "colors": ["Black", "Purple"],
+    "kinds": ["Option"],
+    "playCost": 3,
+    "dp": 0,
+    "evoCosts": [],
+    "forms": ["-"],
+    "attributes": ["-"],
+    "types": [],
+    "effectText": "＜Use Req. ([Myotismon]/[Diaboromon] in text)＞\n[Main] ＜Draw 2＞ and trash 2 cards in your hand. Then, place this card in the battle area.\n[End of Your Turn] ＜Delay＞\n・By deleting 1 of your [VenomMyotismon] or [Diaboromon], you may play or use 1 card with the same color as the deleted Digimon and [MaloMyotismon] or [Armageddemon] in its text from your trash without paying the cost.",
+    "securityEffectText": "[Security] 1 of your opponent's Digimon can't attack for the turn. Then, add this card to the hand.",
+    "imageId": "P-254"
+  },
+  {
     "cardId": "RB1-001",
     "set": "RB1",
     "nameEn": "Gurimon",

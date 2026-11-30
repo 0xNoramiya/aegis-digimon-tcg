@@ -12,8 +12,8 @@ const persistedEffects = JSON.parse(
 ) as Record<string, CompiledCard>;
 
 describe("Promo, LM and RB catalog/runtime parity", () => {
-  it("covers all 356 audited catalog cards", () => {
-    expect(auditedCards).toHaveLength(356);
+  it("covers all 357 audited catalog cards", () => {
+    expect(auditedCards).toHaveLength(357);
   });
 
   it.each(auditedCards)("publishes the executable IR for $cardId in the shared catalog", ({ cardId }) => {
