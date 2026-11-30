@@ -68,7 +68,7 @@ describe("useLowTimeWarning", () => {
 
     hook.rerender({ state: buildClock({ viewerSeconds: 29 }), spectating: false });
     expect(playAttentionSound).toHaveBeenCalledTimes(2);
-    expect(playAttentionSound).toHaveBeenCalledWith("timerTick");
+    expect(playAttentionSound).toHaveBeenCalledWith("timeWarning");
   });
 
   it("warns at thirty and ten seconds on the viewer's decision clock with a full match bank", () => {

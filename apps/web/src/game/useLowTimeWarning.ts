@@ -80,7 +80,7 @@ export function useLowTimeWarning(params: UseLowTimeWarningParams): LowTimeWarni
       return;
     }
     sequenceRef.current += 1;
-    playAttentionSound("timerTick");
+    playAttentionSound("timeWarning");
     setNotice({
       id: `time-warning-${sequenceRef.current}`,
       side: Side.Viewer,
