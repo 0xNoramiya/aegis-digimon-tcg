@@ -267,7 +267,6 @@
   padding: var(--ds-space-3) var(--ds-space-4);
   color: var(--ds-text);
   font-weight: 600;
-  border-inline-start: 3px solid var(--ds-danger);
   border-radius: var(--ds-radius-sm);
   background: var(--ds-fill);
 }
