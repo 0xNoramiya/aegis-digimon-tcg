@@ -8,7 +8,7 @@ export function serializeCommunityBrowseFilters(filters: CommunityBrowseFilters)
   const params = new URLSearchParams();
   const search = filters.search.trim();
   if (search) params.set("q", search);
-  if (filters.searchCards) params.set("cards", "1");
+  if (filters.searchScope !== defaults.searchScope) params.set("scope", filters.searchScope);
   if (filters.sort !== defaults.sort) params.set("sort", filters.sort);
   if (filters.period !== defaults.period) params.set("period", filters.period);
   if (filters.colors.length > 0) params.set("colors", filters.colors.join(","));

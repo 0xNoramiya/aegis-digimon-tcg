@@ -12,19 +12,19 @@ describe("community browse filters in the URL", () => {
   it("round-trips search text, the card toggle, sort, period, colors and the guide filter", () => {
     const filters = {
       search: "jesmon & co",
-      searchCards: true,
+      searchScope: "cards" as const,
       sort: "new" as const,
       period: "month" as const,
       colors: ["Red", "Blue"],
       withGuide: true,
     };
     const query = serializeCommunityBrowseFilters(filters);
-    expect(query).toBe("?q=jesmon+%26+co&cards=1&sort=new&period=month&colors=Red%2CBlue&guide=1");
+    expect(query).toBe("?q=jesmon+%26+co&scope=cards&sort=new&period=month&colors=Red%2CBlue&guide=1");
     expect(parseCommunityBrowseFilters(query)).toEqual(filters);
   });
 
   it("falls back to defaults for unknown values and drops unknown or repeated colors", () => {
-    expect(parseCommunityBrowseFilters("?sort=hot&period=year&cards=yes&guide=true&colors=Red,Pink,Red,None")).toEqual({
+    expect(parseCommunityBrowseFilters("?sort=hot&period=year&scope=yes&guide=true&colors=Red,Pink,Red,None")).toEqual({
       ...DEFAULT_COMMUNITY_BROWSE_FILTERS,
       colors: ["Red"],
     });

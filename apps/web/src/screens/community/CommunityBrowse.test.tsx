@@ -36,12 +36,12 @@ afterEach(() => {
 
 describe("community browse filters", () => {
   it("restores the filters from the URL and asks the API with them", async () => {
-    const { browseQueries } = renderBrowse("/community?q=jesmon&cards=1&sort=new&colors=Red&guide=1");
+    const { browseQueries } = renderBrowse("/community?q=jesmon&scope=cards&sort=new&colors=Red&guide=1");
     expect((screen.getByRole("searchbox") as HTMLInputElement).value).toBe("jesmon");
     expect(screen.getByRole("button", { name: "Search cards in decks" }).getAttribute("aria-pressed")).toBe("true");
     await waitFor(() => expect(browseQueries().some((query) => query.get("q") === "jesmon")).toBe(true));
     const query = browseQueries().find((candidate) => candidate.get("q") === "jesmon");
-    expect(query!.get("cards")).toBe("1");
+    expect(query!.get("scope")).toBe("cards");
     expect(query!.get("sort")).toBe("new");
     expect(query!.get("colors")).toBe("Red");
     expect(query!.get("guide")).toBe("1");
@@ -53,11 +53,11 @@ describe("community browse filters", () => {
     expect(
       browseQueries()
         .find((query) => query.get("q") === "jesmon")!
-        .get("cards"),
-    ).toBeNull();
+        .get("scope"),
+    ).toBe("titles");
     fireEvent.click(screen.getByRole("button", { name: "Search cards in decks" }));
-    await waitFor(() => expect(browseQueries().at(-1)!.get("cards")).toBe("1"));
-    expect(window.location.search).toBe("?q=jesmon&cards=1");
+    await waitFor(() => expect(browseQueries().at(-1)!.get("scope")).toBe("cards"));
+    expect(window.location.search).toBe("?q=jesmon&scope=cards");
   });
 
   it("follows the URL when the browser goes back", async () => {

@@ -1,5 +1,6 @@
 import type { DeckFormat } from "@aegis/shared/deckFormat";
 import type { CommunityRandomResult } from "@aegis/shared/decks/CommunityRandomResult";
+import type { CommunitySearchScope } from "@aegis/shared/decks/CommunitySearchScope";
 import type {
   CommunityDeck,
   CommunityDeckPage,
@@ -22,7 +23,7 @@ export type CommunityBrowseQuery = {
   colors: readonly string[];
   withGuide?: boolean;
   search: string;
-  searchCards?: boolean;
+  searchScope?: CommunitySearchScope;
   page: number;
 };
 
@@ -49,7 +50,7 @@ export const communityApi = {
   browse: (query: CommunityBrowseQuery) => {
     const params = new URLSearchParams({ sort: query.sort, period: query.period, page: String(query.page) });
     if (query.search.trim()) params.set("q", query.search.trim());
-    if (query.searchCards) params.set("cards", "1");
+    if (query.searchScope) params.set("scope", query.searchScope);
     if (query.colors.length > 0) params.set("colors", query.colors.join(","));
     if (query.withGuide) params.set("guide", "1");
     return request<CommunityDeckPage>(`/community/decks?${params}`);

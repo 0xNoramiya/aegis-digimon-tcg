@@ -236,12 +236,12 @@ describe("browsing", () => {
     const author = await signIn("Gotsumon");
     await saveAndPublish(author, "one", "Jesmon Blitz", redList);
     await saveAndPublish(author, "two", "Something else", otherList);
-    expect((await browse("?q=jesmon&cards=1")).decks.map((deck) => deck.name)).toEqual(["Jesmon Blitz"]);
-    expect((await browse("?q=wargreymon&cards=1")).decks.map((deck) => deck.name)).toEqual(["Jesmon Blitz"]);
-    expect((await browse("?q=volcanicdramon&cards=1")).decks.map((deck) => deck.name)).toEqual(["Something else"]);
-    expect((await browse("?q=koromon&cards=1")).decks).toHaveLength(2);
-    expect((await browse("?q=gotsu&cards=1")).decks).toEqual([]);
-    expect((await browse("?q=ag&cards=1")).decks).toEqual([]);
+    expect((await browse("?q=jesmon&scope=cards")).decks.map((deck) => deck.name)).toEqual(["Jesmon Blitz"]);
+    expect((await browse("?q=wargreymon&scope=cards")).decks.map((deck) => deck.name)).toEqual(["Jesmon Blitz"]);
+    expect((await browse("?q=volcanicdramon&scope=cards")).decks.map((deck) => deck.name)).toEqual(["Something else"]);
+    expect((await browse("?q=koromon&scope=cards")).decks).toHaveLength(2);
+    expect((await browse("?q=gotsu&scope=cards")).decks).toEqual([]);
+    expect((await browse("?q=ag&scope=cards")).decks).toEqual([]);
     expect((await browse("?q=wargreymon&cards=yes")).decks).toEqual([]);
   });
 });

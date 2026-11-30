@@ -1,6 +1,7 @@
 import { randomInt, randomUUID } from "node:crypto";
 import type { DeckFormat } from "@aegis/shared/deckFormat";
 import type { CommunityRandomResult } from "@aegis/shared/decks/CommunityRandomResult";
+import { CommunitySearchScope } from "@aegis/shared/decks/CommunitySearchScope";
 import {
   CardColor,
   COMMUNITY_PAGE_SIZE,
@@ -40,7 +41,7 @@ export type CommunityDeckQuery = {
   colors: string[];
   withGuide: boolean;
   search: string;
-  searchCards: boolean;
+  searchScope: CommunitySearchScope;
   page: number;
   viewerId?: string;
 };
@@ -236,7 +237,7 @@ export class CommunityDeckStore {
     if (search) {
       const pattern = param(`%${escapeLike(search)}%`);
       const matches = [`lower(p.name) LIKE ${pattern}`];
-      const cardIds = query.searchCards ? cardIdsNamed(search) : [];
+      const cardIds = query.searchScope === CommunitySearchScope.CARDS.value ? cardIdsNamed(search) : [];
       if (cardIds.length) {
         const ids = param(cardIds);
         matches.push(`jsonb_exists_any(p.main_deck, ${ids}::text[])`, `jsonb_exists_any(p.egg_deck, ${ids}::text[])`);

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { CommunityDeckSummary, CommunityPeriod, CommunitySort } from "@aegis/shared/decks/community";
+import { CommunitySearchScope } from "@aegis/shared/decks/CommunitySearchScope";
 import { CardColor } from "@aegis/shared/schema/enums";
 import { communityApi } from "@/community/client";
 import { Icons } from "@/design/icons";
@@ -46,7 +47,8 @@ export function CommunityBrowse({ signedIn, accountId, onOpenDeck, onPlay, onCop
   const [results, setResults] = useState<Results>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
   const historyMode = useRef<HistoryMode>("replace");
-  const { sort, period, colors, withGuide, searchCards } = filters;
+  const { sort, period, colors, withGuide, searchScope } = filters;
+  const searchCards = searchScope === CommunitySearchScope.CARDS.value;
 
   const updateFilters = (update: (current: CommunityBrowseFilters) => CommunityBrowseFilters, mode: HistoryMode) => {
     historyMode.current = mode;
@@ -161,7 +163,11 @@ export function CommunityBrowse({ signedIn, accountId, onOpenDeck, onPlay, onCop
             type="button"
             className="community-chip"
             aria-pressed={searchCards}
-            onClick={() => changeFilters({ searchCards: !searchCards })}
+            onClick={() =>
+              changeFilters({
+                searchScope: searchCards ? CommunitySearchScope.TITLES.value : CommunitySearchScope.CARDS.value,
+              })
+            }
           >
             <Icons.Cards size={12} />
             {t("community.searchCards")}

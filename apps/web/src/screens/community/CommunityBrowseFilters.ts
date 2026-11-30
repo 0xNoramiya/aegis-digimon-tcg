@@ -1,8 +1,9 @@
 import type { CommunityPeriod, CommunitySort } from "@aegis/shared/decks/community";
+import { CommunitySearchScope } from "@aegis/shared/decks/CommunitySearchScope";
 
 export type CommunityBrowseFilters = {
   search: string;
-  searchCards: boolean;
+  searchScope: CommunitySearchScope;
   sort: CommunitySort;
   period: CommunityPeriod;
   colors: readonly string[];
@@ -11,7 +12,7 @@ export type CommunityBrowseFilters = {
 
 export const DEFAULT_COMMUNITY_BROWSE_FILTERS: CommunityBrowseFilters = {
   search: "",
-  searchCards: false,
+  searchScope: CommunitySearchScope.TITLES.value,
   sort: "top",
   period: "week",
   colors: [],
