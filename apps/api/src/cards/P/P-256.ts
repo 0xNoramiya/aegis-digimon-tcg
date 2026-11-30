@@ -62,7 +62,11 @@ export const compiled: CompiledCard = {
           kind: "PlayWithoutCost",
           effectTextPart:
             "Then, if it's your turn, you may play 1 [NSp], [DS], [NSo], [WG], [ME] or [VB] trait card from your hand with the play cost reduced by 3.",
-          target: { filter: { controller: "mine", kind: ["Digimon", "Tamer"], nameOrTrait: folderTraits }, count: 1 },
+          target: {
+            filter: { controller: "mine", kind: ["Digimon", "Tamer"], nameOrTrait: folderTraits },
+            count: 1,
+            upTo: true,
+          },
           from: ["hand"],
           payCost: true,
           reduceCostBy: 3,
@@ -82,6 +86,7 @@ export const compiled: CompiledCard = {
           target: {
             filter: { controller: "mine", kind: ["Digimon", "Tamer"], playCostLte: 5, nameOrTrait: folderTraits },
             count: 1,
+            upTo: true,
           },
           from: ["hand", "trash"],
           payCost: false,

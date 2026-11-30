@@ -254333,7 +254333,8 @@
                 "kind": ["Tamer"],
                 "nameOrTrait": [{ "tokens": ["Xros Heart"], "match": "trait" }]
               },
-              "count": 1
+              "count": 1,
+              "upTo": true
             },
             "from": ["hand"],
             "payCost": false,
@@ -254528,7 +254529,8 @@
             "effectTextPart": "[When Digivolving] You may play 1 yellow or red Tamer card from your hand without paying the cost.",
             "target": {
               "filter": { "controller": "mine", "kind": ["Tamer"], "colors": ["Yellow", "Red"] },
-              "count": 1
+              "count": 1,
+              "upTo": true
             },
             "from": ["hand"],
             "payCost": false,
@@ -254642,7 +254644,8 @@
                           "nameOrTrait": [{ "tokens": ["MaloMyotismon", "Armageddemon"], "match": "text" }],
                           "kind": ["Digimon", "Tamer"]
                         },
-                        "count": 1
+                        "count": 1,
+                        "upTo": true
                       },
                       "from": ["trash"],
                       "payCost": false,
@@ -254702,7 +254705,8 @@
                 "playCostLte": 6,
                 "nameOrTrait": [{ "tokens": ["Omnimon", "Royal Knight"], "match": "text" }]
               },
-              "count": 1
+              "count": 1,
+              "upTo": true
             },
             "from": ["hand"],
             "payCost": false,
@@ -254744,7 +254748,8 @@
                       }
                     ]
                   },
-                  "count": 1
+                  "count": 1,
+                  "upTo": true
                 },
                 "from": ["hand", "digivolutionCards"],
                 "payCost": false,
@@ -254858,7 +254863,8 @@
                 "kind": ["Digimon", "Tamer"],
                 "nameOrTrait": [{ "tokens": ["NSp", "DS", "NSo", "WG", "ME", "VB"], "match": "trait" }]
               },
-              "count": 1
+              "count": 1,
+              "upTo": true
             },
             "from": ["hand"],
             "payCost": true,
@@ -254882,7 +254888,8 @@
                 "playCostLte": 5,
                 "nameOrTrait": [{ "tokens": ["NSp", "DS", "NSo", "WG", "ME", "VB"], "match": "trait" }]
               },
-              "count": 1
+              "count": 1,
+              "upTo": true
             },
             "from": ["hand", "trash"],
             "payCost": false,

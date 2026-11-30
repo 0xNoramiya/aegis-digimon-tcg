@@ -79,6 +79,7 @@ export const compiled: CompiledCard = {
                     target: {
                       filter: { ...sameColorMaloMyotismonOrArmageddemonText, kind: ["Digimon", "Tamer"] },
                       count: 1,
+                      upTo: true,
                     },
                     from: ["trash"],
                     payCost: false,

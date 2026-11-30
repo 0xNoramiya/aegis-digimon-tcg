@@ -48,7 +48,7 @@ export const compiled: CompiledCard = {
           kind: "PlayWithoutCost",
           effectTextPart:
             "[When Digivolving] You may play 1 yellow or red Tamer card from your hand without paying the cost.",
-          target: { filter: { controller: "mine", kind: ["Tamer"], colors: ["Yellow", "Red"] }, count: 1 },
+          target: { filter: { controller: "mine", kind: ["Tamer"], colors: ["Yellow", "Red"] }, count: 1, upTo: true },
           from: ["hand"],
           payCost: false,
           optional: true,

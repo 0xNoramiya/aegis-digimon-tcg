@@ -133,6 +133,21 @@ describe("P-251 OmniShoutmon (X Antibody)", () => {
     assertNoLoudGap(s);
   });
 
+  it("asks for the Tamer with the hand selection alone, without a yes/no prompt first", async () => {
+    const s = setupEngine({
+      0: {
+        battleArea: [{ card: redLevel4, as: "base" }],
+        hand: [{ card: cardId, as: "omni" }, { card: xrosHeartTamer }],
+        deck: [plainLevel3, plainLevel3],
+      },
+    });
+    s.state.memory = 4;
+    await s.ready();
+    expect(digivolve(s, "base")).toEqual({ ok: true });
+    await settle(() => s.state.pendingDecision !== undefined);
+    expect(s.state.pendingDecision?.kind).toBe("selectCards");
+  });
+
   it("does not play a Tamer without the [Xros Heart] trait", async () => {
     const s = setupDigivolve(redLevel4, { hand: [plainRedTamer] });
     s.state.memory = 4;

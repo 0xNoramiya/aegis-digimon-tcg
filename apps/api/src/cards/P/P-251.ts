@@ -34,7 +34,7 @@ export const compiled: CompiledCard = {
           kind: "PlayWithoutCost",
           effectTextPart:
             "[When Digivolving] You may play 1 [Xros Heart] trait Tamer card from your hand without paying the cost.",
-          target: { filter: xrosHeartTamer, count: 1 },
+          target: { filter: xrosHeartTamer, count: 1, upTo: true },
           from: ["hand"],
           payCost: false,
           optional: true,
