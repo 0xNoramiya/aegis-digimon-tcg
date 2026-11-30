@@ -4,7 +4,7 @@ import { isWithdrawableFeedbackStatus } from "@aegis/shared/feedback/isWithdrawa
 import { MAX_FEEDBACK_REOPEN_COMMENT } from "@aegis/shared/feedback/limits";
 import { type OwnFeedbackReport } from "@aegis/shared/feedback/types";
 import { useEffect, useId, useRef, useState } from "react";
-import { Alert, Badge, Button } from "@/design/primitives";
+import { Alert, Badge, Button, Dialog } from "@/design/primitives";
 import { Icons } from "@/design/icons";
 import { useTranslation } from "@/i18n/useTranslation";
 import { BugReportApiError, ownFeedbackApi } from "@/bugs/client";
@@ -302,19 +302,16 @@ function WithdrawControl({
   onWithdrawn: (report: OwnFeedbackReport) => void;
 }) {
   const { t } = useTranslation();
+  const titleId = useId();
   const [confirming, setConfirming] = useState(false);
   const [sending, setSending] = useState(false);
   const [failure, setFailure] = useState<"not_withdrawable" | "generic">();
 
-  if (!confirming) {
-    return (
-      <div className="my-feedback-reopen">
-        <Button variant="ghost" icon={Icons.Ban} onClick={() => setConfirming(true)}>
-          {t("myFeedback.withdraw")}
-        </Button>
-      </div>
-    );
-  }
+  const close = () => {
+    if (sending) return;
+    setConfirming(false);
+    setFailure(undefined);
+  };
 
   const submit = async () => {
     setSending(true);
@@ -330,24 +327,28 @@ function WithdrawControl({
   };
 
   return (
-    <div className="my-feedback-reopen my-feedback-reopen--open" role="group" aria-label={t("myFeedback.withdraw")}>
-      <p>{t("myFeedback.withdrawConfirm")}</p>
-      {failure ? <Alert tone="danger" title={t(`myFeedback.withdrawFailure.${failure}`)} /> : null}
-      <div className="my-feedback-reopen__actions">
-        <Button variant="danger" disabled={sending} onClick={() => void submit()}>
-          {sending ? t("myFeedback.withdrawSending") : t("myFeedback.withdrawSubmit")}
-        </Button>
-        <Button
-          variant="ghost"
-          disabled={sending}
-          onClick={() => {
-            setConfirming(false);
-            setFailure(undefined);
-          }}
-        >
-          {t("common.cancel")}
-        </Button>
-      </div>
+    <div className="my-feedback-withdraw">
+      <Button size="sm" variant="ghost" icon={Icons.Ban} onClick={() => setConfirming(true)}>
+        {t("myFeedback.withdraw")}
+      </Button>
+      {confirming ? (
+        <Dialog className="my-feedback-withdraw-dialog" labelledBy={titleId} onClose={close}>
+          <header className="aegis-dialog__header">
+            <h2 id={titleId}>{t("myFeedback.withdraw")}</h2>
+          </header>
+          <p className="my-feedback-withdraw-dialog__report">{report.summary}</p>
+          <p>{t("myFeedback.withdrawConfirm")}</p>
+          {failure ? <Alert tone="danger" title={t(`myFeedback.withdrawFailure.${failure}`)} /> : null}
+          <footer className="my-feedback-withdraw-dialog__actions">
+            <Button size="sm" variant="secondary" disabled={sending} onClick={close}>
+              {t("common.cancel")}
+            </Button>
+            <Button size="sm" variant="danger" icon={Icons.Ban} disabled={sending} onClick={() => void submit()}>
+              {sending ? t("myFeedback.withdrawSending") : t("myFeedback.withdrawSubmit")}
+            </Button>
+          </footer>
+        </Dialog>
+      ) : null}
     </div>
   );
 }

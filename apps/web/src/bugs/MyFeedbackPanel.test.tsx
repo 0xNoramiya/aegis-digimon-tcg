@@ -218,12 +218,14 @@ describe("withdrawing an open report", () => {
     const card = await expandOpen();
 
     fireEvent.click(within(card).getByRole("button", { name: "Withdraw report" }));
-    expect(within(card).getByText(/Withdraw this report\?/)).toBeTruthy();
-    fireEvent.click(within(card).getByRole("button", { name: "Cancel" }));
+    const dialog = screen.getByRole("dialog", { name: "Withdraw report" });
+    expect(within(dialog).getByText(/Withdraw this report\?/)).toBeTruthy();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
     expect(fetchMock.mock.calls.some(([, init]) => init?.method === "POST")).toBe(false);
 
     fireEvent.click(within(card).getByRole("button", { name: "Withdraw report" }));
-    fireEvent.click(within(card).getByRole("button", { name: "Withdraw" }));
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Withdraw" }));
 
     expect(await within(card).findByText("You withdrew this report. The team will not work on it.")).toBeTruthy();
     expect(within(card).getByText(/You withdrew it/)).toBeTruthy();
@@ -242,8 +244,9 @@ describe("withdrawing an open report", () => {
     show();
     const card = await expandOpen();
     fireEvent.click(within(card).getByRole("button", { name: "Withdraw report" }));
-    fireEvent.click(within(card).getByRole("button", { name: "Withdraw" }));
-    expect(await within(card).findByText("This report can no longer be withdrawn.")).toBeTruthy();
+    const dialog = screen.getByRole("dialog");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Withdraw" }));
+    expect(await within(dialog).findByText("This report can no longer be withdrawn.")).toBeTruthy();
   });
 
   it("offers no withdrawal once work started or the bug was confirmed", async () => {
