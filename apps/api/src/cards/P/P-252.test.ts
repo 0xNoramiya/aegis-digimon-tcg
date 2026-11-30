@@ -99,6 +99,20 @@ describe("P-252 Renamon", () => {
     assertNoLoudGap(s);
   });
 
+  it("links Renamon to the opposing Digimon whose digivolution cards it trashes", async () => {
+    const s = await startMainPhaseWith(alysionTamer, [
+      { card: vanillaBlueLevel5, as: "target", under: [bottomSource, middleSource] },
+    ]);
+    expect(s.events.filter((event) => event.kind === "effectTargetsSelected")).toEqual([
+      {
+        kind: "effectTargetsSelected",
+        seat: 0,
+        sourcePermanentId: s.perm("renamon").permanentId,
+        targetPermanentIds: [s.perm("target").permanentId],
+      },
+    ]);
+  });
+
   it("keeps the top digivolution card and gains no memory while the opponent still has digivolution cards", async () => {
     const s = await startMainPhaseWith(alysionTamer, [
       { card: vanillaBlueLevel5, as: "target", under: [bottomSource, middleSource, topSource] },
