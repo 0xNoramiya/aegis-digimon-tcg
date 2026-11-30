@@ -100380,6 +100380,40 @@
     "imageId": "P-252"
   },
   {
+    "cardId": "P-253",
+    "set": "P",
+    "rarity": "P",
+    "maxCountInDeck": 4,
+    "nameEn": "RizeGreymon (X Antibody)",
+    "nameJp": "ライズグレイモンX抗体/サンライズバスター",
+    "colors": ["Yellow", "Red"],
+    "kinds": ["Digimon", "Option"],
+    "level": 5,
+    "playCost": 5,
+    "dp": 9000,
+    "evoCosts": [
+      {
+        "color": "Yellow",
+        "level": 4,
+        "memoryCost": 4
+      },
+      {
+        "color": "Red",
+        "level": 4,
+        "memoryCost": 4
+      }
+    ],
+    "forms": ["Ultimate"],
+    "attributes": ["Vaccine"],
+    "types": ["Cyborg", "X Antibody"],
+    "effectText": "[Digivolve] [RizeGreymon]: Cost 1 \n\n＜Barrier＞ \n＜Decode (Lv.5 or lower w/[Agumon]/[Greymon] in name)＞ \n[When Digivolving] You may play 1 yellow or red Tamer card from your hand without paying the cost. Then, if [RizeGreymon] or [X Antibody] is in this Digimon's digivolution cards, you may activate 1 [Main] effect on this card's Option side.",
+    "isDualCard": true,
+    "dualEffect": "Sunrise Buster",
+    "optionEffect": "[Main] 1 of your opponent's Digimon gets -12000 DP for the turn.\n＜Arts Digivolve＞",
+    "optionColorRequirements": ["Yellow"],
+    "imageId": "P-253"
+  },
+  {
     "cardId": "RB1-001",
     "set": "RB1",
     "nameEn": "Gurimon",
