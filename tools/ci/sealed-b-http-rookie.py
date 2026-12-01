@@ -10,7 +10,7 @@ import subprocess
 import sys
 import types
 
-SOURCE = "b126fd309c5096895e6a13b38037584b125173c0"
+SOURCE = "18b2d2776d39f91f43390fb32acba0870d2555ee"
 ALLOW = {".github/workflows/sealed-b-http-rookie.yml", "tools/ci/sealed-b-http-rookie.py", "tools/ci/sealed-b-http-rookie.json"}
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -382,7 +382,7 @@ def main():
         stem = spec.removesuffix(".spec.ts")
         base = ["pnpm", "--filter", "@aegis/web", "exec", "playwright", "test", spec, "--project=chromium", "--workers=1", "--retries=0"]
         commands["list-" + stem] = base + ["--list", "--reporter=json", "--output=" + str(out / ("list-" + stem + "-results"))]
-        commands["execute-" + stem] = base + ["--grep-invert", meta["grepInvert"], "--reporter=json", "--output=" + str(out / (stem + "-results"))]
+        commands["execute-" + stem] = base + ["--reporter=json", "--output=" + str(out / (stem + "-results"))]
     completed = []
     counts = {}
     selected = {}
@@ -451,9 +451,9 @@ def main():
         identity = lambda case: (case["file"], case["title"], case["project"], case["expectedStatus"])
         if len(all_cases) != 33 or sorted(map(identity, all_cases)) != sorted(map(identity, meta["expectedCases"])):
             raise RuntimeError("Current-head exact33 collection multiset changed")
-        remaining = [case for case in all_cases if case["file"] in meta["executeSpecs"] and not re.search(meta["grepInvert"], case["title"])]
-        if meta["executeSpecs"] != meta["specs"] or len(remaining) != 26 or sorted(map(identity, remaining)) != sorted(map(identity, meta["expectedExecuteCases"])):
-            raise RuntimeError("Exact26 source-qualified continuation selection changed")
+        remaining = [case for case in all_cases if case["file"] in meta["executeSpecs"]]
+        if meta["executeSpecs"] != meta["specs"] or len(remaining) != 33 or sorted(map(identity, remaining)) != sorted(map(identity, meta["expectedExecuteCases"])):
+            raise RuntimeError("Exact33 current-head selection changed")
         save(out, "continuation-case-inventory", dict(source=SOURCE, head=expected_head, cases=remaining,
              historicalCasesContributed=0, syntheticNativeRows=0))
         sequence(["execute-" + spec.removesuffix(".spec.ts") for spec in meta["executeSpecs"]], execute)

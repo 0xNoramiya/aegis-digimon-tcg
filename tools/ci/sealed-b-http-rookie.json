@@ -1,5 +1,5 @@
 {
-  "source": "b126fd309c5096895e6a13b38037584b125173c0",
+  "source": "18b2d2776d39f91f43390fb32acba0870d2555ee",
   "sourceEntries": 20670,
   "monitor": {
     "originalModuleSHA256": "1c085e12b80c8d3ef47d33f392f74de09016cac8396399ceec4cf5564e01dd43",
@@ -78,7 +78,7 @@
     "olympos-preset-spelling.spec.ts",
     "sealed-rookie-placement.spec.ts"
   ],
-  "caseInventoryPolicy": "Native collect original33 unchanged; execute failed1+neverLaunched25=26 using exact composed-title suffix grep-invert for only7 qualified actual source0eb passes. No synthetic fresh passes or unselected skips. Source4acf old16 contributes0.",
+  "caseInventoryPolicy": "Execute all original33 on exact current Source. Prior16 on source4acf9fa are source-invalidated by reviewed observer/snapshot/harness changes and contribute zero current passes. Preserve original selector union, viewport/themes, actions and native reports; no fabricated rows or unselected skips.",
   "databaseScopeConflict": "Source fixtures deliberately retain existing createMemoryDatabase pg-mem owner; no real PostgreSQL claim or substitute.",
   "expectedCases": [
     {
@@ -320,7 +320,49 @@
   "expectedExecuteCases": [
     {
       "file": "manual-mode.spec.ts",
+      "title": "manual table plays out of turn, protects searches, reconnects and agrees to undo",
+      "project": "chromium",
+      "expectedStatus": "passed"
+    },
+    {
+      "file": "manual-mode.spec.ts",
       "title": "manual table joins a private manual room through the production lookup route",
+      "project": "chromium",
+      "expectedStatus": "passed"
+    },
+    {
+      "file": "manual-mode.spec.ts",
+      "title": "manual table synchronizes modifiers, tokens, reveals, faces and manual combat steps",
+      "project": "chromium",
+      "expectedStatus": "passed"
+    },
+    {
+      "file": "manual-mode.spec.ts",
+      "title": "manual table signals effects, resets visual changes and restarts only by agreement",
+      "project": "chromium",
+      "expectedStatus": "passed"
+    },
+    {
+      "file": "manual-mode.spec.ts",
+      "title": "manual table dragging Agumon onto an occupied breeding stack preserves its egg without drawing",
+      "project": "chromium",
+      "expectedStatus": "passed"
+    },
+    {
+      "file": "manual-mode.spec.ts",
+      "title": "manual table presents exactly one flight for each automatic turn draw",
+      "project": "chromium",
+      "expectedStatus": "passed"
+    },
+    {
+      "file": "manual-mode.spec.ts",
+      "title": "manual table guides turns with one automatic draw and unsuspend, then one breeding choice",
+      "project": "chromium",
+      "expectedStatus": "passed"
+    },
+    {
+      "file": "manual-mode.spec.ts",
+      "title": "manual table uses native breeding controls on consecutive turns without opening an extra dialog",
       "project": "chromium",
       "expectedStatus": "passed"
     },
@@ -486,101 +528,5 @@
   },
   "excludedCases": {
     "swiss": "Frozen previously accepted gameplay; no rerun authorized."
-  },
-  "grepInvert": "(?:manual\\ table\\ plays\\ out\\ of\\ turn,\\ protects\\ searches,\\ reconnects\\ and\\ agrees\\ to\\ undo|manual\\ table\\ synchronizes\\ modifiers,\\ tokens,\\ reveals,\\ faces\\ and\\ manual\\ combat\\ steps|manual\\ table\\ signals\\ effects,\\ resets\\ visual\\ changes\\ and\\ restarts\\ only\\ by\\ agreement|manual\\ table\\ dragging\\ Agumon\\ onto\\ an\\ occupied\\ breeding\\ stack\\ preserves\\ its\\ egg\\ without\\ drawing|manual\\ table\\ presents\\ exactly\\ one\\ flight\\ for\\ each\\ automatic\\ turn\\ draw|manual\\ table\\ guides\\ turns\\ with\\ one\\ automatic\\ draw\\ and\\ unsuspend,\\ then\\ one\\ breeding\\ choice|manual\\ table\\ uses\\ native\\ breeding\\ controls\\ on\\ consecutive\\ turns\\ without\\ opening\\ an\\ extra\\ dialog)$",
-  "sourceQualifiedExcludedCases": [
-    {
-      "file": "manual-mode.spec.ts",
-      "title": "manual table plays out of turn, protects searches, reconnects and agrees to undo",
-      "project": "chromium",
-      "expectedStatus": "passed"
-    },
-    {
-      "file": "manual-mode.spec.ts",
-      "title": "manual table synchronizes modifiers, tokens, reveals, faces and manual combat steps",
-      "project": "chromium",
-      "expectedStatus": "passed"
-    },
-    {
-      "file": "manual-mode.spec.ts",
-      "title": "manual table signals effects, resets visual changes and restarts only by agreement",
-      "project": "chromium",
-      "expectedStatus": "passed"
-    },
-    {
-      "file": "manual-mode.spec.ts",
-      "title": "manual table dragging Agumon onto an occupied breeding stack preserves its egg without drawing",
-      "project": "chromium",
-      "expectedStatus": "passed"
-    },
-    {
-      "file": "manual-mode.spec.ts",
-      "title": "manual table presents exactly one flight for each automatic turn draw",
-      "project": "chromium",
-      "expectedStatus": "passed"
-    },
-    {
-      "file": "manual-mode.spec.ts",
-      "title": "manual table guides turns with one automatic draw and unsuspend, then one breeding choice",
-      "project": "chromium",
-      "expectedStatus": "passed"
-    },
-    {
-      "file": "manual-mode.spec.ts",
-      "title": "manual table uses native breeding controls on consecutive turns without opening an extra dialog",
-      "project": "chromium",
-      "expectedStatus": "passed"
-    }
-  ],
-  "qualifiedSevenProvenance": {
-    "source": "0ebc6b429b4d2303b50375d787ed43477c11fffc",
-    "run": 46569997239,
-    "ci": "722672e1c44112751a2cdf3291b4b6858eb3ff50",
-    "passedCases": [
-      {
-        "file": "manual-mode.spec.ts",
-        "title": "manual table plays out of turn, protects searches, reconnects and agrees to undo",
-        "project": "chromium",
-        "expectedStatus": "passed"
-      },
-      {
-        "file": "manual-mode.spec.ts",
-        "title": "manual table synchronizes modifiers, tokens, reveals, faces and manual combat steps",
-        "project": "chromium",
-        "expectedStatus": "passed"
-      },
-      {
-        "file": "manual-mode.spec.ts",
-        "title": "manual table signals effects, resets visual changes and restarts only by agreement",
-        "project": "chromium",
-        "expectedStatus": "passed"
-      },
-      {
-        "file": "manual-mode.spec.ts",
-        "title": "manual table dragging Agumon onto an occupied breeding stack preserves its egg without drawing",
-        "project": "chromium",
-        "expectedStatus": "passed"
-      },
-      {
-        "file": "manual-mode.spec.ts",
-        "title": "manual table presents exactly one flight for each automatic turn draw",
-        "project": "chromium",
-        "expectedStatus": "passed"
-      },
-      {
-        "file": "manual-mode.spec.ts",
-        "title": "manual table guides turns with one automatic draw and unsuspend, then one breeding choice",
-        "project": "chromium",
-        "expectedStatus": "passed"
-      },
-      {
-        "file": "manual-mode.spec.ts",
-        "title": "manual table uses native breeding controls on consecutive turns without opening an extra dialog",
-        "project": "chromium",
-        "expectedStatus": "passed"
-      }
-    ],
-    "nativeRowsContributedToNewReport": 0,
-    "sourceProof": "Single failed private-case hunk only; other7 full bodies/setup/imports unchanged; harness/API/shared/compiler/lock unchanged; all7739 actual emitted dependencies matched frozen producer. Exact proof retained externally invite-code-source-repair/seven-pass-domain-proof.json."
   }
 }
