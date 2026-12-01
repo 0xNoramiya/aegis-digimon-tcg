@@ -741,6 +741,40 @@ test.describe("manual table", () => {
     await page.locator(".manual-table__toggle").click();
     const handCard = page.locator(`[data-testid="hand"] [data-hand-instance-id="${agumon.instanceId}"]`);
     const target = page.locator(".game-utility-slot--you-raising .game-breeding-slot__box");
+    let previousOrigin: { rect: number[]; settled: boolean } | undefined;
+    await expect
+      .poll(async () => {
+        const sample = await handCard.evaluate((element) => {
+          const bounds = element.getBoundingClientRect();
+          const rect = [bounds.x, bounds.y, bounds.width, bounds.height];
+          const id = element.getAttribute("data-hand-instance-id");
+          const hit = document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+          const ownHit =
+            hit?.closest("[data-hand-instance-id]") === element ||
+            (!!id && hit?.closest("[data-hand-hover-instance-id]")?.getAttribute("data-hand-hover-instance-id") === id);
+          const moving = element.getAnimations().some((animation) => {
+            const end = animation.effect?.getComputedTiming().endTime;
+            return (
+              typeof end === "number" &&
+              Number.isFinite(end) &&
+              animation.playState !== "finished" &&
+              animation.playState !== "idle"
+            );
+          });
+          return {
+            rect,
+            settled: rect.every(Number.isFinite) && bounds.width > 0 && bounds.height > 0 && !moving && ownHit,
+          };
+        });
+        const previous = previousOrigin;
+        previousOrigin = sample;
+        return (
+          sample.settled &&
+          previous?.settled === true &&
+          sample.rect.every((value, index) => value === previous.rect[index])
+        );
+      })
+      .toBe(true);
     const origin = (await handCard.boundingBox())!;
     const destination = (await target.boundingBox())!;
     await page.mouse.move(origin.x + origin.width / 2, origin.y + origin.height / 2);
