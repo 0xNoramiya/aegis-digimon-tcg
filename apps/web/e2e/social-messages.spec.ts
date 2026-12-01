@@ -42,6 +42,9 @@ for (const width of [390, 1440]) {
           pages.push(page);
         }
         const [sender, recipient] = pages;
+        if (sender === undefined || recipient === undefined) {
+          throw new Error("Expected both message browser pages");
+        }
         await sender.getByRole("textbox", { name: "Message", exact: true }).fill("Ready to test our decks?");
         await sender.getByRole("button", { name: "Send", exact: true }).click();
         await expect(recipient.getByText("Ready to test our decks?", { exact: true })).toBeVisible();
