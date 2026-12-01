@@ -108,7 +108,13 @@ test.describe("manual table", () => {
     await second.getByLabel("Destination", { exact: true }).selectOption("battleArea");
     await second.getByRole("button", { name: "Move", exact: true }).click();
     await expect.poll(() => page.evaluate(() => window.browserTestSnapshot().players[1].battleArea.length)).toBe(1);
-    const permanentId = await second.evaluate(() => window.browserTestSnapshot().players[1].battleArea[0].permanentId);
+    const permanentId = await second.evaluate(() => {
+      const requiredFixtureValue1 = window.browserTestSnapshot().players[1].battleArea[0];
+      if (requiredFixtureValue1 === undefined) {
+        throw new Error("Expected required manual-table fixture value");
+      }
+      return requiredFixtureValue1.permanentId;
+    });
     await expect(second.locator(`[data-drop="perm-you"][data-id="${permanentId}"]`)).toBeVisible();
     await expect(page.locator(`[data-drop="perm-opp"][data-id="${permanentId}"]`)).toBeVisible();
     await second.getByRole("button", { name: "Request undo", exact: true }).click();
@@ -168,10 +174,24 @@ test.describe("manual table", () => {
     await expect(cardDialog.locator('[data-role="top"]')).toBeVisible();
     await cardDialog.getByText("DP and markers", { exact: true }).click();
     await expect(cardDialog.getByRole("button", { name: "Increase DP by 1000", exact: true })).toBeVisible();
-    const originalDp = await page.evaluate(() => window.browserTestSnapshot().players[0].battleArea[0].currentDP);
+    const originalDp = await page.evaluate(() => {
+      const requiredFixtureValue1 = window.browserTestSnapshot().players[0].battleArea[0];
+      if (requiredFixtureValue1 === undefined) {
+        throw new Error("Expected required manual-table fixture value");
+      }
+      return requiredFixtureValue1.currentDP;
+    });
     await cardDialog.getByRole("button", { name: "Increase DP by 1000", exact: true }).click();
     await expect
-      .poll(() => second.evaluate(() => window.browserTestSnapshot().players[0].battleArea[0].currentDP))
+      .poll(() =>
+        second.evaluate(() => {
+          const requiredFixtureValue1 = window.browserTestSnapshot().players[0].battleArea[0];
+          if (requiredFixtureValue1 === undefined) {
+            throw new Error("Expected required manual-table fixture value");
+          }
+          return requiredFixtureValue1.currentDP;
+        }),
+      )
       .toBe(originalDp + 1000);
     const markerInput = cardDialog.getByLabel("Marker", { exact: true });
     const suggestionsId = await markerInput.getAttribute("list");
@@ -272,7 +292,13 @@ test.describe("manual table", () => {
     await expect
       .poll(() => page.evaluate(() => window.browserTestSnapshot().players.map((player) => player.battleArea.length)))
       .toEqual([1, 1]);
-    const blockerId = await second.evaluate(() => window.browserTestSnapshot().players[1].battleArea[0].permanentId);
+    const blockerId = await second.evaluate(() => {
+      const requiredFixtureValue1 = window.browserTestSnapshot().players[1].battleArea[0];
+      if (requiredFixtureValue1 === undefined) {
+        throw new Error("Expected required manual-table fixture value");
+      }
+      return requiredFixtureValue1.permanentId;
+    });
     await page.locator('[data-drop="perm-you"]').click();
     const editor = page.getByRole("dialog");
     await editor.getByText("DP and markers", { exact: true }).click();
@@ -291,6 +317,9 @@ test.describe("manual table", () => {
       .poll(() =>
         second.evaluate(() => {
           const permanent = window.browserTestSnapshot().players[0].battleArea[0];
+          if (permanent === undefined) {
+            throw new Error("Expected the required manual-table permanent");
+          }
           return {
             security: permanent.securityAttackModifier,
             keywords: permanent.keywords,
@@ -304,7 +333,15 @@ test.describe("manual table", () => {
     await page.getByRole("button", { name: "Request undo", exact: true }).click();
     await second.getByRole("button", { name: "Accept", exact: true }).click();
     await expect
-      .poll(() => page.evaluate(() => window.browserTestSnapshot().players[0].battleArea[0].securityAttackModifier))
+      .poll(() =>
+        page.evaluate(() => {
+          const requiredFixtureValue1 = window.browserTestSnapshot().players[0].battleArea[0];
+          if (requiredFixtureValue1 === undefined) {
+            throw new Error("Expected required manual-table fixture value");
+          }
+          return requiredFixtureValue1.securityAttackModifier;
+        }),
+      )
       .toBe(0);
     await page.getByLabel("Number of cards to reveal", { exact: true }).fill("3");
     await page.getByRole("button", { name: "Reveal cards", exact: true }).click();
@@ -319,30 +356,72 @@ test.describe("manual table", () => {
     await page.getByLabel("Card or pile", { exact: true }).selectOption("security:top");
     await page.getByRole("button", { name: "Turn face up", exact: true }).click();
     await expect
-      .poll(() => second.evaluate(() => window.browserTestSnapshot().players[0].securityView[0].faceUp))
+      .poll(() =>
+        second.evaluate(() => {
+          const requiredFixtureValue1 = window.browserTestSnapshot().players[0].securityView[0];
+          if (requiredFixtureValue1 === undefined) {
+            throw new Error("Expected required manual-table fixture value");
+          }
+          return requiredFixtureValue1.faceUp;
+        }),
+      )
       .toBe(true);
     await page.getByRole("button", { name: "Turn face down", exact: true }).click();
     await expect
-      .poll(() => second.evaluate(() => window.browserTestSnapshot().players[0].securityView[0].faceUp))
+      .poll(() =>
+        second.evaluate(() => {
+          const requiredFixtureValue1 = window.browserTestSnapshot().players[0].securityView[0];
+          if (requiredFixtureValue1 === undefined) {
+            throw new Error("Expected required manual-table fixture value");
+          }
+          return requiredFixtureValue1.faceUp;
+        }),
+      )
       .toBe(false);
-    const tokenInstanceId = await page.evaluate(
-      () => window.browserTestSnapshot().players[0].battleArea[0].topCard.instanceId,
-    );
+    const tokenInstanceId = await page.evaluate(() => {
+      const requiredFixtureValue1 = window.browserTestSnapshot().players[0].battleArea[0];
+      if (requiredFixtureValue1 === undefined) {
+        throw new Error("Expected required manual-table fixture value");
+      }
+      return requiredFixtureValue1.topCard.instanceId;
+    });
     await page.getByLabel("Card or pile", { exact: true }).selectOption(tokenInstanceId);
     await page.getByRole("button", { name: "Turn face down", exact: true }).click();
     await expect
-      .poll(() => second.evaluate(() => window.browserTestSnapshot().players[0].battleArea[0].topCard.faceUp))
+      .poll(() =>
+        second.evaluate(() => {
+          const requiredFixtureValue1 = window.browserTestSnapshot().players[0].battleArea[0];
+          if (requiredFixtureValue1 === undefined) {
+            throw new Error("Expected required manual-table fixture value");
+          }
+          return requiredFixtureValue1.topCard.faceUp;
+        }),
+      )
       .toBe(false);
     const faceDownOpponent = second.locator('[data-drop="perm-opp"]');
     await expect(faceDownOpponent).toHaveAttribute("aria-label", /Face down/);
     await expect(faceDownOpponent).not.toHaveAttribute("aria-label", /Diaboromon/);
     await expect(faceDownOpponent.locator('img[alt="Diaboromon Token"]')).toHaveCount(0);
-    expect(await page.evaluate(() => window.browserTestSnapshot().players[0].battleArea[0].topCard.cardId)).toBe(
-      "TOKEN-Diaboromon-Token",
-    );
+    expect(
+      await page.evaluate(() => {
+        const requiredFixtureValue1 = window.browserTestSnapshot().players[0].battleArea[0];
+        if (requiredFixtureValue1 === undefined) {
+          throw new Error("Expected required manual-table fixture value");
+        }
+        return requiredFixtureValue1.topCard.cardId;
+      }),
+    ).toBe("TOKEN-Diaboromon-Token");
     await page.getByRole("button", { name: "Turn face up", exact: true }).click();
     await expect
-      .poll(() => second.evaluate(() => window.browserTestSnapshot().players[0].battleArea[0].topCard.cardId))
+      .poll(() =>
+        second.evaluate(() => {
+          const requiredFixtureValue1 = window.browserTestSnapshot().players[0].battleArea[0];
+          if (requiredFixtureValue1 === undefined) {
+            throw new Error("Expected required manual-table fixture value");
+          }
+          return requiredFixtureValue1.topCard.cardId;
+        }),
+      )
       .toBe("TOKEN-Diaboromon-Token");
     for (const player of [page, second]) await player.getByRole("button", { name: "Turn", exact: true }).click();
     await expect(page.locator(".manual-combat__phases button")).toHaveCount(0);
@@ -383,7 +462,13 @@ test.describe("manual table", () => {
     await expect.poll(() => second.evaluate(() => window.browserTestSnapshot().manual.combatStage)).toBe("none");
     expect(
       await page.evaluate(() =>
-        window.browserTestSnapshot().players.every((player) => !player.battleArea[0].isSuspended),
+        window.browserTestSnapshot().players.every((player) => {
+          const requiredFixtureValue1 = player.battleArea[0];
+          if (requiredFixtureValue1 === undefined) {
+            throw new Error("Expected required manual-table fixture value");
+          }
+          return !requiredFixtureValue1.isSuspended;
+        }),
       ),
     ).toBe(true);
     await declareAttack();
@@ -412,7 +497,13 @@ test.describe("manual table", () => {
     await openPlayer(page, "First");
     await openPlayer(second, "Second");
     await prepare(page, second);
-    const firstHand = await page.evaluate(() => window.browserTestSnapshot().players[0].hand[0].instanceId);
+    const firstHand = await page.evaluate(() => {
+      const requiredFixtureValue1 = window.browserTestSnapshot().players[0].hand[0];
+      if (requiredFixtureValue1 === undefined) {
+        throw new Error("Expected required manual-table fixture value");
+      }
+      return requiredFixtureValue1.instanceId;
+    });
     await page.getByLabel("Card or pile", { exact: true }).selectOption(firstHand);
     await page.getByRole("button", { name: "Place on field", exact: true }).click();
     await expect.poll(() => second.evaluate(() => window.browserTestSnapshot().players[0].battleArea.length)).toBe(1);
@@ -427,13 +518,24 @@ test.describe("manual table", () => {
     await editor.getByRole("button", { name: "Suspend", exact: true }).click();
     await editor.getByRole("button", { name: "Increase DP by 1000", exact: true }).click();
     await expect
-      .poll(() => second.evaluate(() => window.browserTestSnapshot().players[0].battleArea[0].manualStatuses))
+      .poll(() =>
+        second.evaluate(() => {
+          const requiredFixtureValue1 = window.browserTestSnapshot().players[0].battleArea[0];
+          if (requiredFixtureValue1 === undefined) {
+            throw new Error("Expected required manual-table fixture value");
+          }
+          return requiredFixtureValue1.manualStatuses;
+        }),
+      )
       .toEqual(["sick", "immune"]);
     await editor.getByRole("button", { name: "Reset modifiers", exact: true }).click();
     await expect
       .poll(() =>
         second.evaluate(() => {
           const permanent = window.browserTestSnapshot().players[0].battleArea[0];
+          if (permanent === undefined) {
+            throw new Error("Expected the required manual-table permanent");
+          }
           return {
             statuses: permanent.manualStatuses,
             suspended: permanent.isSuspended,
@@ -446,18 +548,37 @@ test.describe("manual table", () => {
     expect(
       await page.evaluate(() => {
         const permanent = window.browserTestSnapshot().players[0].battleArea[0];
+        if (permanent === undefined) {
+          throw new Error("Expected the required manual-table permanent");
+        }
         return permanent.currentDP === permanent.baseDP;
       }),
     ).toBe(true);
     await editor.getByRole("button", { name: "Training: add deck top as source", exact: true }).click();
     await expect
-      .poll(() => second.evaluate(() => window.browserTestSnapshot().players[0].battleArea[0].stack.length))
+      .poll(() =>
+        second.evaluate(() => {
+          const requiredFixtureValue1 = window.browserTestSnapshot().players[0].battleArea[0];
+          if (requiredFixtureValue1 === undefined) {
+            throw new Error("Expected required manual-table fixture value");
+          }
+          return requiredFixtureValue1.stack.length;
+        }),
+      )
       .toBe(1);
     expect(await page.evaluate(() => window.browserTestSnapshot().players[0].deckCount)).toBe(39);
     await editor.getByRole("button", { name: "Close", exact: true }).click();
-    const trainingSourceId = await page.evaluate(
-      () => window.browserTestSnapshot().players[0].battleArea[0].stack[0].instanceId,
-    );
+    const trainingSourceId = await page.evaluate(() => {
+      const requiredFixtureValue1 = window.browserTestSnapshot().players[0].battleArea[0];
+      if (requiredFixtureValue1 === undefined) {
+        throw new Error("Expected required manual-table fixture value");
+      }
+      const requiredFixtureValue2 = requiredFixtureValue1.stack[0];
+      if (requiredFixtureValue2 === undefined) {
+        throw new Error("Expected required manual-table fixture value");
+      }
+      return requiredFixtureValue2.instanceId;
+    });
     await page.getByLabel("Card or pile", { exact: true }).selectOption(trainingSourceId);
     await page.getByRole("button", { name: "Move to trash", exact: true }).click();
     await expect.poll(() => second.evaluate(() => window.browserTestSnapshot().players[0].trash.length)).toBe(1);
@@ -472,6 +593,9 @@ test.describe("manual table", () => {
     await expect.poll(() => page.evaluate(() => window.browserTestSnapshot().players[0].handCount)).toBe(5);
     await page.getByRole("button", { name: "Turn", exact: true }).click();
     const signalSource = await page.evaluate(() => window.browserTestSnapshot().players[0].hand[0]);
+    if (signalSource === undefined) {
+      throw new Error("Expected the required manual-table hand card");
+    }
     await page.getByLabel("Effect source", { exact: true }).selectOption(signalSource.instanceId);
     await page.getByLabel("Effect target", { exact: true }).selectOption("seat:1");
     await page.getByRole("button", { name: "Signal effect", exact: true }).click();
@@ -508,7 +632,13 @@ test.describe("manual table", () => {
     await expect(second.getByRole("button", { name: "Clear my effect signal", exact: true })).toHaveCount(0);
     await page.getByRole("button", { name: "Clear my effect signal", exact: true }).click();
     await expect.poll(() => second.evaluate(() => window.browserTestSnapshot().manual.signalSeat)).toBe(-1);
-    const fieldId = await page.evaluate(() => window.browserTestSnapshot().players[0].battleArea[0].permanentId);
+    const fieldId = await page.evaluate(() => {
+      const requiredFixtureValue1 = window.browserTestSnapshot().players[0].battleArea[0];
+      if (requiredFixtureValue1 === undefined) {
+        throw new Error("Expected required manual-table fixture value");
+      }
+      return requiredFixtureValue1.permanentId;
+    });
     await page.getByLabel("Effect source", { exact: true }).selectOption(fieldId);
     await page.getByLabel("Effect target", { exact: true }).selectOption(fieldId);
     await page.getByRole("button", { name: "Signal effect", exact: true }).click();
@@ -681,6 +811,9 @@ test.describe("manual table", () => {
     );
     const breedingId = await page.evaluate(() => window.browserTestSnapshot().players[0].breeding!.permanentId);
     const evolveCard = await page.evaluate(() => window.browserTestSnapshot().players[0].hand[0]);
+    if (evolveCard === undefined) {
+      throw new Error("Expected the required manual-table hand card");
+    }
     await page.getByLabel("Card or pile", { exact: true }).selectOption(evolveCard.instanceId);
     await page.getByLabel("Destination", { exact: true }).selectOption(`${breedingId}:top`);
     await page.getByRole("button", { name: "Move", exact: true }).click();
@@ -688,12 +821,15 @@ test.describe("manual table", () => {
       .poll(() => page.evaluate(() => window.browserTestSnapshot().players[0].breeding!.stack.length))
       .toBe(1);
     expect(await page.evaluate(() => window.browserTestSnapshot().players[0].handCount)).toBe(4);
-    type FieldPreparation = { player: Page; seat: number };
+    type FieldPreparation = { player: Page; seat: 0 | 1 };
     async function placeAndSuspend({ player, seat }: FieldPreparation) {
-      const handCard = await player.evaluate(
-        (owner) => window.browserTestSnapshot().players[owner].hand[0].instanceId,
-        seat,
-      );
+      const handCard = await player.evaluate((owner) => {
+        const requiredFixtureValue1 = window.browserTestSnapshot().players[owner].hand[0];
+        if (requiredFixtureValue1 === undefined) {
+          throw new Error("Expected required manual-table fixture value");
+        }
+        return requiredFixtureValue1.instanceId;
+      }, seat);
       await player.getByLabel("Card or pile", { exact: true }).selectOption(handCard);
       await player.getByRole("button", { name: "Place on field", exact: true }).click();
       await player.locator('[data-drop="perm-you"]').click();
@@ -719,7 +855,13 @@ test.describe("manual table", () => {
     expect(await second.evaluate(() => window.browserTestSnapshot().players[1].handCount)).toBe(5);
     expect(
       await second.evaluate(() =>
-        window.browserTestSnapshot().players.map((player) => player.battleArea[0].isSuspended),
+        window.browserTestSnapshot().players.map((player) => {
+          const requiredFixtureValue1 = player.battleArea[0];
+          if (requiredFixtureValue1 === undefined) {
+            throw new Error("Expected required manual-table fixture value");
+          }
+          return requiredFixtureValue1.isSuspended;
+        }),
       ),
     ).toEqual([true, false]);
     await expect(second.getByRole("button", { name: "Move to battle", exact: true })).toHaveCount(0);
@@ -738,7 +880,13 @@ test.describe("manual table", () => {
     expect(await second.evaluate(() => window.browserTestSnapshot().players[1].handCount)).toBe(4);
     expect(
       await second.evaluate(() =>
-        window.browserTestSnapshot().players.map((player) => player.battleArea[0].isSuspended),
+        window.browserTestSnapshot().players.map((player) => {
+          const requiredFixtureValue1 = player.battleArea[0];
+          if (requiredFixtureValue1 === undefined) {
+            throw new Error("Expected required manual-table fixture value");
+          }
+          return requiredFixtureValue1.isSuspended;
+        }),
       ),
     ).toEqual([true, true]);
     await page.getByRole("button", { name: "Pass turn", exact: true }).click();
@@ -779,7 +927,15 @@ test.describe("manual table", () => {
     ).toBeVisible();
     await expect(page.getByRole("button", { name: "Hatch egg", exact: true })).toHaveCount(0);
     expect(await page.evaluate(() => window.browserTestSnapshot().players[0].handCount)).toBe(4);
-    expect(await page.evaluate(() => window.browserTestSnapshot().players[0].battleArea[0].isSuspended)).toBe(false);
+    expect(
+      await page.evaluate(() => {
+        const requiredFixtureValue1 = window.browserTestSnapshot().players[0].battleArea[0];
+        if (requiredFixtureValue1 === undefined) {
+          throw new Error("Expected required manual-table fixture value");
+        }
+        return requiredFixtureValue1.isSuspended;
+      }),
+    ).toBe(false);
     await finishBreeding({ player: page, choice: "Move to battle" });
     await expect.poll(() => page.evaluate(() => window.browserTestSnapshot().players[0].battleArea.length)).toBe(2);
     const afterMove = await page.evaluate(() => window.browserTestSnapshot());

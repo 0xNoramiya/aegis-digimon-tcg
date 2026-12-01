@@ -1,5 +1,5 @@
 {
-  "source": "4acf9fa19e857ef8d969f91e42e4eb844d5fd1ad",
+  "source": "0ebc6b429b4d2303b50375d787ed43477c11fffc",
   "sourceEntries": 20670,
   "monitor": {
     "originalModuleSHA256": "1c085e12b80c8d3ef47d33f392f74de09016cac8396399ceec4cf5564e01dd43",
@@ -78,7 +78,7 @@
     "olympos-preset-spelling.spec.ts",
     "sealed-rookie-placement.spec.ts"
   ],
-  "caseInventoryPolicy": "Execute full original ordinary 29 plus four sealed rookie consumers on current source; no historical rows inserted.",
+  "caseInventoryPolicy": "Execute all original33 on exact current Source. Prior16 on source4acf9fa are source-invalidated by reviewed observer/snapshot/harness changes and contribute zero current passes. Preserve original selector union, viewport/themes, actions and native reports; no fabricated rows or unselected skips.",
   "databaseScopeConflict": "Source fixtures deliberately retain existing createMemoryDatabase pg-mem owner; no real PostgreSQL claim or substitute.",
   "expectedCases": [
     {
@@ -292,24 +292,30 @@
     "sealed-rookie-placement.spec.ts"
   ],
   "historicalManualAcceptance": {
-    "run": 42755399355,
-    "cases": 8,
-    "source": "e314f7c5c882bf3d2a53ee98c9f22fea38e38abb",
-    "reuseQualification": "Actual original report retained externally; owning manual/runtime domain unchanged, test-only non-owning selector delta. Never insert historical rows into new native reports."
+    "source": "4acf9fa19e857ef8d969f91e42e4eb844d5fd1ad",
+    "ci": "14fbfc43fd2313d666cdcdd9e8e8589d6db5838a",
+    "run": 46554581045,
+    "currentHeadReuse": false,
+    "reuseQualification": "SOURCE-INVALIDATED: shared observer/snapshot/harness owners changed; original historical reports retained externally, no passes contributed to current source.",
+    "cases": 8
   },
   "historicalFriendshipAcceptance": {
-    "run": 42762253963,
-    "cases": 4,
-    "source": "f1b6ca2fef7aab27d3b9108cff6c571ac6a422b3",
-    "reuseQualification": "Actual native report retained externally; owning friendship spec and entire application/runtime unchanged. No synthesized rows."
+    "source": "4acf9fa19e857ef8d969f91e42e4eb844d5fd1ad",
+    "ci": "14fbfc43fd2313d666cdcdd9e8e8589d6db5838a",
+    "run": 46554581045,
+    "currentHeadReuse": false,
+    "reuseQualification": "SOURCE-INVALIDATED: shared observer/snapshot/harness owners changed; original historical reports retained externally, no passes contributed to current source.",
+    "cases": 4
   },
   "historicalSocialAcceptance": {
-    "run": 42765550364,
-    "source": "19a187df97e820322905c82ee1065ddc800263f9",
+    "source": "4acf9fa19e857ef8d969f91e42e4eb844d5fd1ad",
+    "ci": "14fbfc43fd2313d666cdcdd9e8e8589d6db5838a",
+    "run": 46554581045,
+    "currentHeadReuse": false,
+    "reuseQualification": "SOURCE-INVALIDATED: shared observer/snapshot/harness owners changed; original historical reports retained externally, no passes contributed to current source.",
     "challenges": 4,
-    "messages": 4,
-    "overallCI": "failure",
-    "messagesQualification": "Native exit0/guard null/clean children and passed assertion outcomes; physical video finalizer failed. New Source only changes manual video directory seam and import, inverse full bytes reconstruct old file."
+    "messages": 0,
+    "messagesActualFailures": 4
   },
   "expectedExecuteCases": [
     {
