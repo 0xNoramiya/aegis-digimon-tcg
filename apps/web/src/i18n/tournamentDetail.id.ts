@@ -70,8 +70,6 @@ export const tournamentDetailId = {
   "tournaments.catalog.mineOrganized": "Diselenggarakan oleh Anda",
   "tournaments.catalog.mineEmpty":
     "Anda belum bergabung atau menyelenggarakan acara. Jelajahi daftar untuk menemukannya.",
-  "tournaments.detail.copyLink": "Salin tautan",
-  "tournaments.detail.linkCopied": "Tautan disalin",
   "tournaments.detail.spotsLeft": "sisa {count}",
   "tournaments.detail.passwordNote":
     "Acara ini memerlukan kata sandi. Mintalah kepada penyelenggara sebelum Anda mendaftar.",

@@ -312,4 +312,5 @@ export interface EffectContext {
   namedCounts?: Map<string, number>;
   /** Colors snapshotted from cards paid by the current return cost. */
   lastReturnedColors?: string[];
+  lastDeletedColors?: string[];
 }

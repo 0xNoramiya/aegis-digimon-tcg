@@ -20,7 +20,7 @@ export type BugReportDraft = {
 };
 
 /** Submission receipt, with an optional GitHub mirror. */
-export type FiledBugReport = { number: number; url?: string };
+export type FiledBugReport = { number: number; url?: string; reportId?: number };
 
 export class BugReportApiError extends Error {
   constructor(
@@ -60,6 +60,15 @@ export const bugReportApi = {
     }
     return response.json() as Promise<FiledBugReport>;
   },
+  attachReplayFile: async (reportId: number, file: Blob): Promise<void> => {
+    const response = await fetch(`${accountApi.base}/bug-reports/${reportId}/replay-file`, {
+      method: "PUT",
+      credentials: "include",
+      headers: { "Content-Type": "application/octet-stream" },
+      body: file,
+    });
+    if (!response.ok) throw new BugReportApiError(response.status);
+  },
 };
 
 /** The signed-in reporter's own reports and what the team answered. */
@@ -92,6 +101,17 @@ export const ownFeedbackApi = {
       credentials: "include",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ comment }),
+    });
+    if (!response.ok) {
+      const body = (await response.json().catch(() => ({}))) as { error?: string };
+      throw new BugReportApiError(response.status, body.error);
+    }
+    return response.json() as Promise<OwnFeedbackReport>;
+  },
+  withdraw: async (id: number): Promise<OwnFeedbackReport> => {
+    const response = await fetch(`${accountApi.base}/account/feedback/mine/${id}/withdraw`, {
+      method: "POST",
+      credentials: "include",
     });
     if (!response.ok) {
       const body = (await response.json().catch(() => ({}))) as { error?: string };

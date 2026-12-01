@@ -1,9 +1,9 @@
+import type { BoardSpec } from "#api/engine/scenario/types";
 import { describe, expect, it } from "vitest";
 import { EffectDuration } from "@aegis/shared";
 import { requireCardDefinition } from "@aegis/shared/cards/registry";
 import { advance } from "#api/engine/testkit/advance";
 import { assertNoLoudGap, setupEngine, settle } from "#api/engine/testkit/harness";
-import type { BoardSpec } from "#api/engine/scenario/types";
 import { observe } from "#api/engine/testkit/observe";
 import { compiled } from "#api/cards/BT27/BT27-071";
 import "#api/cards/index";

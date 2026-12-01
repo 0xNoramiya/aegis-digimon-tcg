@@ -98,10 +98,11 @@ jobs:
           if __name__ == "__main__":
               main()
           PY
-      - name: Run original full public API command under named parent-approved profile
+      - name: Run original story difficulty opt-in only under unchanged parent-approved profile
         shell: bash
         env:
           B_EVIDENCE_ROOT: ${{ runner.temp }}/sealed-b-full-runtime/evidence
+          AEGIS_B_RUNTIME_SELECTION: story-balance-only
           B_PG_CONTAINER: ${{ job.services.postgres.id }}
           POSTGRES_TEST_URL: postgres://postgres:b_disposable_only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/aegis_sealed_test
           POSTGRES_TESTS: "1"

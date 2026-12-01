@@ -137,6 +137,23 @@ describe("assemblyPossible", () => {
       assemblyPossible([twoPlutomon], [...one, { instanceId: "b", definition: card("BT13-084", "Plutomon") }]),
     ).toBe(true);
   });
+
+  it("does not offer Machinedramon's Assembly when the trash lacks four different names", () => {
+    const requirement = assemblyRequirementFor("EX9-073")![0]!;
+    const cyborg = (instanceId: string, nameEn: string) => ({
+      instanceId,
+      definition: card(instanceId, nameEn, { level: 5, types: ["Cyborg"] }),
+    });
+    const threeNames = [
+      cyborg("a", "MetalTyrannomon"),
+      cyborg("b", "MetalTyrannomon"),
+      cyborg("c", "Andromon"),
+      cyborg("d", "Megadramon"),
+    ];
+
+    expect(assemblyPossible([requirement], threeNames)).toBe(false);
+    expect(assemblyPossible([requirement], [...threeNames, cyborg("e", "Gigadramon")])).toBe(true);
+  });
 });
 
 describe("Assembly materials with Rule aliases", () => {

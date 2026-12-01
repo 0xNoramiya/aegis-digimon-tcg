@@ -15,8 +15,8 @@ const TAMER = "BT12-092";
 const MEGA = "BT1-084";
 
 describe("Etemon", () => {
-  it("offers the Japanese art under the canonical card", () => {
-    expect(getCardArts(ETEMON).map((art) => art.artId)).toEqual(["BT27-040", "BT27-040-J"]);
+  it("offers the Japanese and Chinese arts under the canonical card", () => {
+    expect(getCardArts(ETEMON).map((art) => art.artId)).toEqual(["BT27-040", "BT27-040-J", "BT27-040-C"]);
   });
 
   it("On Play gives -3000 DP for each of your Digimon with [Chuumon], [Sukamon] or [Etemon] in their names", async () => {
@@ -64,7 +64,7 @@ describe("Etemon", () => {
         type: "digivolve",
         permanentId: s.perm("base").permanentId,
         instanceId: s.inst("etemon").instanceId,
-        useAlternateCost: false,
+        useAlternateCost: true,
       }),
     ).toEqual({ ok: true });
     await settle(() => s.perm("base").topCard.cardId === ETEMON);

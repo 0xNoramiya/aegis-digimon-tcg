@@ -190,9 +190,9 @@ class Oracle(unittest.TestCase):
         source = PATH.read_text()
         node = next(n for n in ast.parse(source).body if isinstance(n, ast.FunctionDef) and n.name == 'source_checkpoint')
         guard = ast.get_source_segment(source, node)
-        self.assertEqual(guard.count('20339'), 1)
-        fixture_guard = guard.replace('20339', '1')
-        self.assertEqual(fixture_guard.replace('len(actual) != 1', 'len(actual) != 20339'), guard)
+        self.assertEqual(guard.count('20670'), 1)
+        fixture_guard = guard.replace('20670', '1')
+        self.assertEqual(fixture_guard.replace('len(actual) != 1', 'len(actual) != 20670'), guard)
         with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as directory:
             root = Path(directory) / 'repo'
             root.mkdir()

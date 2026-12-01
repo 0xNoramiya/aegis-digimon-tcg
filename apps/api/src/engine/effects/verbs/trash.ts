@@ -12,6 +12,7 @@ import { isOptionPermanent } from "../../cards/cardData.js";
 import { hostOfLinkedInstance, hostOfStackInstance, removeLooseInstance } from "../verbs/looseInstances.js";
 
 import type { PrimitivesContext } from "./context.js";
+import { emitEffectTargetsSelected } from "./emitEffectTargetsSelected.js";
 import { fireSecurityTrashedEvents } from "./securityTrashedEvents.js";
 
 /**
@@ -361,6 +362,7 @@ export function createTrashVerbs(pc: PrimitivesContext) {
       hostBeforeTrash?.stack.filter((card) => !card.faceUp).map((card) => card.instanceId) ?? [],
     );
     const trashableInstanceIds = instanceIds.filter((instanceId) => !continuous.stackCardTrashLocked(instanceId));
+    if (trashableInstanceIds.length > 0) emitEffectTargetsSelected({ pc, permanentIds: [hostPermanentId] });
     // `trash` turns every card face up (BT26-094 Q7159; BT26-095 Q7163).
     const moved = await trash(
       trashableInstanceIds,

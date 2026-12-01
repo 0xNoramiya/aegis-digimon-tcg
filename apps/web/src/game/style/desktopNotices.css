@@ -336,6 +336,9 @@
 /* Text notices keep their full height. Decorative overflow from their card art
    must not create a scroll position that hides the actual clauses. */
 @media (width >= 768px) and (height >= 520px) {
+  :root:has([data-prompt-surface="left"]) {
+    --narration-prompt-reserve: var(--effect-prompt-height);
+  }
   .narration-slot[data-slot="narration-text"] {
     height: auto;
     overflow: visible;
@@ -346,10 +349,16 @@
     min-height: 0;
     max-height: max(
       5rem,
-      calc((100dvh - var(--narration-text-top, 9.5rem) - var(--effect-prompt-height) - var(--ds-space-8)) / 2)
+      calc((100dvh - var(--narration-text-top, 9.5rem) - var(--narration-prompt-reserve, 0px) - var(--ds-space-8)) / 2)
     );
     overflow: auto;
     overscroll-behavior: contain;
+  }
+  .narration-slot[data-slot="narration-text"] .narration-item:only-child .match-notice {
+    max-height: max(
+      5rem,
+      calc(100dvh - var(--narration-text-top, 9.5rem) - var(--narration-prompt-reserve, 0px) - var(--ds-space-8))
+    );
   }
 }
 

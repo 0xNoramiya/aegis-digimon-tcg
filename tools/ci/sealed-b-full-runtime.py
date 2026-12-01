@@ -13,7 +13,7 @@ import sys
 import threading
 import time
 
-SOURCE = "2a442d64e799857983ba7040940a06747fb6b35e"
+SOURCE = "4acf9fa19e857ef8d969f91e42e4eb844d5fd1ad"
 ALLOW = {".github/workflows/sealed-b-full-runtime.yml", "tools/ci/sealed-b-full-runtime.py", "tools/ci/sealed-b-full-runtime.test.py"}
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(os.environ.get("B_EVIDENCE_ROOT", str(ROOT / ".local/sealed-b-full-runtime")))
@@ -261,7 +261,7 @@ def source_checkpoint(out, label, expected_head):
     ci = {name: digest(ROOT / name) for name in sorted(ALLOW)}
     value = dict(head=head, status=status, indexSHA256=hashlib.sha256(raw_index).hexdigest(), sourceEntries=len(actual), source=actual, ci=ci, delta=sorted(changed))
     write_ledger(out, label + "-source", value)
-    if head != expected_head or status or changed != ALLOW or len(actual) != 20339 or any(actual[n][:2] != baseline[n] for n in baseline):
+    if head != expected_head or status or changed != ALLOW or len(actual) != 20670 or any(actual[n][:2] != baseline[n] for n in baseline):
         raise RuntimeError("Source/HEAD/status/allowlist guard failed: " + label)
     return {k: v for k, v in value.items() if k != "source"}
 
@@ -351,7 +351,7 @@ def original_inventory():
             batches[key] = members[offset:offset + 120]
             batched.extend(batches[key])
     native = sorted(set(names) - set(vite) - set(batched)) + list(batches)
-    if len(names) != 6794 or len(native) != 1958 or len(vite) != 13 or len(batches) != 87 or len(batched) != 4910:
+    if len(names) != 6879 or len(native) != 1990 or len(vite) != 13 or len(batches) != 92 or len(batched) != 4968:
         raise RuntimeError("Original inventory/config projection changed")
     if sorted([p for p in native if p not in batches] + vite + batched) != names:
         raise RuntimeError("Expanded original union differs")
@@ -585,5 +585,45 @@ def main():
         raise RuntimeError("Controller rejected: " + "; ".join(errors))
 
 
+
+def story_balance_main():
+    if os.environ.get("GITHUB_REPOSITORY") != "0xNoramiya/aegis-digimon-tcg" or os.environ.get("GITHUB_REF") != "refs/heads/ci/sealed-b-full-runtime-v5-2a442d64e799":
+        raise RuntimeError("Exact fork/ref required; no local application execution")
+    validate_profile(PROFILE)
+    OUT.mkdir(parents=True, exist_ok=False)
+    head = os.environ["GITHUB_SHA"]
+    git("merge-base", "--is-ancestor", SOURCE, "HEAD")
+    source_checkpoint(OUT, "bootstrap", head)
+    runtime = OUT.parent / "runtime"
+    runtime.mkdir(exist_ok=False)
+    env = dict(os.environ, NODE_ENV="test", NODE_OPTIONS="--max-old-space-size=2048", TEST_HEAP_MB="2048", TEST_MAX_WORKERS="1", STORY_BALANCE="1", TMPDIR=str(runtime), NODE_COMPILE_CACHE=str(runtime / "node-compile-cache"), GIT_OPTIONAL_LOCKS="0")
+    for key in ("FAST", "NODE_TEST_CONTEXT", "VITEST_SEGFAULT_RETRY", "AEGIS_VERIFY_CONTINUOUS_SKIPS", "STORY_BALANCE_BATTLES", "STORY_BALANCE_SEEDS"):
+        env.pop(key, None)
+    store_text = subprocess.check_output(["pnpm", "store", "path"], cwd=ROOT, env=env, text=True, timeout=20).strip()
+    store = Path(store_text)
+    if not store.is_absolute() or store.name != "v10" or store.parent.name != "store" or store.is_relative_to(ROOT) or ROOT.is_relative_to(store):
+        raise RuntimeError("Unexpected frozen pnpm store")
+    save("pnpm-store-path", dict(path=str(store), argv=["pnpm", "store", "path"]))
+    argv = ["pnpm", "--filter", "@aegis/api", "test", "src/story/storyDifficultyBalance.test.ts", "--isolate", "--maxWorkers=1", "--no-file-parallelism", "--reporter=default", "--reporter=json", "--fsModuleCachePath=" + str(runtime / "vitest-module-cache"), "--outputFile=" + str(OUT / "story-balance-report.json")]
+    save("contract", dict(source=SOURCE, head=head, profile=PROFILE, ciPaths=sorted(ALLOW), selection="story-balance-only", spec="src/story/storyDifficultyBalance.test.ts", title="lowers the player bot win rate as story difficulty rises", STORY_BALANCE="1", sampling="Source defaults; no STORY_BALANCE_BATTLES or STORY_BALANCE_SEEDS overrides", command=argv, nativeReporter=str(OUT / "story-balance-report.json"), fullSuiteExecuted=False, newCollector=False))
+    primary = None
+    completed = []
+    try:
+        execute_stage("install", ["pnpm", "install", "--frozen-lockfile", "--ignore-scripts"], head, env, 300)
+        completed.append("install")
+        execute_stage("full-api", argv, head, env, 4800)
+        completed.append("story-balance")
+    except BaseException as error:
+        primary = error
+    primary, errors = close_independently(primary, [lambda: source_checkpoint(OUT, "controller-final", head)])
+    save("result", dict(source=SOURCE, head=head, selection="story-balance-only", commandAccepted=primary is None and not errors and completed == ["install", "story-balance"], completedStages=completed, primaryError=repr(primary) if primary else None, finalizerErrors=errors, nativeReporter=str(OUT / "story-balance-report.json"), nativeReporterReviewRequired=True, fullSuiteExecuted=False, overallReady=False))
+    if primary:
+        raise primary
+    if errors:
+        raise RuntimeError("; ".join(errors))
+
 if __name__ == "__main__":
-    main()
+    if os.environ.get("AEGIS_B_RUNTIME_SELECTION") == "story-balance-only":
+        story_balance_main()
+    else:
+        main()

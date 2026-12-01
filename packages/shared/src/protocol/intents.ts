@@ -72,7 +72,8 @@ export type Intent =
   | { type: "respondDecision"; decisionId: string; response: DecisionResponse }
 
   // --- Always available ---
-  | { type: "surrender" };
+  | { type: "surrender" }
+  | { type: "showNothingToDoPrompts"; show: boolean };
 
 export type IntentType = Intent["type"];
 
@@ -155,6 +156,8 @@ export type RejectReason =
   | "no-such-card"
   | "not-implemented"
   | "unknown-intent"
+  | "malformed-intent" // a field is missing or has the wrong type
+  | "internal-error" // the server failed while applying the intent; nothing else is affected
 
   // Play (playCard / DigiXros)
   | "not-playable-kind" // DigiEgg or unplayable card kind
