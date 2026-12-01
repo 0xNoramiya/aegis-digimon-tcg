@@ -1,0 +1,82 @@
+name: Source28 Swiss player-flow recording
+on:
+  push:
+    branches: [ci/sealed-swiss-media28]
+permissions:
+  contents: read
+jobs:
+  record-one-original-flow:
+    if: github.repository == '0xNoramiya/aegis-digimon-tcg' && github.ref == 'refs/heads/ci/sealed-swiss-media28'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: aegis_sealed_test
+        ports: ["55439:5432"]
+        options: >-
+          --memory=1536m --cpus=2
+          --health-cmd 'pg_isready -U postgres -d aegis_sealed_test'
+          --health-interval 2s --health-timeout 5s --health-retries 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: ci
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: 28cb837fcfbaed451513f0288974d70d858b14de
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10.30.1
+          run_install: false
+      - name: Initialize evidence before bootstrap
+        run: |
+          mkdir -m 700 "$RUNNER_TEMP/swiss28-media"
+          printf '{"started":false,"accepted":false}\n' > "$RUNNER_TEMP/swiss28-media/result.json"
+      - name: Required media decoder
+        shell: bash
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version
+          ffprobe -version
+      - name: Exact-source one-flow recorder
+        env:
+          SWISS_MEDIA_SOURCE: 28cb837fcfbaed451513f0288974d70d858b14de
+          SWISS_MEDIA_SOURCE_ROOT: ${{ github.workspace }}/source
+          SWISS_MEDIA_OUT: ${{ runner.temp }}/swiss28-media
+          SWISS_MEDIA_POSTGRES_SERVICE_ID: ${{ job.services.postgres.id }}
+          POSTGRES_TESTS: "1"
+          POSTGRES_TEST_URL: postgres://postgres@127.0.0.1:55439/aegis_sealed_test
+          SEALED_TEST_DATABASE_URL: postgres://postgres@127.0.0.1:55439/aegis_sealed_test
+          NODE_OPTIONS: --max-old-space-size=2048
+        shell: bash
+        run: |
+          set +e
+          python3 -B ci/tools/ci/sealed-swiss-media28.py 2>&1 | tee "$SWISS_MEDIA_OUT/helper.log"
+          rc=${PIPESTATUS[0]}
+          printf '{"exit":%s}\n' "$rc" > "$SWISS_MEDIA_OUT/helper-exit.json"
+          exit "$rc"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: swiss28-player-flow-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/swiss28-media
+            !${{ runner.temp }}/swiss28-media/generated/node_modules
+            !${{ runner.temp }}/swiss28-media/generated/node_modules/**
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14

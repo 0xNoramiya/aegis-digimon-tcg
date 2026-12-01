@@ -1,0 +1,434 @@
+{
+  "source": "28cb837fcfbaed451513f0288974d70d858b14de",
+  "sourceTree": "a53f042617acc24c5f29f71f6ab945d0f59408d1",
+  "owningSpec": "apps/web/e2e/sealed-swiss-rounds.spec.ts",
+  "owningSpecSHA256": "5764fd07b5696de91feebf48ad82912ae0b66725611faba02eeb6db9a7c139ac",
+  "fileSHA256": {
+    ".github/workflows/sealed-swiss-media28.yml": "bdac0e5074320d2851863df3a96b71616f35dd3bc9ff27afd55f73e5f08a7f17",
+    "tools/ci/sealed-swiss-media28-art.zip": "8ca0226a52d40f2e4da11784455b7df70153a3cdbbf765be7b086aee55bcfc81",
+    "tools/ci/sealed-swiss-media28-monitor.py": "3079692378cb85559ddfc3b29b1f5a08629a719bd0933d26a2c70ed54855ed7c",
+    "tools/ci/sealed-swiss-media28-serve.py": "1843ac5ac828ba3a3d9fe2aa4dbdaea9a7b4baedd6d338220a4c74e0f8648357",
+    "tools/ci/sealed-swiss-media28.py": "931b80b849f274d9ecc475ecf046807231e36af73224af3ba8f9f1b7897335b1",
+    "tools/ci/sealed-swiss-media28.spec.template": "2f86df668c856c8146db7b98fc95251a5b2cac2970f6bb3daebb92dccc45f675"
+  },
+  "nativeCases": 1,
+  "nativeTitle": "four signed-in players keep their pools through two played Swiss BO3 rounds",
+  "applicationTimeoutMs": 480000,
+  "outerStageSeconds": 600,
+  "browserProfile": {
+    "sampledOwnedRSSMiB": 6144,
+    "nodeHeapMiB": 2048,
+    "prelaunchMemAvailableMiB": 8192,
+    "independentReserveMiB": 2048,
+    "separatePostgresCapMiB": 1536
+  },
+  "bootstrapBuildProfile": {
+    "sampledOwnedRSSMiB": 3072,
+    "nodeHeapMiB": 2048,
+    "prelaunchMemAvailableMiB": 4608,
+    "independentHeadroomMiB": 512
+  },
+  "artwork": {
+    "selector": "EX13 original Swiss flow",
+    "members": {
+      "BT1-016.webp": {
+        "bytes": 59472,
+        "sha256": "b994355516fc72ea516b3e99414bb2fd73e1ac84b715b98f73801494d812070c",
+        "crc32": 4169516570
+      },
+      "EX13-001.webp": {
+        "bytes": 51314,
+        "sha256": "69308975eb25a292d1ee96bdf2797f429d6c991330067f13b022d3dd979d8d0c",
+        "crc32": 1758495279
+      },
+      "EX13-002.webp": {
+        "bytes": 55844,
+        "sha256": "e69bb9b22f2854579f10f239d86b49df7c171b1630ffa67dc7a8ded1e542298f",
+        "crc32": 3947699462
+      },
+      "EX13-003.webp": {
+        "bytes": 62308,
+        "sha256": "0754f31ee46b0724255c53580e39ef3671d7d2a5f59e98ac3bf65a349c15f6cf",
+        "crc32": 768443900
+      },
+      "EX13-004.webp": {
+        "bytes": 56360,
+        "sha256": "0d8ef72f8a38b063914ecec61d867a76645bd73b64241813c9a0a172db032c63",
+        "crc32": 2957923624
+      },
+      "EX13-005.webp": {
+        "bytes": 73274,
+        "sha256": "60d1ac6e8769e48c4d93e92f1d0c3b64816f1bb89d18fbf38d24016d1f900652",
+        "crc32": 4196305074
+      },
+      "EX13-006.webp": {
+        "bytes": 65614,
+        "sha256": "cd84f79889ff72277c6b816cbcba7ee226aff3f2a0053a3b74f1f5f4eabf04a9",
+        "crc32": 556073089
+      },
+      "EX13-007.webp": {
+        "bytes": 61532,
+        "sha256": "848504de08e8658ccac77e94fb96f5eb7b90255ed327cdd88eea9d916dce143b",
+        "crc32": 680923504
+      },
+      "EX13-008.webp": {
+        "bytes": 83536,
+        "sha256": "1f882aeef75adfdb32b05ec9c384653aceab4c7f657df5a1ea0ec009c1c7aa4e",
+        "crc32": 4103177575
+      },
+      "EX13-009.webp": {
+        "bytes": 94780,
+        "sha256": "2b4d3e6634637ff13aae6c6108726ca9801066d47771c6dc7f319d5db7a8f5a8",
+        "crc32": 375680685
+      },
+      "EX13-010.webp": {
+        "bytes": 57630,
+        "sha256": "abe0ea8c90354492d2347ac68372b2e6257965c7c494c955c2557ea3eef8bc96",
+        "crc32": 3008592711
+      },
+      "EX13-011.webp": {
+        "bytes": 89054,
+        "sha256": "9713397f6ee3030032b72f6da4efc748410842edaec100ae00c543cbc482f6fa",
+        "crc32": 2416784790
+      },
+      "EX13-012.webp": {
+        "bytes": 104372,
+        "sha256": "2c2d607e2a40130bff19ac8d6e96199c6528d1d9e7f1cbbcdef1387aafcb7363",
+        "crc32": 4286151319
+      },
+      "EX13-013.webp": {
+        "bytes": 66752,
+        "sha256": "ebf7bbe0f6dd9d82e08a11c90be6a4bf2632a2b6ca2d5f0313be4387f97bc728",
+        "crc32": 2971447502
+      },
+      "EX13-014.webp": {
+        "bytes": 119030,
+        "sha256": "f55b528f935f7dc102a6e337b7411143b06bb1d75ec5c98e13b84bb7a0c0058a",
+        "crc32": 2404053956
+      },
+      "EX13-015.webp": {
+        "bytes": 78972,
+        "sha256": "4b1c53703f72e5a691008867e5362c1aebe0a149421d6695af07c7a7dea577c9",
+        "crc32": 4013228857
+      },
+      "EX13-016.webp": {
+        "bytes": 94162,
+        "sha256": "3a7c65da123eb38afbc681eeb5e9b4a1d042ef966f7acd449084817a01f4a235",
+        "crc32": 1054620107
+      },
+      "EX13-017.webp": {
+        "bytes": 65208,
+        "sha256": "80720195a30e45a1967319afdf925564ce9d7cda32a63e02b65488c2f63c0566",
+        "crc32": 3698359305
+      },
+      "EX13-018.webp": {
+        "bytes": 73184,
+        "sha256": "229bc42a59c96d9b4f098865cab056dfc9b4aeb83dd9b6649c903a03cc18fb4f",
+        "crc32": 1164071097
+      },
+      "EX13-019.webp": {
+        "bytes": 66620,
+        "sha256": "7f213808d3b56cd2293fcdc64a244363ce6474b242efb278f8a9e04aa55e5522",
+        "crc32": 1521621420
+      },
+      "EX13-020.webp": {
+        "bytes": 93136,
+        "sha256": "04656fd67bd2e24813ba1dc6e3a9c85699da82f5245dc3371b7726d35e44fc97",
+        "crc32": 4133331417
+      },
+      "EX13-021.webp": {
+        "bytes": 83396,
+        "sha256": "184071697fef403c31339f7a465476bc0dc93ea4eb45b8d50f9d20d47711762c",
+        "crc32": 1069783902
+      },
+      "EX13-022.webp": {
+        "bytes": 79800,
+        "sha256": "27530662a69f1b6ffd13eed7d482862b1bf247b095071b9d134079491601ed10",
+        "crc32": 2208502512
+      },
+      "EX13-023.webp": {
+        "bytes": 93662,
+        "sha256": "7dfae0d43683780f72473e0a84d7fb2ba9e98c9ea7cc09e2c9be17bf6f48cce9",
+        "crc32": 1106705451
+      },
+      "EX13-024.webp": {
+        "bytes": 92244,
+        "sha256": "42414ea26c17b7cdf602c09b6123b7e214ab1c380d9f1a00e95ad7c28be70581",
+        "crc32": 1976822389
+      },
+      "EX13-025.webp": {
+        "bytes": 76432,
+        "sha256": "b6997e894ae75523b093e5a620cc9f63e86a22c05644573d61932dfb16dce9e8",
+        "crc32": 2580561485
+      },
+      "EX13-026.webp": {
+        "bytes": 65118,
+        "sha256": "09c9eab6c01ad07bb019ff9453937be06fa77850a8ad5d1d3506ae5830257892",
+        "crc32": 2493829373
+      },
+      "EX13-027.webp": {
+        "bytes": 65944,
+        "sha256": "de7e11e3b079d0450782745a77875125695649dcb33f1f9089aa9bc76eccfa0f",
+        "crc32": 1677262844
+      },
+      "EX13-028.webp": {
+        "bytes": 82620,
+        "sha256": "ac1ce63b211ec0f34a06dc560c05fe77af879c2e5f2404f9a94a25763119d9af",
+        "crc32": 3954961755
+      },
+      "EX13-029.webp": {
+        "bytes": 93604,
+        "sha256": "029fbf5e1eeef4879b95e79902ea83f380c62eacef6f0d407e2dc0786fd915e9",
+        "crc32": 1435328137
+      },
+      "EX13-030.webp": {
+        "bytes": 65154,
+        "sha256": "651a596567b599fe74f31ac595478e834b040739512ad049c2bc029b9f8725ad",
+        "crc32": 822458401
+      },
+      "EX13-031.webp": {
+        "bytes": 90768,
+        "sha256": "cab9c8668d03cad7ad2f33c86bab1a20f0f559348c102f8dfedaf4e62f4baa2f",
+        "crc32": 3881184392
+      },
+      "EX13-032.webp": {
+        "bytes": 78278,
+        "sha256": "41f0455572a0d7cd51952a714c4579dda368eed6fc1292029da705fe62d48797",
+        "crc32": 4073797901
+      },
+      "EX13-033.webp": {
+        "bytes": 81196,
+        "sha256": "d7df51395695454dec18a7acc114880aa513fefe2ff6ad892f04abc6c62c6c29",
+        "crc32": 4228871730
+      },
+      "EX13-034.webp": {
+        "bytes": 64328,
+        "sha256": "896b546d5d0bcb881f3e7ae994b86ac266e67d015c9a7af6c29333dcfcddb440",
+        "crc32": 955462195
+      },
+      "EX13-035.webp": {
+        "bytes": 95756,
+        "sha256": "92be779303a66fdb0e50a99aab0b79a9a971ce92558317368dac74605cd77b3e",
+        "crc32": 3311311445
+      },
+      "EX13-036.webp": {
+        "bytes": 86112,
+        "sha256": "cd39fe3f77b7814e73ae4596f79d193fc8a2ad4c769fb105b834deb72f518475",
+        "crc32": 543231121
+      },
+      "EX13-037.webp": {
+        "bytes": 96060,
+        "sha256": "26b5564fc56a6b559e569c73e83f8533969a7cef517f5c79f54037c6559e8781",
+        "crc32": 3106500367
+      },
+      "EX13-038.webp": {
+        "bytes": 73344,
+        "sha256": "66652b07fe59eb68bf3be661a96008986203a5801ad3abd05d6d2a9bcad807f7",
+        "crc32": 3052803230
+      },
+      "EX13-039.webp": {
+        "bytes": 64650,
+        "sha256": "69985c4d7615a5e0a5c47e4910f22866182e76be32476a73b4e19af6cbd1d60c",
+        "crc32": 936575132
+      },
+      "EX13-040.webp": {
+        "bytes": 75056,
+        "sha256": "8a942850c9c66d296e03cdeaf5e826176ea16141f67a4b9dc79d41d247c4812a",
+        "crc32": 224254000
+      },
+      "EX13-041.webp": {
+        "bytes": 85470,
+        "sha256": "6ee87e61f142fc1435c24509a953c73a4fd540d527d86c6cdc1dea4ed4f1b8e7",
+        "crc32": 3848840737
+      },
+      "EX13-042.webp": {
+        "bytes": 89204,
+        "sha256": "47f693e705f475632e56e9bc860ccceb8af1cfabcf331d3bf3396fda266cadc5",
+        "crc32": 730285026
+      },
+      "EX13-043.webp": {
+        "bytes": 98706,
+        "sha256": "871e577e66909fad9debb3c6af51b296c95c9cec5cb7310b6e6196d7182f6e2e",
+        "crc32": 1524889182
+      },
+      "EX13-044.webp": {
+        "bytes": 90882,
+        "sha256": "16f45c906150dace193b7db767c61eddfc0698362aeeb23b5a18da61343c30bb",
+        "crc32": 1378793790
+      },
+      "EX13-045.webp": {
+        "bytes": 88844,
+        "sha256": "ccf9272997e4552b81861aed6c8e44092a02f98dce3db92620b4f858e86ef739",
+        "crc32": 2478925572
+      },
+      "EX13-046.webp": {
+        "bytes": 64640,
+        "sha256": "820b9d5409b7d710f7aaa4947b26d26353deab0bf061469d236148d2c8223ecc",
+        "crc32": 3988439616
+      },
+      "EX13-047.webp": {
+        "bytes": 60430,
+        "sha256": "f2615532c30f03cb5a90cea1705cbd64b684766438447e5b251b31efd10eab53",
+        "crc32": 2955635271
+      },
+      "EX13-048.webp": {
+        "bytes": 78876,
+        "sha256": "75c09fc2654f082f33cd0ce91b7265b0c75df9067efdf7d9cd72ad6b3654f27c",
+        "crc32": 2147554587
+      },
+      "EX13-049.webp": {
+        "bytes": 71930,
+        "sha256": "ea89bca8d0cf59b5ef1ada86ae9e37633d25b979d8e053c6b640fda9bcb6974a",
+        "crc32": 373348647
+      },
+      "EX13-050.webp": {
+        "bytes": 43282,
+        "sha256": "7844d64c49d1fe77b45d28f5af7308a212b492ab465455e0e9dc45c2a88805ae",
+        "crc32": 3500426294
+      },
+      "EX13-051.webp": {
+        "bytes": 73916,
+        "sha256": "3d20f1afbf36d67b28e8fb84fb1b8b8ad5038ccfb7f7783c5e5ce84f1f37efa6",
+        "crc32": 3648042849
+      },
+      "EX13-052.webp": {
+        "bytes": 78396,
+        "sha256": "21a048d637df66e0a262908a93664716324c3258de0eb217a57fb44bf74aeb1a",
+        "crc32": 3955561569
+      },
+      "EX13-053.webp": {
+        "bytes": 73126,
+        "sha256": "9ce0d16148b2c7b5e77eaec987313cd558fafa9b7edd88cbf51ea8818c88f917",
+        "crc32": 1177661333
+      },
+      "EX13-054.webp": {
+        "bytes": 50420,
+        "sha256": "4976d695f2a1998b64afb381bb3f798796c05afee9e947e2c94d96e97276bae1",
+        "crc32": 2375238435
+      },
+      "EX13-055.webp": {
+        "bytes": 84840,
+        "sha256": "58d3b40f102a76767c85721d80672a06a626bc42934f148e0296f154cc3fd3a8",
+        "crc32": 4256215641
+      },
+      "EX13-056.webp": {
+        "bytes": 84918,
+        "sha256": "8addb064bd81cc097fb48c7e05ba0597cda41c849a24146928456f459fa9ac09",
+        "crc32": 1301906132
+      },
+      "EX13-057.webp": {
+        "bytes": 87038,
+        "sha256": "3f1b7e73a399cb11c820092de586fcf66090c3638129c7e953b16b5069ad1184",
+        "crc32": 1323982621
+      },
+      "EX13-058.webp": {
+        "bytes": 67522,
+        "sha256": "44d220fa3b95db78e82192d3feda454f26e76462ee74c87294eba57e47006a38",
+        "crc32": 3475409577
+      },
+      "EX13-059.webp": {
+        "bytes": 67032,
+        "sha256": "074e3cebc2627ef534f9a65a4cf3eb3f596ed1597174739e4da939ac0554e27d",
+        "crc32": 2994726337
+      },
+      "EX13-060.webp": {
+        "bytes": 96278,
+        "sha256": "e883d57c01303e0f44c7f155af4184e831e66d118f310d4e8fdd9807c37c6d49",
+        "crc32": 2526929818
+      },
+      "EX13-061.webp": {
+        "bytes": 65664,
+        "sha256": "b91373e930f8bd834f82a34e04ace5a0c06867c00960eda3edb39424addc0162",
+        "crc32": 153520165
+      },
+      "EX13-062.webp": {
+        "bytes": 97736,
+        "sha256": "2e366df55426acf62c34715192974da6796984566dd2e4869e8a2c89ff95e5ba",
+        "crc32": 793962504
+      },
+      "EX13-063.webp": {
+        "bytes": 84130,
+        "sha256": "5a7408af8f99895f2b8fde4605da4e0706712c3930b1e474cc69bb4d90724b94",
+        "crc32": 987596370
+      },
+      "EX13-064.webp": {
+        "bytes": 88498,
+        "sha256": "a8e35e56b8601dd62e41a01bbe8d879bced9ae36e1fecf10cea4c75948dd25c0",
+        "crc32": 1190827737
+      },
+      "EX13-065.webp": {
+        "bytes": 75896,
+        "sha256": "e3cd5f715424651fb5bc42bf60fca9cdeb6b92b0f9cf70b91bf7e2cb4dd4c7ea",
+        "crc32": 1581488537
+      },
+      "EX13-066.webp": {
+        "bytes": 74876,
+        "sha256": "b64a9b5c70e2ee52eb09d5a9d203c3bb77de254ad05da4561cdef906dff5b476",
+        "crc32": 1671312708
+      },
+      "EX13-067.webp": {
+        "bytes": 66346,
+        "sha256": "712929422c3975817e8384fa9cbc34be0f214d8e324b736893dc0f59e24b0b15",
+        "crc32": 3805154217
+      },
+      "EX13-068.webp": {
+        "bytes": 53660,
+        "sha256": "c214bf1d4576b1eeb143b53d633aba46ec7c9afa113d6c919c18ac60cfa27e23",
+        "crc32": 278955236
+      },
+      "EX13-069.webp": {
+        "bytes": 53238,
+        "sha256": "3a2bb50de6fcf60deacbad96d69ab06a8599fce30c3032f8ad43f6b1727ad6a1",
+        "crc32": 1548638740
+      },
+      "EX13-070.webp": {
+        "bytes": 57916,
+        "sha256": "f25b9527e50631e5273ff6511364f08a3afb2cb4e12914ff5f5ee38809cedb99",
+        "crc32": 261661516
+      },
+      "EX13-071.webp": {
+        "bytes": 59994,
+        "sha256": "316d6712bbc884b0ddd520aaaf33cedc5eb205ce98ec44b269e80e047c0da80c",
+        "crc32": 2016673157
+      },
+      "EX13-072.webp": {
+        "bytes": 59722,
+        "sha256": "fbaf16de786aafd253122889f4e703150efa7036395e8b430ea8acfcaee440fe",
+        "crc32": 1084004310
+      },
+      "EX13-073.webp": {
+        "bytes": 57014,
+        "sha256": "c57e277f058ccd47a9032113362acfcfcebfc6beaf5d152d020869fce94832d2",
+        "crc32": 3959391762
+      },
+      "EX13-074.webp": {
+        "bytes": 57064,
+        "sha256": "60a95ea8671d65f208cb545caa64f1ddd1a578f8c2f109b257ca27f40bda0cb7",
+        "crc32": 3615402093
+      },
+      "EX13-075.webp": {
+        "bytes": 44532,
+        "sha256": "17dec591352fa5e5558954c1f85960f65d21618e1fac341e45075bd12ef2f5d6",
+        "crc32": 4294902462
+      },
+      "EX13-076.webp": {
+        "bytes": 95592,
+        "sha256": "05799423087431c994260eea2a5f28086032c35075923afcb6a9351766d544fa",
+        "crc32": 3809720285
+      },
+      "EX13-077.webp": {
+        "bytes": 93280,
+        "sha256": "f651dbfc55e96622f97e9128e25c2733f7092b021d154d5d572cd4de6af6ef28",
+        "crc32": 1098776815
+      }
+    },
+    "origin": "Byte-identical finite subset of original approved /root/aegis-card-images capture cache; public original card artwork only",
+    "freshPublicOriginFetch": false,
+    "publicFallback403Preserved": true,
+    "rawCapturesOrCredentialsIncluded": false
+  },
+  "sourceBridge": "Separate source checkout exact28; helper CI commit may add only these7 CI paths; no application-source edits or automatic develop integration.",
+  "evidenceLevel": "Conventional source-byte/mode/index, frozen-lock/same-root links, fresh output and native/fixture receipts; not an adversarial executable-provenance certification.",
+  "caption": "Fixture-created Swiss event, first actual actor; controlled clocks and Skip animations; two rounds/eight surrender-ended games; no bye; third round remains unplayed. Chromium emulation, not physical-device or full tactical-combat evidence.",
+  "publication": "Private CI artifact for parent exacthash visual/privacy review; no release upload, PR body, Ready or issue comment in this runner."
+}
