@@ -1,5 +1,5 @@
 {
-  "source": "914abb00427526818d8c59527e65d30e9eb08171",
+  "source": "0c4301937e757e8a23bcf55d00771ef60d88e087",
   "sourceEntries": 20670,
   "monitor": {
     "originalModuleSHA256": "1c085e12b80c8d3ef47d33f392f74de09016cac8396399ceec4cf5564e01dd43",
@@ -83,7 +83,7 @@
     "olympos-preset-spelling.spec.ts",
     "sealed-rookie-placement.spec.ts"
   ],
-  "caseInventoryPolicy": "Collect original33; execute actual failed3 large-trigger plus unlaunched10 on new source. Prior actual20 at18b source-qualified by unchanged owning bodies/setup and native resolved dependency closure excluding ScenarioPage. No fabricated native passes or unselected skips; old7/16 contribute0.",
+  "caseInventoryPolicy": "Collect original33; execute actual failed Quick chat4 plus unlaunched Olympos1/Rookie4 on new source. Prior24 retain original native/source labels and unaffected body/fixture domains. Focused overlay GREEN contributes0 native acceptance rows. No fabricated passes or unselected skips.",
   "databaseScopeConflict": "Source fixtures deliberately retain existing createMemoryDatabase pg-mem owner; no real PostgreSQL claim or substitute.",
   "expectedCases": [
     {
@@ -285,13 +285,7 @@
       "expectedStatus": "passed"
     }
   ],
-  "executeSpecs": [
-    "large-trigger-resolution-plan.spec.ts",
-    "prevention-requires-each-suspension.spec.ts",
-    "quick-chat.spec.ts",
-    "olympos-preset-spelling.spec.ts",
-    "sealed-rookie-placement.spec.ts"
-  ],
+  "executeSpecs": ["quick-chat.spec.ts", "olympos-preset-spelling.spec.ts", "sealed-rookie-placement.spec.ts"],
   "historicalManualAcceptance": {
     "source": "4acf9fa19e857ef8d969f91e42e4eb844d5fd1ad",
     "ci": "14fbfc43fd2313d666cdcdd9e8e8589d6db5838a",
@@ -319,30 +313,6 @@
     "messagesActualFailures": 4
   },
   "expectedExecuteCases": [
-    {
-      "file": "large-trigger-resolution-plan.spec.ts",
-      "title": "submits a large trigger order with optional presets without reconnecting at 1440px",
-      "project": "chromium",
-      "expectedStatus": "passed"
-    },
-    {
-      "file": "large-trigger-resolution-plan.spec.ts",
-      "title": "submits a large trigger order with optional presets without reconnecting at 390px",
-      "project": "chromium",
-      "expectedStatus": "passed"
-    },
-    {
-      "file": "large-trigger-resolution-plan.spec.ts",
-      "title": "submits a large trigger order with one preset without reconnecting at 1440px",
-      "project": "chromium",
-      "expectedStatus": "passed"
-    },
-    {
-      "file": "prevention-requires-each-suspension.spec.ts",
-      "title": "Neptunemon must suspend for every protection and leaves when it cannot pay again",
-      "project": "chromium",
-      "expectedStatus": "passed"
-    },
     {
       "file": "quick-chat.spec.ts",
       "title": "quick chat keeps drafts and unread messages at 390px in light mode",
@@ -410,12 +380,160 @@
   "excludedCases": {
     "swiss": "Frozen previously accepted gameplay; no rerun authorized."
   },
-  "qualifiedPriorActual20": {
-    "actualSource": "18b2d2776d39f91f43390fb32acba0870d2555ee",
-    "actualRun": 46580457183,
-    "passed": 20,
-    "qualifiedForSource": "914abb00427526818d8c59527e65d30e9eb08171",
-    "proof": "/root/.hermes/cache/scratch/6383-fix-20261201/engine-ci/scenario-dom-source-repair/passed20-domain-proof.json",
+  "qualifiedPriorActual24": {
+    "lastActualSource": "914abb00427526818d8c59527e65d30e9eb08171",
+    "lastActualRun": 46610467018,
+    "prior20ActualSource": "18b2d2776d39f91f43390fb32acba0870d2555ee",
+    "prior20ActualRun": 46580457183,
+    "passed": 24,
+    "qualifiedForSource": "0c4301937e757e8a23bcf55d00771ef60d88e087",
+    "proof": "/root/.hermes/cache/scratch/6383-fix-20261201/engine-ci/quick-chat-launcher-review/source-scope-and-remaining5.json",
+    "caseIdentities": [
+      {
+        "file": "friendships.spec.ts",
+        "title": "players become friends from history and enforce blocking at 1440px in dark mode",
+        "project": "chromium",
+        "expectedStatus": "passed"
+      },
+      {
+        "file": "friendships.spec.ts",
+        "title": "players become friends from history and enforce blocking at 1440px in light mode",
+        "project": "chromium",
+        "expectedStatus": "passed"
+      },
+      {
+        "file": "friendships.spec.ts",
+        "title": "players become friends from history and enforce blocking at 390px in dark mode",
+        "project": "chromium",
+        "expectedStatus": "passed"
+      },
+      {
+        "file": "friendships.spec.ts",
+        "title": "players become friends from history and enforce blocking at 390px in light mode",
+        "project": "chromium",
+        "expectedStatus": "passed"
+      },
+      {
+        "file": "large-trigger-resolution-plan.spec.ts",
+        "title": "submits a large trigger order with one preset without reconnecting at 1440px",
+        "project": "chromium",
+        "expectedStatus": "passed"
+      },
+      {
+        "file": "large-trigger-resolution-plan.spec.ts",
+        "title": "submits a large trigger order with optional presets without reconnecting at 1440px",
+        "project": "chromium",
+        "expectedStatus": "passed"
+      },
+      {
+        "file": "large-trigger-resolution-plan.spec.ts",
+        "title": "submits a large trigger order with optional presets without reconnecting at 390px",
+        "project": "chromium",
+        "expectedStatus": "passed"
+      },
+      {
+        "file": "manual-mode.spec.ts",
+        "title": "manual table dragging Agumon onto an occupied breeding stack preserves its egg without drawing",
+        "project": "chromium",
+        "expectedStatus": "passed"
+      },
+      {
+        "file": "manual-mode.spec.ts",
+        "title": "manual table guides turns with one automatic draw and unsuspend, then one breeding choice",
+        "project": "chromium",
+        "expectedStatus": "passed"
+      },
+      {
+        "file": "manual-mode.spec.ts",
+        "title": "manual table joins a private manual room through the production lookup route",
+        "project": "chromium",
+        "expectedStatus": "passed"
+      },
+      {
+        "file": "manual-mode.spec.ts",
+        "title": "manual table plays out of turn, protects searches, reconnects and agrees to undo",
+        "project": "chromium",
+        "expectedStatus": "passed"
+      },
+      {
+        "file": "manual-mode.spec.ts",
+        "title": "manual table presents exactly one flight for each automatic turn draw",
+        "project": "chromium",
+        "expectedStatus": "passed"
+      },
+      {
+        "file": "manual-mode.spec.ts",
+        "title": "manual table signals effects, resets visual changes and restarts only by agreement",
+        "project": "chromium",
+        "expectedStatus": "passed"
+      },
+      {
+        "file": "manual-mode.spec.ts",
+        "title": "manual table synchronizes modifiers, tokens, reveals, faces and manual combat steps",
+        "project": "chromium",
+        "expectedStatus": "passed"
+      },
+      {
+        "file": "manual-mode.spec.ts",
+        "title": "manual table uses native breeding controls on consecutive turns without opening an extra dialog",
+        "project": "chromium",
+        "expectedStatus": "passed"
+      },
+      {
+        "file": "prevention-requires-each-suspension.spec.ts",
+        "title": "Neptunemon must suspend for every protection and leaves when it cannot pay again",
+        "project": "chromium",
+        "expectedStatus": "passed"
+      },
+      {
+        "file": "social-challenges.spec.ts",
+        "title": "a friend challenge opens the private match at 1440px in dark mode",
+        "project": "chromium",
+        "expectedStatus": "passed"
+      },
+      {
+        "file": "social-challenges.spec.ts",
+        "title": "a friend challenge opens the private match at 1440px in light mode",
+        "project": "chromium",
+        "expectedStatus": "passed"
+      },
+      {
+        "file": "social-challenges.spec.ts",
+        "title": "a friend challenge opens the private match at 390px in dark mode",
+        "project": "chromium",
+        "expectedStatus": "passed"
+      },
+      {
+        "file": "social-challenges.spec.ts",
+        "title": "a friend challenge opens the private match at 390px in light mode",
+        "project": "chromium",
+        "expectedStatus": "passed"
+      },
+      {
+        "file": "social-messages.spec.ts",
+        "title": "friends exchange and report private messages at 1440px in dark mode",
+        "project": "chromium",
+        "expectedStatus": "passed"
+      },
+      {
+        "file": "social-messages.spec.ts",
+        "title": "friends exchange and report private messages at 1440px in light mode",
+        "project": "chromium",
+        "expectedStatus": "passed"
+      },
+      {
+        "file": "social-messages.spec.ts",
+        "title": "friends exchange and report private messages at 390px in dark mode",
+        "project": "chromium",
+        "expectedStatus": "passed"
+      },
+      {
+        "file": "social-messages.spec.ts",
+        "title": "friends exchange and report private messages at 390px in light mode",
+        "project": "chromium",
+        "expectedStatus": "passed"
+      }
+    ],
     "nativeRowsContributedToNewReport": 0
   }
 }

@@ -10,7 +10,7 @@ import subprocess
 import sys
 import types
 
-SOURCE = "914abb00427526818d8c59527e65d30e9eb08171"
+SOURCE = "0c4301937e757e8a23bcf55d00771ef60d88e087"
 ALLOW = {".github/workflows/sealed-b-http-rookie.yml", "tools/ci/sealed-b-http-rookie.py", "tools/ci/sealed-b-http-rookie.json"}
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -452,8 +452,8 @@ def main():
         if len(all_cases) != 33 or sorted(map(identity, all_cases)) != sorted(map(identity, meta["expectedCases"])):
             raise RuntimeError("Current-head exact33 collection multiset changed")
         remaining = [case for case in all_cases if case["file"] in meta["executeSpecs"]]
-        if meta["executeSpecs"] != meta["specs"][4:] or len(remaining) != 13 or sorted(map(identity, remaining)) != sorted(map(identity, meta["expectedExecuteCases"])):
-            raise RuntimeError("Exact13 unfinished source-identical selection changed")
+        if meta["executeSpecs"] != meta["specs"][6:] or len(remaining) != 9 or sorted(map(identity, remaining)) != sorted(map(identity, meta["expectedExecuteCases"])):
+            raise RuntimeError("Exact9 unfinished source-qualified selection changed")
         save(out, "continuation-case-inventory", dict(source=SOURCE, head=expected_head, cases=remaining,
              historicalCasesContributed=0, syntheticNativeRows=0))
         sequence(["execute-" + spec.removesuffix(".spec.ts") for spec in meta["executeSpecs"]], execute)

@@ -90,6 +90,7 @@ function QuickChatFixture() {
               <Button variant="ghost" onClick={() => setHome(false)}>
                 Friends
               </Button>
+              <FriendsDrawerButton />
             </nav>
           </header>
           <div className="quick-chat-fixture-content">
@@ -101,7 +102,6 @@ function QuickChatFixture() {
               <FriendsScreen signedIn onSignIn={() => {}} />
             )}
           </div>
-          <FriendsDrawerButton />
           <FriendsDrawer />
         </Stage>
       </SocialContext>
