@@ -138,6 +138,7 @@ import { useDecisionPing } from "@/game/useDecisionPing";
 import { resolveDecisionPromptKeys } from "@/game/resolveDecisionPromptKeys";
 import { isDecisionPingEnabled } from "@/design/decisionPing";
 import { useLowTimeWarning } from "@/game/useLowTimeWarning";
+import { viewerDecisionSeconds } from "@/game/viewerDecisionSeconds";
 import { usePresentationAudio, useReadoutAudio } from "./usePresentationAudio";
 import { audioBoardFromPresentedSeats } from "./match/present/presentationAudio";
 import { cardConfirmationPreference } from "@/game/cardConfirmation/cardConfirmationPreference";
@@ -798,7 +799,10 @@ function GameScreenSession({
       : undefined,
     promptKey: readoutPromptKey,
     timerSeconds: viewerTimerRunning
-      ? Math.ceil(viewerSeat === 0 ? state.timerRemaining0 : state.timerRemaining1)
+      ? Math.min(
+          Math.ceil(viewerSeat === 0 ? state.timerRemaining0 : state.timerRemaining1),
+          viewerDecisionSeconds(state, viewerSeat) ?? Number.POSITIVE_INFINITY,
+        )
       : undefined,
   });
   const devProbeRef = useRef(devProbe);
