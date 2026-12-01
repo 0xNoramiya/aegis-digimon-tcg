@@ -355,8 +355,32 @@ const path = require('node:path');
 '''
 
 
+def prepare_diagnostic_projection(meta, out):
+    binding = meta["diagnosticProjection"]
+    projection = out.parent / "runtime" / "manual-drag-diagnostic"
+    projection.mkdir(exist_ok=False)
+    site = projection / "apps/web/e2e"
+    site.mkdir(parents=True)
+    (projection / "apps/api").mkdir(parents=True)
+    (projection / "package.json").write_text('{"type":"module"}\n')
+    for key, name in [("specSource", "manual-mode.spec.ts"), ("helperSource", "extendDragDiagnostic.mjs")]:
+        data = binding[key].encode()
+        if hashlib.sha256(data).hexdigest() != binding["specSHA256" if key == "specSource" else "helperSHA256"]:
+            raise RuntimeError("Approved diagnostic projection hash mismatch")
+        (site / name).write_bytes(data)
+    for target, source in [(site / "startManualBrowserServer.ts", ROOT / "apps/web/e2e/startManualBrowserServer.ts"),
+                           (site / "harness.tsx", ROOT / "apps/web/e2e/harness.tsx"),
+                           (projection / "apps/web/node_modules", ROOT / "apps/web/node_modules"),
+                           (projection / "apps/api/dist", ROOT / "apps/api/dist")]:
+        target.symlink_to(source, target_is_directory=source.is_dir())
+    config = projection / "playwright.config.ts"
+    config.write_text("import base from " + json.dumps(str(ROOT / "apps/web/playwright.config.ts")) + ";\nexport default { ...base, testDir: " + json.dumps(str(site)) + ", tsconfig: " + json.dumps(str(ROOT / "apps/web/e2e/tsconfig.json")) + ", webServer: { ...base.webServer, cwd: " + json.dumps(str(ROOT / "apps/web")) + " } };\n")
+    save(out, "diagnostic-projection", dict(source=SOURCE, specificationSHA256=binding["specSHA256"], helperSHA256=binding["helperSHA256"], config=str(config), configSHA256=digest(config), root=str(projection), classification=binding["classification"]))
+    return config
+
+
 def main():
-    if os.environ.get("GITHUB_REPOSITORY") != "0xNoramiya/aegis-digimon-tcg" or os.environ.get("GITHUB_REF") != "refs/heads/ci/quality-a1af-browser29":
+    if os.environ.get("GITHUB_REPOSITORY") != "0xNoramiya/aegis-digimon-tcg" or os.environ.get("GITHUB_REF") != "refs/heads/ci/quality-a1af-drag-observe1":
         raise RuntimeError("Exact fork/ref required; application execution is fork-only")
     out = Path(os.environ["B_EVIDENCE_ROOT"]).resolve()
     out.mkdir(parents=True, exist_ok=False)
@@ -383,6 +407,7 @@ def main():
         base = ["pnpm", "--filter", "@aegis/web", "exec", "playwright", "test", spec, "--project=chromium", "--workers=1", "--retries=0"]
         commands["list-" + stem] = base + ["--list", "--reporter=json", "--output=" + str(out / ("list-" + stem + "-results"))]
         commands["execute-" + stem] = base + ["--reporter=json", "--output=" + str(out / (stem + "-results"))]
+    diagnostic_suffix = re.escape(meta["expectedExecuteCases"][0]["title"]) + "$"
     completed = []
     counts = {}
     selected = {}
@@ -395,14 +420,19 @@ def main():
             child_env["PLAYWRIGHT_JSON_OUTPUT_FILE"] = str(out / (name + "-report.json"))
             child_env["AEGIS_SEALED_EVIDENCE_DIR"] = str(out / "quick-chat-screenshots")
             stem = name.split("-", 1)[1]
-            spec = stem + ".spec.ts"
+            projection_listing = name == "list-manual-mode-diagnostic"
+            spec = "manual-mode.spec.ts" if projection_listing else stem + ".spec.ts"
 
             def validate_report():
                 report = json.loads((out / (name + "-report.json")).read_text())
                 listing = name.startswith("list-")
                 if listing:
                     cases = discover(report, spec)
-                    selected[spec] = cases
+                    if projection_listing:
+                        if cases != meta["expectedExecuteCases"]:
+                            raise RuntimeError("Diagnostic selected-case collection changed")
+                    else:
+                        selected[spec] = cases
                 else:
                     cases = [case for case in meta["expectedExecuteCases"] if case["file"] == spec]
                 count = collect(report, cases, listing)
@@ -443,6 +473,9 @@ def main():
             raise RuntimeError("Unexpected public pnpm store path: " + store_text)
         save(out, "pnpm-store-path", dict(path=str(store), argv=["pnpm", "store", "path"], qualification="Frozen dependency installation producer output; complete physical before/after retained, not excluded"))
         sequence(["install", "chromium-install", "shared-build", "api-runtime-build"], execute)
+        config = prepare_diagnostic_projection(meta, out)
+        commands["execute-manual-mode"] += ["--config=" + str(config), "--grep=" + diagnostic_suffix]
+        commands["list-manual-mode-diagnostic"] = commands["execute-manual-mode"] + ["--list"]
         stems = [spec.removesuffix(".spec.ts") for spec in meta["specs"]]
         sequence(["list-" + stem for stem in stems], execute)
         save(out, "selected-case-inventory", dict(source=SOURCE, head=expected_head, specs=meta["specs"],
@@ -451,14 +484,16 @@ def main():
         identity = lambda case: (case["file"], case["title"], case["project"], case["expectedStatus"])
         if len(all_cases) != 29 or sorted(map(identity, all_cases)) != sorted(map(identity, meta["expectedCases"])):
             raise RuntimeError("Current-head exact29 collection multiset changed")
-        remaining = [case for case in all_cases if case["file"] in meta["executeSpecs"]]
-        if meta["executeSpecs"] != meta["specs"] or len(remaining) != 29 or sorted(map(identity, remaining)) != sorted(map(identity, meta["expectedExecuteCases"])):
-            raise RuntimeError("Exact29 standalone baseline selection changed")
+        remaining = [case for case in all_cases if case in meta["expectedExecuteCases"]]
+        if meta["executeSpecs"] != ["manual-mode.spec.ts"] or len(remaining) != 1 or remaining != meta["expectedExecuteCases"]:
+            raise RuntimeError("Exact1 passive diagnostic selection changed")
         save(out, "continuation-case-inventory", dict(source=SOURCE, head=expected_head, cases=remaining,
              historicalCasesContributed=0, syntheticNativeRows=0))
+        execute("list-manual-mode-diagnostic")
         sequence(["execute-" + spec.removesuffix(".spec.ts") for spec in meta["executeSpecs"]], execute)
         expected_counts = {"list-" + spec.removesuffix(".spec.ts"): len(selected[spec]) for spec in meta["specs"]}
         expected_counts.update({"execute-" + spec.removesuffix(".spec.ts"): len([case for case in meta["expectedExecuteCases"] if case["file"] == spec]) for spec in meta["executeSpecs"]})
+        expected_counts["list-manual-mode-diagnostic"] = 1
         accepted = counts == expected_counts
     except BaseException as error:
         primary = error

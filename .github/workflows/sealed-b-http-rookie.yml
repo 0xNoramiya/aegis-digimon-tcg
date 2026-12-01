@@ -1,9 +1,9 @@
-name: Sealed B mandatory ordinary browser gate
+name: Standalone passive manual drag diagnostic
 
 on:
   push:
     branches:
-      - ci/quality-a1af-browser29
+      - ci/quality-a1af-drag-observe1
 
 permissions:
   contents: read
@@ -25,7 +25,7 @@ jobs:
         with:
           version: 10.30.1
           run_install: false
-      - name: Collect and execute original upstream29; no Sealed feature cases
+      - name: Collect original29 and observe only original failed drag case
         shell: bash
         env:
           B_EVIDENCE_ROOT: ${{ runner.temp }}/sealed-b-http-rookie/evidence
