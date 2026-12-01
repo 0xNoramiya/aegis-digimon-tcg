@@ -138,14 +138,10 @@ test.describe("manual table", () => {
 
   test("joins a private manual room through the production lookup route", async ({ page, context }) => {
     await openPlayer(page, "First", "create");
-    await expect
-      .poll(() =>
-        page.evaluate(() =>
-          typeof window.browserTestSnapshot === "function" ? window.browserTestSnapshot().roomCode : "",
-        ),
-      )
-      .toMatch(/^[A-Z0-9]{6}$/);
-    const code = await page.evaluate(() => window.browserTestSnapshot().roomCode);
+    const inviteCode = page.getByRole("button", { name: /^Room code [A-Z0-9]{6}\./ });
+    await expect(inviteCode).toHaveText(/^[A-Z0-9]{6}$/);
+    const code = await inviteCode.textContent();
+    if (code === null) throw new Error("Expected the private room invite code");
     const second = await context.newPage();
     await openPlayer(second, "Second", code);
     await prepare(page, second);
