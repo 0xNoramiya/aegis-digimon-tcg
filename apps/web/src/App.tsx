@@ -24,6 +24,7 @@ import type { Friend } from "@aegis/shared/friends/Friend";
 import { FriendsScreen } from "@/friends/FriendsScreen";
 import type { BotSettings } from "@aegis/shared/bot/BotSettings";
 import { GameMode } from "@aegis/shared/manual/GameMode";
+import { PrivateTurnOrder } from "@aegis/shared/protocol/PrivateTurnOrder";
 import { getStoryGuestToken } from "@/story/getStoryGuestToken";
 import { LocalScenarioHelp } from "./dev/LocalScenarioHelp";
 import { MATCH_TIMER_START_SECONDS } from "@aegis/shared";
@@ -59,6 +60,7 @@ import { communityApi } from "./community/client";
 import { SeriesDeckDialog } from "@/game/overlay/match/SeriesDeckDialog";
 import { communityDeckListing } from "./community/communityDeckListing";
 import { CommunitySection } from "@/community/CommunitySection";
+import { ForumBoard } from "@aegis/shared/feedback/ForumBoard";
 import { getCommunitySectionRoute } from "@/community/getCommunitySectionRoute";
 import { usePreferencesSync } from "./account/usePreferencesSync";
 import { setDeckFavorite } from "@/screens/favoriteDecks/setDeckFavorite";
@@ -104,6 +106,10 @@ const FeedbackScreen = createLazyComponent({
 const MyFeedbackPanel = createLazyComponent({
   load: () => import("./bugs/MyFeedbackPanel"),
   pick: (module) => module.MyFeedbackPanel,
+});
+const ForumScreen = createLazyComponent({
+  load: () => import("./bugs/ForumScreen"),
+  pick: (module) => module.ForumScreen,
 });
 const NotificationsScreen = createLazyComponent({
   load: () => import("./notifications/NotificationsScreen"),
@@ -256,9 +262,21 @@ const NAV_SCREENS: Screen[] = [
   "replays",
   "feedback",
   "myFeedback",
+  "bugForum",
+  "ideaForum",
   "notifications",
   "privacy",
 ];
+
+const NOTIFICATION_TAB_BY_SCREEN = {
+  notifications: NotificationsTab.ALL.value,
+  myFeedback: NotificationsTab.FEEDBACK.value,
+} as const satisfies Partial<Record<Screen, NotificationsTab>>;
+
+const SCREEN_BY_NOTIFICATION_TAB: Record<NotificationsTab, Screen> = {
+  [NotificationsTab.ALL.value]: "notifications",
+  [NotificationsTab.FEEDBACK.value]: "myFeedback",
+};
 
 export function withAccountAvatar(player: PlayerIdentity, account: RemoteAccount | null): PlayerIdentity {
   return {
@@ -628,9 +646,11 @@ function LoadedAegisClient({
   const [gameMode, setGameMode] = useState<GameMode>(GameMode.AUTOMATIC.value);
   const [allowRollback, setAllowRollback] = useState(false);
   const [requireGuestApproval, setRequireGuestApproval] = useState(false);
+  const [turnOrder, setTurnOrder] = useState<PrivateTurnOrder>(PrivateTurnOrder.RANDOM.value);
   const [bestOf, setBestOf] = useState(loadMatchFormatPreference);
   /** Set between the games of a best-of-three: the next GameScreen takes this seat. */
   const [seriesGame, setSeriesGame] = useState<SeriesGameTicket>();
+  const [awaitNextSeriesGame, setAwaitNextSeriesGame] = useState(false);
   const [tournamentGame, setTournamentGame] = useState<TournamentGameTicket>();
   const [spectatedTournamentMatch, setSpectatedTournamentMatch] = useState<TournamentSpectateTarget>();
   const [storyBattleId, setStoryBattleId] = useState<string>();
@@ -683,6 +703,10 @@ function LoadedAegisClient({
     if (initialScreen) return;
     const expectedPath = pathForRoute(route);
     if (window.location.pathname !== expectedPath) window.history.replaceState(null, "", expectedPath);
+  }, []);
+
+  useEffect(() => {
+    if (sharedSpectatorCode) startMatch("spectator", sharedSpectatorCode);
   }, []);
 
   /* Coming back from the Discord round trip lands on /login with a session; there
@@ -765,6 +789,7 @@ function LoadedAegisClient({
     // reload left a resumable seat from the previous match in storage.
     clearReconnectSession();
     setSeriesGame(undefined);
+    setAwaitNextSeriesGame(false);
     setTournamentGame(undefined);
     setSpectatedTournamentMatch(undefined);
     if (mode !== "private_host" && mode !== "private_guest") setPrivateRoom(undefined);
@@ -834,6 +859,7 @@ function LoadedAegisClient({
       gameMode: effectiveGameMode,
       allowRollback: effectiveGameMode !== GameMode.MANUAL.value && allowRollback,
       ...(startMode === "private_host" && requireGuestApproval ? { requireApproval: true } : {}),
+      ...(startMode === "private_host" && effectiveGameMode !== GameMode.MANUAL.value ? { turnOrder } : {}),
       bestOf: effectiveGameMode === GameMode.MANUAL.value ? 1 : bestOf,
       format: deckFormat,
       displayName: effectivePlayer.name,
@@ -869,6 +895,7 @@ function LoadedAegisClient({
       deckFormat,
       allowRollback,
       requireGuestApproval,
+      turnOrder,
       effectiveGameMode,
     ],
   );
@@ -1004,6 +1031,8 @@ function LoadedAegisClient({
                   onOpenTournaments={() => navigate({ screen: "tournaments", tournament: { kind: "catalog" } })}
                   onCreateTournament={() => navigate({ screen: "tournaments", tournament: { kind: "create" } })}
                   onOpenBooster={() => navigateScreen("booster")}
+                  onOpenBugForum={() => navigateScreen("bugForum")}
+                  onOpenBugReport={(forumReportId) => navigate({ screen: "bugForum", forumReportId })}
                   onEditDeck={(deck) => {
                     setEditingDeck(deck);
                     navigateScreen("deck");
@@ -1040,10 +1069,8 @@ function LoadedAegisClient({
               {(screen === "notifications" || screen === "myFeedback") && (
                 <NotificationsScreen
                   inbox={inbox}
-                  tab={screen === "myFeedback" ? NotificationsTab.FEEDBACK.value : NotificationsTab.ALL.value}
-                  onTabChange={(tab) =>
-                    navigateScreen(tab === NotificationsTab.FEEDBACK.value ? "myFeedback" : "notifications")
-                  }
+                  tab={NOTIFICATION_TAB_BY_SCREEN[screen]}
+                  onTabChange={(tab) => navigateScreen(SCREEN_BY_NOTIFICATION_TAB[tab])}
                   onOpenFeedback={openOwnFeedback}
                   feedback={
                     <MyFeedbackPanel
@@ -1139,6 +1166,8 @@ function LoadedAegisClient({
                   onAllowRollbackChange={setAllowRollback}
                   requireGuestApproval={requireGuestApproval}
                   onRequireGuestApprovalChange={setRequireGuestApproval}
+                  turnOrder={turnOrder}
+                  onTurnOrderChange={setTurnOrder}
                   bestOf={bestOf}
                   onBestOfChange={setBestOf}
                   invitedRoomCode={invitedRoomCode}
@@ -1246,6 +1275,10 @@ function LoadedAegisClient({
                   onDecks={() => navigate({ screen: "deck" })}
                   view={route.tournament ?? { kind: "catalog" }}
                   onViewChange={(tournament) => navigate({ screen: "tournaments", tournament })}
+                  onOpenReplay={(replayId) => {
+                    setReplayCloseRoute(route);
+                    navigate({ screen: "replays", replayId, tournamentReplay: true });
+                  }}
                   onWatchMatch={(target) => {
                     startMatch("spectator");
                     setSpectatedTournamentMatch(target);
@@ -1282,6 +1315,19 @@ function LoadedAegisClient({
                 />
               )}
 
+              {(screen === "bugForum" || screen === "ideaForum") && (
+                <ForumScreen
+                  key={`${screen}-${account?.id ?? "guest"}`}
+                  board={screen === "bugForum" ? ForumBoard.BUGS.value : ForumBoard.IDEAS.value}
+                  reportId={route.forumReportId}
+                  signedIn={!!account}
+                  metaAvailable={rankedConfig?.enabled === true}
+                  onSignIn={() => navigateScreen("login")}
+                  onOpen={(forumReportId) => navigate({ screen, forumReportId })}
+                  onSectionChange={(section) => navigate(getCommunitySectionRoute(section))}
+                />
+              )}
+
               {screen === "friends" && <FriendsScreen signedIn={!!account} onSignIn={() => navigateScreen("login")} />}
 
               {screen === "collection" && (
@@ -1296,6 +1342,8 @@ function LoadedAegisClient({
                 <ReplaysScreen
                   key={route.replayId}
                   replayId={route.replayId}
+                  onCopyDeck={(deck) => saveDeck(copyDeckPreset(deck, decks), false)}
+                  tournamentReplay={route.tournamentReplay}
                   onCloseLink={() => {
                     navigate(replayCloseRoute);
                     setReplayCloseRoute(PROFILE_ROUTE);
@@ -1391,10 +1439,17 @@ function LoadedAegisClient({
                     setSeriesGame(ticket);
                     setMatchNumber((current) => current + 1);
                   }}
+                  awaitNextSeriesGame={awaitNextSeriesGame}
+                  onSpectateNextSeriesGame={() => {
+                    clearReconnectSession();
+                    setAwaitNextSeriesGame(true);
+                    setMatchNumber((current) => current + 1);
+                  }}
                   presentationPacing={SEQUENTIAL_PACING_ENABLED ? "sequential" : "current"}
                   signedIn={!!account}
                   onLeaveForfeitsChange={setLeaveForfeitsMatch}
                   onStartLesson={startLesson}
+                  onResumeMatch={account ? resumeMatchFromAnotherDevice : undefined}
                   onExit={(next) => {
                     setSeriesGame(undefined);
                     if (spectatedTournamentMatch) {
@@ -1417,7 +1472,7 @@ function LoadedAegisClient({
                       .then(({ getMatchExitScreen }) => navigateScreen(getMatchExitScreen({ storyBattleId, next })))
                       .catch(() => navigateScreen(next));
                   }}
-                  onRematch={(privateRoomCode, roomUnlimited, roomHost, roomFormat, roomGameMode) => {
+                  onRematch={(privateRoomCode, roomUnlimited, roomHost, roomFormat, roomGameMode, seatedBotDeckId) => {
                     if (tournamentGame) {
                       clearReconnectSession();
                       setTournamentGame(undefined);
@@ -1441,6 +1496,7 @@ function LoadedAegisClient({
                       navigateScreen("lobby");
                       return;
                     }
+                    if (seatedBotDeckId) setBotDeckId(seatedBotDeckId);
                     setMatchNumber((current) => current + 1);
                   }}
                 />

@@ -27,7 +27,6 @@ type FootprintParams = {
 
 const LAYOUTS = Object.values(ArenaLayoutVariant);
 const BREEDING_ZONES = [ArenaZone.EGGS.value, ArenaZone.RAISING.value];
-const SAME_COLUMN_TOLERANCE = 0.01;
 
 function measureZoneSize(zone: ArenaZone): { width: number; depth: number } {
   if (zone === ArenaZone.SECURITY.value) {
@@ -66,26 +65,25 @@ describe.each(LAYOUTS)("the $name world layout", (layout) => {
     BREEDING_ZONES.map((zone) => `${side}:${zone}` as ArenaZoneKey),
   );
 
-  it("gives the viewer eggs and raising slots point-symmetric to the opponent's", () => {
-    for (const zone of BREEDING_ZONES) {
-      const viewer = layout.zones[`${Side.Viewer}:${zone}`];
-      const opponent = layout.zones[`${Side.Opponent}:${zone}`];
-      expect(viewer).toBeDefined();
-      expect(viewer!.x).toBeCloseTo(-opponent!.x, 6);
-      expect(viewer!.z).toBeCloseTo(-opponent!.z, 6);
-    }
+  it("mirrors the opponent's breeding area through the centre line, as the classic board does", () => {
+    const viewerEggs = layout.zones[`${Side.Viewer}:${ArenaZone.EGGS.value}`]!;
+    const viewerRaising = layout.zones[`${Side.Viewer}:${ArenaZone.RAISING.value}`]!;
+    const opponentEggs = layout.zones[`${Side.Opponent}:${ArenaZone.EGGS.value}`]!;
+    const opponentRaising = layout.zones[`${Side.Opponent}:${ArenaZone.RAISING.value}`]!;
+    expect(opponentEggs.z).toBeCloseTo(-viewerEggs.z, 6);
+    expect(opponentRaising.z).toBeCloseTo(-viewerRaising.z, 6);
+    expect((opponentEggs.x + opponentRaising.x) / 2).toBeCloseTo(-(viewerEggs.x + viewerRaising.x) / 2, 6);
   });
 
-  it("puts the viewer's egg deck before the raising slot in reading order, as the classic board does", () => {
-    const eggs = layout.zones[`${Side.Viewer}:${ArenaZone.EGGS.value}`]!;
-    const raising = layout.zones[`${Side.Viewer}:${ArenaZone.RAISING.value}`]!;
-    if (Math.abs(eggs.x - raising.x) > SAME_COLUMN_TOLERANCE) {
+  it.each([Side.Viewer, Side.Opponent])(
+    "puts the %s egg deck left of the raising slot, as the classic board does",
+    (side) => {
+      const eggs = layout.zones[`${side}:${ArenaZone.EGGS.value}`]!;
+      const raising = layout.zones[`${side}:${ArenaZone.RAISING.value}`]!;
       expect(eggs.x).toBeLessThan(raising.x);
       expect(eggs.z).toBeCloseTo(raising.z, 6);
-    } else {
-      expect(eggs.z).toBeLessThan(raising.z);
-    }
-  });
+    },
+  );
 
   it("keeps every breeding card inside the world bounds", () => {
     for (const key of breedingKeys) {
@@ -126,5 +124,49 @@ describe("the tall world layout", () => {
     const cardDepth = ARENA_ROW_LAYOUT.cardWidth * CARD_DIMENSIONS.height;
     const centerGap = 2 * (ArenaLayoutVariant.TALL.lanes.digimonDepth - cardDepth / 2);
     expect(centerGap).toBeGreaterThanOrEqual(ARENA_ROW_LAYOUT.cardWidth);
+  });
+});
+
+describe("the phone world layout", () => {
+  const zone = (side: Side, name: ArenaZone) => ArenaLayoutVariant.PHONE.zones[`${side}:${name}` as ArenaZoneKey]!;
+
+  it("puts each side's deck and trash side by side, as the classic landscape phone board does", () => {
+    for (const side of [Side.Viewer, Side.Opponent]) {
+      expect(zone(side, ArenaZone.DECK.value).x).toBeLessThan(zone(side, ArenaZone.TRASH.value).x);
+      expect(zone(side, ArenaZone.DECK.value).z).toBeCloseTo(zone(side, ArenaZone.TRASH.value).z, 6);
+    }
+  });
+
+  it("puts the opponent's security in their breeding row, right of the raising slot", () => {
+    const security = zone(Side.Opponent, ArenaZone.SECURITY.value);
+    const raising = zone(Side.Opponent, ArenaZone.RAISING.value);
+    expect(security.z).toBeCloseTo(raising.z, 6);
+    expect(security.x).toBeGreaterThan(raising.x);
+  });
+
+  it("keeps the viewer's security on the left, above the breeding area, level with the deck", () => {
+    const security = zone(Side.Viewer, ArenaZone.SECURITY.value);
+    expect(security.x).toBeLessThan(zone(Side.Viewer, ArenaZone.EGGS.value).x);
+    expect(security.z).toBeLessThan(zone(Side.Viewer, ArenaZone.EGGS.value).z);
+    expect(security.z).toBeCloseTo(zone(Side.Viewer, ArenaZone.DECK.value).z, 6);
+  });
+});
+
+describe("the short world layout", () => {
+  const zone = (side: Side, name: ArenaZone) => ArenaLayoutVariant.SHORT.zones[`${side}:${name}` as ArenaZoneKey]!;
+
+  it("stacks the opponent's deck above their trash, as the classic short board does", () => {
+    const deck = zone(Side.Opponent, ArenaZone.DECK.value);
+    const trash = zone(Side.Opponent, ArenaZone.TRASH.value);
+    expect(deck.x).toBeCloseTo(trash.x, 6);
+    expect(deck.z).toBeLessThan(trash.z);
+  });
+
+  it("puts the viewer's deck and trash side by side in the bottom row", () => {
+    const deck = zone(Side.Viewer, ArenaZone.DECK.value);
+    const trash = zone(Side.Viewer, ArenaZone.TRASH.value);
+    expect(deck.x).toBeLessThan(trash.x);
+    expect(deck.z).toBeCloseTo(trash.z, 6);
+    expect(deck.z).toBeCloseTo(zone(Side.Viewer, ArenaZone.EGGS.value).z, 6);
   });
 });

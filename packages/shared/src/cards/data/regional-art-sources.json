@@ -58,6 +58,8 @@
   "AD1-025_P1-C": ["cn:8071", "https://source.windoent.com/dtcg/Picture/1773373274772AD1-025_P.png"],
   "AD1-025_P2-C": ["cn:8072", "https://source.windoent.com/DTCG/1773375896164AD1-025_P2.png"],
   "AD1-025-C": ["cn:8070", "https://source.windoent.com/dtcg/Picture/1773373274772AD1-025.png"],
+  "BD01-10-C": ["cn:9384", "https://source.windoent.com/dtcg/Picture/1795169526948BD01-10.png"],
+  "BD02-08-C": ["cn:9396", "https://source.windoent.com/dtcg/Picture/1795169397784BD02-08.png"],
   "BT1-001-C": ["cn:109", "https://source.windoent.com/DTCG/BT1-001R.png"],
   "BT1-001-K": [
     "kr:/files/attach/images/139/172/001/4fe83ec0e83be19132b4b521cbcd720c.png",
@@ -151,6 +153,7 @@
     "kr:/files/attach/images/139/185/001/6743282d692a379ed1ee35f2f2b27819.png",
     "https://digimoncard.co.kr/files/attach/images/139/185/001/6743282d692a379ed1ee35f2f2b27819.png"
   ],
+  "BT1-011_P1-C": ["cn:9253", "https://source.windoent.com/dtcg/Picture/1792143940735BT1-011_JUDGE2.png"],
   "BT1-011-K": [
     "kr:/files/attach/images/139/228/001/104e94fab1581d2b7cfe52b46a6b2a4c.png",
     "https://digimoncard.co.kr/files/attach/images/139/228/001/104e94fab1581d2b7cfe52b46a6b2a4c.png"
@@ -3095,6 +3098,7 @@
     "kr:/files/attach/images/139/043/012/ae4e7bf189eda8980213e228881751be.png",
     "https://digimoncard.co.kr/files/attach/images/139/043/012/ae4e7bf189eda8980213e228881751be.png"
   ],
+  "BT4-042_P2-C": ["cn:9223", "https://source.windoent.com/dtcg/Picture/1792143655807BT4-042_JUDGE1.png"],
   "BT4-042-C": ["cn:606", "https://source.windoent.com/DTCG/BTC2_BT4-042_D.png"],
   "BT4-042-K": [
     "kr:/files/attach/images/139/173/004/6d6a5ac111cfa726b5aecd5bd665e09c.png",
@@ -3130,6 +3134,7 @@
     "kr:/files/attach/images/139/183/004/23bb104922face5191bb0e4616dee2ae.png",
     "https://digimoncard.co.kr/files/attach/images/139/183/004/23bb104922face5191bb0e4616dee2ae.png"
   ],
+  "BT4-048_P2-C": ["cn:9224", "https://source.windoent.com/dtcg/Picture/1792143655814BT4-048_JUDGE1.png"],
   "BT4-048-C": ["cn:612", "https://source.windoent.com/DTCG/BTC2_BT4-048_D.png"],
   "BT4-048-K": [
     "kr:/files/attach/images/139/182/004/d2e5dc099f394ae9db99049a8eff5aeb.png",
@@ -3725,6 +3730,7 @@
     "kr:/files/attach/images/139/205/005/157e515862539b208315e5cbb77a17e2.png",
     "https://digimoncard.co.kr/files/attach/images/139/205/005/157e515862539b208315e5cbb77a17e2.png"
   ],
+  "BT5-012_P1-C": ["cn:9225", "https://source.windoent.com/dtcg/Picture/1792143655817BT5-012_JUDGE1.png"],
   "BT5-012_P1-K": [
     "kr:/files/attach/images/139/083/038/18e1d0234e522e3e2eeab753ec16e8f4.png",
     "https://digimoncard.co.kr/files/attach/images/139/083/038/18e1d0234e522e3e2eeab753ec16e8f4.png"
@@ -3829,6 +3835,7 @@
     "kr:/files/attach/images/139/048/012/9638c05c3711bb5f156c0d97b9b56f64.png",
     "https://digimoncard.co.kr/files/attach/images/139/048/012/9638c05c3711bb5f156c0d97b9b56f64.png"
   ],
+  "BT5-026_P2-C": ["cn:9226", "https://source.windoent.com/dtcg/Picture/1792143655818BT5-026_JUDGE1.png"],
   "BT5-026-C": ["cn:831", "https://source.windoent.com/DTCG/BT5-026.png"],
   "BT5-026-K": [
     "kr:/files/attach/images/139/222/005/fc1d840d7dc4f1faf579e78ba37709a3.png",
@@ -3961,6 +3968,7 @@
     "kr:/files/attach/images/139/244/005/2fc71bb429bfcf58599f30c4319f4668.png",
     "https://digimoncard.co.kr/files/attach/images/139/244/005/2fc71bb429bfcf58599f30c4319f4668.png"
   ],
+  "BT5-046_P1-C": ["cn:9254", "https://source.windoent.com/dtcg/Picture/1792143940737BT5-046_JUDGE2.png"],
   "BT5-046-C": ["cn:847", "https://source.windoent.com/DTCG/BT5-046.png"],
   "BT5-046-K": [
     "kr:/files/attach/images/139/246/005/beaf5f53ca9cd73a79f40661ad13d834.png",
@@ -4122,6 +4130,7 @@
     "kr:/files/attach/images/139/285/005/04edc39fade73b11ba13bcd8ddff5052.png",
     "https://digimoncard.co.kr/files/attach/images/139/285/005/04edc39fade73b11ba13bcd8ddff5052.png"
   ],
+  "BT5-072_P1-C": ["cn:9255", "https://source.windoent.com/dtcg/Picture/1792143940738BT5-072_JUDGE2.png"],
   "BT5-072-C": ["cn:692", "https://source.windoent.com/DTCG/BTC2_BT5-072_D.png"],
   "BT5-072-K": [
     "kr:/files/attach/images/139/286/005/2c38a47fb1d97a21c58cfb13d3db76cd.png",
@@ -5161,6 +5170,7 @@
     "kr:/files/attach/images/139/298/006/b980450c91800d1a81377abbab54312e.png",
     "https://digimoncard.co.kr/files/attach/images/139/298/006/b980450c91800d1a81377abbab54312e.png"
   ],
+  "BT6-097_P1-C": ["cn:9227", "https://source.windoent.com/dtcg/Picture/1792143655819BT6-097_JUDGE1.png"],
   "BT6-097-C": ["cn:1017", "https://source.windoent.com/DTCG/BT6-097.png"],
   "BT6-097-K": [
     "kr:/files/attach/images/139/299/006/a10a97a3226aab76ca322048aec329f5.png",
@@ -5176,6 +5186,7 @@
     "kr:/files/attach/images/139/303/006/bb0cfee1ee7d0ce72660fee961d1cb84.png",
     "https://digimoncard.co.kr/files/attach/images/139/303/006/bb0cfee1ee7d0ce72660fee961d1cb84.png"
   ],
+  "BT6-100_P1-C": ["cn:9228", "https://source.windoent.com/dtcg/Picture/1792143655819BT6-100_JUDGE1.png"],
   "BT6-100-C": ["cn:1020", "https://source.windoent.com/DTCG/BT6-100.png"],
   "BT6-100-K": [
     "kr:/files/attach/images/139/304/006/2842948cc259836c82411acba99dd182.png",
@@ -5211,6 +5222,7 @@
     "kr:/files/attach/images/139/313/006/55c47bc8ed8de6e7ecf47cd230fff74e.png",
     "https://digimoncard.co.kr/files/attach/images/139/313/006/55c47bc8ed8de6e7ecf47cd230fff74e.png"
   ],
+  "BT6-107_P1-C": ["cn:9229", "https://source.windoent.com/dtcg/Picture/1792143655819BT6-107_JUDGE1.png"],
   "BT6-107-C": ["cn:1027", "https://source.windoent.com/DTCG/BT6-107.png"],
   "BT6-107-K": [
     "kr:/files/attach/images/139/314/006/6dacab2d002c4ad27077522719cf6e44.png",
@@ -5851,6 +5863,7 @@
     "kr:/files/attach/images/139/701/038/d167016f35aa7141b79391e1d72e2e23.png",
     "https://digimoncard.co.kr/files/attach/images/139/701/038/d167016f35aa7141b79391e1d72e2e23.png"
   ],
+  "BT7-081_P2-C": ["cn:9256", "https://source.windoent.com/dtcg/Picture/1792143940739BT7-081_JUDGE2.png"],
   "BT7-081-C": ["cn:1177", "https://source.windoent.com/DTCG/ch_BT7-081.png"],
   "BT7-081-K": [
     "kr:/files/attach/images/139/921/009/ec95c63bd7c3b861be3a27f9aab22db5.png",
@@ -5956,6 +5969,7 @@
     "kr:/files/attach/images/139/931/009/6120dba7bbddf4b842eb0a9150797056.png",
     "https://digimoncard.co.kr/files/attach/images/139/931/009/6120dba7bbddf4b842eb0a9150797056.png"
   ],
+  "BT7-092_P1-C": ["cn:9230", "https://source.windoent.com/dtcg/Picture/1792143655820BT7-092_JUDGE1.png"],
   "BT7-092-C": ["cn:1204", "https://source.windoent.com/DTCG/ch_BT7-092.png"],
   "BT7-092-K": [
     "kr:/files/attach/images/139/932/009/f6484eb4a0e5794321767ad98fd833ee.png",
@@ -6011,6 +6025,7 @@
     "kr:/files/attach/images/139/941/009/285442cb95816b34b7b8cd0327bf244e.png",
     "https://digimoncard.co.kr/files/attach/images/139/941/009/285442cb95816b34b7b8cd0327bf244e.png"
   ],
+  "BT7-102_P1-C": ["cn:9231", "https://source.windoent.com/dtcg/Picture/1792143655820BT7-102_JUDGE1.png"],
   "BT7-102-C": ["cn:1214", "https://source.windoent.com/DTCG/ch_BT7-102.png"],
   "BT7-102-K": [
     "kr:/files/attach/images/139/942/009/4ea750f9be14fb723feff7fc299e6095.png",
@@ -6036,6 +6051,7 @@
     "kr:/files/attach/images/139/959/041/c6ac2267942e4e16a0e587dd2edaca5c.png",
     "https://digimoncard.co.kr/files/attach/images/139/959/041/c6ac2267942e4e16a0e587dd2edaca5c.png"
   ],
+  "BT7-105_P2-C": ["cn:9232", "https://source.windoent.com/dtcg/Picture/1792143655820BT7-105_JUDGE1.png"],
   "BT7-105-C": ["cn:1217", "https://source.windoent.com/DTCG/ch_BT7-105.png"],
   "BT7-105-K": [
     "kr:/files/attach/images/139/945/009/247675c62e838917778b542cab859ae9.png",
@@ -6974,6 +6990,7 @@
     "kr:/files/attach/images/139/960/041/f62abedf1f5a6e77beb674d5eb46d401.png",
     "https://digimoncard.co.kr/files/attach/images/139/960/041/f62abedf1f5a6e77beb674d5eb46d401.png"
   ],
+  "BT8-108_P3-C": ["cn:9233", "https://source.windoent.com/dtcg/Picture/1792143655821BT8-108_JUDGE1.png"],
   "BT8-108-C": ["cn:1365", "https://source.windoent.com/DTCG/ch_BT8-108.png"],
   "BT8-108-K": [
     "kr:/files/attach/images/139/048/011/f5f73bf3d0f9edb71a7665e46508eb8c.png",
@@ -7096,6 +7113,7 @@
     "https://digimoncard.co.kr/files/attach/images/139/011/013/b33065f4c1727f07307ae4096007b800.png"
   ],
   "BT9-008_P2-C": ["cn:5605", "https://source.windoent.com/dtcg/Picture/1728892678276BT9-008_02.png"],
+  "BT9-008_P3-C": ["cn:9257", "https://source.windoent.com/dtcg/Picture/1792143940740BT9-008_JUDGE2.png"],
   "BT9-008-C": ["cn:1680", "https://yugioh-1258002530.file.myqcloud.com/dtcg/Picture/1684117106181BT9-008.png"],
   "BT9-008-K": [
     "kr:/files/attach/images/139/899/012/ee616819686b51fe68b10e14bcf93c95.png",
@@ -7420,6 +7438,7 @@
     "kr:/files/attach/images/139/948/012/3effe78564dea2d53cab52fe8060ce86.png",
     "https://digimoncard.co.kr/files/attach/images/139/948/012/3effe78564dea2d53cab52fe8060ce86.png"
   ],
+  "BT9-058_P1-C": ["cn:9258", "https://source.windoent.com/dtcg/Picture/1792143940740BT9-058_JUDGE2.png"],
   "BT9-058_P1-K": [
     "kr:/files/attach/images/139/821/041/f4c3cb2a6b81cb501ba5acf95ebc3b30.png",
     "https://digimoncard.co.kr/files/attach/images/139/821/041/f4c3cb2a6b81cb501ba5acf95ebc3b30.png"
@@ -7945,6 +7964,7 @@
     "kr:/files/attach/images/139/026/014/e6fa85a1affaef2a0827c50747ec8476.png",
     "https://digimoncard.co.kr/files/attach/images/139/026/014/e6fa85a1affaef2a0827c50747ec8476.png"
   ],
+  "BT10-018_P1-C": ["cn:9259", "https://source.windoent.com/dtcg/Picture/1792143940740BT10-018_JUDGE2.png"],
   "BT10-018-C": ["cn:1823", "https://yugioh-1258002530.file.myqcloud.com/dtcg/Picture/1684117106217BT10-018.png"],
   "BT10-018-K": [
     "kr:/files/attach/images/139/027/014/4f699f0ebcdaa32ef562ba562af85525.png",
@@ -8554,6 +8574,7 @@
     "kr:/files/attach/images/139/106/014/6d212200b7ac2bd28b10afbe04cb5ee8.png",
     "https://digimoncard.co.kr/files/attach/images/139/106/014/6d212200b7ac2bd28b10afbe04cb5ee8.png"
   ],
+  "BT10-100_P1-C": ["cn:9234", "https://source.windoent.com/dtcg/Picture/1792143655821BT10-100_JUDGE1.png"],
   "BT10-100-C": ["cn:1924", "https://yugioh-1258002530.file.myqcloud.com/dtcg/Picture/1684117106240BT10-100.png"],
   "BT10-100-K": [
     "kr:/files/attach/images/139/107/014/9fa89486296c7ce89972738e55d28635.png",
@@ -8779,6 +8800,7 @@
     "kr:/files/attach/images/139/104/037/bc15ddbf1d7a77ab46276cc10f677db8.png",
     "https://digimoncard.co.kr/files/attach/images/139/104/037/bc15ddbf1d7a77ab46276cc10f677db8.png"
   ],
+  "BT11-020_P1-C": ["cn:9260", "https://source.windoent.com/dtcg/Picture/1792143940741BT11-020_JUDGE2.png"],
   "BT11-020-C": ["cn:2723", "https://yugioh-1258002530.file.myqcloud.com/dtcg/Picture/1691989757423BT11-020.png"],
   "BT11-020-K": [
     "kr:/files/attach/images/139/105/037/ec710cccc15c40136630fc7f67308eda.png",
@@ -9680,6 +9702,7 @@
     "https://digimoncard.co.kr/files/attach/images/139/714/043/b3861a80b711f2c55ea6b3981da03b71.png"
   ],
   "BT12-034_P2-C": ["cn:8124", "https://source.windoent.com/dtcg/Picture/1773373274782BT12-034_AD01.png"],
+  "BT12-034_P3-C": ["cn:9261", "https://source.windoent.com/dtcg/Picture/1792143940741BT12-034_JUDGE2.png"],
   "BT12-034-C": ["cn:2879", "https://yugioh-1258002530.file.myqcloud.com/dtcg/Picture/1691989757455BT12-034.png"],
   "BT12-034-K": [
     "kr:/files/attach/images/139/982/037/90bb7cdc0d6bfdf94b452005b5ff0d17.png",
@@ -9950,6 +9973,7 @@
     "kr:/files/attach/images/139/020/038/97ff5bcf9c96d1b1f0943651186118a1.png",
     "https://digimoncard.co.kr/files/attach/images/139/020/038/97ff5bcf9c96d1b1f0943651186118a1.png"
   ],
+  "BT12-073_P1-C": ["cn:9262", "https://source.windoent.com/dtcg/Picture/1792143940741BT12-073_JUDGE2.png"],
   "BT12-073-C": ["cn:2924", "https://yugioh-1258002530.file.myqcloud.com/dtcg/Picture/1691989757465BT12-073.png"],
   "BT12-073-K": [
     "kr:/files/attach/images/139/021/038/891487e87ac6231b32905896d8620b3d.png",
@@ -10480,6 +10504,7 @@
     "kr:/files/attach/images/139/514/045/987ba20bc605fe7f2fb9e9b41a398508.png",
     "https://digimoncard.co.kr/files/attach/images/139/514/045/987ba20bc605fe7f2fb9e9b41a398508.png"
   ],
+  "BT13-034_P2-C": ["cn:9263", "https://source.windoent.com/dtcg/Picture/1792143940741BT13-034_JUDGE2.png"],
   "BT13-034-C": ["cn:3027", "https://yugioh-1258002530.file.myqcloud.com/dtcg/Picture/1696923262915BT13-034.png"],
   "BT13-034-K": [
     "kr:/files/attach/images/139/097/039/506c82d5fcf81fd9f0d8d367ee256bb3.png",
@@ -10571,6 +10596,7 @@
     "https://digimoncard.co.kr/files/attach/images/139/111/039/d76177b5e6949d27694a8a20ee6f5adf.png"
   ],
   "BT13-049_P1-C": ["cn:8648", "https://source.windoent.com/dtcg/Picture/1780292777084BT13-049_XSJPR.png"],
+  "BT13-049_P2-C": ["cn:9264", "https://source.windoent.com/dtcg/Picture/1792143940741BT13-049_JUDGE2.png"],
   "BT13-049-C": ["cn:3044", "https://yugioh-1258002530.file.myqcloud.com/dtcg/Picture/1696923262918BT13-049.png"],
   "BT13-049-K": [
     "kr:/files/attach/images/139/112/039/c65e7f576fcf8df67e1e269e5fc8a621.png",
@@ -10766,6 +10792,7 @@
     "kr:/files/attach/images/139/140/039/1cf93e926a99424c989de683bc108de5.png",
     "https://digimoncard.co.kr/files/attach/images/139/140/039/1cf93e926a99424c989de683bc108de5.png"
   ],
+  "BT13-078_P1-C": ["cn:9265", "https://source.windoent.com/dtcg/Picture/1792143940742BT13-078_JUDGE2.png"],
   "BT13-078-C": ["cn:3080", "https://yugioh-1258002530.file.myqcloud.com/dtcg/Picture/1696923262925BT13-078.png"],
   "BT13-078-K": [
     "kr:/files/attach/images/139/141/039/25cc75f4530916a83f5b4f84c97848d6.png",
@@ -11711,6 +11738,7 @@
     "kr:/files/attach/images/139/632/040/556a07415d422456e53b5c23aa33eb7f.png",
     "https://digimoncard.co.kr/files/attach/images/139/632/040/556a07415d422456e53b5c23aa33eb7f.png"
   ],
+  "BT14-086_P2-C": ["cn:9266", "https://source.windoent.com/dtcg/Picture/1792143940742BT14-086_JUDGE2.png"],
   "BT14-086_P2-K": [
     "kr:/files/attach/images/139/657/049/4373ee04783f22743d63f81ecfcfc58b.png",
     "https://digimoncard.co.kr/files/attach/images/139/657/049/4373ee04783f22743d63f81ecfcfc58b.png"
@@ -12419,6 +12447,7 @@
     "kr:/files/attach/images/139/670/041/f59479f3fa6c4295249efc028969f00f.png",
     "https://digimoncard.co.kr/files/attach/images/139/670/041/f59479f3fa6c4295249efc028969f00f.png"
   ],
+  "BT15-086_P2-C": ["cn:9267", "https://source.windoent.com/dtcg/Picture/1792143940742BT15-086_JUDGE2.png"],
   "BT15-086_P2-K": [
     "kr:/files/attach/images/139/660/049/438bef5d67b9ccd1b71c73b2cac46b1c.png",
     "https://digimoncard.co.kr/files/attach/images/139/660/049/438bef5d67b9ccd1b71c73b2cac46b1c.png"
@@ -13187,6 +13216,7 @@
     "kr:/files/attach/images/139/292/042/999d28cf4eeaeb36be0a86b21b87e354.png",
     "https://digimoncard.co.kr/files/attach/images/139/292/042/999d28cf4eeaeb36be0a86b21b87e354.png"
   ],
+  "BT16-087_P2-C": ["cn:9270", "https://source.windoent.com/dtcg/Picture/1792143940743BT16-087_JUDGE2.png"],
   "BT16-087_P2-K": [
     "kr:/files/attach/images/139/661/049/14049b972cc62df3a215398b1734ab73.png",
     "https://digimoncard.co.kr/files/attach/images/139/661/049/14049b972cc62df3a215398b1734ab73.png"
@@ -13246,6 +13276,7 @@
     "kr:/files/attach/images/139/302/042/3cdc12081bc9864d54d2da1eeaad4fa7.png",
     "https://digimoncard.co.kr/files/attach/images/139/302/042/3cdc12081bc9864d54d2da1eeaad4fa7.png"
   ],
+  "BT16-096_P1-C": ["cn:9271", "https://source.windoent.com/dtcg/Picture/1792143940743BT16-096_JUDGE2.png"],
   "BT16-096_P1-K": [
     "kr:/files/attach/images/139/659/049/d09526c42399740be3602e48113b329e.png",
     "https://digimoncard.co.kr/files/attach/images/139/659/049/d09526c42399740be3602e48113b329e.png"
@@ -13265,6 +13296,7 @@
     "kr:/files/attach/images/139/305/042/f1d663723e500782edbe33f47165d3ff.png",
     "https://digimoncard.co.kr/files/attach/images/139/305/042/f1d663723e500782edbe33f47165d3ff.png"
   ],
+  "BT16-099_P1-C": ["cn:9272", "https://source.windoent.com/dtcg/Picture/1792143940743BT16-099_JUDGE2.png"],
   "BT16-099_P1-K": [
     "kr:/files/attach/images/139/662/049/28c5293acb1addda944fb0987590489c.png",
     "https://digimoncard.co.kr/files/attach/images/139/662/049/28c5293acb1addda944fb0987590489c.png"
@@ -14007,6 +14039,7 @@
     "kr:/files/attach/images/139/487/043/849a825e5faf811178d2d9c39bfa2643.png",
     "https://digimoncard.co.kr/files/attach/images/139/487/043/849a825e5faf811178d2d9c39bfa2643.png"
   ],
+  "BT17-090_P1-C": ["cn:9273", "https://source.windoent.com/dtcg/Picture/1792143940743BT17-090_JUDGE2.png"],
   "BT17-090_P1-K": [
     "kr:/files/attach/images/139/665/049/6148c48325c9be7be7ad3a7ff51b1212.png",
     "https://digimoncard.co.kr/files/attach/images/139/665/049/6148c48325c9be7be7ad3a7ff51b1212.png"
@@ -14016,6 +14049,7 @@
     "kr:/files/attach/images/139/489/043/c93a306ed4ad004460892866e1b30d61.png",
     "https://digimoncard.co.kr/files/attach/images/139/489/043/c93a306ed4ad004460892866e1b30d61.png"
   ],
+  "BT17-091_P1-C": ["cn:9274", "https://source.windoent.com/dtcg/Picture/1792143940744BT17-091_JUDGE2.png"],
   "BT17-091_P1-K": [
     "kr:/files/attach/images/139/663/049/70f57a624baae4357b850bdfc8a12486.png",
     "https://digimoncard.co.kr/files/attach/images/139/663/049/70f57a624baae4357b850bdfc8a12486.png"
@@ -14073,6 +14107,7 @@
     "kr:/files/attach/images/139/498/043/995658dce4712821dcc336975165fe38.png",
     "https://digimoncard.co.kr/files/attach/images/139/498/043/995658dce4712821dcc336975165fe38.png"
   ],
+  "BT17-098_P1-C": ["cn:9275", "https://source.windoent.com/dtcg/Picture/1792143940744BT17-098_JUDGE2.png"],
   "BT17-098_P1-K": [
     "kr:/files/attach/images/139/666/049/660f513d8c29945f82b0e164522b6421.png",
     "https://digimoncard.co.kr/files/attach/images/139/666/049/660f513d8c29945f82b0e164522b6421.png"
@@ -14966,6 +15001,7 @@
     "kr:/files/attach/images/139/929/045/f0a054748bee6d17048473bbfebbfbf6.png",
     "https://digimoncard.co.kr/files/attach/images/139/929/045/f0a054748bee6d17048473bbfebbfbf6.png"
   ],
+  "BT19-019_P1-C": ["cn:9283", "https://source.windoent.com/dtcg/Picture/1792144192696BT19-019_JUDGE3.png"],
   "BT19-019-C": ["cn:5868", "https://source.windoent.com/dtcg/Picture/1730887580498BT19-019.png"],
   "BT19-019-K": [
     "kr:/files/attach/images/139/930/045/5abc3b0522f73f1cbf7cc921fec43df1.png",
@@ -15156,6 +15192,7 @@
     "kr:/files/attach/images/139/963/045/32c962e0f366b75d5ec4d2b1d2110c3d.png",
     "https://digimoncard.co.kr/files/attach/images/139/963/045/32c962e0f366b75d5ec4d2b1d2110c3d.png"
   ],
+  "BT19-048_P1-C": ["cn:9284", "https://source.windoent.com/dtcg/Picture/1792144192699BT19-048_JUDGE3.png"],
   "BT19-048-C": ["cn:5889", "https://source.windoent.com/dtcg/Picture/1730887580504BT19-048.png"],
   "BT19-048-K": [
     "kr:/files/attach/images/139/964/045/e34689b949d4cb392598016d2dcda5c9.png",
@@ -16086,6 +16123,7 @@
     "kr:/files/attach/images/139/187/047/2b069a28024b5101675c0141e75aa1ac.png",
     "https://digimoncard.co.kr/files/attach/images/139/187/047/2b069a28024b5101675c0141e75aa1ac.png"
   ],
+  "BT20-068_P1-C": ["cn:9285", "https://source.windoent.com/dtcg/Picture/1792144192701BT20-068_JUDGE3.png"],
   "BT20-068-C": ["cn:6351", "https://source.windoent.com/dtcg/Picture/1740465054632BT20-068.png"],
   "BT20-068-K": [
     "kr:/files/attach/images/139/188/047/c5bd0882816c676339d3ccdde77f6894.png",
@@ -16222,6 +16260,7 @@
   "BT20-083_P1-C": ["cn:7940", "https://source.windoent.com/dtcg/Picture/1769758284156BT20-083_EX11EM.png"],
   "BT20-083_P2-C": ["cn:8075", "https://source.windoent.com/dtcg/Picture/1773373274802BT20-083_AD01.png"],
   "BT20-083_P3-C": ["cn:8076", "https://source.windoent.com/dtcg/Picture/1773373274802BT20-083_AD01GP.png"],
+  "BT20-083_P4-C": ["cn:9287", "https://source.windoent.com/dtcg/Picture/1792144192703BT20-083_JUDGE3.png"],
   "BT20-083-C": ["cn:6376", "https://source.windoent.com/dtcg/Picture/1740465054640BT20-083.png"],
   "BT20-083-K": [
     "kr:/files/attach/images/139/209/047/c4536a71586d184656670984b876f3ed.png",
@@ -17162,6 +17201,7 @@
     "https://digimoncard.co.kr/files/attach/images/139/019/049/f5c6273566a2a9c02db957cf003d87a9.png"
   ],
   "BT22-008_P1-C": ["cn:9018", "https://source.windoent.com/dtcg/Picture/1788154864459BT22-008_LM08.png"],
+  "BT22-008_P2-C": ["cn:9288", "https://source.windoent.com/dtcg/Picture/1792144192703BT22-008_JUDGE3.png"],
   "BT22-008-C": ["cn:6908", "https://source.windoent.com/dtcg/Picture/1751596865333BT22-008.png"],
   "BT22-008-K": [
     "kr:/files/attach/images/139/020/049/e66ce1bc9b733436fb5aed3fbf9bc747.png",
@@ -17172,6 +17212,7 @@
     "kr:/files/attach/images/139/021/049/ddec961271202920ccb7a1d81c246c0a.png",
     "https://digimoncard.co.kr/files/attach/images/139/021/049/ddec961271202920ccb7a1d81c246c0a.png"
   ],
+  "BT22-010_P1-C": ["cn:9289", "https://source.windoent.com/dtcg/Picture/1792144192703BT22-010_JUDGE3.png"],
   "BT22-010-C": ["cn:6910", "https://source.windoent.com/dtcg/Picture/1751596865333BT22-010.png"],
   "BT22-010-K": [
     "kr:/files/attach/images/139/022/049/97f9e1755d8d7d5a78e0df19de91c2b4.png",
@@ -17182,6 +17223,7 @@
     "kr:/files/attach/images/139/023/049/2c4573b0cfc5649d7c9a823ad396c3c4.png",
     "https://digimoncard.co.kr/files/attach/images/139/023/049/2c4573b0cfc5649d7c9a823ad396c3c4.png"
   ],
+  "BT22-012_P1-C": ["cn:9290", "https://source.windoent.com/dtcg/Picture/1792144192704BT22-012_JUDGE3.png"],
   "BT22-012-C": ["cn:6912", "https://source.windoent.com/dtcg/Picture/1751596865334BT22-012.png"],
   "BT22-012-K": [
     "kr:/files/attach/images/139/024/049/0cb2e92470551a3f11cd344169f085b9.png",
@@ -17248,6 +17290,7 @@
     "kr:/files/attach/images/139/035/049/0e9cc91f9b95127e282d536594d44e5c.png",
     "https://digimoncard.co.kr/files/attach/images/139/035/049/0e9cc91f9b95127e282d536594d44e5c.png"
   ],
+  "BT22-022_P1-C": ["cn:9291", "https://source.windoent.com/dtcg/Picture/1792144192704BT22-022_JUDGE3.png"],
   "BT22-022-C": ["cn:6923", "https://source.windoent.com/dtcg/Picture/1751596865339BT22-022.png"],
   "BT22-022-K": [
     "kr:/files/attach/images/139/036/049/7a0ca608323af0c83c38a6e2671910f9.png",
@@ -17258,6 +17301,7 @@
     "kr:/files/attach/images/139/037/049/e63a1f636b160506c986e3bdaed0fad5.png",
     "https://digimoncard.co.kr/files/attach/images/139/037/049/e63a1f636b160506c986e3bdaed0fad5.png"
   ],
+  "BT22-024_P1-C": ["cn:9303", "https://source.windoent.com/dtcg/Picture/1792144345760BT22-024_JUDGE4.png"],
   "BT22-024-C": ["cn:6925", "https://source.windoent.com/dtcg/Picture/1751596865339BT22-024.png"],
   "BT22-024-K": [
     "kr:/files/attach/images/139/038/049/0c11373dbeadbd8cded18f7df4ac80a5.png",
@@ -17338,6 +17382,7 @@
     "kr:/files/attach/images/139/052/049/8bbe8b4b49d9a98d4548eed1854a9773.png",
     "https://digimoncard.co.kr/files/attach/images/139/052/049/8bbe8b4b49d9a98d4548eed1854a9773.png"
   ],
+  "BT22-036_P1-C": ["cn:9304", "https://source.windoent.com/dtcg/Picture/1792144345762BT22-036_JUDGE4.png"],
   "BT22-036-C": ["cn:6939", "https://source.windoent.com/dtcg/Picture/1751596865343BT22-036.png"],
   "BT22-036-K": [
     "kr:/files/attach/images/139/053/049/b894ec60dca1ca6c8162c7fc46c106d6.png",
@@ -17408,6 +17453,7 @@
     "kr:/files/attach/images/139/066/049/207b24e57a3d648dc350590abeae14c4.png",
     "https://digimoncard.co.kr/files/attach/images/139/066/049/207b24e57a3d648dc350590abeae14c4.png"
   ],
+  "BT22-046_P1-C": ["cn:9292", "https://source.windoent.com/dtcg/Picture/1792144192704BT22-046_JUDGE3.png"],
   "BT22-046-C": ["cn:6951", "https://source.windoent.com/dtcg/Picture/1751596865345BT22-046.png"],
   "BT22-046-K": [
     "kr:/files/attach/images/139/067/049/89d9bc8c0702dbac0d40ee18904ab46d.png",
@@ -17418,6 +17464,7 @@
     "kr:/files/attach/images/139/068/049/a334da0fbd43c90f41ba7ce3c7ec3c8a.png",
     "https://digimoncard.co.kr/files/attach/images/139/068/049/a334da0fbd43c90f41ba7ce3c7ec3c8a.png"
   ],
+  "BT22-048_P1-C": ["cn:9293", "https://source.windoent.com/dtcg/Picture/1792144192704BT22-048_JUDGE3.png"],
   "BT22-048-C": ["cn:6953", "https://source.windoent.com/dtcg/Picture/1751596865346BT22-048.png"],
   "BT22-048-K": [
     "kr:/files/attach/images/139/069/049/46bd083872b4a3d72e1e821be41351a2.png",
@@ -17468,11 +17515,13 @@
     "kr:/files/attach/images/139/078/049/f81bee38182511f6ee7fee54e6fc0d38.png",
     "https://digimoncard.co.kr/files/attach/images/139/078/049/f81bee38182511f6ee7fee54e6fc0d38.png"
   ],
+  "BT22-056_P1-C": ["cn:9294", "https://source.windoent.com/dtcg/Picture/1792144192705BT22-056_JUDGE3.png"],
   "BT22-056-C": ["cn:6962", "https://source.windoent.com/dtcg/Picture/1751596865348BT22-056.png"],
   "BT22-056-K": [
     "kr:/files/attach/images/139/079/049/6b498ec00edda874a2c03925c0463f83.png",
     "https://digimoncard.co.kr/files/attach/images/139/079/049/6b498ec00edda874a2c03925c0463f83.png"
   ],
+  "BT22-057_P1-C": ["cn:9295", "https://source.windoent.com/dtcg/Picture/1792144192705BT22-057_JUDGE3.png"],
   "BT22-057-C": ["cn:6963", "https://source.windoent.com/dtcg/Picture/1751596865348BT22-057.png"],
   "BT22-057-K": [
     "kr:/files/attach/images/139/080/049/00529cf4072d30e779722d6b72bde56d.png",
@@ -17603,6 +17652,7 @@
     "kr:/files/attach/images/139/103/049/063aa02280a14e6330cabb58cada1a1c.png",
     "https://digimoncard.co.kr/files/attach/images/139/103/049/063aa02280a14e6330cabb58cada1a1c.png"
   ],
+  "BT22-079_P1-C": ["cn:9296", "https://source.windoent.com/dtcg/Picture/1792144192705BT22-079_JUDGE3.png"],
   "BT22-079-C": ["cn:6987", "https://source.windoent.com/dtcg/Picture/1751596865355BT22-079.png"],
   "BT22-079-K": [
     "kr:/files/attach/images/139/104/049/748c6d7aec96e06bd57f8c6e921e6fc9.png",
@@ -18189,6 +18239,7 @@
     "kr:/files/attach/images/139/800/052/efe3834ee15aa769d8bbab6724caa083.png",
     "https://digimoncard.co.kr/files/attach/images/139/800/052/efe3834ee15aa769d8bbab6724caa083.png"
   ],
+  "BT23-065_P1-C": ["cn:9305", "https://source.windoent.com/dtcg/Picture/1792144345763BT23-065_JUDGE4.png"],
   "BT23-065-C": ["cn:7437", "https://source.windoent.com/dtcg/Picture/1759213349877BT23-065.png"],
   "BT23-065-K": [
     "kr:/files/attach/images/139/801/052/cf2270d6dc80b4f548de5c6ab84db9c2.png",
@@ -18474,6 +18525,7 @@
     "kr:/files/attach/images/139/858/052/524d0ee2b5c6b828a8cc6b2234bee0b6.png",
     "https://digimoncard.co.kr/files/attach/images/139/858/052/524d0ee2b5c6b828a8cc6b2234bee0b6.png"
   ],
+  "BT23-101_P3-C": ["cn:9323", "https://source.windoent.com/dtcg/Picture/1793755903467BT23-101_PB24.png"],
   "BT23-101-C": ["cn:7492", "https://source.windoent.com/dtcg/Picture/1759213349890BT23-101.png"],
   "BT23-101-K": [
     "kr:/files/attach/images/139/856/052/c84cc9c847e27cad00a2a1071142c38e.png",
@@ -18489,149 +18541,690 @@
     "kr:/files/attach/images/139/861/052/484ed074ed8a4fa9bfcd3b201cf3b5f9.png",
     "https://digimoncard.co.kr/files/attach/images/139/861/052/484ed074ed8a4fa9bfcd3b201cf3b5f9.png"
   ],
+  "BT23-102_P3-C": ["cn:9324", "https://source.windoent.com/dtcg/Picture/1793755903472BT23-102_PB24.png"],
   "BT23-102-C": ["cn:7495", "https://source.windoent.com/dtcg/Picture/1759213349891BT23-102.png"],
   "BT23-102-K": [
     "kr:/files/attach/images/139/859/052/45a2f97b87de21b600fac0e901af2082.png",
     "https://digimoncard.co.kr/files/attach/images/139/859/052/45a2f97b87de21b600fac0e901af2082.png"
   ],
   "BT24-001-C": ["cn:7611", "https://source.windoent.com/dtcg/Picture/1766737090935BT24-001.png"],
+  "BT24-001-K": [
+    "kr:/files/attach/images/139/353/055/fec444b00ec39919a33511311f99a426.png",
+    "https://digimoncard.co.kr/files/attach/images/139/353/055/fec444b00ec39919a33511311f99a426.png"
+  ],
   "BT24-002-C": ["cn:7612", "https://source.windoent.com/dtcg/Picture/1766737090941BT24-002.png"],
+  "BT24-002-K": [
+    "kr:/files/attach/images/139/354/055/e90e478454b873c6777c234ca1c6233c.png",
+    "https://digimoncard.co.kr/files/attach/images/139/354/055/e90e478454b873c6777c234ca1c6233c.png"
+  ],
   "BT24-003-C": ["cn:7613", "https://source.windoent.com/dtcg/Picture/1766737090944BT24-003.png"],
+  "BT24-003-K": [
+    "kr:/files/attach/images/139/355/055/dab137f990af00797b3f84883d9ccae1.png",
+    "https://digimoncard.co.kr/files/attach/images/139/355/055/dab137f990af00797b3f84883d9ccae1.png"
+  ],
   "BT24-004-C": ["cn:7614", "https://source.windoent.com/dtcg/Picture/1766737090946BT24-004.png"],
+  "BT24-004-K": [
+    "kr:/files/attach/images/139/356/055/8f4e1a60a105fb3ee415e4e7b9fd3d30.png",
+    "https://digimoncard.co.kr/files/attach/images/139/356/055/8f4e1a60a105fb3ee415e4e7b9fd3d30.png"
+  ],
   "BT24-005-C": ["cn:7615", "https://source.windoent.com/dtcg/Picture/1766737090946BT24-005.png"],
+  "BT24-005-K": [
+    "kr:/files/attach/images/139/357/055/de7b1402c9f907826cf67da220cbd8a4.png",
+    "https://digimoncard.co.kr/files/attach/images/139/357/055/de7b1402c9f907826cf67da220cbd8a4.png"
+  ],
   "BT24-006-C": ["cn:7616", "https://source.windoent.com/dtcg/Picture/1766737090946BT24-006.png"],
+  "BT24-006-K": [
+    "kr:/files/attach/images/139/358/055/26134972d0c03e0c9dae39a0a4ad540e.png",
+    "https://digimoncard.co.kr/files/attach/images/139/358/055/26134972d0c03e0c9dae39a0a4ad540e.png"
+  ],
   "BT24-007_P1-C": ["cn:8985", "https://source.windoent.com/dtcg/Picture/1787812578837BT24-007_EVO2026S3.png"],
   "BT24-007-C": ["cn:7617", "https://source.windoent.com/dtcg/Picture/1766737090947BT24-007.png"],
+  "BT24-007-K": [
+    "kr:/files/attach/images/139/359/055/53410545f8a5f090a4f47c21efa362a0.png",
+    "https://digimoncard.co.kr/files/attach/images/139/359/055/53410545f8a5f090a4f47c21efa362a0.png"
+  ],
   "BT24-008_P1-C": ["cn:7745", "https://source.windoent.com/dtcg/Picture/1766737090947BT24-008_P.png"],
+  "BT24-008_P1-K": [
+    "kr:/files/attach/images/139/361/055/55bf1af5b2af0b17bfcc5e0f073d7d36.png",
+    "https://digimoncard.co.kr/files/attach/images/139/361/055/55bf1af5b2af0b17bfcc5e0f073d7d36.png"
+  ],
   "BT24-008-C": ["cn:7618", "https://source.windoent.com/dtcg/Picture/1766737090947BT24-008.png"],
+  "BT24-008-K": [
+    "kr:/files/attach/images/139/360/055/0dc244cc0aceeab077e86b25891eea62.png",
+    "https://digimoncard.co.kr/files/attach/images/139/360/055/0dc244cc0aceeab077e86b25891eea62.png"
+  ],
   "BT24-009-C": ["cn:7619", "https://source.windoent.com/dtcg/Picture/1766737090947BT24-009.png"],
+  "BT24-009-K": [
+    "kr:/files/attach/images/139/362/055/2c5d25a9979d40213ab80eec4c26b14b.png",
+    "https://digimoncard.co.kr/files/attach/images/139/362/055/2c5d25a9979d40213ab80eec4c26b14b.png"
+  ],
   "BT24-010-C": ["cn:7620", "https://source.windoent.com/dtcg/Picture/1766737090947BT24-010.png"],
+  "BT24-010-K": [
+    "kr:/files/attach/images/139/363/055/046b6c8d79d49fc1bd5a1c820359d0fb.png",
+    "https://digimoncard.co.kr/files/attach/images/139/363/055/046b6c8d79d49fc1bd5a1c820359d0fb.png"
+  ],
   "BT24-011_P1-C": ["cn:9038", "https://source.windoent.com/dtcg/Picture/1788856451146BT24-011_CS26EP2.png"],
   "BT24-011-C": ["cn:7621", "https://source.windoent.com/dtcg/Picture/1766737090948BT24-011.png"],
+  "BT24-011-K": [
+    "kr:/files/attach/images/139/364/055/42dc60fa56fc745b8a07133fd86e208f.png",
+    "https://digimoncard.co.kr/files/attach/images/139/364/055/42dc60fa56fc745b8a07133fd86e208f.png"
+  ],
   "BT24-012-C": ["cn:7622", "https://source.windoent.com/dtcg/Picture/1766737090948BT24-012.png"],
+  "BT24-012-K": [
+    "kr:/files/attach/images/139/365/055/eaecd1613c1e1e1317a64b0782b6896b.png",
+    "https://digimoncard.co.kr/files/attach/images/139/365/055/eaecd1613c1e1e1317a64b0782b6896b.png"
+  ],
   "BT24-013-C": ["cn:7623", "https://source.windoent.com/dtcg/Picture/1766737090948BT24-013.png"],
+  "BT24-013-K": [
+    "kr:/files/attach/images/139/366/055/95fa521f2f7a404e2a5b6de27cfbbf7b.png",
+    "https://digimoncard.co.kr/files/attach/images/139/366/055/95fa521f2f7a404e2a5b6de27cfbbf7b.png"
+  ],
   "BT24-014_P1-C": ["cn:7625", "https://source.windoent.com/dtcg/Picture/1766737090948BT24-014_P.png"],
+  "BT24-014_P1-K": [
+    "kr:/files/attach/images/139/368/055/e143abf8701f9265e6b0c47d1a22c61b.png",
+    "https://digimoncard.co.kr/files/attach/images/139/368/055/e143abf8701f9265e6b0c47d1a22c61b.png"
+  ],
   "BT24-014-C": ["cn:7624", "https://source.windoent.com/dtcg/Picture/1766737090948BT24-014.png"],
+  "BT24-014-K": [
+    "kr:/files/attach/images/139/367/055/0706627e3adccfeb92e5a3f6f154d599.png",
+    "https://digimoncard.co.kr/files/attach/images/139/367/055/0706627e3adccfeb92e5a3f6f154d599.png"
+  ],
   "BT24-015-C": ["cn:7626", "https://source.windoent.com/dtcg/Picture/1766737090949BT24-015.png"],
+  "BT24-015-K": [
+    "kr:/files/attach/images/139/369/055/c7837a2214cae5dc64d5b7cb779beacc.png",
+    "https://digimoncard.co.kr/files/attach/images/139/369/055/c7837a2214cae5dc64d5b7cb779beacc.png"
+  ],
+  "BT24-016_P1-C": ["cn:9306", "https://source.windoent.com/dtcg/Picture/1792144345764BT24-016_JUDGE4.png"],
   "BT24-016-C": ["cn:7627", "https://source.windoent.com/dtcg/Picture/1766737090949BT24-016.png"],
+  "BT24-016-K": [
+    "kr:/files/attach/images/139/370/055/7c871b1d521b99ef99441076f0ee45bd.png",
+    "https://digimoncard.co.kr/files/attach/images/139/370/055/7c871b1d521b99ef99441076f0ee45bd.png"
+  ],
   "BT24-017-C": ["cn:7628", "https://source.windoent.com/dtcg/Picture/1766737090949BT24-017.png"],
+  "BT24-017-K": [
+    "kr:/files/attach/images/139/371/055/a30d209439d0976797a8ec59c3ffaa42.png",
+    "https://digimoncard.co.kr/files/attach/images/139/371/055/a30d209439d0976797a8ec59c3ffaa42.png"
+  ],
   "BT24-018_P1-C": ["cn:7630", "https://source.windoent.com/dtcg/Picture/1766737090949BT24-018_P.png"],
+  "BT24-018_P1-K": [
+    "kr:/files/attach/images/139/373/055/319d08ab43539acee69fa94758b698ef.png",
+    "https://digimoncard.co.kr/files/attach/images/139/373/055/319d08ab43539acee69fa94758b698ef.png"
+  ],
   "BT24-018-C": ["cn:7629", "https://source.windoent.com/dtcg/Picture/1766737090949BT24-018.png"],
+  "BT24-018-K": [
+    "kr:/files/attach/images/139/372/055/e1b8e9a6ccfbd11e328b89ae015c6772.png",
+    "https://digimoncard.co.kr/files/attach/images/139/372/055/e1b8e9a6ccfbd11e328b89ae015c6772.png"
+  ],
   "BT24-019-C": ["cn:7631", "https://source.windoent.com/dtcg/Picture/1766737090949BT24-019.png"],
+  "BT24-019-K": [
+    "kr:/files/attach/images/139/374/055/b4973e988d0ea1019bfe90adf7fb76a1.png",
+    "https://digimoncard.co.kr/files/attach/images/139/374/055/b4973e988d0ea1019bfe90adf7fb76a1.png"
+  ],
   "BT24-020_P1-C": ["cn:7746", "https://source.windoent.com/dtcg/Picture/1766737090950BT24-020_P.png"],
+  "BT24-020_P1-K": [
+    "kr:/files/attach/images/139/376/055/257d655c80feb0f34f89183037a2ee4c.png",
+    "https://digimoncard.co.kr/files/attach/images/139/376/055/257d655c80feb0f34f89183037a2ee4c.png"
+  ],
   "BT24-020-C": ["cn:7632", "https://source.windoent.com/dtcg/Picture/1766737090950BT24-020.png"],
+  "BT24-020-K": [
+    "kr:/files/attach/images/139/375/055/1da726c5062725119192709d9b8d9b10.png",
+    "https://digimoncard.co.kr/files/attach/images/139/375/055/1da726c5062725119192709d9b8d9b10.png"
+  ],
   "BT24-021-C": ["cn:7633", "https://source.windoent.com/dtcg/Picture/1766737090950BT24-021.png"],
+  "BT24-021-K": [
+    "kr:/files/attach/images/139/377/055/eb3a6c340717922a3d71f87006d542d0.png",
+    "https://digimoncard.co.kr/files/attach/images/139/377/055/eb3a6c340717922a3d71f87006d542d0.png"
+  ],
   "BT24-022-C": ["cn:7634", "https://source.windoent.com/dtcg/Picture/1766737090950BT24-022.png"],
+  "BT24-022-K": [
+    "kr:/files/attach/images/139/378/055/40436f9a1157db3a63529b388cae7753.png",
+    "https://digimoncard.co.kr/files/attach/images/139/378/055/40436f9a1157db3a63529b388cae7753.png"
+  ],
   "BT24-023-C": ["cn:7635", "https://source.windoent.com/dtcg/Picture/1766737090950BT24-023.png"],
+  "BT24-023-K": [
+    "kr:/files/attach/images/139/379/055/285a93717db593f70b97a8aba6c8599d.png",
+    "https://digimoncard.co.kr/files/attach/images/139/379/055/285a93717db593f70b97a8aba6c8599d.png"
+  ],
   "BT24-024-C": ["cn:7636", "https://source.windoent.com/dtcg/Picture/1766737090950BT24-024.png"],
+  "BT24-024-K": [
+    "kr:/files/attach/images/139/380/055/d9aa4ed3d5ac43ea4327f04d017b2d55.png",
+    "https://digimoncard.co.kr/files/attach/images/139/380/055/d9aa4ed3d5ac43ea4327f04d017b2d55.png"
+  ],
   "BT24-025-C": ["cn:7637", "https://source.windoent.com/dtcg/Picture/1766737090951BT24-025.png"],
+  "BT24-025-K": [
+    "kr:/files/attach/images/139/381/055/70f14a7b7387fe4401f6c229dfdef3cd.png",
+    "https://digimoncard.co.kr/files/attach/images/139/381/055/70f14a7b7387fe4401f6c229dfdef3cd.png"
+  ],
   "BT24-026-C": ["cn:7638", "https://source.windoent.com/dtcg/Picture/1766737090951BT24-026.png"],
+  "BT24-026-K": [
+    "kr:/files/attach/images/139/382/055/d272912922bb68262f54a78f0adb74d2.png",
+    "https://digimoncard.co.kr/files/attach/images/139/382/055/d272912922bb68262f54a78f0adb74d2.png"
+  ],
   "BT24-027-C": ["cn:7639", "https://source.windoent.com/dtcg/Picture/1766737090951BT24-027.png"],
+  "BT24-027-K": [
+    "kr:/files/attach/images/139/383/055/a1f44ad0de371ed6e129084c51a869be.png",
+    "https://digimoncard.co.kr/files/attach/images/139/383/055/a1f44ad0de371ed6e129084c51a869be.png"
+  ],
   "BT24-028-C": ["cn:7640", "https://source.windoent.com/dtcg/Picture/1766737090951BT24-028.png"],
+  "BT24-028-K": [
+    "kr:/files/attach/images/139/384/055/e3d9e6dadd43bcd0790a3073ff934865.png",
+    "https://digimoncard.co.kr/files/attach/images/139/384/055/e3d9e6dadd43bcd0790a3073ff934865.png"
+  ],
   "BT24-029-C": ["cn:7641", "https://source.windoent.com/dtcg/Picture/1766737090951BT24-029.png"],
+  "BT24-029-K": [
+    "kr:/files/attach/images/139/385/055/212bb165332bfa3782ab88088515966b.png",
+    "https://digimoncard.co.kr/files/attach/images/139/385/055/212bb165332bfa3782ab88088515966b.png"
+  ],
   "BT24-030_P1-C": ["cn:7643", "https://source.windoent.com/dtcg/Picture/1766737090952BT24-030_P.png"],
+  "BT24-030_P1-K": [
+    "kr:/files/attach/images/139/387/055/01c3537ec061f84ae49e6fd817f0adec.png",
+    "https://digimoncard.co.kr/files/attach/images/139/387/055/01c3537ec061f84ae49e6fd817f0adec.png"
+  ],
+  "BT24-030_P2-C": ["cn:9325", "https://source.windoent.com/dtcg/Picture/1793755903473BT24-030_PB24.png"],
   "BT24-030-C": ["cn:7642", "https://source.windoent.com/dtcg/Picture/1766737090951BT24-030.png"],
+  "BT24-030-K": [
+    "kr:/files/attach/images/139/386/055/3a27a9a674969de3a0d4029e13393b94.png",
+    "https://digimoncard.co.kr/files/attach/images/139/386/055/3a27a9a674969de3a0d4029e13393b94.png"
+  ],
   "BT24-031_P1-C": ["cn:7645", "https://source.windoent.com/dtcg/Picture/1766737090952BT24-031_P.png"],
+  "BT24-031_P1-K": [
+    "kr:/files/attach/images/139/389/055/ea310ecba7bf1dd04510b5f29096215a.png",
+    "https://digimoncard.co.kr/files/attach/images/139/389/055/ea310ecba7bf1dd04510b5f29096215a.png"
+  ],
   "BT24-031-C": ["cn:7644", "https://source.windoent.com/dtcg/Picture/1766737090952BT24-031.png"],
+  "BT24-031-K": [
+    "kr:/files/attach/images/139/388/055/c4e14cd26e3d80ea2f919c0625ff64b1.png",
+    "https://digimoncard.co.kr/files/attach/images/139/388/055/c4e14cd26e3d80ea2f919c0625ff64b1.png"
+  ],
   "BT24-032-C": ["cn:7646", "https://source.windoent.com/dtcg/Picture/1766737090952BT24-032.png"],
+  "BT24-032-K": [
+    "kr:/files/attach/images/139/390/055/021ee1c45eed96277cd333aecb90f3f4.png",
+    "https://digimoncard.co.kr/files/attach/images/139/390/055/021ee1c45eed96277cd333aecb90f3f4.png"
+  ],
   "BT24-033-C": ["cn:7647", "https://source.windoent.com/dtcg/Picture/1766737090952BT24-033.png"],
+  "BT24-033-K": [
+    "kr:/files/attach/images/139/391/055/1972b67e374dc348db437169796f7ba5.png",
+    "https://digimoncard.co.kr/files/attach/images/139/391/055/1972b67e374dc348db437169796f7ba5.png"
+  ],
   "BT24-034_P1-C": ["cn:7649", "https://source.windoent.com/dtcg/Picture/1766737090953BT24-034_P.png"],
+  "BT24-034_P1-K": [
+    "kr:/files/attach/images/139/393/055/67fa8a4f462c34002055a731bab846b6.png",
+    "https://digimoncard.co.kr/files/attach/images/139/393/055/67fa8a4f462c34002055a731bab846b6.png"
+  ],
   "BT24-034_P2-C": ["cn:7650", "https://source.windoent.com/dtcg/Picture/1766737090953BT24-034_SP.png"],
+  "BT24-034_P2-K": [
+    "kr:/files/attach/images/139/394/055/76f70d6644bb71cff1a47ee68866c9d2.png",
+    "https://digimoncard.co.kr/files/attach/images/139/394/055/76f70d6644bb71cff1a47ee68866c9d2.png"
+  ],
+  "BT24-034_P3-C": ["cn:9326", "https://source.windoent.com/dtcg/Picture/1793755903474BT24-034_PB24.png"],
   "BT24-034-C": ["cn:7648", "https://source.windoent.com/dtcg/Picture/1766737090953BT24-034.png"],
+  "BT24-034-K": [
+    "kr:/files/attach/images/139/392/055/b1beb751c1317e5ba0b2e745665ddefd.png",
+    "https://digimoncard.co.kr/files/attach/images/139/392/055/b1beb751c1317e5ba0b2e745665ddefd.png"
+  ],
   "BT24-035-C": ["cn:7651", "https://source.windoent.com/dtcg/Picture/1766737090953BT24-035.png"],
+  "BT24-035-K": [
+    "kr:/files/attach/images/139/395/055/74dd1080e476bdbb1f286dde3926e638.png",
+    "https://digimoncard.co.kr/files/attach/images/139/395/055/74dd1080e476bdbb1f286dde3926e638.png"
+  ],
   "BT24-036-C": ["cn:7652", "https://source.windoent.com/dtcg/Picture/1766737090953BT24-036.png"],
+  "BT24-036-K": [
+    "kr:/files/attach/images/139/396/055/0c0ef879f58d3ef64d8984b22f23395c.png",
+    "https://digimoncard.co.kr/files/attach/images/139/396/055/0c0ef879f58d3ef64d8984b22f23395c.png"
+  ],
   "BT24-037-C": ["cn:7653", "https://source.windoent.com/dtcg/Picture/1766737090954BT24-037.png"],
+  "BT24-037-K": [
+    "kr:/files/attach/images/139/397/055/4bc02a5157aaa6c60158c94532695ba6.png",
+    "https://digimoncard.co.kr/files/attach/images/139/397/055/4bc02a5157aaa6c60158c94532695ba6.png"
+  ],
   "BT24-038-C": ["cn:7654", "https://source.windoent.com/dtcg/Picture/1766737090954BT24-038.png"],
+  "BT24-038-K": [
+    "kr:/files/attach/images/139/398/055/3a81823d5c10e4d69019030aeb907a73.png",
+    "https://digimoncard.co.kr/files/attach/images/139/398/055/3a81823d5c10e4d69019030aeb907a73.png"
+  ],
   "BT24-039-C": ["cn:7655", "https://source.windoent.com/dtcg/Picture/1766737090954BT24-039.png"],
+  "BT24-039-K": [
+    "kr:/files/attach/images/139/399/055/81e477a079443530bceef3e87e3690d5.png",
+    "https://digimoncard.co.kr/files/attach/images/139/399/055/81e477a079443530bceef3e87e3690d5.png"
+  ],
   "BT24-040_P1-C": ["cn:7657", "https://source.windoent.com/dtcg/Picture/1766737090957BT24-040_P.png"],
+  "BT24-040_P1-K": [
+    "kr:/files/attach/images/139/401/055/a4d7dde1953fd892abca2ff665535e77.png",
+    "https://digimoncard.co.kr/files/attach/images/139/401/055/a4d7dde1953fd892abca2ff665535e77.png"
+  ],
+  "BT24-040_P2-C": ["cn:9327", "https://source.windoent.com/dtcg/Picture/1793755903474BT24-040_PB24.png"],
   "BT24-040-C": ["cn:7656", "https://source.windoent.com/dtcg/Picture/1766737090957BT24-040.png"],
+  "BT24-040-K": [
+    "kr:/files/attach/images/139/400/055/502149307f9043be4d8dfdaf53e52610.png",
+    "https://digimoncard.co.kr/files/attach/images/139/400/055/502149307f9043be4d8dfdaf53e52610.png"
+  ],
   "BT24-041_P1-C": ["cn:7659", "https://source.windoent.com/dtcg/Picture/1766737090958BT24-041_P.png"],
+  "BT24-041_P1-K": [
+    "kr:/files/attach/images/139/403/055/d18baae50a383cae010722ba7b62b424.png",
+    "https://digimoncard.co.kr/files/attach/images/139/403/055/d18baae50a383cae010722ba7b62b424.png"
+  ],
   "BT24-041_P2-C": ["cn:8987", "https://source.windoent.com/dtcg/Picture/1787812578846BT24-041_EVO2026S3.png"],
   "BT24-041-C": ["cn:7658", "https://source.windoent.com/dtcg/Picture/1766737090958BT24-041.png"],
+  "BT24-041-K": [
+    "kr:/files/attach/images/139/402/055/fa7bc6c8f56b8eeed1efbe4ea87c7362.png",
+    "https://digimoncard.co.kr/files/attach/images/139/402/055/fa7bc6c8f56b8eeed1efbe4ea87c7362.png"
+  ],
   "BT24-042-C": ["cn:7660", "https://source.windoent.com/dtcg/Picture/1766737090958BT24-042.png"],
+  "BT24-042-K": [
+    "kr:/files/attach/images/139/404/055/02d1c2d738a08808049b29eab2986e2b.png",
+    "https://digimoncard.co.kr/files/attach/images/139/404/055/02d1c2d738a08808049b29eab2986e2b.png"
+  ],
   "BT24-043-C": ["cn:7661", "https://source.windoent.com/dtcg/Picture/1766737090958BT24-043.png"],
+  "BT24-043-K": [
+    "kr:/files/attach/images/139/405/055/f3235e4768fca0bbb1c5d1e703d3ba1e.png",
+    "https://digimoncard.co.kr/files/attach/images/139/405/055/f3235e4768fca0bbb1c5d1e703d3ba1e.png"
+  ],
   "BT24-044_P1-C": ["cn:7747", "https://source.windoent.com/dtcg/Picture/1766737090959BT24-044_P.png"],
+  "BT24-044_P1-K": [
+    "kr:/files/attach/images/139/407/055/9dc10872df2b5875e71e696e8e55f101.png",
+    "https://digimoncard.co.kr/files/attach/images/139/407/055/9dc10872df2b5875e71e696e8e55f101.png"
+  ],
   "BT24-044-C": ["cn:7662", "https://source.windoent.com/dtcg/Picture/1766737090959BT24-044.png"],
+  "BT24-044-K": [
+    "kr:/files/attach/images/139/406/055/b6d0b0b46d34b031bf06c1ec4892d5a9.png",
+    "https://digimoncard.co.kr/files/attach/images/139/406/055/b6d0b0b46d34b031bf06c1ec4892d5a9.png"
+  ],
   "BT24-045-C": ["cn:7663", "https://source.windoent.com/dtcg/Picture/1766737090959BT24-045.png"],
+  "BT24-045-K": [
+    "kr:/files/attach/images/139/408/055/13c1c49c54729d4754a4f92c929dbad2.png",
+    "https://digimoncard.co.kr/files/attach/images/139/408/055/13c1c49c54729d4754a4f92c929dbad2.png"
+  ],
   "BT24-046-C": ["cn:7664", "https://source.windoent.com/dtcg/Picture/1766737090959BT24-046.png"],
+  "BT24-046-K": [
+    "kr:/files/attach/images/139/409/055/1b6e2c508b661e24b37d575bba2ab8bb.png",
+    "https://digimoncard.co.kr/files/attach/images/139/409/055/1b6e2c508b661e24b37d575bba2ab8bb.png"
+  ],
   "BT24-047-C": ["cn:7665", "https://source.windoent.com/dtcg/Picture/1766737090959BT24-047.png"],
+  "BT24-047-K": [
+    "kr:/files/attach/images/139/410/055/2f7826c95d23217c03395a8c08d67287.png",
+    "https://digimoncard.co.kr/files/attach/images/139/410/055/2f7826c95d23217c03395a8c08d67287.png"
+  ],
   "BT24-048-C": ["cn:7666", "https://source.windoent.com/dtcg/Picture/1766737090960BT24-048.png"],
+  "BT24-048-K": [
+    "kr:/files/attach/images/139/411/055/57b32bdfe35993919a1c4f6a54e95969.png",
+    "https://digimoncard.co.kr/files/attach/images/139/411/055/57b32bdfe35993919a1c4f6a54e95969.png"
+  ],
   "BT24-049-C": ["cn:7667", "https://source.windoent.com/dtcg/Picture/1766737090960BT24-049.png"],
+  "BT24-049-K": [
+    "kr:/files/attach/images/139/412/055/ba193cf351a297b6501b57dea2bc9727.png",
+    "https://digimoncard.co.kr/files/attach/images/139/412/055/ba193cf351a297b6501b57dea2bc9727.png"
+  ],
   "BT24-050-C": ["cn:7668", "https://source.windoent.com/dtcg/Picture/1766737090960BT24-050.png"],
+  "BT24-050-K": [
+    "kr:/files/attach/images/139/413/055/96cdcfbad20dbcc0ffaf40419b6789be.png",
+    "https://digimoncard.co.kr/files/attach/images/139/413/055/96cdcfbad20dbcc0ffaf40419b6789be.png"
+  ],
   "BT24-051_P1-C": ["cn:7670", "https://source.windoent.com/dtcg/Picture/1766737090960BT24-051_P.png"],
+  "BT24-051_P1-K": [
+    "kr:/files/attach/images/139/415/055/9a11a5f18e89fd6af287fecd99865ac8.png",
+    "https://digimoncard.co.kr/files/attach/images/139/415/055/9a11a5f18e89fd6af287fecd99865ac8.png"
+  ],
   "BT24-051_P2-C": ["cn:8986", "https://source.windoent.com/dtcg/Picture/1787812578849BT24-051_EVO2026S3.png"],
   "BT24-051-C": ["cn:7669", "https://source.windoent.com/dtcg/Picture/1766737090960BT24-051.png"],
+  "BT24-051-K": [
+    "kr:/files/attach/images/139/414/055/8194a242fecd918295d8b8b419e257bc.png",
+    "https://digimoncard.co.kr/files/attach/images/139/414/055/8194a242fecd918295d8b8b419e257bc.png"
+  ],
   "BT24-052-C": ["cn:7671", "https://source.windoent.com/dtcg/Picture/1766737090961BT24-052.png"],
+  "BT24-052-K": [
+    "kr:/files/attach/images/139/416/055/444902c486e432b873228ea3461cf367.png",
+    "https://digimoncard.co.kr/files/attach/images/139/416/055/444902c486e432b873228ea3461cf367.png"
+  ],
   "BT24-053-C": ["cn:7672", "https://source.windoent.com/dtcg/Picture/1766737090961BT24-053.png"],
+  "BT24-053-K": [
+    "kr:/files/attach/images/139/417/055/dd2abf73bc32096587360d23f3addef2.png",
+    "https://digimoncard.co.kr/files/attach/images/139/417/055/dd2abf73bc32096587360d23f3addef2.png"
+  ],
   "BT24-054_P1-C": ["cn:7748", "https://source.windoent.com/dtcg/Picture/1766737090961BT24-054_P.png"],
+  "BT24-054_P1-K": [
+    "kr:/files/attach/images/139/419/055/ae4b609fda9a28990929308148f94bc2.png",
+    "https://digimoncard.co.kr/files/attach/images/139/419/055/ae4b609fda9a28990929308148f94bc2.png"
+  ],
   "BT24-054-C": ["cn:7673", "https://source.windoent.com/dtcg/Picture/1766737090961BT24-054.png"],
+  "BT24-054-K": [
+    "kr:/files/attach/images/139/418/055/f9acd8e7061a51d637963a29ec6f98c1.png",
+    "https://digimoncard.co.kr/files/attach/images/139/418/055/f9acd8e7061a51d637963a29ec6f98c1.png"
+  ],
   "BT24-055-C": ["cn:7674", "https://source.windoent.com/dtcg/Picture/1766737090961BT24-055.png"],
+  "BT24-055-K": [
+    "kr:/files/attach/images/139/420/055/7e679cee154d15043bddbbe8ddcded52.png",
+    "https://digimoncard.co.kr/files/attach/images/139/420/055/7e679cee154d15043bddbbe8ddcded52.png"
+  ],
   "BT24-056-C": ["cn:7675", "https://source.windoent.com/dtcg/Picture/1766737090962BT24-056.png"],
+  "BT24-056-K": [
+    "kr:/files/attach/images/139/421/055/cec91eb6ec4e2a0f488c481337039b8c.png",
+    "https://digimoncard.co.kr/files/attach/images/139/421/055/cec91eb6ec4e2a0f488c481337039b8c.png"
+  ],
   "BT24-057-C": ["cn:7676", "https://source.windoent.com/dtcg/Picture/1766737090962BT24-057.png"],
+  "BT24-057-K": [
+    "kr:/files/attach/images/139/422/055/31052a5899743dcdb023d41d7dacd69b.png",
+    "https://digimoncard.co.kr/files/attach/images/139/422/055/31052a5899743dcdb023d41d7dacd69b.png"
+  ],
   "BT24-058-C": ["cn:7677", "https://source.windoent.com/dtcg/Picture/1766737090962BT24-058.png"],
+  "BT24-058-K": [
+    "kr:/files/attach/images/139/423/055/f4e994ac82a6007cd558acd66662a6d0.png",
+    "https://digimoncard.co.kr/files/attach/images/139/423/055/f4e994ac82a6007cd558acd66662a6d0.png"
+  ],
   "BT24-059_P1-C": ["cn:9039", "https://source.windoent.com/dtcg/Picture/1788856451149BT24-059_CS26EP2.png"],
   "BT24-059-C": ["cn:7678", "https://source.windoent.com/dtcg/Picture/1766737090962BT24-059.png"],
+  "BT24-059-K": [
+    "kr:/files/attach/images/139/424/055/3f1eee1f35f9fa3536bf39ddb1bbe9df.png",
+    "https://digimoncard.co.kr/files/attach/images/139/424/055/3f1eee1f35f9fa3536bf39ddb1bbe9df.png"
+  ],
   "BT24-060-C": ["cn:7679", "https://source.windoent.com/dtcg/Picture/1766737090962BT24-060.png"],
+  "BT24-060-K": [
+    "kr:/files/attach/images/139/425/055/0f841df993b37aa37240c18d1775d274.png",
+    "https://digimoncard.co.kr/files/attach/images/139/425/055/0f841df993b37aa37240c18d1775d274.png"
+  ],
   "BT24-061-C": ["cn:7680", "https://source.windoent.com/dtcg/Picture/1766737090962BT24-061.png"],
+  "BT24-061-K": [
+    "kr:/files/attach/images/139/426/055/f95988584e0228a4cd0ed29395a0a4c4.png",
+    "https://digimoncard.co.kr/files/attach/images/139/426/055/f95988584e0228a4cd0ed29395a0a4c4.png"
+  ],
   "BT24-062-C": ["cn:7681", "https://source.windoent.com/dtcg/Picture/1766737090963BT24-062.png"],
+  "BT24-062-K": [
+    "kr:/files/attach/images/139/427/055/7ba7216edd31356da002973244b4794a.png",
+    "https://digimoncard.co.kr/files/attach/images/139/427/055/7ba7216edd31356da002973244b4794a.png"
+  ],
   "BT24-063-C": ["cn:7682", "https://source.windoent.com/dtcg/Picture/1766737090963BT24-063.png"],
+  "BT24-063-K": [
+    "kr:/files/attach/images/139/428/055/86e6a15a1e18049ec29731f4f7c32639.png",
+    "https://digimoncard.co.kr/files/attach/images/139/428/055/86e6a15a1e18049ec29731f4f7c32639.png"
+  ],
   "BT24-064-C": ["cn:7683", "https://source.windoent.com/dtcg/Picture/1766737090963BT24-064.png"],
+  "BT24-064-K": [
+    "kr:/files/attach/images/139/429/055/2326862b4e42e8c21bb87e0b93f0f754.png",
+    "https://digimoncard.co.kr/files/attach/images/139/429/055/2326862b4e42e8c21bb87e0b93f0f754.png"
+  ],
   "BT24-065_P1-C": ["cn:7685", "https://source.windoent.com/dtcg/Picture/1766737090963BT24-065_P.png"],
+  "BT24-065_P1-K": [
+    "kr:/files/attach/images/139/431/055/56c3d3d08f2681bd06798fee1e509871.png",
+    "https://digimoncard.co.kr/files/attach/images/139/431/055/56c3d3d08f2681bd06798fee1e509871.png"
+  ],
   "BT24-065-C": ["cn:7684", "https://source.windoent.com/dtcg/Picture/1766737090963BT24-065.png"],
+  "BT24-065-K": [
+    "kr:/files/attach/images/139/430/055/c2043f3d368686dd02333a8111bd329c.png",
+    "https://digimoncard.co.kr/files/attach/images/139/430/055/c2043f3d368686dd02333a8111bd329c.png"
+  ],
   "BT24-066-C": ["cn:7686", "https://source.windoent.com/dtcg/Picture/1766737090963BT24-066.png"],
+  "BT24-066-K": [
+    "kr:/files/attach/images/139/432/055/dadc664d5a18a2d603bcc220f05edcf4.png",
+    "https://digimoncard.co.kr/files/attach/images/139/432/055/dadc664d5a18a2d603bcc220f05edcf4.png"
+  ],
   "BT24-067_P1-C": ["cn:7749", "https://source.windoent.com/dtcg/Picture/1766737090964BT24-067_P.png"],
+  "BT24-067_P1-K": [
+    "kr:/files/attach/images/139/434/055/2449dd2e8c41b721bfb0346ee90cb73e.png",
+    "https://digimoncard.co.kr/files/attach/images/139/434/055/2449dd2e8c41b721bfb0346ee90cb73e.png"
+  ],
   "BT24-067-C": ["cn:7687", "https://source.windoent.com/dtcg/Picture/1766737090964BT24-067.png"],
+  "BT24-067-K": [
+    "kr:/files/attach/images/139/433/055/990f536a0f7e57aca1a086c51bd1bdc1.png",
+    "https://digimoncard.co.kr/files/attach/images/139/433/055/990f536a0f7e57aca1a086c51bd1bdc1.png"
+  ],
   "BT24-068-C": ["cn:7688", "https://source.windoent.com/dtcg/Picture/1766737090964BT24-068.png"],
+  "BT24-068-K": [
+    "kr:/files/attach/images/139/435/055/864ca0600a00db9c2b79d50dd8c4a697.png",
+    "https://digimoncard.co.kr/files/attach/images/139/435/055/864ca0600a00db9c2b79d50dd8c4a697.png"
+  ],
   "BT24-069-C": ["cn:7689", "https://source.windoent.com/dtcg/Picture/1766737090964BT24-069.png"],
+  "BT24-069-K": [
+    "kr:/files/attach/images/139/436/055/cee0bcd49a84b4f5684a66386d91882d.png",
+    "https://digimoncard.co.kr/files/attach/images/139/436/055/cee0bcd49a84b4f5684a66386d91882d.png"
+  ],
   "BT24-070-C": ["cn:7690", "https://source.windoent.com/dtcg/Picture/1766737090964BT24-070.png"],
+  "BT24-070-K": [
+    "kr:/files/attach/images/139/437/055/f257605f8781b179b71e5e5fee973473.png",
+    "https://digimoncard.co.kr/files/attach/images/139/437/055/f257605f8781b179b71e5e5fee973473.png"
+  ],
   "BT24-071-C": ["cn:7691", "https://source.windoent.com/dtcg/Picture/1766737090965BT24-071.png"],
+  "BT24-071-K": [
+    "kr:/files/attach/images/139/438/055/bae5635df9a3053f3d8dfe68e264aaaa.png",
+    "https://digimoncard.co.kr/files/attach/images/139/438/055/bae5635df9a3053f3d8dfe68e264aaaa.png"
+  ],
   "BT24-072-C": ["cn:7692", "https://source.windoent.com/dtcg/Picture/1766737090965BT24-072.png"],
+  "BT24-072-K": [
+    "kr:/files/attach/images/139/439/055/8c05b2219954106867c7258bbd165716.png",
+    "https://digimoncard.co.kr/files/attach/images/139/439/055/8c05b2219954106867c7258bbd165716.png"
+  ],
   "BT24-073-C": ["cn:7693", "https://source.windoent.com/dtcg/Picture/1766737090965BT24-073.png"],
+  "BT24-073-K": [
+    "kr:/files/attach/images/139/440/055/38e5a8ccb8396075e5c347254f50d414.png",
+    "https://digimoncard.co.kr/files/attach/images/139/440/055/38e5a8ccb8396075e5c347254f50d414.png"
+  ],
   "BT24-074-C": ["cn:7694", "https://source.windoent.com/dtcg/Picture/1766737090965BT24-074.png"],
+  "BT24-074-K": [
+    "kr:/files/attach/images/139/441/055/8ad3f6c344fd9da07977f749d8849019.png",
+    "https://digimoncard.co.kr/files/attach/images/139/441/055/8ad3f6c344fd9da07977f749d8849019.png"
+  ],
+  "BT24-075_P1-C": ["cn:9307", "https://source.windoent.com/dtcg/Picture/1792144345764BT24-075_JUDGE4.png"],
   "BT24-075-C": ["cn:7695", "https://source.windoent.com/dtcg/Picture/1766737090965BT24-075.png"],
+  "BT24-075-K": [
+    "kr:/files/attach/images/139/442/055/27491f1bc67b352b8b605452c4bb6b71.png",
+    "https://digimoncard.co.kr/files/attach/images/139/442/055/27491f1bc67b352b8b605452c4bb6b71.png"
+  ],
   "BT24-076-C": ["cn:7696", "https://source.windoent.com/dtcg/Picture/1766737090965BT24-076.png"],
+  "BT24-076-K": [
+    "kr:/files/attach/images/139/443/055/91b01820c8e624502b42e1f2a6eb15b6.png",
+    "https://digimoncard.co.kr/files/attach/images/139/443/055/91b01820c8e624502b42e1f2a6eb15b6.png"
+  ],
   "BT24-077-C": ["cn:7697", "https://source.windoent.com/dtcg/Picture/1766737090966BT24-077.png"],
+  "BT24-077-K": [
+    "kr:/files/attach/images/139/444/055/e2e476c52b8a2c01cd0991b1069b37e6.png",
+    "https://digimoncard.co.kr/files/attach/images/139/444/055/e2e476c52b8a2c01cd0991b1069b37e6.png"
+  ],
   "BT24-078_P1-C": ["cn:7699", "https://source.windoent.com/dtcg/Picture/1766737090966BT24-078_P.png"],
+  "BT24-078_P1-K": [
+    "kr:/files/attach/images/139/446/055/64cdf6ad9332ca3b85d1e5579c0ba8d1.png",
+    "https://digimoncard.co.kr/files/attach/images/139/446/055/64cdf6ad9332ca3b85d1e5579c0ba8d1.png"
+  ],
   "BT24-078-C": ["cn:7698", "https://source.windoent.com/dtcg/Picture/1766737090966BT24-078.png"],
+  "BT24-078-K": [
+    "kr:/files/attach/images/139/445/055/fbd166a4a10d824bfeb9f3d13eb3f47e.png",
+    "https://digimoncard.co.kr/files/attach/images/139/445/055/fbd166a4a10d824bfeb9f3d13eb3f47e.png"
+  ],
   "BT24-079_P1-C": ["cn:7701", "https://source.windoent.com/dtcg/Picture/1766737090966BT24-079_P.png"],
+  "BT24-079_P1-K": [
+    "kr:/files/attach/images/139/448/055/4f3d1894abb96fa41a458ed08788527f.png",
+    "https://digimoncard.co.kr/files/attach/images/139/448/055/4f3d1894abb96fa41a458ed08788527f.png"
+  ],
   "BT24-079-C": ["cn:7700", "https://source.windoent.com/dtcg/Picture/1766737090966BT24-079.png"],
+  "BT24-079-K": [
+    "kr:/files/attach/images/139/447/055/4d42760cdf64ee7ba5f27c58a94c722b.png",
+    "https://digimoncard.co.kr/files/attach/images/139/447/055/4d42760cdf64ee7ba5f27c58a94c722b.png"
+  ],
   "BT24-080-C": ["cn:7702", "https://source.windoent.com/dtcg/Picture/1766737090967BT24-080.png"],
+  "BT24-080-K": [
+    "kr:/files/attach/images/139/449/055/091b28b20e4eaa2982127cb8da1029a9.png",
+    "https://digimoncard.co.kr/files/attach/images/139/449/055/091b28b20e4eaa2982127cb8da1029a9.png"
+  ],
   "BT24-081_P1-C": ["cn:7704", "https://source.windoent.com/dtcg/Picture/1766737090967BT24-081_P.png"],
+  "BT24-081_P1-K": [
+    "kr:/files/attach/images/139/451/055/4127ca0cb147666a7c8da120ffcd2141.png",
+    "https://digimoncard.co.kr/files/attach/images/139/451/055/4127ca0cb147666a7c8da120ffcd2141.png"
+  ],
   "BT24-081-C": ["cn:7703", "https://source.windoent.com/dtcg/Picture/1766737090967BT24-081.png"],
+  "BT24-081-K": [
+    "kr:/files/attach/images/139/450/055/bc83c72fadf72a6cf4e578c92352729e.png",
+    "https://digimoncard.co.kr/files/attach/images/139/450/055/bc83c72fadf72a6cf4e578c92352729e.png"
+  ],
   "BT24-082-C": ["cn:7705", "https://source.windoent.com/dtcg/Picture/1766737090967BT24-082.png"],
+  "BT24-082-K": [
+    "kr:/files/attach/images/139/452/055/6b187dc7f347e7716cacd91fec578156.png",
+    "https://digimoncard.co.kr/files/attach/images/139/452/055/6b187dc7f347e7716cacd91fec578156.png"
+  ],
   "BT24-083_P1-C": ["cn:7707", "https://source.windoent.com/dtcg/Picture/1766737090967BT24-083_P.png"],
+  "BT24-083_P1-K": [
+    "kr:/files/attach/images/139/454/055/0d5f7af35dae61b8855461c948958ae6.png",
+    "https://digimoncard.co.kr/files/attach/images/139/454/055/0d5f7af35dae61b8855461c948958ae6.png"
+  ],
   "BT24-083_P2-C": ["cn:7708", "https://source.windoent.com/dtcg/Picture/1766737090968BT24-083_SP.png"],
+  "BT24-083_P2-K": [
+    "kr:/files/attach/images/139/455/055/04770d7f80e1e73496cd1de9f8d1db41.png",
+    "https://digimoncard.co.kr/files/attach/images/139/455/055/04770d7f80e1e73496cd1de9f8d1db41.png"
+  ],
   "BT24-083-C": ["cn:7706", "https://source.windoent.com/dtcg/Picture/1766737090967BT24-083.png"],
+  "BT24-083-K": [
+    "kr:/files/attach/images/139/453/055/1871535ba2d2cd8be5e2d9cf476cdbe0.png",
+    "https://digimoncard.co.kr/files/attach/images/139/453/055/1871535ba2d2cd8be5e2d9cf476cdbe0.png"
+  ],
   "BT24-084_P1-C": ["cn:7710", "https://source.windoent.com/dtcg/Picture/1766737090968BT24-084_P.png"],
+  "BT24-084_P1-K": [
+    "kr:/files/attach/images/139/457/055/0cdbc5c148bfb2a7e034b890df6050a1.png",
+    "https://digimoncard.co.kr/files/attach/images/139/457/055/0cdbc5c148bfb2a7e034b890df6050a1.png"
+  ],
   "BT24-084_P2-C": ["cn:7711", "https://source.windoent.com/dtcg/Picture/1766737090968BT24-084_SP.png"],
+  "BT24-084_P2-K": [
+    "kr:/files/attach/images/139/458/055/c52370dd3195b61c30899e1a5f7e0995.png",
+    "https://digimoncard.co.kr/files/attach/images/139/458/055/c52370dd3195b61c30899e1a5f7e0995.png"
+  ],
   "BT24-084-C": ["cn:7709", "https://source.windoent.com/dtcg/Picture/1766737090968BT24-084.png"],
+  "BT24-084-K": [
+    "kr:/files/attach/images/139/456/055/7bea820f4460cb6f58f04b3771252bb3.png",
+    "https://digimoncard.co.kr/files/attach/images/139/456/055/7bea820f4460cb6f58f04b3771252bb3.png"
+  ],
   "BT24-085_P1-C": ["cn:7713", "https://source.windoent.com/dtcg/Picture/1766737090968BT24-085_P.png"],
+  "BT24-085_P1-K": [
+    "kr:/files/attach/images/139/460/055/61d4496a983b2cf81246c954b4187739.png",
+    "https://digimoncard.co.kr/files/attach/images/139/460/055/61d4496a983b2cf81246c954b4187739.png"
+  ],
   "BT24-085_P2-C": ["cn:7714", "https://source.windoent.com/dtcg/Picture/1766737090969BT24-085_SP.png"],
+  "BT24-085_P2-K": [
+    "kr:/files/attach/images/139/461/055/1ecbe9bd77f7095bda5ec2bd8ba05432.png",
+    "https://digimoncard.co.kr/files/attach/images/139/461/055/1ecbe9bd77f7095bda5ec2bd8ba05432.png"
+  ],
   "BT24-085-C": ["cn:7712", "https://source.windoent.com/dtcg/Picture/1766737090968BT24-085.png"],
+  "BT24-085-K": [
+    "kr:/files/attach/images/139/459/055/8fba2b4d6705a23590d2e049bb93870b.png",
+    "https://digimoncard.co.kr/files/attach/images/139/459/055/8fba2b4d6705a23590d2e049bb93870b.png"
+  ],
   "BT24-086_P1-C": ["cn:7716", "https://source.windoent.com/dtcg/Picture/1766737090969BT24-086_P.png"],
+  "BT24-086_P1-K": [
+    "kr:/files/attach/images/139/463/055/99963402528e91e427d2ba2a140b8127.png",
+    "https://digimoncard.co.kr/files/attach/images/139/463/055/99963402528e91e427d2ba2a140b8127.png"
+  ],
   "BT24-086-C": ["cn:7715", "https://source.windoent.com/dtcg/Picture/1766737090969BT24-086.png"],
+  "BT24-086-K": [
+    "kr:/files/attach/images/139/462/055/4d9819996d2ff396c51bade451651cce.png",
+    "https://digimoncard.co.kr/files/attach/images/139/462/055/4d9819996d2ff396c51bade451651cce.png"
+  ],
   "BT24-087-C": ["cn:7717", "https://source.windoent.com/dtcg/Picture/1766737090969BT24-087.png"],
+  "BT24-087-K": [
+    "kr:/files/attach/images/139/464/055/d1ca757b33e8b09a67026d3544d72810.png",
+    "https://digimoncard.co.kr/files/attach/images/139/464/055/d1ca757b33e8b09a67026d3544d72810.png"
+  ],
   "BT24-088_P1-C": ["cn:7719", "https://source.windoent.com/dtcg/Picture/1766737090970BT24-088_P.png"],
+  "BT24-088_P1-K": [
+    "kr:/files/attach/images/139/466/055/8534fae6620a44f5d36077934a68c222.png",
+    "https://digimoncard.co.kr/files/attach/images/139/466/055/8534fae6620a44f5d36077934a68c222.png"
+  ],
   "BT24-088-C": ["cn:7718", "https://source.windoent.com/dtcg/Picture/1766737090970BT24-088.png"],
+  "BT24-088-K": [
+    "kr:/files/attach/images/139/465/055/47374e999a22d996bbb2b1df914da7ed.png",
+    "https://digimoncard.co.kr/files/attach/images/139/465/055/47374e999a22d996bbb2b1df914da7ed.png"
+  ],
   "BT24-089-C": ["cn:7720", "https://source.windoent.com/dtcg/Picture/1766737090971BT24-089.png"],
+  "BT24-089-K": [
+    "kr:/files/attach/images/139/467/055/620f002158bb3e13eff73c2552b9be04.png",
+    "https://digimoncard.co.kr/files/attach/images/139/467/055/620f002158bb3e13eff73c2552b9be04.png"
+  ],
+  "BT24-090_P1-C": ["cn:9308", "https://source.windoent.com/dtcg/Picture/1792144345764BT24-090_JUDGE4.png"],
   "BT24-090-C": ["cn:7721", "https://source.windoent.com/dtcg/Picture/1766737090972BT24-090.png"],
+  "BT24-090-K": [
+    "kr:/files/attach/images/139/468/055/e7d2ddb45be37ba8e296a65af7cec24e.png",
+    "https://digimoncard.co.kr/files/attach/images/139/468/055/e7d2ddb45be37ba8e296a65af7cec24e.png"
+  ],
   "BT24-091-C": ["cn:7722", "https://source.windoent.com/dtcg/Picture/1766737090973BT24-091.png"],
+  "BT24-091-K": [
+    "kr:/files/attach/images/139/469/055/34daec56392bce247e80607fe7d572b4.png",
+    "https://digimoncard.co.kr/files/attach/images/139/469/055/34daec56392bce247e80607fe7d572b4.png"
+  ],
   "BT24-092-C": ["cn:7723", "https://source.windoent.com/dtcg/Picture/1766737090973BT24-092.png"],
+  "BT24-092-K": [
+    "kr:/files/attach/images/139/470/055/dbf1658bf68796c7aeceb875a453e45e.png",
+    "https://digimoncard.co.kr/files/attach/images/139/470/055/dbf1658bf68796c7aeceb875a453e45e.png"
+  ],
+  "BT24-093_P1-C": ["cn:9309", "https://source.windoent.com/dtcg/Picture/1792144345765BT24-093_JUDGE4.png"],
   "BT24-093-C": ["cn:7724", "https://source.windoent.com/dtcg/Picture/1766737090973BT24-093.png"],
+  "BT24-093-K": [
+    "kr:/files/attach/images/139/471/055/22e04737e9cda3deb345d58341f917ce.png",
+    "https://digimoncard.co.kr/files/attach/images/139/471/055/22e04737e9cda3deb345d58341f917ce.png"
+  ],
+  "BT24-094_P1-C": ["cn:9310", "https://source.windoent.com/dtcg/Picture/1792144345765BT24-094_JUDGE4.png"],
   "BT24-094-C": ["cn:7725", "https://source.windoent.com/dtcg/Picture/1766737090974BT24-094.png"],
+  "BT24-094-K": [
+    "kr:/files/attach/images/139/472/055/3ba6ee7ba67e5d5b1e47d5744e40992a.png",
+    "https://digimoncard.co.kr/files/attach/images/139/472/055/3ba6ee7ba67e5d5b1e47d5744e40992a.png"
+  ],
   "BT24-095-C": ["cn:7726", "https://source.windoent.com/dtcg/Picture/1766737090974BT24-095.png"],
+  "BT24-095-K": [
+    "kr:/files/attach/images/139/473/055/2c69225b868c4c2498c28d69bc75a4cb.png",
+    "https://digimoncard.co.kr/files/attach/images/139/473/055/2c69225b868c4c2498c28d69bc75a4cb.png"
+  ],
   "BT24-096-C": ["cn:7727", "https://source.windoent.com/dtcg/Picture/1766737090974BT24-096.png"],
+  "BT24-096-K": [
+    "kr:/files/attach/images/139/474/055/bf5709cd1940111ac3d9aa50c3f6d3d9.png",
+    "https://digimoncard.co.kr/files/attach/images/139/474/055/bf5709cd1940111ac3d9aa50c3f6d3d9.png"
+  ],
   "BT24-097-C": ["cn:7728", "https://source.windoent.com/dtcg/Picture/1766737090974BT24-097.png"],
+  "BT24-097-K": [
+    "kr:/files/attach/images/139/475/055/48f8bb3d14ca0ff8d1bc4e7828bd6f06.png",
+    "https://digimoncard.co.kr/files/attach/images/139/475/055/48f8bb3d14ca0ff8d1bc4e7828bd6f06.png"
+  ],
   "BT24-098-C": ["cn:7729", "https://source.windoent.com/dtcg/Picture/1766737090974BT24-098.png"],
+  "BT24-098-K": [
+    "kr:/files/attach/images/139/476/055/9cf8fc9a50f656dfb795deea3288274f.png",
+    "https://digimoncard.co.kr/files/attach/images/139/476/055/9cf8fc9a50f656dfb795deea3288274f.png"
+  ],
   "BT24-099-C": ["cn:7730", "https://source.windoent.com/dtcg/Picture/1766737090974BT24-099.png"],
+  "BT24-099-K": [
+    "kr:/files/attach/images/139/477/055/eda2508d136c240b637eee7ef8f31552.png",
+    "https://digimoncard.co.kr/files/attach/images/139/477/055/eda2508d136c240b637eee7ef8f31552.png"
+  ],
   "BT24-100_P1-C": ["cn:7732", "https://source.windoent.com/dtcg/Picture/1766737090975BT24-100_P.png"],
+  "BT24-100_P1-K": [
+    "kr:/files/attach/images/139/479/055/186df3661a98b290d3dbed51be2fbcaf.png",
+    "https://digimoncard.co.kr/files/attach/images/139/479/055/186df3661a98b290d3dbed51be2fbcaf.png"
+  ],
   "BT24-100-C": ["cn:7731", "https://source.windoent.com/dtcg/Picture/1766737090975BT24-100.png"],
+  "BT24-100-K": [
+    "kr:/files/attach/images/139/478/055/32754e7a19618d04bcc2029f850d3518.png",
+    "https://digimoncard.co.kr/files/attach/images/139/478/055/32754e7a19618d04bcc2029f850d3518.png"
+  ],
   "BT24-101_P1-C": ["cn:7734", "https://source.windoent.com/dtcg/Picture/1766737090975BT24-101_P.png"],
+  "BT24-101_P1-K": [
+    "kr:/files/attach/images/139/481/055/9cca0029490d7f990fb1ea593a8e2df2.png",
+    "https://digimoncard.co.kr/files/attach/images/139/481/055/9cca0029490d7f990fb1ea593a8e2df2.png"
+  ],
   "BT24-101_P2-C": ["cn:7735", "https://source.windoent.com/dtcg/Picture/1766737090975BT24-101_P2.png"],
+  "BT24-101_P2-K": [
+    "kr:/files/attach/images/139/482/055/957a0e9b0441bed20f445b854201deb4.png",
+    "https://digimoncard.co.kr/files/attach/images/139/482/055/957a0e9b0441bed20f445b854201deb4.png"
+  ],
   "BT24-101-C": ["cn:7733", "https://source.windoent.com/dtcg/Picture/1766737090975BT24-101.png"],
+  "BT24-101-K": [
+    "kr:/files/attach/images/139/480/055/19f41f94434628c99d5102d8803f196a.png",
+    "https://digimoncard.co.kr/files/attach/images/139/480/055/19f41f94434628c99d5102d8803f196a.png"
+  ],
   "BT24-102_P1-C": ["cn:7737", "https://source.windoent.com/dtcg/Picture/1766737090976BT24-102_P.png"],
+  "BT24-102_P1-K": [
+    "kr:/files/attach/images/139/484/055/e4651320ef6acc1b5bf301ce36d47841.png",
+    "https://digimoncard.co.kr/files/attach/images/139/484/055/e4651320ef6acc1b5bf301ce36d47841.png"
+  ],
   "BT24-102_P2-C": ["cn:7738", "https://source.windoent.com/dtcg/Picture/1766737090976BT24-102_P2.png"],
+  "BT24-102_P2-K": [
+    "kr:/files/attach/images/139/485/055/101543bfeaed936ea79e076430894828.png",
+    "https://digimoncard.co.kr/files/attach/images/139/485/055/101543bfeaed936ea79e076430894828.png"
+  ],
   "BT24-102-C": ["cn:7736", "https://source.windoent.com/dtcg/Picture/1766737090976BT24-102.png"],
+  "BT24-102-K": [
+    "kr:/files/attach/images/139/483/055/328577d63fafaa3a5a4fd029f1739a39.png",
+    "https://digimoncard.co.kr/files/attach/images/139/483/055/328577d63fafaa3a5a4fd029f1739a39.png"
+  ],
   "BT25-001-C": ["cn:8471", "https://source.windoent.com/dtcg/Picture/1777626642707BT25-001.png"],
   "BT25-002-C": ["cn:8472", "https://source.windoent.com/dtcg/Picture/1777626642707BT25-002.png"],
   "BT25-003-C": ["cn:8473", "https://source.windoent.com/dtcg/Picture/1777626642708BT25-003.png"],
@@ -18760,14 +19353,19 @@
   "BT25-092_P2-C": ["cn:8591", "https://source.windoent.com/dtcg/Picture/1777626642735BT25-092_SP.png"],
   "BT25-092-C": ["cn:8589", "https://source.windoent.com/dtcg/Picture/1777626642734BT25-092.png"],
   "BT25-093-C": ["cn:8592", "https://source.windoent.com/dtcg/Picture/1777626642735BT25-093.png"],
+  "BT25-094_P1-C": ["cn:9311", "https://source.windoent.com/dtcg/Picture/1792144345765BT25-094_JUDGE4.png"],
   "BT25-094-C": ["cn:8593", "https://source.windoent.com/dtcg/Picture/1777626642736BT25-094.png"],
+  "BT25-095_P1-C": ["cn:9312", "https://source.windoent.com/dtcg/Picture/1792144345765BT25-095_JUDGE4.png"],
   "BT25-095-C": ["cn:8594", "https://source.windoent.com/dtcg/Picture/1777626642736BT25-095.png"],
   "BT25-096-C": ["cn:8595", "https://source.windoent.com/dtcg/Picture/1777626642736BT25-096.png"],
+  "BT25-097_P1-C": ["cn:9313", "https://source.windoent.com/dtcg/Picture/1792144345765BT25-097_JUDGE4.png"],
   "BT25-097-C": ["cn:8596", "https://source.windoent.com/dtcg/Picture/1777626642736BT25-097.png"],
   "BT25-098-C": ["cn:8597", "https://source.windoent.com/dtcg/Picture/1777626642737BT25-098.png"],
+  "BT25-099_P1-C": ["cn:9314", "https://source.windoent.com/dtcg/Picture/1792144345766BT25-099_JUDGE4.png"],
   "BT25-099-C": ["cn:8598", "https://source.windoent.com/dtcg/Picture/1777626642737BT25-099.png"],
   "BT25-100-C": ["cn:8599", "https://source.windoent.com/dtcg/Picture/1777626642737BT25-100.png"],
   "BT25-101-C": ["cn:8600", "https://source.windoent.com/dtcg/Picture/1777626642737BT25-101.png"],
+  "BT25-102_P1-C": ["cn:9315", "https://source.windoent.com/dtcg/Picture/1792144345766BT25-102_JUDGE4.png"],
   "BT25-102-C": ["cn:8601", "https://source.windoent.com/dtcg/Picture/1777626642737BT25-102.png"],
   "BT25-103_P1-C": ["cn:8603", "https://source.windoent.com/dtcg/Picture/1777626642738BT25-103_P.png"],
   "BT25-103_P2-C": ["cn:8604", "https://source.windoent.com/dtcg/Picture/1777626642738BT25-103_P2.png"],
@@ -18902,6 +19500,7 @@
   "BT26-097-C": ["cn:8967", "https://source.windoent.com/dtcg/Picture/1787036566180BT26-097.png"],
   "BT26-098-C": ["cn:8968", "https://source.windoent.com/dtcg/Picture/1787036566180BT26-098.png"],
   "BT26-099-C": ["cn:8969", "https://source.windoent.com/dtcg/Picture/1787036566180BT26-099.png"],
+  "BT26-100_P1-C": ["cn:9316", "https://source.windoent.com/dtcg/Picture/1792144345766BT26-100_JUDGE4.png"],
   "BT26-100-C": ["cn:8970", "https://source.windoent.com/dtcg/Picture/1787036566180BT26-100.png"],
   "BT26-101-C": ["cn:8971", "https://source.windoent.com/dtcg/Picture/1787036566181BT26-101.png"],
   "BT26-102-C": ["cn:8972", "https://source.windoent.com/dtcg/Picture/1787036566181BT26-102.png"],
@@ -18911,6 +19510,145 @@
   "BT26-104_P1-C": ["cn:8977", "https://source.windoent.com/dtcg/Picture/1787036566182BT26-104_P.png"],
   "BT26-104_P2-C": ["cn:8978", "https://source.windoent.com/dtcg/Picture/1787036566182BT26-104_P2.png"],
   "BT26-104-C": ["cn:8976", "https://source.windoent.com/dtcg/Picture/1787036566181BT26-104.png"],
+  "BT27-001-C": ["cn:9401", "https://source.windoent.com/dtcg/Picture/1795169810780BT27-001.png"],
+  "BT27-002-C": ["cn:9402", "https://source.windoent.com/dtcg/Picture/1795169810782BT27-002.png"],
+  "BT27-003-C": ["cn:9403", "https://source.windoent.com/dtcg/Picture/1795169810784BT27-003.png"],
+  "BT27-004-C": ["cn:9404", "https://source.windoent.com/dtcg/Picture/1795169810785BT27-004.png"],
+  "BT27-005-C": ["cn:9405", "https://source.windoent.com/dtcg/Picture/1795169810786BT27-005.png"],
+  "BT27-006-C": ["cn:9406", "https://source.windoent.com/dtcg/Picture/1795169810788BT27-006.png"],
+  "BT27-007-C": ["cn:9407", "https://source.windoent.com/dtcg/Picture/1795169810789BT27-007.png"],
+  "BT27-008_P1-C": ["cn:9409", "https://source.windoent.com/dtcg/Picture/1795170329732BT27-008_P.png"],
+  "BT27-008-C": ["cn:9408", "https://source.windoent.com/dtcg/Picture/1795169810790BT27-008.png"],
+  "BT27-009-C": ["cn:9410", "https://source.windoent.com/dtcg/Picture/1795169810791BT27-009.png"],
+  "BT27-010-C": ["cn:9411", "https://source.windoent.com/dtcg/Picture/1795169810791BT27-010.png"],
+  "BT27-011-C": ["cn:9412", "https://source.windoent.com/dtcg/Picture/1795169810791BT27-011.png"],
+  "BT27-012-C": ["cn:9413", "https://source.windoent.com/dtcg/Picture/1795169810791BT27-012.png"],
+  "BT27-013-C": ["cn:9414", "https://source.windoent.com/dtcg/Picture/1795169810791BT27-013.png"],
+  "BT27-014-C": ["cn:9415", "https://source.windoent.com/dtcg/Picture/1795169810792BT27-014.png"],
+  "BT27-015_P1-C": ["cn:9417", "https://source.windoent.com/dtcg/Picture/1795169810792BT27-015_P.png"],
+  "BT27-015-C": ["cn:9416", "https://source.windoent.com/dtcg/Picture/1795169810792BT27-015.png"],
+  "BT27-016_P1-C": ["cn:9419", "https://source.windoent.com/dtcg/Picture/1795169810793BT27-016_P.png"],
+  "BT27-016_P2-C": ["cn:9420", "https://source.windoent.com/dtcg/Picture/1795169810793BT27-016_SP.png"],
+  "BT27-016-C": ["cn:9418", "https://source.windoent.com/dtcg/Picture/1795169810792BT27-016.png"],
+  "BT27-017-C": ["cn:9421", "https://source.windoent.com/dtcg/Picture/1795169810793BT27-017.png"],
+  "BT27-018_P1-C": ["cn:9423", "https://source.windoent.com/dtcg/Picture/1795169810793BT27-018_P.png"],
+  "BT27-018-C": ["cn:9422", "https://source.windoent.com/DTCG/1795170177949BT27-018.png"],
+  "BT27-019-C": ["cn:9424", "https://source.windoent.com/dtcg/Picture/1795169810794BT27-019.png"],
+  "BT27-020-C": ["cn:9425", "https://source.windoent.com/dtcg/Picture/1795169810794BT27-020.png"],
+  "BT27-021-C": ["cn:9426", "https://source.windoent.com/dtcg/Picture/1795169810794BT27-021.png"],
+  "BT27-022-C": ["cn:9427", "https://source.windoent.com/dtcg/Picture/1795169810794BT27-022.png"],
+  "BT27-023-C": ["cn:9428", "https://source.windoent.com/dtcg/Picture/1795169810794BT27-023.png"],
+  "BT27-024-C": ["cn:9429", "https://source.windoent.com/dtcg/Picture/1795169810794BT27-024.png"],
+  "BT27-025-C": ["cn:9430", "https://source.windoent.com/dtcg/Picture/1795169810795BT27-025.png"],
+  "BT27-026-C": ["cn:9431", "https://source.windoent.com/dtcg/Picture/1795169810795BT27-026.png"],
+  "BT27-027-C": ["cn:9432", "https://source.windoent.com/dtcg/Picture/1795169810795BT27-027.png"],
+  "BT27-028-C": ["cn:9433", "https://source.windoent.com/dtcg/Picture/1795169810795BT27-028.png"],
+  "BT27-029-C": ["cn:9434", "https://source.windoent.com/dtcg/Picture/1795169810795BT27-029.png"],
+  "BT27-030-C": ["cn:9435", "https://source.windoent.com/dtcg/Picture/1795169810796BT27-030.png"],
+  "BT27-031-C": ["cn:9436", "https://source.windoent.com/dtcg/Picture/1795169810796BT27-031.png"],
+  "BT27-032_P1-C": ["cn:9438", "https://source.windoent.com/dtcg/Picture/1795170329735BT27-032_P.png"],
+  "BT27-032-C": ["cn:9437", "https://source.windoent.com/dtcg/Picture/1795169810796BT27-032.png"],
+  "BT27-033_P1-C": ["cn:9440", "https://source.windoent.com/dtcg/Picture/1795169810796BT27-033_P.png"],
+  "BT27-033-C": ["cn:9439", "https://source.windoent.com/dtcg/Picture/1795169810796BT27-033.png"],
+  "BT27-034_P1-C": ["cn:9442", "https://source.windoent.com/DTCG/1795170572630BT27-034_P.png"],
+  "BT27-034-C": ["cn:9441", "https://source.windoent.com/dtcg/Picture/1795169810797BT27-034.png"],
+  "BT27-035_P1-C": ["cn:9444", "https://source.windoent.com/dtcg/Picture/1795169810797BT27-035_P.png"],
+  "BT27-035_P2-C": ["cn:9445", "https://source.windoent.com/DTCG/1795170614554BT27-035_SP.png"],
+  "BT27-035-C": ["cn:9443", "https://source.windoent.com/dtcg/Picture/1795169810797BT27-035.png"],
+  "BT27-036-C": ["cn:9446", "https://source.windoent.com/dtcg/Picture/1795169810798BT27-036.png"],
+  "BT27-037-C": ["cn:9447", "https://source.windoent.com/dtcg/Picture/1795169810798BT27-037.png"],
+  "BT27-038-C": ["cn:9448", "https://source.windoent.com/dtcg/Picture/1795169810798BT27-038.png"],
+  "BT27-039-C": ["cn:9449", "https://source.windoent.com/dtcg/Picture/1795169810798BT27-039.png"],
+  "BT27-040-C": ["cn:9450", "https://source.windoent.com/dtcg/Picture/1795169810799BT27-040.png"],
+  "BT27-041-C": ["cn:9451", "https://source.windoent.com/dtcg/Picture/1795169810799BT27-041.png"],
+  "BT27-042-C": ["cn:9452", "https://source.windoent.com/dtcg/Picture/1795169810799BT27-042.png"],
+  "BT27-043_P1-C": ["cn:9454", "https://source.windoent.com/DTCG/1795170085615BT27-043_P.png"],
+  "BT27-043-C": ["cn:9453", "https://source.windoent.com/dtcg/Picture/1795169810799BT27-043.png"],
+  "BT27-044_P1-C": ["cn:9456", "https://source.windoent.com/dtcg/Picture/1795169810800BT27-044_P.png"],
+  "BT27-044-C": ["cn:9455", "https://source.windoent.com/dtcg/Picture/1795169810799BT27-044.png"],
+  "BT27-045-C": ["cn:9457", "https://source.windoent.com/dtcg/Picture/1795169810800BT27-045.png"],
+  "BT27-046-C": ["cn:9458", "https://source.windoent.com/dtcg/Picture/1795169810800BT27-046.png"],
+  "BT27-047-C": ["cn:9459", "https://source.windoent.com/dtcg/Picture/1795169810800BT27-047.png"],
+  "BT27-048-C": ["cn:9460", "https://source.windoent.com/dtcg/Picture/1795169810800BT27-048.png"],
+  "BT27-049-C": ["cn:9461", "https://source.windoent.com/dtcg/Picture/1795169810801BT27-049.png"],
+  "BT27-050-C": ["cn:9462", "https://source.windoent.com/dtcg/Picture/1795169810801BT27-050.png"],
+  "BT27-051-C": ["cn:9463", "https://source.windoent.com/dtcg/Picture/1795169810801BT27-051.png"],
+  "BT27-052_P1-C": ["cn:9465", "https://source.windoent.com/dtcg/Picture/1795169810801BT27-052_P.png"],
+  "BT27-052_P2-C": ["cn:9466", "https://source.windoent.com/DTCG/1795170235819BT27-052_SP.png"],
+  "BT27-052-C": ["cn:9464", "https://source.windoent.com/dtcg/Picture/1795169810801BT27-052.png"],
+  "BT27-053_P1-C": ["cn:9468", "https://source.windoent.com/dtcg/Picture/1795169810803BT27-053_P.png"],
+  "BT27-053-C": ["cn:9467", "https://source.windoent.com/dtcg/Picture/1795169810803BT27-053.png"],
+  "BT27-054-C": ["cn:9469", "https://source.windoent.com/dtcg/Picture/1795169810803BT27-054.png"],
+  "BT27-055-C": ["cn:9470", "https://source.windoent.com/dtcg/Picture/1795169810804BT27-055.png"],
+  "BT27-056_P1-C": ["cn:9472", "https://source.windoent.com/DTCG/1795170256385BT27-056_P.png"],
+  "BT27-056-C": ["cn:9471", "https://source.windoent.com/dtcg/Picture/1795169810804BT27-056.png"],
+  "BT27-057-C": ["cn:9473", "https://source.windoent.com/dtcg/Picture/1795169810804BT27-057.png"],
+  "BT27-058-C": ["cn:9474", "https://source.windoent.com/dtcg/Picture/1795169810805BT27-058.png"],
+  "BT27-059-C": ["cn:9475", "https://source.windoent.com/dtcg/Picture/1795169810805BT27-059.png"],
+  "BT27-060-C": ["cn:9476", "https://source.windoent.com/dtcg/Picture/1795169810805BT27-060.png"],
+  "BT27-061-C": ["cn:9477", "https://source.windoent.com/dtcg/Picture/1795169810805BT27-061.png"],
+  "BT27-062-C": ["cn:9478", "https://source.windoent.com/dtcg/Picture/1795169810806BT27-062.png"],
+  "BT27-063-C": ["cn:9479", "https://source.windoent.com/DTCG/1795171768299BT27-063.png"],
+  "BT27-064-C": ["cn:9480", "https://source.windoent.com/dtcg/Picture/1795169810807BT27-064.png"],
+  "BT27-065-C": ["cn:9481", "https://source.windoent.com/dtcg/Picture/1795169810807BT27-065.png"],
+  "BT27-066-C": ["cn:9482", "https://source.windoent.com/dtcg/Picture/1795169810807BT27-066.png"],
+  "BT27-067_P1-C": ["cn:9484", "https://source.windoent.com/dtcg/Picture/1795169810808BT27-067_P.png"],
+  "BT27-067-C": ["cn:9483", "https://source.windoent.com/dtcg/Picture/1795169810807BT27-067.png"],
+  "BT27-068_P1-C": ["cn:9486", "https://source.windoent.com/DTCG/1795169917794BT27-068_P.png"],
+  "BT27-068-C": ["cn:9485", "https://source.windoent.com/dtcg/Picture/1795169810808BT27-068.png"],
+  "BT27-069-C": ["cn:9487", "https://source.windoent.com/dtcg/Picture/1795169810808BT27-069.png"],
+  "BT27-070_P1-C": ["cn:9489", "https://source.windoent.com/dtcg/Picture/1795169810809BT27-070_P.png"],
+  "BT27-070-C": ["cn:9488", "https://source.windoent.com/dtcg/Picture/1795169810808BT27-070.png"],
+  "BT27-071-C": ["cn:9490", "https://source.windoent.com/dtcg/Picture/1795169810809BT27-071.png"],
+  "BT27-072-C": ["cn:9491", "https://source.windoent.com/dtcg/Picture/1795169810809BT27-072.png"],
+  "BT27-073_P1-C": ["cn:9493", "https://source.windoent.com/dtcg/Picture/1795169810809BT27-073_P.png"],
+  "BT27-073-C": ["cn:9492", "https://source.windoent.com/dtcg/Picture/1795169810809BT27-073.png"],
+  "BT27-074-C": ["cn:9494", "https://source.windoent.com/dtcg/Picture/1795169810810BT27-074.png"],
+  "BT27-075-C": ["cn:9495", "https://source.windoent.com/dtcg/Picture/1795169810810BT27-075.png"],
+  "BT27-076-C": ["cn:9496", "https://source.windoent.com/dtcg/Picture/1795169810810BT27-076.png"],
+  "BT27-077-C": ["cn:9497", "https://source.windoent.com/dtcg/Picture/1795169810810BT27-077.png"],
+  "BT27-078-C": ["cn:9498", "https://source.windoent.com/dtcg/Picture/1795169810810BT27-078.png"],
+  "BT27-079-C": ["cn:9499", "https://source.windoent.com/dtcg/Picture/1795169810811BT27-079.png"],
+  "BT27-080-C": ["cn:9500", "https://source.windoent.com/dtcg/Picture/1795169810811BT27-080.png"],
+  "BT27-081-C": ["cn:9501", "https://source.windoent.com/dtcg/Picture/1795169810813BT27-081.png"],
+  "BT27-082_P1-C": ["cn:9503", "https://source.windoent.com/dtcg/Picture/1795169810814BT27-082_P.png"],
+  "BT27-082-C": ["cn:9502", "https://source.windoent.com/dtcg/Picture/1795169810813BT27-082.png"],
+  "BT27-083_P1-C": ["cn:9505", "https://source.windoent.com/dtcg/Picture/1795170329736BT27-083_P.png"],
+  "BT27-083-C": ["cn:9504", "https://source.windoent.com/dtcg/Picture/1795169810814BT27-083.png"],
+  "BT27-084_P1-C": ["cn:9507", "https://source.windoent.com/DTCG/1795170004589BT27-084_P.png"],
+  "BT27-084-C": ["cn:9506", "https://source.windoent.com/dtcg/Picture/1795169810814BT27-084.png"],
+  "BT27-085_P1-C": ["cn:9509", "https://source.windoent.com/DTCG/1795170040298BT27-085_P.png"],
+  "BT27-085_P2-C": ["cn:9510", "https://source.windoent.com/dtcg/Picture/1795169810815BT27-085_SP.png"],
+  "BT27-085-C": ["cn:9508", "https://source.windoent.com/dtcg/Picture/1795169810815BT27-085.png"],
+  "BT27-086_P1-C": ["cn:9512", "https://source.windoent.com/dtcg/Picture/1795170329737BT27-086_P.png"],
+  "BT27-086-C": ["cn:9511", "https://source.windoent.com/dtcg/Picture/1795169810815BT27-086.png"],
+  "BT27-087-C": ["cn:9513", "https://source.windoent.com/dtcg/Picture/1795169810815BT27-087.png"],
+  "BT27-088_P1-C": ["cn:9515", "https://source.windoent.com/dtcg/Picture/1795170329737BT27-088_P.png"],
+  "BT27-088-C": ["cn:9514", "https://source.windoent.com/dtcg/Picture/1795169810816BT27-088.png"],
+  "BT27-089-C": ["cn:9516", "https://source.windoent.com/dtcg/Picture/1795169810816BT27-089.png"],
+  "BT27-090-C": ["cn:9517", "https://source.windoent.com/dtcg/Picture/1795169810816BT27-090.png"],
+  "BT27-091-C": ["cn:9518", "https://source.windoent.com/dtcg/Picture/1795169810816BT27-091.png"],
+  "BT27-092-C": ["cn:9519", "https://source.windoent.com/dtcg/Picture/1795169810816BT27-092.png"],
+  "BT27-093-C": ["cn:9520", "https://source.windoent.com/dtcg/Picture/1795169810817BT27-093.png"],
+  "BT27-094-C": ["cn:9521", "https://source.windoent.com/dtcg/Picture/1795169810817BT27-094.png"],
+  "BT27-095-C": ["cn:9522", "https://source.windoent.com/dtcg/Picture/1795169810817BT27-095.png"],
+  "BT27-096-C": ["cn:9523", "https://source.windoent.com/dtcg/Picture/1795169810817BT27-096.png"],
+  "BT27-097-C": ["cn:9524", "https://source.windoent.com/dtcg/Picture/1795169810817BT27-097.png"],
+  "BT27-098-C": ["cn:9525", "https://source.windoent.com/dtcg/Picture/1795169810818BT27-098.png"],
+  "BT27-099-C": ["cn:9526", "https://source.windoent.com/dtcg/Picture/1795169810818BT27-099.png"],
+  "BT27-100-C": ["cn:9527", "https://source.windoent.com/dtcg/Picture/1795169810818BT27-100.png"],
+  "BT27-101-C": ["cn:9528", "https://source.windoent.com/dtcg/Picture/1795169810818BT27-101.png"],
+  "BT27-102-C": ["cn:9529", "https://source.windoent.com/dtcg/Picture/1795169810818BT27-102.png"],
+  "BT27-103_P1-C": ["cn:9531", "https://source.windoent.com/dtcg/Picture/1795169810819BT27-103_P.png"],
+  "BT27-103_P2-C": ["cn:9532", "https://source.windoent.com/dtcg/Picture/1795169810819BT27-103_P2.png"],
+  "BT27-103-C": ["cn:9530", "https://source.windoent.com/dtcg/Picture/1795169810819BT27-103.png"],
+  "BT27-104_P1-C": ["cn:9534", "https://source.windoent.com/dtcg/Picture/1795169810820BT27-104_P.png"],
+  "BT27-104_P2-C": ["cn:9535", "https://source.windoent.com/dtcg/Picture/1795169810820BT27-104_P2.png"],
+  "BT27-104-C": ["cn:9533", "https://source.windoent.com/dtcg/Picture/1795169810819BT27-104.png"],
+  "ED01-09_P1-C": ["cn:9386", "https://source.windoent.com/dtcg/Picture/1795169526949ED01-09_P.png"],
+  "ED01-09-C": ["cn:9385", "https://source.windoent.com/dtcg/Picture/1795169526949ED01-09.png"],
+  "ED01-10_P1-C": ["cn:9398", "https://source.windoent.com/dtcg/Picture/1795169397785ED01-10_P.png"],
+  "ED01-10-C": ["cn:9397", "https://source.windoent.com/dtcg/Picture/1795169397785ED01-10.png"],
   "EX1-001_P1-C": ["cn:1407", "https://yugioh-1258002530.file.myqcloud.com/dtcg/Picture/1678240159192EX1-001_01.png"],
   "EX1-001_P1-K": [
     "kr:/files/attach/images/139/863/007/bfafaa12a97c361d7d5495ea3f1bbe8c.png",
@@ -19480,6 +20218,7 @@
     "kr:/files/attach/images/139/544/046/e66fca239860d3e00a167f8f9ec70d32.png",
     "https://digimoncard.co.kr/files/attach/images/139/544/046/e66fca239860d3e00a167f8f9ec70d32.png"
   ],
+  "EX1-071_P2-C": ["cn:9235", "https://source.windoent.com/dtcg/Picture/1792143655821EX1-071_JUDGE1.png"],
   "EX1-071-C": ["cn:1505", "https://yugioh-1258002530.file.myqcloud.com/dtcg/Picture/1678240159216EX1-071.png"],
   "EX1-071-K": [
     "kr:/files/attach/images/139/860/007/ed4a02128ce4b41c36aa529f34d64839.png",
@@ -20797,6 +21536,7 @@
     "kr:/files/attach/images/139/642/038/606e094fbeb918dec920478852664f77.png",
     "https://digimoncard.co.kr/files/attach/images/139/642/038/606e094fbeb918dec920478852664f77.png"
   ],
+  "EX4-023_P1-C": ["cn:9276", "https://source.windoent.com/dtcg/Picture/1792143940744EX4-023_JUDGE2.png"],
   "EX4-023-C": ["cn:3155", "https://yugioh-1258002530.file.myqcloud.com/dtcg/Picture/1696923262939EX4-023.png"],
   "EX4-023-K": [
     "kr:/files/attach/images/139/643/038/2b3f5bb1e3bbd0fa2f609a569a48cb1c.png",
@@ -20877,6 +21617,8 @@
     "kr:/files/attach/images/139/945/041/7e21cb1c6fa0ea12889b92f26ebb5632.png",
     "https://digimoncard.co.kr/files/attach/images/139/945/041/7e21cb1c6fa0ea12889b92f26ebb5632.png"
   ],
+  "EX4-033_P3-C": ["cn:9277", "https://source.windoent.com/dtcg/Picture/1792143940745EX4-033_JUDGE2.png"],
+  "EX4-033_P4-C": ["cn:9278", "https://source.windoent.com/dtcg/Picture/1792143940747EX4-033_JUDGE2P.png"],
   "EX4-033-C": ["cn:3167", "https://yugioh-1258002530.file.myqcloud.com/dtcg/Picture/1696923262941EX4-033.png"],
   "EX4-033-K": [
     "kr:/files/attach/images/139/653/038/d78dc6f7f393775475b185c57d8dfd10.png",
@@ -21002,6 +21744,7 @@
     "kr:/files/attach/images/139/671/038/203be42b26990117c7d99631f22df48d.png",
     "https://digimoncard.co.kr/files/attach/images/139/671/038/203be42b26990117c7d99631f22df48d.png"
   ],
+  "EX4-052_P1-C": ["cn:9279", "https://source.windoent.com/dtcg/Picture/1792143940747EX4-052_JUDGE2.png"],
   "EX4-052-C": ["cn:3192", "https://yugioh-1258002530.file.myqcloud.com/dtcg/Picture/1696923262946EX4-052.png"],
   "EX4-052-K": [
     "kr:/files/attach/images/139/672/038/3cbd2894fb20682b31ea5b1d9f128324.png",
@@ -22913,6 +23656,7 @@
     "https://digimoncard.co.kr/files/attach/images/139/642/044/abff65dbbb25550580afa972cede6353.png"
   ],
   "EX7-059_P3-C": ["cn:5654", "https://source.windoent.com/dtcg/Picture/1730185534324EX7-059_03.png"],
+  "EX7-059_P4-C": ["cn:9328", "https://source.windoent.com/dtcg/Picture/1793755903474EX7-059_PB24.png"],
   "EX7-059-C": ["cn:5485", "https://yugioh-1258002530.file.myqcloud.com/dtcg/Picture/1726711765816EX7-059.png"],
   "EX7-059-K": [
     "kr:/files/attach/images/139/640/044/aa86e7bfa76d7d0b427a300b55c7fa80.png",
@@ -23173,6 +23917,7 @@
     "kr:/files/attach/images/139/233/046/1df7319939e6c24d99b865ca06657897.png",
     "https://digimoncard.co.kr/files/attach/images/139/233/046/1df7319939e6c24d99b865ca06657897.png"
   ],
+  "EX8-011_P1-C": ["cn:9298", "https://source.windoent.com/dtcg/Picture/1792144192705EX8-011_JUDGE3.png"],
   "EX8-011-C": ["cn:6017", "https://source.windoent.com/dtcg/Picture/1736214064485EX8-011.png"],
   "EX8-011-K": [
     "kr:/files/attach/images/139/235/046/2f56816dd290c719d0124e994a936707.png",
@@ -23276,6 +24021,7 @@
     "kr:/files/attach/images/139/253/046/95f8a348f966776bdfffcb07a99051df.png",
     "https://digimoncard.co.kr/files/attach/images/139/253/046/95f8a348f966776bdfffcb07a99051df.png"
   ],
+  "EX8-022_P1-C": ["cn:9299", "https://source.windoent.com/dtcg/Picture/1792144192706EX8-022_JUDGE3.png"],
   "EX8-022-C": ["cn:6029", "https://source.windoent.com/dtcg/Picture/1736214064489EX8-022.png"],
   "EX8-022-K": [
     "kr:/files/attach/images/139/255/046/428413fe6bbc0048ddf51fd0b989700c.png",
@@ -23536,6 +24282,7 @@
     "kr:/files/attach/images/139/305/046/1dc3d89e0705fc546d9f1a273c5c7ac4.png",
     "https://digimoncard.co.kr/files/attach/images/139/305/046/1dc3d89e0705fc546d9f1a273c5c7ac4.png"
   ],
+  "EX8-048_P2-C": ["cn:9300", "https://source.windoent.com/dtcg/Picture/1792144192706EX8-048_JUDGE3.png"],
   "EX8-048-C": ["cn:6065", "https://source.windoent.com/dtcg/Picture/1736214064499EX8-048.png"],
   "EX8-048-K": [
     "kr:/files/attach/images/139/304/046/58194bf9801236b6e5f3e5ef1959ebdd.png",
@@ -24847,6 +25594,7 @@
     "kr:/files/attach/images/139/948/051/5b59e95aab7167a39d681feeec4f5c2b.png",
     "https://digimoncard.co.kr/files/attach/images/139/948/051/5b59e95aab7167a39d681feeec4f5c2b.png"
   ],
+  "EX10-032_P2-C": ["cn:9317", "https://source.windoent.com/dtcg/Picture/1792144345766EX10-032_JUDGE4.png"],
   "EX10-032-C": ["cn:7111", "https://source.windoent.com/dtcg/Picture/1756973659396EX10-032.png"],
   "EX10-032-K": [
     "kr:/files/attach/images/139/947/051/5eff32f82e5397d9d26a273699bb2911.png",
@@ -25237,6 +25985,7 @@
     "kr:/files/attach/images/139/004/052/47c73ab090d679d7742a7c6031bea6cd.png",
     "https://digimoncard.co.kr/files/attach/images/139/004/052/47c73ab090d679d7742a7c6031bea6cd.png"
   ],
+  "EX10-074_P2-C": ["cn:9329", "https://source.windoent.com/dtcg/Picture/1793755903475EX10-074_PB24.png"],
   "EX10-074-C": ["cn:7167", "https://source.windoent.com/dtcg/Picture/1756973659414EX10-074.png"],
   "EX10-074-K": [
     "kr:/files/attach/images/139/003/052/058b1cf9306e1d47d963bf9e133b05c2.png",
@@ -25266,6 +26015,7 @@
   "EX11-011-C": ["cn:7797", "https://source.windoent.com/dtcg/Picture/1769758284169EX11-011.png"],
   "EX11-012_P1-C": ["cn:7799", "https://source.windoent.com/dtcg/Picture/1769758284170EX11-012_P.png"],
   "EX11-012_P2-C": ["cn:7800", "https://source.windoent.com/dtcg/Picture/1769758284170EX11-012_SP.png"],
+  "EX11-012_P3-C": ["cn:9330", "https://source.windoent.com/dtcg/Picture/1793755903475EX11-012_PB24.png"],
   "EX11-012-C": ["cn:7798", "https://source.windoent.com/dtcg/Picture/1769758284170EX11-012.png"],
   "EX11-013_P1-C": ["cn:7802", "https://source.windoent.com/dtcg/Picture/1769758284171EX11-013_LP.png"],
   "EX11-013-C": ["cn:7801", "https://source.windoent.com/dtcg/Picture/1769758284170EX11-013.png"],
@@ -25310,6 +26060,7 @@
   "EX11-031_P1-C": ["cn:7834", "https://source.windoent.com/dtcg/Picture/1769758284177EX11-031_LP.png"],
   "EX11-031-C": ["cn:7833", "https://source.windoent.com/dtcg/Picture/1769758284177EX11-031.png"],
   "EX11-032_P1-C": ["cn:7836", "https://source.windoent.com/dtcg/Picture/1769758284178EX11-032_LP.png"],
+  "EX11-032_P2-C": ["cn:9318", "https://source.windoent.com/dtcg/Picture/1792144345766EX11-032_JUDGE4.png"],
   "EX11-032-C": ["cn:7835", "https://source.windoent.com/dtcg/Picture/1769758284178EX11-032.png"],
   "EX11-033_P1-C": ["cn:7838", "https://source.windoent.com/dtcg/Picture/1769758284178EX11-033_LP.png"],
   "EX11-033-C": ["cn:7837", "https://source.windoent.com/dtcg/Picture/1769758284178EX11-033.png"],
@@ -25393,6 +26144,7 @@
   "EX11-073-C": ["cn:7909", "https://source.windoent.com/dtcg/Picture/1769758284199EX11-073.png"],
   "EX11-074_P1-C": ["cn:7913", "https://source.windoent.com/dtcg/Picture/1769758284200EX11-074_P.png"],
   "EX11-074_P2-C": ["cn:7914", "https://source.windoent.com/dtcg/Picture/1769758284200EX11-074_P2.png"],
+  "EX11-074_P3-C": ["cn:9331", "https://source.windoent.com/dtcg/Picture/1793755903475EX11-074_PB24.png"],
   "EX11-074-C": ["cn:7912", "https://source.windoent.com/dtcg/Picture/1769758284200EX11-074.png"],
   "EX12-001_P1-C": ["cn:8652", "https://source.windoent.com/dtcg/Picture/1781862431285EX12-001_LP.png"],
   "EX12-001-C": ["cn:8651", "https://source.windoent.com/dtcg/Picture/1781862394905EX12-001.png"],
@@ -25533,8 +26285,10 @@
   "EX12-069_P1-C": ["cn:8786", "https://source.windoent.com/dtcg/Picture/1781862431310EX12-069_LP.png"],
   "EX12-069-C": ["cn:8785", "https://source.windoent.com/dtcg/Picture/1781862394940EX12-069.png"],
   "EX12-070_P1-C": ["cn:8788", "https://source.windoent.com/dtcg/Picture/1781862431310EX12-070_LP.png"],
+  "EX12-070_P2-C": ["cn:9320", "https://source.windoent.com/dtcg/Picture/1792144345767EX12-070_JUDGE4.png"],
   "EX12-070-C": ["cn:8787", "https://source.windoent.com/dtcg/Picture/1781862394941EX12-070.png"],
   "EX12-071_P1-C": ["cn:8790", "https://source.windoent.com/dtcg/Picture/1781862431310EX12-071_LP.png"],
+  "EX12-071_P2-C": ["cn:9321", "https://source.windoent.com/dtcg/Picture/1792144345767EX12-071_JUDGE4.png"],
   "EX12-071-C": ["cn:8789", "https://source.windoent.com/dtcg/Picture/1781862394941EX12-071.png"],
   "EX12-072_P1-C": ["cn:8792", "https://source.windoent.com/dtcg/Picture/1781862431311EX12-072_LP.png"],
   "EX12-072-C": ["cn:8791", "https://source.windoent.com/dtcg/Picture/1781862394941EX12-072.png"],
@@ -25870,6 +26624,7 @@
     "https://digimoncard.co.kr/files/attach/images/139/555/045/d802b1aac0d06e15544a40901ee03cf2.png"
   ],
   "LM-027_P3-C": ["cn:8308", "https://source.windoent.com/dtcg/Picture/1773373274815LM-027_AD01.png"],
+  "LM-027_P4-C": ["cn:9387", "https://source.windoent.com/dtcg/Picture/1795169526949LM-027_ST25.png"],
   "LM-027-C": ["cn:4992", "https://yugioh-1258002530.file.myqcloud.com/dtcg/Picture/1718090893961LM-027.png"],
   "LM-027-K": [
     "kr:/files/attach/images/139/896/047/201711a3b8d5b72fbac217cc8dbe4d5f.png",
@@ -25886,6 +26641,7 @@
     "https://digimoncard.co.kr/files/attach/images/139/556/045/dc45069ad9eb430d39530f39dfcfb61e.png"
   ],
   "LM-028_P3-C": ["cn:8309", "https://source.windoent.com/dtcg/Picture/1773373274815LM-028_AD01.png"],
+  "LM-028_P4-C": ["cn:9399", "https://source.windoent.com/dtcg/Picture/1795169397785LM-028_ST26.png"],
   "LM-028-C": ["cn:4993", "https://yugioh-1258002530.file.myqcloud.com/dtcg/Picture/1718090893962LM-028.png"],
   "LM-028-K": [
     "kr:/files/attach/images/139/898/047/0b00aeb35f16b0050a949814627c45c7.png",
@@ -26187,6 +26943,7 @@
     "kr:/files/attach/images/139/130/040/831be696bca8e27aec6eed25aca8c536.png",
     "https://digimoncard.co.kr/files/attach/images/139/130/040/831be696bca8e27aec6eed25aca8c536.png"
   ],
+  "P-016_P2-C": ["cn:9236", "https://source.windoent.com/dtcg/Picture/1792143655821P-016_JUDGE1.png"],
   "P-016-C": ["cn:394", "https://source.windoent.com/DTCG/ch_P-016_D2.png"],
   "P-016-K": [
     "kr:/files/attach/images/139/697/005/73182779fe995193cc4e8d4c0d10aef5.png",
@@ -26344,6 +27101,7 @@
     "kr:/files/attach/images/139/563/049/eb1c761289689dc310014917d4fb97b4.png",
     "https://digimoncard.co.kr/files/attach/images/139/563/049/eb1c761289689dc310014917d4fb97b4.png"
   ],
+  "P-035_P5-C": ["cn:9388", "https://source.windoent.com/dtcg/Picture/1795169526950P-035_ST25.png"],
   "P-035-C": ["cn:762", "https://source.windoent.com/DTCG/ch_P-035_D%E7%9A%84%E5%89%AF%E6%9C%AC.png"],
   "P-035-K": [
     "kr:/files/attach/images/139/968/005/f2ecfd026d49e1ff904b429f1bac9c5d.png",
@@ -26374,6 +27132,7 @@
     "kr:/files/attach/images/139/564/049/a725f9c16206f51fd908880927388e6e.png",
     "https://digimoncard.co.kr/files/attach/images/139/564/049/a725f9c16206f51fd908880927388e6e.png"
   ],
+  "P-036_P6-C": ["cn:9400", "https://source.windoent.com/dtcg/Picture/1795169397786P-036_ST26.png"],
   "P-036-C": ["cn:763", "https://source.windoent.com/DTCG/ch_P-036_D%E7%9A%84%E5%89%AF%E6%9C%AC.png"],
   "P-036-K": [
     "kr:/files/attach/images/139/970/005/4ddfe24cad159e5e4193fc26b33dd00b.png",
@@ -26788,6 +27547,7 @@
     "kr:/files/attach/images/139/655/012/ca99ebd0ae4e3147e9bdd85ab2fc02cb.png",
     "https://digimoncard.co.kr/files/attach/images/139/655/012/ca99ebd0ae4e3147e9bdd85ab2fc02cb.png"
   ],
+  "P-077_P1-C": ["cn:9280", "https://source.windoent.com/dtcg/Picture/1792143940747P-077_JUDGE2.png"],
   "P-077_P1-K": [
     "kr:/files/attach/images/139/564/037/3b1c94af928fb9ba6579408b263ef1c2.png",
     "https://digimoncard.co.kr/files/attach/images/139/564/037/3b1c94af928fb9ba6579408b263ef1c2.png"
@@ -27350,6 +28110,7 @@
     "kr:/files/attach/images/139/586/047/aef3484ac953c22cd4be82939b910e37.png",
     "https://digimoncard.co.kr/files/attach/images/139/586/047/aef3484ac953c22cd4be82939b910e37.png"
   ],
+  "P-132_P3-C": ["cn:9301", "https://source.windoent.com/dtcg/Picture/1792144192706P-132_JUDGE3.png"],
   "P-132-C": ["cn:4766", "https://yugioh-1258002530.file.myqcloud.com/dtcg/Picture/1712039826417P-132.png"],
   "P-132-K": [
     "kr:/files/attach/images/139/715/044/a38fbc6dadfbc1270ea1d01fe8e271e3.png",
@@ -27387,6 +28148,7 @@
     "kr:/files/attach/images/139/589/047/365f7a6b59a493dc4df998e6e421af39.png",
     "https://digimoncard.co.kr/files/attach/images/139/589/047/365f7a6b59a493dc4df998e6e421af39.png"
   ],
+  "P-135_P2-C": ["cn:9302", "https://source.windoent.com/dtcg/Picture/1792144192706P-135_JUDGE3.png"],
   "P-135-C": ["cn:4769", "https://yugioh-1258002530.file.myqcloud.com/dtcg/Picture/1712039826418P-135.png"],
   "P-135-K": [
     "kr:/files/attach/images/139/718/044/37f597bb80edb23756f21f08c970e60d.png",
@@ -27993,14 +28755,42 @@
   "P-193_P2-C": ["cn:6898", "https://source.windoent.com/DTCG/1750920283828P-193_TBP28win.png"],
   "P-193_P3-C": ["cn:8348", "https://source.windoent.com/dtcg/Picture/1773889711811P-193_LM07.png"],
   "P-194_P1-C": ["cn:7221", "https://source.windoent.com/dtcg/Picture/1759130454038P-194_TSPR.png"],
+  "P-194-K": [
+    "kr:/files/attach/images/139/493/055/6b9cdab4251922ac83b9aea2762c7ca1.png",
+    "https://digimoncard.co.kr/files/attach/images/139/493/055/6b9cdab4251922ac83b9aea2762c7ca1.png"
+  ],
   "P-195_P1-C": ["cn:7222", "https://source.windoent.com/dtcg/Picture/1759130454044P-195_TSPR.png"],
   "P-195_P2-C": ["cn:7556", "https://source.windoent.com/dtcg/Picture/1760670477897P-195_TDTS.png"],
   "P-195_P3-C": ["cn:8319", "https://source.windoent.com/DTCG/1773811156329P-195_PB23.png"],
+  "P-195-K": [
+    "kr:/files/attach/images/139/494/055/f371ef40b71b5bd7c043d724bf35462c.png",
+    "https://digimoncard.co.kr/files/attach/images/139/494/055/f371ef40b71b5bd7c043d724bf35462c.png"
+  ],
   "P-196_P1-C": ["cn:7223", "https://source.windoent.com/dtcg/Picture/1759130454047P-196_TSPR.png"],
+  "P-196-K": [
+    "kr:/files/attach/images/139/495/055/02b120296177a161dee13de259922b5c.png",
+    "https://digimoncard.co.kr/files/attach/images/139/495/055/02b120296177a161dee13de259922b5c.png"
+  ],
   "P-197_P1-C": ["cn:7224", "https://source.windoent.com/dtcg/Picture/1759130454050P-197_TSPR.png"],
+  "P-197-K": [
+    "kr:/files/attach/images/139/496/055/ff9aa00afac7434d0f8169a39ce1cf60.png",
+    "https://digimoncard.co.kr/files/attach/images/139/496/055/ff9aa00afac7434d0f8169a39ce1cf60.png"
+  ],
   "P-198_P1-C": ["cn:7225", "https://source.windoent.com/dtcg/Picture/1759130454052P-198_TSPR.png"],
+  "P-198-K": [
+    "kr:/files/attach/images/139/497/055/b72155fbc9ab872a52bf311116df2e97.png",
+    "https://digimoncard.co.kr/files/attach/images/139/497/055/b72155fbc9ab872a52bf311116df2e97.png"
+  ],
   "P-199_P1-C": ["cn:7226", "https://source.windoent.com/dtcg/Picture/1759130454054P-199_TSPR.png"],
+  "P-199-K": [
+    "kr:/files/attach/images/139/498/055/e6b707b42be0579d933f0ebd77156591.png",
+    "https://digimoncard.co.kr/files/attach/images/139/498/055/e6b707b42be0579d933f0ebd77156591.png"
+  ],
   "P-200_P1-C": ["cn:7227", "https://source.windoent.com/dtcg/Picture/1759130454054P-200_TSPR.png"],
+  "P-200-K": [
+    "kr:/files/attach/images/139/499/055/051bac6779401398033650d2150b6ebb.png",
+    "https://digimoncard.co.kr/files/attach/images/139/499/055/051bac6779401398033650d2150b6ebb.png"
+  ],
   "P-201_P1-C": ["cn:8998", "https://source.windoent.com/dtcg/Picture/1788154864465P-201_LM08.png"],
   "P-202_P1-C": ["cn:7209", "https://source.windoent.com/DTCG/1758607464195P-202_TBP29win.png"],
   "P-202_P2-C": ["cn:8999", "https://source.windoent.com/dtcg/Picture/1788154864466P-202_LM08.png"],
@@ -28076,11 +28866,35 @@
   "P-219_P2-C": ["cn:7762", "https://source.windoent.com/dtcg/Picture/1766991415565P-219_TBP30win.png"],
   "P-219_P3-C": ["cn:9009", "https://source.windoent.com/dtcg/Picture/1788154864468P-219_LM08.png"],
   "P-220_P1-C": ["cn:7739", "https://source.windoent.com/dtcg/Picture/1766737090976P-220_BT24.png"],
+  "P-220-K": [
+    "kr:/files/attach/images/139/486/055/9c584e62bb4e0dc5605c9ffcc6004357.png",
+    "https://digimoncard.co.kr/files/attach/images/139/486/055/9c584e62bb4e0dc5605c9ffcc6004357.png"
+  ],
   "P-221_P1-C": ["cn:7740", "https://source.windoent.com/dtcg/Picture/1766737090977P-221_BT24.png"],
+  "P-221-K": [
+    "kr:/files/attach/images/139/487/055/34e1969a1ec7b199abcfb1907bf4a559.png",
+    "https://digimoncard.co.kr/files/attach/images/139/487/055/34e1969a1ec7b199abcfb1907bf4a559.png"
+  ],
   "P-222_P1-C": ["cn:7741", "https://source.windoent.com/dtcg/Picture/1766737090977P-222_BT24.png"],
+  "P-222-K": [
+    "kr:/files/attach/images/139/488/055/e0266c4f5f6dab5f5c50932c8f87f409.png",
+    "https://digimoncard.co.kr/files/attach/images/139/488/055/e0266c4f5f6dab5f5c50932c8f87f409.png"
+  ],
   "P-223_P1-C": ["cn:7742", "https://source.windoent.com/dtcg/Picture/1766737090977P-223_BT24.png"],
+  "P-223-K": [
+    "kr:/files/attach/images/139/489/055/1e43200ddba5e4edadebe38c18585736.png",
+    "https://digimoncard.co.kr/files/attach/images/139/489/055/1e43200ddba5e4edadebe38c18585736.png"
+  ],
   "P-224_P1-C": ["cn:7743", "https://source.windoent.com/dtcg/Picture/1766737090977P-224_BT24.png"],
+  "P-224-K": [
+    "kr:/files/attach/images/139/490/055/de20fdf8873b3a80b3c0be6262ed5705.png",
+    "https://digimoncard.co.kr/files/attach/images/139/490/055/de20fdf8873b3a80b3c0be6262ed5705.png"
+  ],
   "P-225_P1-C": ["cn:7744", "https://source.windoent.com/dtcg/Picture/1766737090977P-225_BT24.png"],
+  "P-225-K": [
+    "kr:/files/attach/images/139/491/055/ddd66f63af953728d2a64569558365a9.png",
+    "https://digimoncard.co.kr/files/attach/images/139/491/055/ddd66f63af953728d2a64569558365a9.png"
+  ],
   "P-227-C": ["cn:7915", "https://source.windoent.com/DTCG/1769762313235P-227_EX11.png"],
   "P-228-C": ["cn:7916", "https://source.windoent.com/DTCG/1769762393414P-228_EX11.png"],
   "P-229-C": ["cn:7917", "https://source.windoent.com/DTCG/1769762420539P-229_EX11.png"],
@@ -28420,6 +29234,7 @@
     "kr:/files/attach/images/139/065/040/963d3ee5f5579e9f24d96d4e54b0d93f.png",
     "https://digimoncard.co.kr/files/attach/images/139/065/040/963d3ee5f5579e9f24d96d4e54b0d93f.png"
   ],
+  "ST1-01_P1-C": ["cn:9237", "https://source.windoent.com/dtcg/Picture/1792143655822ST1-01_JUDGE1.png"],
   "ST1-01-C": ["cn:58", "https://source.windoent.com/DTCG/ST1-01U-01.png"],
   "ST1-01-K": [
     "kr:/files/attach/images/139/160/5b7e7be437cac83262277c03ba3c0699.png",
@@ -28484,6 +29299,7 @@
     "https://digimoncard.co.kr/files/attach/images/139/161/040/4b893955109571c7f2f874f2970e2fb1.png"
   ],
   "ST1-07_P3-C": ["cn:4816", "https://yugioh-1258002530.file.myqcloud.com/dtcg/Picture/1713238088437ST1-07_03.png"],
+  "ST1-07_P4-C": ["cn:9238", "https://source.windoent.com/dtcg/Picture/1792143655822ST1-07_JUDGE1.png"],
   "ST1-07-C": ["cn:64", "https://source.windoent.com/DTCG/ST1-07U-01.png"],
   "ST1-07-K": [
     "kr:/files/attach/images/139/176/b6afdc0affe25ea3291371b820b2eddc.png",
@@ -28587,6 +29403,7 @@
     "kr:/files/attach/images/139/407/b55f17159e97c588cf6dcb3f4f899b81.png",
     "https://digimoncard.co.kr/files/attach/images/139/407/b55f17159e97c588cf6dcb3f4f899b81.png"
   ],
+  "ST2-01_P1-C": ["cn:9239", "https://source.windoent.com/dtcg/Picture/1792143655822ST2-01_JUDGE1.png"],
   "ST2-01-C": ["cn:74", "https://source.windoent.com/DTCG/ST2-01U-01-01.png"],
   "ST2-01-K": [
     "kr:/files/attach/images/139/409/4701403b91bc01062024ba4dcce373df.png",
@@ -28715,6 +29532,7 @@
     "kr:/files/attach/images/139/452/e6e929d36e21d4463fea90bf46587cd6.png",
     "https://digimoncard.co.kr/files/attach/images/139/452/e6e929d36e21d4463fea90bf46587cd6.png"
   ],
+  "ST3-01_P1-C": ["cn:9240", "https://source.windoent.com/dtcg/Picture/1792143655822ST3-01_JUDGE1.png"],
   "ST3-01-C": ["cn:93", "https://source.windoent.com/DTCG/ST3-01U-01.png"],
   "ST3-01-K": [
     "kr:/files/attach/images/139/454/27c792917f00a8ec56788efff90270af.png",
@@ -28845,6 +29663,7 @@
     "kr:/files/attach/images/139/484/50a15d3d10c7b1cbac526e31fd16c822.png",
     "https://digimoncard.co.kr/files/attach/images/139/484/50a15d3d10c7b1cbac526e31fd16c822.png"
   ],
+  "ST4-01_P1-C": ["cn:9241", "https://source.windoent.com/dtcg/Picture/1792143655823ST4-01_JUDGE1.png"],
   "ST4-01-C": ["cn:399", "https://source.windoent.com/DTCG/stc4_01_D%E6%BA%90.png"],
   "ST4-01-K": [
     "kr:/files/attach/images/139/181/003/2af6e285f10029b50d7801a2f4b2d674.png",
@@ -28897,6 +29716,7 @@
     "https://digimoncard.co.kr/files/attach/images/139/067/012/1138c9675258536a8d5ad42cb581b613.png"
   ],
   "ST4-08_P2-C": ["cn:4439", "https://yugioh-1258002530.file.myqcloud.com/dtcg/Picture/1707375048913ST4-08_02.png"],
+  "ST4-08_P3-C": ["cn:9242", "https://source.windoent.com/dtcg/Picture/1792143655823ST4-08_JUDGE1.png"],
   "ST4-08-C": ["cn:406", "https://source.windoent.com/DTCG/stc4-08_D%C2%A0%E6%BA%90.png"],
   "ST4-08-K": [
     "kr:/files/attach/images/139/323/003/e03cf00c48829c875937a1298efd4b8a.png",
@@ -28943,6 +29763,7 @@
     "kr:/files/attach/images/139/340/003/3dea13242b68206bbcd26f17da134217.png",
     "https://digimoncard.co.kr/files/attach/images/139/340/003/3dea13242b68206bbcd26f17da134217.png"
   ],
+  "ST5-01_P1-C": ["cn:9243", "https://source.windoent.com/dtcg/Picture/1792143655823ST5-01_JUDGE1.png"],
   "ST5-01-C": ["cn:416", "https://source.windoent.com/DTCG/stc5-01_D%E6%BA%90.png"],
   "ST5-01-K": [
     "kr:/files/attach/images/139/213/003/8c76323cacc34c917788e089fcf6bade.png",
@@ -28987,6 +29808,7 @@
     "kr:/files/attach/images/139/069/012/a98824dfb2660c6639bb49089391b27b.png",
     "https://digimoncard.co.kr/files/attach/images/139/069/012/a98824dfb2660c6639bb49089391b27b.png"
   ],
+  "ST5-08_P2-C": ["cn:9244", "https://source.windoent.com/dtcg/Picture/1792143655823ST5-08_JUDGE1.png"],
   "ST5-08-C": ["cn:423", "https://source.windoent.com/DTCG/stc5-08_D%E6%BA%90.png"],
   "ST5-08-K": [
     "kr:/files/attach/images/139/228/003/7c65b313d4712942a85660e7becd909a.png",
@@ -29046,6 +29868,7 @@
     "kr:/files/attach/images/139/574/037/d9c8c517e5c8a604f6be3f3959d32526.png",
     "https://digimoncard.co.kr/files/attach/images/139/574/037/d9c8c517e5c8a604f6be3f3959d32526.png"
   ],
+  "ST6-01_P2-C": ["cn:9245", "https://source.windoent.com/dtcg/Picture/1792143655823ST6-01_JUDGE1.png"],
   "ST6-01-C": ["cn:432", "https://source.windoent.com/DTCG/stc6-01_D%E6%BA%90.png"],
   "ST6-01-K": [
     "kr:/files/attach/images/139/246/003/c7ebd8f2316ae8e84771248f356bd96c.png",
@@ -29092,6 +29915,7 @@
     "https://digimoncard.co.kr/files/attach/images/139/085/038/26983532568b0f74d14df376649a9ce9.png"
   ],
   "ST6-08_P3-C": ["cn:4441", "https://yugioh-1258002530.file.myqcloud.com/dtcg/Picture/1707375048913ST6-08_03.png"],
+  "ST6-08_P4-C": ["cn:9246", "https://source.windoent.com/dtcg/Picture/1792143655824ST6-08_JUDGE1.png"],
   "ST6-08-C": ["cn:439", "https://source.windoent.com/DTCG/stc6-08_D%E6%BA%90.png"],
   "ST6-08-K": [
     "kr:/files/attach/images/139/260/003/7c471fd11a80b6cc3cdb8138a2d45d33.png",
@@ -29146,6 +29970,7 @@
     "kr:/files/attach/images/139/276/003/41e97132584da285861e7935cebbfcce.png",
     "https://digimoncard.co.kr/files/attach/images/139/276/003/41e97132584da285861e7935cebbfcce.png"
   ],
+  "ST7-01_P1-C": ["cn:9247", "https://source.windoent.com/dtcg/Picture/1792143655824ST7-01_JUDGE1.png"],
   "ST7-01-C": ["cn:733", "https://source.windoent.com/DTCG/ST7-01.png"],
   "ST7-01-K": [
     "kr:/files/attach/images/139/842/005/e0d77fb61f012ed173c5f7a5fd863f90.png",
@@ -29235,6 +30060,7 @@
     "kr:/files/attach/images/139/860/005/555068ec4e2875db69dc88989a356dc4.png",
     "https://digimoncard.co.kr/files/attach/images/139/860/005/555068ec4e2875db69dc88989a356dc4.png"
   ],
+  "ST8-01_P1-C": ["cn:9248", "https://source.windoent.com/dtcg/Picture/1792143655824ST8-01_JUDGE1.png"],
   "ST8-01-C": ["cn:749", "https://source.windoent.com/DTCG/ST8-01.png"],
   "ST8-01-K": [
     "kr:/files/attach/images/139/904/005/957f6d410736d45d9f8b6bd8c61737e0.png",
@@ -29307,6 +30133,7 @@
     "kr:/files/attach/images/139/922/005/dcd43678a54746ba4ee528c7ef3940a8.png",
     "https://digimoncard.co.kr/files/attach/images/139/922/005/dcd43678a54746ba4ee528c7ef3940a8.png"
   ],
+  "ST9-01_P1-C": ["cn:9249", "https://source.windoent.com/dtcg/Picture/1792143655824ST9-01_JUDGE1.png"],
   "ST9-01-C": ["cn:1041", "https://source.windoent.com/DTCG/ST9-01%E4%BF%AE%E6%94%B9.png"],
   "ST9-01-K": [
     "kr:/files/attach/images/139/465/009/b2bcd0cbf9326c13cbd5cb3778e07047.png",
@@ -29418,6 +30245,7 @@
     "kr:/files/attach/images/139/479/009/65ff74ee7ef39cc4e36863c4199ee9e3.png",
     "https://digimoncard.co.kr/files/attach/images/139/479/009/65ff74ee7ef39cc4e36863c4199ee9e3.png"
   ],
+  "ST10-01_P1-C": ["cn:9250", "https://source.windoent.com/dtcg/Picture/1792143655825ST10-01_JUDGE1.png"],
   "ST10-01-C": ["cn:1057", "https://source.windoent.com/DTCG/ST10-01.png"],
   "ST10-01-K": [
     "kr:/files/attach/images/139/481/009/b3a88f4633fed15534f4e78943803c3a.png",
@@ -29604,6 +30432,7 @@
     "kr:/files/attach/images/139/520/045/0ea11716e387d0c3975487d8df80991b.png",
     "https://digimoncard.co.kr/files/attach/images/139/520/045/0ea11716e387d0c3975487d8df80991b.png"
   ],
+  "ST12-12_P2-C": ["cn:9281", "https://source.windoent.com/dtcg/Picture/1792143940748ST12-12_JUDGE2.png"],
   "ST12-12-C": ["cn:1624", "https://yugioh-1258002530.file.myqcloud.com/dtcg/Picture/1681093323206ST12-12.png"],
   "ST12-12-K": [
     "kr:/files/attach/images/139/470/013/516efd6c6f90dc4fee828c14f0b3496a.png",
@@ -29624,6 +30453,7 @@
     "kr:/files/attach/images/139/472/013/1dfad0c5ed00241d1da84ee2eb6b6d6c.png",
     "https://digimoncard.co.kr/files/attach/images/139/472/013/1dfad0c5ed00241d1da84ee2eb6b6d6c.png"
   ],
+  "ST12-15_P1-C": ["cn:9251", "https://source.windoent.com/DTCG/1792143688760STC12-15_JUDGE1.png"],
   "ST12-15_P1-K": [
     "kr:/files/attach/images/139/553/045/279e56951ab7d16b923872111fb22273.png",
     "https://digimoncard.co.kr/files/attach/images/139/553/045/279e56951ab7d16b923872111fb22273.png"
@@ -29714,6 +30544,7 @@
     "kr:/files/attach/images/139/495/013/e275a5a01685885b058960b78b44f3d3.png",
     "https://digimoncard.co.kr/files/attach/images/139/495/013/e275a5a01685885b058960b78b44f3d3.png"
   ],
+  "ST13-16_P1-C": ["cn:9252", "https://source.windoent.com/DTCG/1792143701164STC13-15_JUDGE1.png"],
   "ST13-16_P1-K": [
     "kr:/files/attach/images/139/664/039/7562881c4dbb0a215d9f238adfd577b3.png",
     "https://digimoncard.co.kr/files/attach/images/139/664/039/7562881c4dbb0a215d9f238adfd577b3.png"
@@ -29768,6 +30599,7 @@
     "kr:/files/attach/images/139/559/037/0141bc94fe35ce35ed79d052bf268a93.png",
     "https://digimoncard.co.kr/files/attach/images/139/559/037/0141bc94fe35ce35ed79d052bf268a93.png"
   ],
+  "ST14-07_P1-C": ["cn:9282", "https://source.windoent.com/dtcg/Picture/1792143940748ST14-07_JUDGE2.png"],
   "ST14-07-C": ["cn:2581", "https://yugioh-1258002530.file.myqcloud.com/dtcg/Picture/1688954150754ST14-07.png"],
   "ST14-07-K": [
     "kr:/files/attach/images/139/560/037/1352e6d81a8e7d8566fd91023f28349a.png",
@@ -30679,6 +31511,7 @@
   "ST23-12-C": ["cn:8446", "https://source.windoent.com/dtcg/Picture/1777626194304ST23-12.png"],
   "ST23-13-C": ["cn:8447", "https://source.windoent.com/dtcg/Picture/1777626194305ST23-13.png"],
   "ST23-14-C": ["cn:8448", "https://source.windoent.com/dtcg/Picture/1777626194305ST23-14.png"],
+  "ST23-15_P1-C": ["cn:9322", "https://source.windoent.com/dtcg/Picture/1792144345767ST23-15_JUDGE4.png"],
   "ST23-15-C": ["cn:8449", "https://source.windoent.com/dtcg/Picture/1777626194305ST23-15.png"],
   "ST24-01_P1-C": ["cn:8627", "https://source.windoent.com/dtcg/Picture/1778753772474ST24-01_WTV2.png"],
   "ST24-01-C": ["cn:8450", "https://source.windoent.com/dtcg/Picture/1777626261298ST24-01.png"],
@@ -30709,5 +31542,10 @@
   "ST24-12-C": ["cn:8462", "https://source.windoent.com/dtcg/Picture/1777626261308ST24-12.png"],
   "ST24-13-C": ["cn:8463", "https://source.windoent.com/dtcg/Picture/1777626261308ST24-13.png"],
   "ST24-14-C": ["cn:8464", "https://source.windoent.com/dtcg/Picture/1777626261308ST24-14.png"],
-  "ST24-15-C": ["cn:8465", "https://source.windoent.com/dtcg/Picture/1777626261309ST24-15.png"]
+  "ST24-15_P1-C": ["cn:9319", "https://source.windoent.com/dtcg/Picture/1792144345767ST24-15_JUDGE4.png"],
+  "ST24-15-C": ["cn:8465", "https://source.windoent.com/dtcg/Picture/1777626261309ST24-15.png"],
+  "ST25-01-C": ["cn:9365", "https://source.windoent.com/dtcg/Picture/1795169526950ST25-01.png"],
+  "ST25-06-C": ["cn:9370", "https://source.windoent.com/dtcg/Picture/1795169526952ST25-06.png"],
+  "ST26-01-C": ["cn:9371", "https://source.windoent.com/dtcg/Picture/1795169397787ST26-01.png"],
+  "ST26-06-C": ["cn:9376", "https://source.windoent.com/dtcg/Picture/1795169397791ST26-06.png"]
 }

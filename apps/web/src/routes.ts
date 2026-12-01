@@ -18,6 +18,7 @@ export interface AppRoute {
   settingsSectionId?: string;
   /** Shared replay links and the public replay list open the replays screen; `/replays` itself redirects to the profile. */
   replayId?: string;
+  tournamentReplay?: boolean;
   publicReplays?: boolean;
   tournament?: TournamentRoute;
   /** The public deck open on the community screen; absent on the browse list. */
@@ -26,6 +27,7 @@ export interface AppRoute {
   /** The report open on the admin triage or the reporter's own feedback screen. */
   feedbackId?: number;
   roadmapItemId?: number;
+  forumReportId?: number;
   matchSettings?: boolean;
   rankedQueue?: boolean;
   lobbyMode?: LobbyMode;
@@ -36,6 +38,8 @@ export const SCREEN_PATHS: Record<Screen, string> = {
   friends: "/friends",
   feedback: "/admin/feedback",
   myFeedback: "/feedback",
+  bugForum: "/community/bugs",
+  ideaForum: "/community/ideas",
   notifications: "/notifications",
   home: "/",
   booster: "/booster",
@@ -112,6 +116,12 @@ export function routeFromPathname(pathname: string): AppRoute | undefined {
       tournament: { kind: "detail", id: safeDecode(tournamentTab[1]!), tab: tournamentTab[2] },
     };
   }
+  if (normalized === "/community/bugs") return { screen: "bugForum" };
+  const bugThread = /^\/community\/bugs\/(\d{1,9})$/.exec(normalized)?.[1];
+  if (bugThread) return { screen: "bugForum", forumReportId: Number(bugThread) };
+  if (normalized === "/community/ideas") return { screen: "ideaForum" };
+  const ideaThread = /^\/community\/ideas\/(\d{1,9})$/.exec(normalized)?.[1];
+  if (ideaThread) return { screen: "ideaForum", forumReportId: Number(ideaThread) };
   if (normalized === "/roadmap") return { screen: "roadmap" };
   const roadmapItem = /^\/roadmap\/(\d{1,9})$/.exec(normalized)?.[1];
   if (roadmapItem) return { screen: "roadmap", roadmapItemId: Number(roadmapItem) };
@@ -121,6 +131,8 @@ export function routeFromPathname(pathname: string): AppRoute | undefined {
   if (["/profile", "/profile/replays", "/profile/customize", "/replays"].includes(normalized))
     return { screen: "settings", profile: true };
   if (normalized === "/replays/public") return { screen: "replays", publicReplays: true };
+  const tournamentGameId = /^\/replays\/tournament\/([^/]+)$/.exec(normalized)?.[1];
+  if (tournamentGameId) return { screen: "replays", replayId: safeDecode(tournamentGameId), tournamentReplay: true };
   const replayId = /^\/replays\/([^/]+)$/.exec(normalized)?.[1];
   if (replayId) return { screen: "replays", replayId: safeDecode(replayId) };
   if (normalized === "/settings") return { screen: "settings" };
@@ -133,6 +145,8 @@ export function pathForRoute(route: AppRoute): string {
   if (route.screen === "lobby" && route.rankedQueue) return "/play/ranked";
   if (route.screen === "settings" && route.profile) return "/profile";
   if (route.screen === "replays" && route.publicReplays) return "/replays/public";
+  if (route.screen === "replays" && route.replayId && route.tournamentReplay)
+    return `/replays/tournament/${encodeURIComponent(route.replayId)}`;
   if (route.screen === "replays") return route.replayId ? `/replays/${encodeURIComponent(route.replayId)}` : "/profile";
   if (route.screen === "community" && route.communityDeckId)
     return `/community/decks/${encodeURIComponent(route.communityDeckId)}`;
@@ -143,6 +157,8 @@ export function pathForRoute(route: AppRoute): string {
     return "/community/meta";
   }
   if (route.screen === "roadmap" && route.roadmapItemId !== undefined) return `/roadmap/${route.roadmapItemId}`;
+  if ((route.screen === "bugForum" || route.screen === "ideaForum") && route.forumReportId !== undefined)
+    return `${SCREEN_PATHS[route.screen]}/${route.forumReportId}`;
   if ((route.screen === "feedback" || route.screen === "myFeedback") && route.feedbackId !== undefined)
     return `${SCREEN_PATHS[route.screen]}/${route.feedbackId}`;
   if (route.screen !== "tournaments") return SCREEN_PATHS[route.screen];

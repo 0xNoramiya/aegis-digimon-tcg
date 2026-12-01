@@ -41,7 +41,13 @@ export function DeckDrawOdds({ main }: DeckDrawOddsProps) {
   const turns = Array.from({ length: DRAW_ODDS_LAST_TURN + 1 }, (_, turn) => turn);
   const turnLabel = (turn: number) => (turn === 0 ? t("deckOdds.openingShort") : t("deckOdds.turnShort", { turn }));
   const rowName = (row: DeckDrawOddsRow) =>
-    row.kind === "card" ? cardName(row.cardId!) : row.kind === "combo" ? t("deckOdds.allKeyCards") : undefined;
+    row.kind === "card"
+      ? cardName(row.cardId!)
+      : row.kind === "any"
+        ? t("deckOdds.anyKeyCard")
+        : row.kind === "combo"
+          ? t("deckOdds.allKeyCards")
+          : undefined;
   const sensitivityRows = odds.rows.filter((row) => row.curveWithOneMore !== undefined);
 
   return (

@@ -36,6 +36,15 @@ describe("release dates", () => {
     expect(isBetaOnlyCard(card("BT10-001"), "2026-09-11")).toBe(false);
   });
 
+  it.each(["P-251", "P-252", "P-253", "P-254", "P-255", "P-256"])(
+    "keeps %s in beta until its 2027-01-01 release",
+    (cardId) => {
+      expect(releaseDateForCard(card(cardId))).toBe("2027-01-01");
+      expect(isBetaOnlyCard(card(cardId), "2026-12-31")).toBe(true);
+      expect(isBetaOnlyCard(card(cardId), "2027-01-01")).toBe(false);
+    },
+  );
+
   it.each(["EX14-012", "EX14-054"])("keeps %s in beta until the EX14 release", (cardId) => {
     expect(releaseDateForCard(card(cardId))).toBe("2027-01-22");
     expect(isBetaOnlyCard(card(cardId), "2026-10-15")).toBe(true);
@@ -43,25 +52,34 @@ describe("release dates", () => {
     expect(isBetaOnlyCard(card(cardId), "2027-01-22")).toBe(false);
   });
 
-  it.each(["SD01-02", "SD02-02", "ED01-01", "ED01-10", "ST25-01", "ST25-05"])(
-    "keeps %s in beta until the ST25 and ST26 release",
-    (cardId) => {
-      expect(releaseDateForCard(card(cardId))).toBe("2026-12-04");
-      expect(isBetaOnlyCard(card(cardId), "2026-12-03")).toBe(true);
-      expect(isBetaOnlyCard(card(cardId), "2026-12-04")).toBe(false);
-    },
-  );
-
-  it("keeps the app-only BD01 set in beta without listing it as a product", () => {
-    expect(releaseDateForSet("BD01")).toBeUndefined();
-    expect(isBetaOnlyCard(card("BD01-02"), "2026-11-02")).toBe(true);
-    expect(isBetaOnlyCard(card("BD01-02"), "9999-12-30")).toBe(true);
+  it.each([
+    "BD01-02",
+    "BD02-03",
+    "SD01-02",
+    "SD02-02",
+    "ED01-01",
+    "ED01-10",
+    "ST25-01",
+    "ST25-05",
+    "ST26-01",
+    "ST26-05",
+  ])("keeps %s in beta until the ST25 and ST26 release", (cardId) => {
+    expect(releaseDateForCard(card(cardId))).toBe("2026-12-04");
+    expect(isBetaOnlyCard(card(cardId), "2026-12-03")).toBe(true);
+    expect(isBetaOnlyCard(card(cardId), "2026-12-04")).toBe(false);
   });
 
-  it("keeps the app-only BD02 set in beta without listing it as a product", () => {
-    expect(releaseDateForSet("BD02")).toBeUndefined();
-    expect(isBetaOnlyCard(card("BD02-03"), "2026-11-04")).toBe(true);
-    expect(isBetaOnlyCard(card("BD02-03"), "9999-12-30")).toBe(true);
+  it.each(["BT27-001", "BT27-102"])("opens %s online one week before the BT27 release", (cardId) => {
+    expect(releaseDateForSet("BT27")).toBe("2026-12-11");
+    expect(releaseDateForCard(card(cardId))).toBe("2026-12-11");
+    expect(isBetaOnlyCard(card(cardId), "2026-12-03")).toBe(true);
+    expect(isBetaOnlyCard(card(cardId), "2026-12-04")).toBe(false);
+  });
+
+  it.each(["BD05-08", "BD06-06"])("keeps unannounced app-only %s in beta indefinitely", (cardId) => {
+    expect(releaseDateForSet(cardId.slice(0, 4))).toBeUndefined();
+    expect(isBetaOnlyCard(card(cardId), "2026-11-25")).toBe(true);
+    expect(isBetaOnlyCard(card(cardId), "9999-12-30")).toBe(true);
   });
 
   it("keeps each limited product behind its own release date", () => {

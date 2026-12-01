@@ -379,6 +379,7 @@ export type ServerEvent =
       timing?: string;
       /** The clause lives in the source card's inherited text box (see `effectTriggered`). */
       isInherited?: boolean;
+      dpChanges?: EffectDpChange[];
     }
   | {
       // A triggered effect's condition was met, but it had nothing it could do (a cost-free
@@ -632,6 +633,12 @@ type _ServerEventKindsComplete =
 const _serverEventKindsComplete: _ServerEventKindsComplete = true;
 void _serverEventKindsComplete;
 
+export interface EffectDpChange {
+  permanentId: string;
+  cardId: string;
+  delta: number;
+}
+
 export interface FinalRevealCard {
   cardId: string;
   artId: string;
@@ -712,6 +719,7 @@ export interface DecisionRequest {
   sourcePermanentId?: string;
   // kind-specific options the UI needs to render the prompt and constrain input:
   options?: {
+    nothingToDo?: boolean;
     selectionGoal?: DecisionSelectionGoal;
     effectControllerSeat?: Seat;
     singleHandCostBenefit?: SingleHandCostBenefit;
@@ -791,6 +799,7 @@ export interface DecisionRequest {
      * for an entry marked false is accepted and simply never consulted.
      */
     triggerIsOptional?: boolean[];
+    triggerSubjectPermanentIds?: string[];
     /**
      * `orderTriggers` only: the controller's older pending effects. They triggered earlier and
      * resolve after every offered entry (CR §15-4-5-2/3), so the prompt lists them without

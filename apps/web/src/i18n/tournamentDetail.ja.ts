@@ -15,6 +15,12 @@ export const tournamentDetailJa = {
   "tournaments.myMatch.roundTable": "ラウンド {round} · テーブル {table}",
   "tournaments.myMatch.you": "あなた",
   "tournaments.myMatch.versus": "{opponent} と対戦",
+  "tournaments.create.allowBetaCards": "ベータカードを許可",
+  "tournaments.create.allowBetaCardsDesc": "未発売の商品のカードをデッキに入れられます。",
+  "tournaments.betaCards.label": "ベータカード",
+  "tournaments.betaCards.allowed": "許可",
+  "tournaments.betaCards.warning":
+    "ベータカードが許可されています。未発売商品のカードを使えますが、発売前に変更される場合があります。",
   "tournaments.detail.cardPool": "使用可能カード",
   "tournaments.create.randomBotStyles": "ボットのスタイルをランダムにする",
   "tournaments.create.randomBotStylesDesc":
@@ -64,8 +70,6 @@ export const tournamentDetailJa = {
   "tournaments.catalog.mineEntries": "参加登録済み",
   "tournaments.catalog.mineOrganized": "あなたが主催",
   "tournaments.catalog.mineEmpty": "まだイベントに参加も主催もしていません。一覧から探してみましょう。",
-  "tournaments.detail.copyLink": "リンクをコピー",
-  "tournaments.detail.linkCopied": "リンクをコピーしました",
   "tournaments.detail.spotsLeft": "残り{count}",
   "tournaments.detail.passwordNote": "このイベントにはパスワードが必要です。参加登録の前に主催者に確認してください。",
   "tournaments.detail.registrationCloses": "参加登録締切 {time}",
@@ -223,4 +227,7 @@ export const tournamentDetailJa = {
   "tournaments.format.pointsLoss": "負け",
   "tournaments.format.pointsValue": "勝ち {win}・引き分け {draw}・負け {loss}",
   "tournaments.create.pointsAuto": "自動(3/1/0)",
+  "notifications.tournament.started": "{name}が開始されました。トーナメントを開いて対戦組み合わせを確認してください。",
+  "notifications.tournament.matchReady":
+    "{name}のラウンド {round} の準備ができました。今すぐテーブルに参加してください。",
 };

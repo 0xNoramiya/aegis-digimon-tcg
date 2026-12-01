@@ -1105,8 +1105,8 @@
         }
       },
       "ok": true,
-      "stateVersion": 133,
-      "engineEvents": 195
+      "stateVersion": 134,
+      "engineEvents": 196
     },
     {
       "kind": "intent",
@@ -1120,8 +1120,8 @@
         }
       },
       "ok": true,
-      "stateVersion": 136,
-      "engineEvents": 199
+      "stateVersion": 137,
+      "engineEvents": 200
     },
     {
       "kind": "intent",
@@ -1578,7 +1578,7 @@
       },
       "ok": true,
       "stateVersion": 193,
-      "engineEvents": 275
+      "engineEvents": 276
     },
     {
       "kind": "intent",
@@ -1588,7 +1588,7 @@
         "blockerPermanentId": "perm-2"
       },
       "ok": true,
-      "stateVersion": 196,
+      "stateVersion": 195,
       "engineEvents": 278
     },
     {
@@ -1603,7 +1603,7 @@
         }
       },
       "ok": true,
-      "stateVersion": 205,
+      "stateVersion": 204,
       "engineEvents": 292
     },
     {
@@ -1618,7 +1618,7 @@
         }
       },
       "ok": true,
-      "stateVersion": 206,
+      "stateVersion": 205,
       "engineEvents": 293
     },
     {
@@ -1633,7 +1633,7 @@
         }
       },
       "ok": true,
-      "stateVersion": 208,
+      "stateVersion": 207,
       "engineEvents": 295
     },
     {
@@ -1643,7 +1643,7 @@
         "type": "hatchEgg"
       },
       "ok": true,
-      "stateVersion": 218,
+      "stateVersion": 217,
       "engineEvents": 306
     },
     {
@@ -1655,7 +1655,7 @@
         "instanceId": "s0-1"
       },
       "ok": true,
-      "stateVersion": 220,
+      "stateVersion": 219,
       "engineEvents": 309
     },
     {
@@ -1669,7 +1669,7 @@
         }
       },
       "ok": true,
-      "stateVersion": 222,
+      "stateVersion": 221,
       "engineEvents": 312
     },
     {
@@ -1687,7 +1687,7 @@
         }
       },
       "ok": true,
-      "stateVersion": 225,
+      "stateVersion": 224,
       "engineEvents": 318
     },
     {
@@ -1702,7 +1702,7 @@
         }
       },
       "ok": true,
-      "stateVersion": 228,
+      "stateVersion": 227,
       "engineEvents": 322
     },
     {
@@ -1717,7 +1717,7 @@
         }
       },
       "ok": true,
-      "stateVersion": 230,
+      "stateVersion": 229,
       "engineEvents": 324
     },
     {
@@ -1727,7 +1727,7 @@
         "type": "hatchEgg"
       },
       "ok": true,
-      "stateVersion": 236,
+      "stateVersion": 235,
       "engineEvents": 331
     },
     {
@@ -1739,7 +1739,7 @@
         "instanceId": "hidden-s1-7acfda3c10a0ef3fdb17cf87"
       },
       "ok": true,
-      "stateVersion": 238,
+      "stateVersion": 237,
       "engineEvents": 334
     },
     {
@@ -1754,7 +1754,7 @@
         "vortex": false
       },
       "ok": true,
-      "stateVersion": 240,
+      "stateVersion": 239,
       "engineEvents": 337
     },
     {
@@ -1769,7 +1769,22 @@
         }
       },
       "ok": true,
-      "stateVersion": 242,
+      "stateVersion": 241,
+      "engineEvents": 339
+    },
+    {
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-55",
+        "response": {
+          "kind": "chooseTargets",
+          "instanceIds": ["perm-11"]
+        }
+      },
+      "ok": true,
+      "stateVersion": 241,
       "engineEvents": 339
     },
     {
@@ -1780,7 +1795,7 @@
         "blockerPermanentId": "perm-12"
       },
       "ok": true,
-      "stateVersion": 245,
+      "stateVersion": 244,
       "engineEvents": 342
     },
     {
@@ -1788,14 +1803,14 @@
       "seat": 0,
       "intent": {
         "type": "respondDecision",
-        "decisionId": "dec-55",
+        "decisionId": "dec-56",
         "response": {
           "kind": "optional",
           "accept": true
         }
       },
       "ok": true,
-      "stateVersion": 248,
+      "stateVersion": 247,
       "engineEvents": 345
     }
   ]

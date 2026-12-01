@@ -30,8 +30,8 @@ for (const width of [390, 1440]) {
     test(`players become friends from history and enforce blocking at ${width}px in ${dark ? "dark" : "light"} mode`, async ({
       browser,
     }) => {
-      const { createMemoryDatabase } = await loadApiModule("db/createMemoryDatabase");
       const { AccountStore } = await loadApiModule("accounts/AccountStore");
+      const { createMemoryDatabase } = await loadApiModule("db/createMemoryDatabase");
       const { installAccountRoutes } = await loadApiModule("accounts/routes");
       const store = new AccountStore(
         new (createMemoryDatabase({ noAstCoverageCheck: true }).adapters.createPg().Pool)(),
@@ -78,9 +78,6 @@ for (const width of [390, 1440]) {
           players.push({ page, friends: new FriendsPage(page) });
         }
         const [sender, recipient] = players;
-        if (players.length !== 2 || !sender || !recipient) {
-          throw new Error("Expected both friendship players to be initialized");
-        }
         await sender.friends.open("/profile");
         await sender.page.getByRole("button", { name: "Add friend", exact: true }).click();
         await expect(sender.page.getByRole("button", { name: "Request sent", exact: true })).toBeDisabled();
@@ -100,10 +97,9 @@ for (const width of [390, 1440]) {
         );
         await sender.page
           .getByRole("main")
-          .getByRole("region", { name: "Friends", exact: true })
-          .getByLabel(`More actions for ${second.displayName}`, { exact: true })
+          .getByRole("button", { name: `More actions for ${second.displayName}`, exact: true })
           .click();
-        await sender.page.getByRole("menu").getByRole("menuitem", { name: "Block player", exact: true }).click();
+        await sender.page.getByRole("menuitem", { name: "Block player", exact: true }).click();
         await sender.page.getByRole("button", { name: "Blocked 1", exact: true }).click();
         await expect(sender.page.getByRole("region", { name: "Blocked", exact: true })).toContainText(
           second.displayName,

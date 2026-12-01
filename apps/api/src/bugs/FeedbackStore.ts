@@ -1,12 +1,14 @@
 import { FeedbackStatus, CLOSED_FEEDBACK_STATUSES, FEEDBACK_STATUSES } from "@aegis/shared/feedback/FeedbackStatus";
 import { FEEDBACK_REOPEN_WINDOW_MS } from "@aegis/shared/feedback/limits";
 import { isClosedFeedbackStatus } from "@aegis/shared/feedback/isClosedFeedbackStatus";
+import { isWithdrawableFeedbackStatus } from "@aegis/shared/feedback/isWithdrawableFeedbackStatus";
 import {
   type FeedbackKind,
   type FeedbackReopenFailure,
   type FeedbackStatusChange,
   type FeedbackTriageFailure,
   type FeedbackTriageUpdate,
+  type FeedbackWithdrawFailure,
   type OwnFeedbackPage,
   type OwnFeedbackReport,
 } from "@aegis/shared/feedback/types";
@@ -18,6 +20,9 @@ import { notify } from "#api/notifications/NotificationStore";
 import type { ReplayRecord } from "#api/replays/inputs/types";
 import type { FiledBugReport, NewBugReport } from "#api/bugs/GitHubIssueTracker";
 import { replayRetentionMs } from "#api/bugs/replayRetentionMs";
+import { getForumOutcome } from "#api/bugs/getForumOutcome";
+import { settleForumVotes } from "#api/bugs/settleForumVotes";
+import type { ForumVerdict } from "@aegis/shared/feedback/ForumVerdict";
 
 const PAGE_SIZE = 50;
 const OWN_PAGE_SIZE = 20;
@@ -44,6 +49,7 @@ export type FeedbackRecord = {
   /** Whether a private replay of the reported match is stored with the report. */
   hasReplay: boolean;
   replayInputs: number | null;
+  hasReplayFile: boolean;
 };
 
 export type FeedbackStoreOptions = {
@@ -90,16 +96,19 @@ type FeedbackRow = {
   closed_at: string | null;
   reopened_at: string | null;
   confirmed_bug: boolean;
+  vote_payout: ForumVerdict | null;
 };
 
 const FEEDBACK_COLUMNS =
-  "id, report, created_at, github_status, github_number, github_url, status, final_reply, internal_note, duplicate_of_id, revision, reporter_account_id, closed_at, reopened_at, confirmed_bug";
+  "id, report, created_at, github_status, github_number, github_url, status, final_reply, internal_note, duplicate_of_id, revision, reporter_account_id, closed_at, reopened_at, confirmed_bug, vote_payout";
 /** A report row with the input count of its stored replay; `input_count` is null when it has none. */
-type FeedbackRecordRow = FeedbackRow & { input_count: number | null };
+type FeedbackRecordRow = FeedbackRow & { input_count: number | null; has_replay_file: boolean };
 const SELECT_WITH_REPLAY = `SELECT ${FEEDBACK_COLUMNS.split(", ")
   .map((column) => `f.${column}`)
-  .join(", ")}, r.input_count
-  FROM feedback_reports f LEFT JOIN feedback_report_replays r ON r.report_id = f.id`;
+  .join(", ")}, r.input_count, rf.report_id IS NOT NULL AS has_replay_file
+  FROM feedback_reports f LEFT JOIN feedback_report_replays r ON r.report_id = f.id
+  LEFT JOIN feedback_report_replay_files rf ON rf.report_id = f.id`;
+const REPLAY_FILE_ATTACH_WINDOW_MS = 15 * 60_000;
 const CLOSED_LIST = CLOSED_FEEDBACK_STATUSES.map((status) => `'${status}'`).join(", ");
 const AWAITING_AFTER_REOPEN = `reopened_at IS NOT NULL AND status NOT IN (${CLOSED_LIST})`;
 
@@ -231,10 +240,17 @@ export class FeedbackStore {
       );
       if (current.reporter_account_id && confirmedBug !== current.confirmed_bug) {
         await client.query(
-          "UPDATE accounts SET confirmed_bug_reports = GREATEST(0, confirmed_bug_reports + $2) WHERE id=$1",
+          `UPDATE accounts SET confirmed_bug_reports = GREATEST(0, confirmed_bug_reports + $2),
+             aegis_coins = GREATEST(0, aegis_coins + $2) WHERE id=$1`,
           [current.reporter_account_id, confirmedBug ? 1 : -1],
         );
       }
+
+      await settleForumVotes(client, {
+        feedbackId: id,
+        previous: current.vote_payout,
+        next: getForumOutcome({ kind: current.report.kind, status: update.status, confirmedBug }),
+      });
 
       const statusChanged = current.status !== update.status;
       const approvesOfficialTournament =
@@ -304,12 +320,44 @@ export class FeedbackStore {
         "UPDATE feedback_reports SET status=$3, closed_at=NULL, reopened_at=$2, revision=revision+1 WHERE id=$1",
         [id, at, FeedbackStatus.TRIAGED.value],
       );
+      await settleForumVotes(client, { feedbackId: id, previous: current.vote_payout, next: null });
       await client.query(
         `INSERT INTO feedback_status_events (feedback_id, actor_account_id, from_status, to_status, by_reporter, comment, created_at)
          VALUES ($1,$2,$3,$6,true,$4,$5)`,
         [id, accountId, current.status, comment, at, FeedbackStatus.TRIAGED.value],
       );
       return (await this.readOwnWith(client, accountId, id))!;
+    });
+  }
+
+  async withdraw(
+    accountId: string,
+    id: number,
+    at = Date.now(),
+  ): Promise<{ report: OwnFeedbackReport; githubNumber: number | null } | { error: FeedbackWithdrawFailure }> {
+    return this.transaction(async (client) => {
+      const { rows } = await client.query<FeedbackRow>(
+        `SELECT ${FEEDBACK_COLUMNS} FROM feedback_reports WHERE id=$1 AND reporter_account_id=$2 FOR UPDATE`,
+        [id, accountId],
+      );
+      const current = rows[0];
+      if (!current) return { error: "not_found" as const };
+      if (!isWithdrawableFeedbackStatus(current.status) || current.confirmed_bug) {
+        return { error: "not_withdrawable" as const };
+      }
+
+      await client.query("UPDATE feedback_reports SET status=$3, closed_at=$2, revision=revision+1 WHERE id=$1", [
+        id,
+        at,
+        FeedbackStatus.WITHDRAWN.value,
+      ]);
+      await settleForumVotes(client, { feedbackId: id, previous: current.vote_payout, next: null });
+      await client.query(
+        `INSERT INTO feedback_status_events (feedback_id, actor_account_id, from_status, to_status, by_reporter, created_at)
+         VALUES ($1,$2,$3,$4,true,$5)`,
+        [id, accountId, current.status, FeedbackStatus.WITHDRAWN.value, at],
+      );
+      return { report: (await this.readOwnWith(client, accountId, id))!, githubNumber: current.github_number };
     });
   }
 
@@ -328,14 +376,15 @@ export class FeedbackStore {
       page.map((row) => row.id),
     );
     const items = page.map((row) => toOwnReport(row, histories.get(row.id) ?? []));
-    const { rows: points } = await this.accounts.pool.query<{ confirmed_bug_reports: number }>(
-      "SELECT confirmed_bug_reports FROM accounts WHERE id=$1",
+    const { rows: points } = await this.accounts.pool.query<{ confirmed_bug_reports: number; aegis_coins: number }>(
+      "SELECT confirmed_bug_reports, aegis_coins FROM accounts WHERE id=$1",
       [accountId],
     );
     return {
       items,
       nextBefore: rows.length > OWN_PAGE_SIZE ? items.at(-1)!.id : null,
       confirmedBugs: points[0]?.confirmed_bug_reports ?? 0,
+      aegisCoins: points[0]?.aegis_coins ?? 0,
     };
   }
 
@@ -456,12 +505,40 @@ export class FeedbackStore {
     return typeof record === "string" ? (JSON.parse(record) as ReplayRecord) : record;
   }
 
+  async saveReplayFile(reportId: number, accountId: string, archive: Buffer): Promise<boolean> {
+    await this.accounts.ensureReady();
+    const now = this.now();
+    const { rowCount } = await this.accounts.pool.query(
+      `INSERT INTO feedback_report_replay_files (report_id, archive, byte_size, created_at)
+       SELECT id, decode($3,'base64'), $4::integer, $5::bigint FROM feedback_reports
+       WHERE id=$1::integer AND reporter_account_id=$2::uuid AND created_at >= $6::bigint
+         AND NOT EXISTS (SELECT 1 FROM feedback_report_replay_files WHERE report_id=$1::integer)
+       ON CONFLICT (report_id) DO NOTHING`,
+      [reportId, accountId, archive.toString("base64"), archive.length, now, now - REPLAY_FILE_ATTACH_WINDOW_MS],
+    );
+    return (rowCount ?? 0) > 0;
+  }
+
+  async replayFile(reportId: number): Promise<Buffer | undefined> {
+    await this.accounts.ensureReady();
+    await this.pruneReplays();
+    const { rows } = await this.accounts.pool.query<{ archive: string }>(
+      "SELECT encode(archive,'base64') AS archive FROM feedback_report_replay_files WHERE report_id=$1",
+      [reportId],
+    );
+    return rows[0] ? Buffer.from(rows[0].archive, "base64") : undefined;
+  }
+
   /** Deletes replays older than the retention window; returns how many went. */
   async pruneReplays(): Promise<number> {
-    const { rowCount } = await this.accounts.pool.query("DELETE FROM feedback_report_replays WHERE created_at < $1", [
-      this.now() - this.replayRetentionMs,
+    const cutoff = this.now() - this.replayRetentionMs;
+    const records = await this.accounts.pool.query("DELETE FROM feedback_report_replays WHERE created_at < $1", [
+      cutoff,
     ]);
-    return rowCount ?? 0;
+    const files = await this.accounts.pool.query("DELETE FROM feedback_report_replay_files WHERE created_at < $1", [
+      cutoff,
+    ]);
+    return (records.rowCount ?? 0) + (files.rowCount ?? 0);
   }
 }
 
@@ -510,6 +587,7 @@ function toRecord(row: FeedbackRecordRow): FeedbackRecord {
     confirmedBug: row.confirmed_bug,
     hasReplay: row.input_count !== null,
     replayInputs: row.input_count,
+    hasReplayFile: row.has_replay_file === true,
   };
 }
 

@@ -25,6 +25,12 @@ import { COLOR_MAP } from "../maps.js";
 import { redirectDigivolutionTrash } from "../digivolutionTrashRedirect.js";
 import { isOptionPermanent, trashOptionPermanents } from "../optionTrash.js";
 
+const PENDING_DELETION_CLAUSES = {
+  endOfCurrentTurn: "[Pending] At turn end, delete this Digimon.",
+  endOfOwnerTurn: "[Pending] At the end of your turn, delete this Digimon.",
+  endOfOpponentTurn: undefined,
+} as const;
+
 function isCompleteCardOrder(candidates: readonly string[], order: readonly string[]): order is string[] {
   return (
     order.length === candidates.length &&
@@ -930,7 +936,7 @@ export async function runRemovalAction(ctx: EffectContext, action: Action, scope
             ctx.boundPlayed ??= new Map();
             ctx.boundPlayed.set(action.bindResultAs, new Set());
           }
-          return false;
+          return action.abortOnDecline === true;
         }
         if (action.to === "hand" || action.to === "deckTop" || action.to === "deckBottom")
           revealPrivateRequirementPicks(ctx, returnTarget, candidates, chosen);
@@ -994,7 +1000,7 @@ export async function runRemovalAction(ctx: EffectContext, action: Action, scope
           ctx.boundPlayed ??= new Map();
           ctx.boundPlayed.set(action.bindResultAs, new Set());
         }
-        return false;
+        return action.abortOnDecline === true;
       }
       ids = await orderDeckReturn(ctx, action, ids);
       if (action.storeAs !== undefined) {
@@ -1025,7 +1031,7 @@ export async function runRemovalAction(ctx: EffectContext, action: Action, scope
         if (ctx.namedCounts === undefined) ctx.namedCounts = new Map();
         ctx.namedCounts.set(action.trackCount, moved.length);
       }
-      return false;
+      return action.abortOnDecline === true && !ctx.lastEffectActed;
     }
     case "ReturnToEggDeck": {
       const zones =
@@ -1045,6 +1051,10 @@ export async function runRemovalAction(ctx: EffectContext, action: Action, scope
         const self = ctx.source.permanent();
         if (self !== undefined)
           ctx.fx.addDeletionMaxDp?.({ permanentId: self.permanentId }, action.amount * (scope.scale ?? 1));
+      } else if (action.filter !== undefined) {
+        for (const permanent of candidatePermanents(ctx, { filter: action.filter, count: "all" })) {
+          ctx.fx.addDeletionMaxDp?.({ permanentId: permanent.permanentId }, action.amount * (scope.scale ?? 1));
+        }
       } else {
         ctx.fx.addDeletionMaxDp?.({ seat: ctx.source.ownerSeat }, action.amount * (scope.scale ?? 1));
       }
@@ -1074,18 +1084,14 @@ export async function runRemovalAction(ctx: EffectContext, action: Action, scope
       // EX10-035: "at turn end, delete the Digimon this effect played." The played permanent is
       // deletes it at the owner's turn end, expiring at that same boundary.
       const playedIds = ctx.lastPlayedPermanentIds ?? [];
-      if (playedIds.length > 0) {
-        for (const permanentId of playedIds)
-          ctx.fx.delayedDeletePlayed?.(
-            permanentId,
-            action.timing === "endOfCurrentTurn"
-              ? "endOfCurrentTurn"
-              : action.timing === "endOfOpponentTurn"
-                ? "endOfOpponentTurn"
-                : "endOfOwnerTurn",
-            ctx.source.cardId,
-          );
-      }
+      const timing =
+        action.timing === "endOfCurrentTurn"
+          ? "endOfCurrentTurn"
+          : action.timing === "endOfOpponentTurn"
+            ? "endOfOpponentTurn"
+            : "endOfOwnerTurn";
+      for (const permanentId of playedIds)
+        ctx.fx.delayedDeletePlayed?.(permanentId, timing, ctx.source.cardId, PENDING_DELETION_CLAUSES[timing]);
       return false;
     }
     default:

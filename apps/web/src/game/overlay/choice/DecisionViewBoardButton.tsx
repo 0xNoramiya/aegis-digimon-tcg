@@ -1,16 +1,16 @@
-import { Button } from "../../../design/primitives";
+import { Button, type ButtonSize } from "../../../design/primitives";
 import { Icons } from "../../../design/icons";
 import { useTranslation } from "../../../i18n";
 import { recordViewBoardOrigin } from "@/game/overlay/choice/recordViewBoardOrigin";
 
-type Params = { onOpenBoard: () => void };
+type Params = { onOpenBoard: () => void; size?: ButtonSize };
 
-export function DecisionViewBoardButton({ onOpenBoard }: Params) {
+export function DecisionViewBoardButton({ onOpenBoard, size = "lg" }: Params) {
   const { t } = useTranslation();
   return (
     <Button
       className="decision-overlay__view-board"
-      size="lg"
+      size={size}
       variant="secondary"
       icon={Icons.Map}
       onClick={(event) => {

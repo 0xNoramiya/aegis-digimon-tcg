@@ -17,7 +17,10 @@ import { Switch } from "../../../design/primitives";
 import { SEQUENTIAL_PACING_ENABLED } from "../../../features";
 import { useTranslation, type TranslationKey } from "../../../i18n";
 import { setAutoHatchEnabled, useAutoHatch } from "../../autoHatch";
+import { setSkipNothingToDoEnabled } from "@/game/skipNothingToDo/setSkipNothingToDoEnabled";
+import { useSkipNothingToDo } from "@/game/skipNothingToDo/useSkipNothingToDo";
 import { setEffectConfirmationHoldEnabled, useEffectConfirmationHold } from "../../effectConfirmationHold";
+import { finaleZoomPreference } from "@/game/overlay/match/finaleZoomPreference";
 import { setHandAutoSortEnabled, useHandAutoSort } from "../../handAutoSort";
 import { arenaInputPreference } from "@/game/input/arenaInputPreference";
 import { useArenaInputEnabled } from "@/game/input/useArenaInputEnabled";
@@ -55,8 +58,10 @@ export function ArenaBoardSettings() {
   const handAutoSort = useHandAutoSort();
   const arenaInputEnabled = useArenaInputEnabled();
   const autoHatch = useAutoHatch();
+  const skipNothingToDo = useSkipNothingToDo();
   const groupIdenticalTamers = useTamerGrouping();
   const effectConfirmationHold = useEffectConfirmationHold();
+  const finaleZoomEnabled = finaleZoomPreference.useEnabled();
   const effectPromptPosition = useEffectPromptPosition();
   const noticeDuration = useNoticeDuration();
   const noticeSize = useNoticeSize();
@@ -213,6 +218,14 @@ export function ArenaBoardSettings() {
         </div>
         <div className="game-arena-settings__row">
           <Switch
+            checked={finaleZoomEnabled}
+            label={t("settings.finaleZoom")}
+            description={t("settings.finaleZoomDesc")}
+            onChange={finaleZoomPreference.setEnabled}
+          />
+        </div>
+        <div className="game-arena-settings__row">
+          <Switch
             checked={effectConfirmationHold}
             label={t("settings.effectConfirmationHold")}
             description={t("settings.effectConfirmationHoldDesc")}
@@ -233,6 +246,14 @@ export function ArenaBoardSettings() {
             label={t("settings.autoHatch")}
             description={t("settings.autoHatchDesc")}
             onChange={setAutoHatchEnabled}
+          />
+        </div>
+        <div className="game-arena-settings__row">
+          <Switch
+            checked={skipNothingToDo}
+            label={t("settings.skipNothingToDo")}
+            description={t("settings.skipNothingToDoDesc")}
+            onChange={setSkipNothingToDoEnabled}
           />
         </div>
         <div className="game-arena-settings__row">

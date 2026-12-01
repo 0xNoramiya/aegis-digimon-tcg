@@ -15,6 +15,12 @@ export const tournamentDetailEn = {
   "tournaments.myMatch.roundTable": "Round {round} · Table {table}",
   "tournaments.myMatch.you": "You",
   "tournaments.myMatch.versus": "vs {opponent}",
+  "tournaments.create.allowBetaCards": "Allow beta cards",
+  "tournaments.create.allowBetaCardsDesc": "Decks may include cards from products that are not released yet.",
+  "tournaments.betaCards.label": "Beta cards",
+  "tournaments.betaCards.allowed": "Allowed",
+  "tournaments.betaCards.warning":
+    "Beta cards are allowed. Decks can use cards from unreleased products, and those cards may still change before release.",
   "tournaments.detail.cardPool": "Card pool",
   "tournaments.create.randomBotStyles": "Random bot styles",
   "tournaments.create.randomBotStylesDesc":
@@ -63,8 +69,6 @@ export const tournamentDetailEn = {
   "tournaments.catalog.mineEntries": "Signed up",
   "tournaments.catalog.mineOrganized": "Organized by you",
   "tournaments.catalog.mineEmpty": "You have not joined or organized an event yet. Explore the list to find one.",
-  "tournaments.detail.copyLink": "Copy link",
-  "tournaments.detail.linkCopied": "Link copied",
   "tournaments.detail.spotsLeft": "{count} left",
   "tournaments.detail.passwordNote": "This event needs a password. Ask the organizer before you sign up.",
   "tournaments.detail.registrationCloses": "Sign-ups close {time}",
@@ -224,4 +228,6 @@ export const tournamentDetailEn = {
   "tournaments.format.pointsLoss": "Loss",
   "tournaments.format.pointsValue": "Win {win} · Draw {draw} · Loss {loss}",
   "tournaments.create.pointsAuto": "Auto (3/1/0)",
+  "notifications.tournament.started": "{name} has started. Open the tournament to see your pairing.",
+  "notifications.tournament.matchReady": "Round {round} of {name} is ready. Join your table now.",
 };

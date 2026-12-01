@@ -1,5 +1,4 @@
-import { ReplayDeckIcons } from "@/replays/ReplayDeckIcons";
-import { ReplayDeckDialog } from "@/replays/ReplayDeckDialog";
+import { UsedDeckDialog } from "@/game/UsedDeckDialog";
 import { getReplayResult } from "@/replays/getReplayResult";
 import { useReplayEnding } from "@/replays/useReplayEnding";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
@@ -10,11 +9,12 @@ import { LogEffectTags } from "@/game/log/LogEffectTags";
 import type { PresentationControls, PresentationProbe } from "../game/presentationProbe";
 import { useTranslation } from "../i18n";
 import { Icons } from "../design/icons";
-import { Button } from "../design/primitives";
+import { Button, Switch } from "../design/primitives";
 import { createPlaybackClock, frameDelay, playbackState, presentationEnd, turnPositions } from "./playback";
 import { SEQUENTIAL_PACING_ENABLED } from "../features";
 import { createAnimationPlayback } from "../game/animationPlayback";
 import { ReplayRecording } from "./ReplayRecording";
+import { Pause, Play, SkipBack, SkipForward } from "lucide-react";
 import { ReplayControls } from "@/replays/ReplayControls";
 import { ReplayTimeline } from "@/replays/ReplayTimeline";
 import { useMediaQuery } from "@/design/useMediaQuery";
@@ -22,9 +22,14 @@ import { ReplayQuickAnnotate } from "@/replays/annotations/ReplayQuickAnnotate";
 import { ReplayAnnotationPanel } from "@/replays/annotations/ReplayAnnotationPanel";
 import { useReplayAnnotations } from "@/replays/annotations/useReplayAnnotations";
 import { buildReplayAnnotationEntries } from "@/replays/annotations/buildReplayAnnotationEntries";
+import { ReplayLogCopyButton } from "@/replays/ReplayLogCopyButton";
+import type { DeckListing } from "@/game/decks";
 
 const emptyDeck = { mainDeck: [], eggDeck: [] };
 const ANNOTATION_SHEET_QUERY = "(width < 600px)";
+const IDLE_MS = 2500;
+const CHROME_IN_USE =
+  ".replay-controls:hover, .replay-player__tools:hover, .replay-player__heading:hover, .replay-recording-trigger:hover, .replay-controls details[open], .replay-controls:has(:focus-visible), .replay-player__tools:has(:focus-visible), .replay-player__heading:has(:focus-visible)";
 const acknowledgeDecision = () => undefined;
 
 export function ReplayPlayer({
@@ -33,12 +38,14 @@ export function ReplayPlayer({
   devProbe,
   initialIndex = 0,
   shareId,
+  onCopyDeck,
 }: {
   replay: MatchReplay;
   onClose: () => void;
   devProbe?: PresentationProbe;
   initialIndex?: number;
   shareId?: string;
+  onCopyDeck?: (deck: DeckListing) => void;
 }) {
   const observer = useRef(devProbe);
   observer.current = devProbe;
@@ -70,6 +77,7 @@ export function ReplayPlayer({
   );
   const [controlsVisible, setControlsVisible] = useState(true);
   const [controlsInset, setControlsInset] = useState(0);
+  const [idle, setIdle] = useState(false);
   const annotationSheet = useMediaQuery(ANNOTATION_SHEET_QUERY) && annotationsOpen;
   const [recordingMode, setRecordingMode] = useState(false);
   const history = useRef<HTMLElement>(null);
@@ -210,6 +218,32 @@ export function ReplayPlayer({
     return () => clearInterval(interval);
   }, [clock, playing, jumping, atEnd, replay, cursor.index, skipThinking]);
   useEffect(() => {
+    const element = surface.current;
+    if (!element) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const rest = () => {
+      if (element.querySelector(CHROME_IN_USE)) {
+        timer = setTimeout(rest, IDLE_MS);
+        return;
+      }
+      setIdle(true);
+    };
+    const wake = () => {
+      setIdle(false);
+      clearTimeout(timer);
+      timer = setTimeout(rest, IDLE_MS);
+    };
+    const activity = ["pointermove", "pointerdown", "wheel", "touchstart"] as const;
+    for (const type of activity) element.addEventListener(type, wake, { passive: true });
+    window.addEventListener("keydown", wake);
+    timer = setTimeout(rest, IDLE_MS);
+    return () => {
+      clearTimeout(timer);
+      for (const type of activity) element.removeEventListener(type, wake);
+      window.removeEventListener("keydown", wake);
+    };
+  }, []);
+  useEffect(() => {
     if (!historyOpen) return;
     history.current?.querySelector<HTMLElement>('[aria-current="step"]')?.scrollIntoView({ block: "nearest" });
   }, [historyOpen, cursor.index]);
@@ -296,6 +330,7 @@ export function ReplayPlayer({
     <section
       ref={surface}
       className={`replay-player${recordingMode ? " replay-player--recording" : ""}`}
+      data-idle={idle && !historyOpen && !annotationsOpen && deckSeat === undefined ? true : undefined}
       aria-label={t("replay.title")}
       style={{ "--replay-controls-inset": `${controlsInset}px` } as CSSProperties}
     >
@@ -328,7 +363,11 @@ export function ReplayPlayer({
         </div>
       </header>
       {deckSeat !== undefined && replay.decks?.[deckSeat] ? (
-        <ReplayDeckDialog deck={replay.decks[deckSeat]} onClose={() => setDeckSeat(undefined)} />
+        <UsedDeckDialog
+          snapshot={{ ...replay.decks[deckSeat], deckId: null }}
+          onCopy={onCopyDeck}
+          onClose={() => setDeckSeat(undefined)}
+        />
       ) : null}
       <p className="aegis-sr-only">
         {t("replay.perspective", {
@@ -376,6 +415,12 @@ export function ReplayPlayer({
           <aside ref={history} id="replay-history" className="replay-history" aria-label={t("replay.log")}>
             <header>
               <h2>{t("replay.log")}</h2>
+              <ReplayLogCopyButton
+                lines={labels.map(
+                  (label, index) =>
+                    `${index + 1}. ${t("replay.turn")} ${replay.frames[index]!.state.turnCount} · ${label}`,
+                )}
+              />
               <Button
                 size="sm"
                 variant="ghost"
@@ -453,160 +498,184 @@ export function ReplayPlayer({
         </button>
       </div>
       <ReplayControls visible={controlsVisible && !annotationSheet} onDockedInsetChange={setControlsInset}>
-        <div className="replay-controls__timeline">
-          <ReplayTimeline
-            replay={replay}
-            logLines={logLines}
-            index={cursor.index}
-            annotations={annotationEntries}
-            onSeek={seek}
-            onJump={jump}
-          />
-          <span role="status" title={atEnd && settled ? t("replay.finished") : labels[cursor.index]}>
-            {atEnd && settled ? t("replay.finished") : labels[cursor.index]}
-          </span>
-        </div>
-        <div className="replay-player__decks">
-          <ReplayDeckIcons summary={replay} />
-          {replay.decks?.map((deck, seat) =>
-            deck ? (
-              <button key={seat} type="button" onClick={() => setDeckSeat(seat as Seat)}>
-                <span>{replay.players[seat]}</span>
-                <strong>{deck.deckName}</strong>
-              </button>
-            ) : null,
-          )}
-        </div>
-        <div className="replay-controls__buttons">
+        <ReplayTimeline
+          replay={replay}
+          logLines={logLines}
+          index={cursor.index}
+          annotations={annotationEntries}
+          onSeek={seek}
+          onJump={jump}
+        />
+        <div className="replay-controls__row">
           <div className="replay-controls__transport">
-            <Button
-              size="sm"
-              variant="secondary"
+            <button
+              type="button"
+              className="replay-controls__icon"
               disabled={cursor.index === 0}
               onClick={() => seek(0)}
               aria-label={t("replay.start")}
+              title={t("replay.start")}
             >
-              <Icons.ChevronLeft size={18} />
-              <span className="replay-controls__edge" aria-hidden="true" />
-            </Button>
-            <Button
-              size="sm"
-              variant="secondary"
+              <SkipBack size={18} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="replay-controls__icon"
               disabled={cursor.index === 0}
               onClick={() => seek(cursor.index - 1)}
               aria-label={t("replay.previous")}
+              title={t("replay.previous")}
             >
-              <Icons.ChevronLeft size={18} />
-            </Button>
-            <Button
-              className="replay-controls__play"
-              size="sm"
-              icon={playing ? Icons.Pause : Icons.Play}
+              <Icons.ChevronLeft size={20} />
+            </button>
+            <button
+              type="button"
+              className="replay-controls__icon replay-controls__play"
               onClick={togglePlay}
               aria-pressed={playing}
+              aria-label={t(playing ? "replay.pause" : "replay.play")}
+              title={t(playing ? "replay.pause" : "replay.play")}
             >
-              <span className="replay-controls__play-label">{t(playing ? "replay.pause" : "replay.play")}</span>
-            </Button>
-            <Button
-              size="sm"
-              variant="secondary"
+              {playing ? <Pause size={22} aria-hidden="true" /> : <Play size={22} aria-hidden="true" />}
+            </button>
+            <button
+              type="button"
+              className="replay-controls__icon"
               disabled={atEnd}
               onClick={() => jump(cursor.index + 1)}
               aria-label={t("replay.next")}
+              title={t("replay.next")}
             >
-              <Icons.ChevronRight size={18} />
-            </Button>
-            <Button
-              size="sm"
-              variant="secondary"
+              <Icons.ChevronRight size={20} />
+            </button>
+            <button
+              type="button"
+              className="replay-controls__icon"
               disabled={atEnd}
               onClick={() => seek(replay.frames.length - 1)}
               aria-label={t("replay.end")}
+              title={t("replay.end")}
             >
-              <Icons.ChevronRight size={18} />
-              <span className="replay-controls__edge" aria-hidden="true" />
-            </Button>
+              <SkipForward size={18} aria-hidden="true" />
+            </button>
           </div>
-          {annotations.canAnnotate ? (
-            <ReplayQuickAnnotate
-              annotations={annotations}
-              index={cursor.index}
-              turn={replay.frames[cursor.index]?.state.turnCount ?? 0}
-            />
-          ) : null}
-          <details className="replay-controls__options">
-            <summary aria-label={t("replay.options")}>
-              <Icons.Settings size={20} />
-              <span>{t("replay.options")}</span>
-            </summary>
-            <div className="replay-controls__settings">
-              <label>
-                <span>{t("replay.skipThinking")}</span>
-                <input
-                  type="checkbox"
-                  checked={skipThinking}
-                  onChange={(event) => {
-                    clock.reset();
-                    setSkipThinking(event.target.checked);
-                  }}
-                />
-              </label>
-              <label>
-                <span>{t("replay.speedShort")}</span>
-                <select
-                  aria-label={t("replay.speed")}
-                  value={speed}
-                  onChange={(event) => setSpeed(Number(event.target.value))}
-                >
-                  {[0.5, 1, 2, 4].map((value) => (
-                    <option key={value} value={value}>
-                      {value}×
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                <span>{t("replay.turn")}</span>
-                <select
-                  aria-label={t("replay.turn")}
-                  value={currentTurn.index}
-                  onChange={(event) => seek(Number(event.target.value))}
-                >
-                  {turns.map((turn) => (
-                    <option key={turn.index} value={turn.index}>
-                      {turn.turn} · {replay.players[turn.seat]}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              {replay.visibleHandSeats.length > 0 ? (
-                <label>
-                  <span>{t("replay.hands")}</span>
-                  <select
-                    aria-label={t("replay.hands")}
-                    value={showHand ? "show" : "hide"}
-                    onChange={(event) => {
+          <span className="replay-controls__status">
+            <span className="replay-controls__time">
+              {t("replay.action", { current: cursor.index + 1, total: replay.frames.length })}
+            </span>
+            <span
+              className="replay-controls__chapter"
+              role="status"
+              title={atEnd && settled ? t("replay.finished") : labels[cursor.index]}
+            >
+              {atEnd && settled ? t("replay.finished") : labels[cursor.index]}
+            </span>
+          </span>
+          <div className="replay-controls__end">
+            {annotations.canAnnotate ? (
+              <ReplayQuickAnnotate
+                annotations={annotations}
+                index={cursor.index}
+                turn={replay.frames[cursor.index]?.state.turnCount ?? 0}
+              />
+            ) : null}
+            <details className="replay-controls__options">
+              <summary aria-label={t("replay.options")} title={t("replay.options")}>
+                <Icons.Settings size={20} />
+              </summary>
+              <div className="replay-controls__settings">
+                <div className="replay-controls__group">
+                  <Switch
+                    checked={skipThinking}
+                    label={t("replay.skipThinking")}
+                    onChange={(checked) => {
+                      clock.reset();
+                      setSkipThinking(checked);
+                    }}
+                  />
+                  <label>
+                    <span>{t("replay.speedShort")}</span>
+                    <select
+                      className="aegis-field__control"
+                      aria-label={t("replay.speed")}
+                      value={speed}
+                      onChange={(event) => setSpeed(Number(event.target.value))}
+                    >
+                      {[0.5, 1, 1.5, 2, 4].map((value) => (
+                        <option key={value} value={value}>
+                          {value}×
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    <span>{t("replay.turn")}</span>
+                    <select
+                      className="aegis-field__control"
+                      aria-label={t("replay.turn")}
+                      title={`${currentTurn.turn} · ${replay.players[currentTurn.seat]}`}
+                      value={currentTurn.index}
+                      onChange={(event) => seek(Number(event.target.value))}
+                    >
+                      {turns.map((turn) => (
+                        <option key={turn.index} value={turn.index}>
+                          {turn.turn} · {replay.players[turn.seat]}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+                <div className="replay-controls__group">
+                  {replay.visibleHandSeats.length > 0 ? (
+                    <label>
+                      <span>{t("replay.hands")}</span>
+                      <select
+                        className="aegis-field__control"
+                        aria-label={t("replay.hands")}
+                        value={showHand ? "show" : "hide"}
+                        onChange={(event) => {
+                          seek(cursor.index);
+                          setShowHand(event.target.value === "show");
+                        }}
+                      >
+                        <option value="show">{t("replay.hand.show")}</option>
+                        <option value="hide">{t("replay.hand.hide")}</option>
+                      </select>
+                    </label>
+                  ) : null}
+                  <Button
+                    className="replay-controls__flip"
+                    size="sm"
+                    variant="secondary"
+                    icon={Icons.RotateCcw}
+                    onClick={() => {
                       seek(cursor.index);
-                      setShowHand(event.target.value === "show");
+                      setViewerSeat((seat) => (1 - seat) as Seat);
                     }}
                   >
-                    <option value="show">{t("replay.hand.show")}</option>
-                    <option value="hide">{t("replay.hand.hide")}</option>
-                  </select>
-                </label>
-              ) : null}
-              <Button
-                size="sm"
-                variant="ghost"
-                onClick={() => {
-                  seek(cursor.index);
-                  setViewerSeat((seat) => (1 - seat) as Seat);
-                }}
-              >
-                {t("replay.flip")}
-              </Button>
-            </div>
-          </details>
+                    {t("replay.flip")}
+                  </Button>
+                </div>
+                {replay.decks?.some(Boolean) ? (
+                  <div className="replay-player__decks">
+                    {replay.decks.map((deck, seat) =>
+                      deck ? (
+                        <button
+                          key={seat}
+                          type="button"
+                          title={`${replay.players[seat]} · ${deck.deckName}`}
+                          onClick={() => setDeckSeat(seat as Seat)}
+                        >
+                          <span>{replay.players[seat]}</span>
+                          <strong>{deck.deckName}</strong>
+                        </button>
+                      ) : null,
+                    )}
+                  </div>
+                ) : null}
+              </div>
+            </details>
+          </div>
         </div>
       </ReplayControls>
     </section>

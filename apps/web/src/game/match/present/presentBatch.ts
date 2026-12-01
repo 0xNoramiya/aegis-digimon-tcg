@@ -96,6 +96,18 @@ export type PresentSegment = (
   continuingBatch?: boolean,
 ) => void;
 
+type FinishingBlowParams = { fresh: readonly ServerEvent[]; securityCountOf: (seat: Seat) => number | undefined };
+
+function isFinishingBlow({ fresh, securityCountOf }: FinishingBlowParams): boolean {
+  return fresh.some(
+    (event) =>
+      (event.kind === "gameOver" && event.reason === "security" && event.result.outcome === "win") ||
+      (event.kind === "attackDeclared" &&
+        event.target.kind === "player" &&
+        securityCountOf((1 - event.seat) as Seat) === 0),
+  );
+}
+
 function isPassageBoundary(event: ServerEvent | undefined): boolean {
   return (
     event?.kind === "effectTargetsSelected" ||
@@ -196,6 +208,7 @@ export function presentServerBatch({
   securityClausesReadRef,
   showcaseKeyRef,
   revealShowcaseKeyRef,
+  recentRevealsRef,
   cardSiteRef,
   effectSourceKeyRef,
   deckRiffleKeyRef,
@@ -320,6 +333,7 @@ export function presentServerBatch({
   securityClausesReadRef: MutableRefObject<Set<string>>;
   showcaseKeyRef: MutableRefObject<number>;
   revealShowcaseKeyRef: MutableRefObject<number>;
+  recentRevealsRef: MutableRefObject<Map<Seat, RevealShowcase>>;
   cardSiteRef: MutableRefObject<{
     locate: EffectSourceLookup;
     seatOf: (instanceId: string) => Seat | undefined;
@@ -467,18 +481,15 @@ export function presentServerBatch({
   batchVersionsRef.current.set(batchId, stateVersion);
   if (batchVersionsRef.current.size > 120)
     batchVersionsRef.current.delete(batchVersionsRef.current.keys().next().value!);
-  if (!replayingHistory && !continuingBatch)
-    progress.present(
-      batchId,
-      // A resumed unit's first results batch waits out the fresh beat over the board before it.
-      attackReady
-        ? boardBeforeAttack
-        : sequenced?.resumed
-          ? stateVersion - 1
-          : sequenced
-            ? announcedBoardVersion(fresh, sequenced, stateVersion)
-            : stateVersion,
-    );
+  // A resumed unit's first results batch waits out the fresh beat over the board before it.
+  const presentedBoardVersion = attackReady
+    ? boardBeforeAttack
+    : sequenced?.resumed
+      ? stateVersion - 1
+      : sequenced
+        ? announcedBoardVersion(fresh, sequenced, stateVersion)
+        : stateVersion;
+  if (!replayingHistory && !continuingBatch) progress.present(batchId, presentedBoardVersion);
   if (!replayingHistory) traceCueBatch(`${batchId} ${fresh.map((event) => event.kind).join(",")}`);
   const {
     refusal,
@@ -759,9 +770,16 @@ export function presentServerBatch({
     const showcasePlays = queue.getMode() === "live";
     // A security check owns the centre of the screen and reads its card's reveals beside it,
     // so a reveal it causes stays in the narration panel instead of competing for the stage.
+    const showcasedEventIndices = new Set<number>();
     const revealShowcases =
       showcasePlays && !securityPresentation && revealOnStageRef.current === null
-        ? revealShowcasesFromEvents(fresh, viewerSeat, () => (revealShowcaseKeyRef.current += 1))
+        ? revealShowcasesFromEvents(
+            fresh,
+            viewerSeat,
+            () => (revealShowcaseKeyRef.current += 1),
+            recentRevealsRef.current,
+            showcasedEventIndices,
+          )
         : [];
     const arrivalPresentations = new Map<ServerEvent, ArrivalPresentation>();
     const revealCompletionGates = new Map(
@@ -821,6 +839,11 @@ export function presentServerBatch({
     // source still focuses, so the viewer can see which copies paid their activation cost.
     const groupedAt = new Set(sequenced?.grouped.map(({ eventIndex }) => eventIndex));
     const { announcement, opened, panelAt } = collected;
+    for (let index = opened.length - 1; index >= 0; index -= 1) {
+      if (!showcasedEventIndices.has(panelAt[index]!)) continue;
+      opened.splice(index, 1);
+      panelAt.splice(index, 1);
+    }
     const kept = collected.raised.flatMap((notice, index) =>
       groupedAt.has(collected.noticeAt[index]!) ? [] : [{ notice, at: collected.noticeAt[index]! }],
     );
@@ -887,6 +910,7 @@ export function presentServerBatch({
       combatLeadInMs,
       combatCompletionGate: battleGate,
       cardSiteRef,
+      lastVisibleArtRef,
       effectSourceKeyRef,
       setEffectSources,
       enqueue,
@@ -908,10 +932,10 @@ export function presentServerBatch({
     }
     // A paced unit pins the complete snapshot through its announcement. A legacy gauge
     // hold from a later queued unit would replace that snapshot's earlier memory value.
-    if (!unitGate)
+    if (!unitGate || presentedBoardVersion === stateVersion)
       enqueueMemoryHold({
         fresh,
-        announceGate: batchAnnounceGate,
+        announceGate: unitGate ?? batchAnnounceGate,
         turnSeat: turnSeatBeforeBatch,
         memoryHoldKeyRef,
         setHeldMemory,
@@ -1045,7 +1069,14 @@ export function presentServerBatch({
       enqueue,
     });
     enqueueAttackAnnouncement({
-      announcement,
+      announcement: isFinishingBlow({
+        fresh,
+        securityCountOf: (seat) =>
+          snapshots.find((snapshot) => snapshot.stateVersion === stateVersion)?.state.players[seat]?.securityCount ??
+          state?.players[seat]?.securityCount,
+      })
+        ? null
+        : announcement,
       setAttackAnnouncement,
       enqueue: attackReady
         ? (step) => enqueue(afterGate(step, attackReady, CONSEQUENCE_GATE_MAX_MS, "attack/ready"))

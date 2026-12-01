@@ -6,7 +6,7 @@ import { Sigil } from "@/design/Sigil";
 import { formatDp } from "@/design/formatDp";
 import { useCardImageUrls } from "@/design/tokenArt/useCardImageUrls";
 import { getCardDefinition, type CardColor, type CardDefinition } from "@aegis/shared";
-import { useEffect, useState, type ReactNode } from "react";
+import { memo, useEffect, useState, type ReactNode } from "react";
 import { DEFAULT_CARD_SLEEVE, DEFAULT_EGG_SLEEVE, useCardSleeve, useEggSleeve } from "./sleeve";
 import { COLORS, colorKey, paletteFor, palettePairFor } from "./theme";
 import { CARD_SUSPEND_MOTION } from "./cardMotion";
@@ -34,7 +34,7 @@ export function LevelPips({ level, color }: { level?: number; color: string }) {
 }
 
 /** Card back — a faceted shield over a muted field (security / opponent cards). */
-export function CardBack({
+export const CardBack = memo(function CardBack({
   width = 70,
   label,
   useSelectedSleeve = true,
@@ -121,7 +121,7 @@ export function CardBack({
       ) : null}
     </div>
   );
-}
+});
 
 /** Full card (≈200×280 baseline; scale via `width`). For grids and detail. */
 export function CardFull({
@@ -288,6 +288,9 @@ type TokenInfoParams = {
   reference?: string;
 };
 
+const DP_UP_SCALE = 0.62;
+const DP_DOWN_SCALE = 0.85;
+
 function TokenInfo({ def, width, dp, dpDelta, renderDpDelta, reference }: TokenInfoParams) {
   const translations = useCardTranslations();
   const scale = width / 92;
@@ -305,7 +308,7 @@ function TokenInfo({ def, width, dp, dpDelta, renderDpDelta, reference }: TokenI
     <span
       data-dp={dpDelta < 0 ? "down" : "up"}
       style={{
-        fontSize: "0.62em",
+        fontSize: dpDelta < 0 ? `${DP_DOWN_SCALE}em` : `${DP_UP_SCALE}em`,
         fontWeight: 900,
         lineHeight: 1.25,
         padding: `${px(1)}px ${px(2)}px`,
@@ -325,7 +328,9 @@ function TokenInfo({ def, width, dp, dpDelta, renderDpDelta, reference }: TokenI
   const dpFontSize = `calc(${px(13)}px * ${dpBoost})`;
   const hasNonRoundDp = dpValue % 1000 !== 0 || (hasDelta && dpDelta % 1000 !== 0);
   const totalCharacterWidth = formatDp(dpValue).length * 0.65;
-  const deltaCharacterWidth = hasDelta ? (formatDp(Math.abs(dpDelta)).length + 1) * 0.62 * 0.65 : 0;
+  const deltaCharacterWidth = hasDelta
+    ? (formatDp(Math.abs(dpDelta)).length + 1) * (dpDelta < 0 ? DP_DOWN_SCALE : DP_UP_SCALE) * 0.65
+    : 0;
   const dpContentWidth = width - px(18) - 4 - (hasDelta ? px(6) : 0);
   const dpFontLimit = dpContentWidth / (totalCharacterWidth + deltaCharacterWidth);
   const dpReadout =
@@ -445,6 +450,7 @@ function TokenInfo({ def, width, dp, dpDelta, renderDpDelta, reference }: TokenI
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: px(3) }}>
           <span
             data-card-name
+            data-field-referenced={!!reference || undefined}
             style={{
               color: "#fff",
               fontSize: px(9.5),

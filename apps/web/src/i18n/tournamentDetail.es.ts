@@ -15,6 +15,12 @@ export const tournamentDetailEs = {
   "tournaments.myMatch.roundTable": "Ronda {round} · Mesa {table}",
   "tournaments.myMatch.you": "Tú",
   "tournaments.myMatch.versus": "contra {opponent}",
+  "tournaments.create.allowBetaCards": "Permitir cartas beta",
+  "tournaments.create.allowBetaCardsDesc": "Los mazos pueden usar cartas de productos aún no lanzados.",
+  "tournaments.betaCards.label": "Cartas beta",
+  "tournaments.betaCards.allowed": "Permitidas",
+  "tournaments.betaCards.warning":
+    "Se permiten cartas beta. Los mazos pueden usar cartas de productos no lanzados, y esas cartas aún pueden cambiar antes del lanzamiento.",
   "tournaments.detail.cardPool": "Cartas válidas",
   "tournaments.create.randomBotStyles": "Estilos de bot aleatorios",
   "tournaments.create.randomBotStylesDesc":
@@ -64,8 +70,6 @@ export const tournamentDetailEs = {
   "tournaments.catalog.mineOrganized": "Organizados por ti",
   "tournaments.catalog.mineEmpty":
     "Aún no te has unido ni has organizado ningún evento. Explora la lista para encontrar uno.",
-  "tournaments.detail.copyLink": "Copiar enlace",
-  "tournaments.detail.linkCopied": "Enlace copiado",
   "tournaments.detail.spotsLeft": "quedan {count}",
   "tournaments.detail.passwordNote": "Este evento requiere contraseña. Pídela al organizador antes de inscribirte.",
   "tournaments.detail.registrationCloses": "Las inscripciones cierran {time}",
@@ -230,4 +234,6 @@ export const tournamentDetailEs = {
   "tournaments.format.pointsLoss": "Derrota",
   "tournaments.format.pointsValue": "Victoria {win} · Empate {draw} · Derrota {loss}",
   "tournaments.create.pointsAuto": "Automático (3/1/0)",
+  "notifications.tournament.started": "{name} ha comenzado. Abre el torneo para ver tu emparejamiento.",
+  "notifications.tournament.matchReady": "La ronda {round} de {name} está lista. Entra en tu mesa ahora.",
 };

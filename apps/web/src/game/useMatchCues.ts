@@ -40,6 +40,7 @@ import { useResultHold } from "./match/queue/useResultHold";
 import { isFinitePlaybackStep } from "@/game/match/queue/isFinitePlaybackStep";
 import { useMatchFinale } from "@/game/match/queue/useMatchFinale";
 import { usePhaseBanners } from "./match/queue/usePhaseBanners";
+import { waitsForPhaseRibbons } from "./match/queue/waitsForPhaseRibbons";
 import { useDpPulses } from "./match/watchers/useDpPulses";
 import { useDrawWatcher } from "./match/watchers/useDrawWatcher";
 import { useRestrictionPulses } from "./match/watchers/useRestrictionPulses";
@@ -324,28 +325,24 @@ export function useMatchCues({
     });
     const counted = (step: AnimationStep): AnimationStep => {
       const phaseOrder = step.origin?.phaseOrder ?? enqueuePhaseOrderRef.current ?? completedPhaseOrderRef.current;
-      const gated =
-        step.track === "phaseBanner" ||
-        step.track === "unsuspendSweep" ||
-        step.track === CueTrack.DrawPresentation ||
-        step.track?.startsWith("turnDrawFlight-")
-          ? step
-          : {
-              ...step,
-              async run(context: AnimationStepContext) {
-                // Later server batches may arrive while a ribbon is still on screen.
-                // Keep their visual cues behind that ribbon, preserving its full duration.
-                while (
-                  (visiblePhaseBannerRef.current || completedPhaseOrderRef.current < phaseOrder) &&
-                  !context.cancelled &&
-                  !context.skipping &&
-                  context.mode === "live"
-                ) {
-                  await context.wait(16);
-                }
-                await step.run(context);
-              },
-            };
+      const gated = !waitsForPhaseRibbons(step)
+        ? step
+        : {
+            ...step,
+            async run(context: AnimationStepContext) {
+              // Later server batches may arrive while a ribbon is still on screen.
+              // Keep their visual cues behind that ribbon, preserving its full duration.
+              while (
+                (visiblePhaseBannerRef.current || completedPhaseOrderRef.current < phaseOrder) &&
+                !context.cancelled &&
+                !context.skipping &&
+                context.mode === "live"
+              ) {
+                await context.wait(16);
+              }
+              await step.run(context);
+            },
+          };
       // A replayed or drained step presents no moment of its own: reconnect history and a
       // screen with no animation to watch both render the live board (presentedState.ts).
       const countedStep =
@@ -495,7 +492,7 @@ export function useMatchCues({
   const [heldSuspendedIds, setHeldSuspendedIds] = useState<ReadonlySet<string>>(new Set());
   const previousDrawStateRef = useRef<GameState | undefined>(undefined);
   const phaseBaselineRef = useRef(false);
-  const lastPhaseEventRef = useRef<Extract<ServerEvent, { kind: "phaseChanged" | "turnEnded" }> | undefined>(undefined);
+  const lastPhaseEventRef = useRef<ServerEvent | undefined>(undefined);
   /** The seat whose turn-start draw is held back, or null while nothing is held. */
   const drawPhaseWaitingRef = useRef<DrawPhaseOwner | null>(null);
   const [combatImpactIds, setCombatImpactIds] = useState<ReadonlySet<string>>(new Set());
@@ -614,6 +611,7 @@ export function useMatchCues({
   const topResolutions = useMemo(createStackTopResolutions, []);
   const showcaseKeyRef = useRef(0);
   const revealShowcaseKeyRef = useRef(0);
+  const recentRevealsRef = useRef(new Map<Seat, RevealShowcase>());
   const dpPulseKeyRef = useRef(0);
   const freezePulseKeyRef = useRef(0);
   const effectSourceKeyRef = useRef(0);
@@ -746,6 +744,7 @@ export function useMatchCues({
       const snapshot = phaseStateRef.current.snapshots?.find((entry) => entry.stateVersion === version);
       return snapshot ? buildCardSiteIndex(snapshot.state) : undefined;
     },
+    lastVisibleArtRef,
     effectNarrationTracksRef,
     heldOriginsRef,
     enqueuePhaseOrderRef,
@@ -1011,6 +1010,7 @@ export function useMatchCues({
       securityClausesReadRef,
       showcaseKeyRef,
       revealShowcaseKeyRef,
+      recentRevealsRef,
       cardSiteRef,
       effectSourceKeyRef,
       deckRiffleKeyRef,
@@ -1076,6 +1076,7 @@ export function useMatchCues({
     eventTimeline,
     viewerSeat,
     queue,
+    progress,
     phaseOrdersRef,
     nextPhaseOrderRef,
     completedPhaseOrderRef,
@@ -1208,6 +1209,15 @@ export function useMatchCues({
     lastClauseAt: narration.size > 0 ? Math.max(...[...narration.values()].map((item) => item.createdAt)) : undefined,
     queueActivity,
     queue,
+    viewerConceded: batches.some((batch) =>
+      batch.events.some(
+        (event) =>
+          event.kind === "gameOver" &&
+          event.reason === "surrender" &&
+          event.result.outcome === "win" &&
+          event.result.winnerSeat !== viewerSeat,
+      ),
+    ),
   });
 
   const finale = useMatchFinale({ batches, gameOver: state?.gameOver === true, queue, board: anchors.board });

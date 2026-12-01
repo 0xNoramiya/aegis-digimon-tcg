@@ -10,6 +10,7 @@ export const deckOddsJa = {
   "deckOdds.empty": "キーカードを選ぶと、各ターンまでに引ける確率を表示します。",
   "deckOdds.openingShort": "手札",
   "deckOdds.turnShort": "T{turn}",
+  "deckOdds.anyKeyCard": "いずれかのキーカード",
   "deckOdds.allKeyCards": "キーカードすべて",
   "deckOdds.rookies": "レベル3デジモン ×{count}",
   "deckOdds.withOneMore": "{turn}までの{card}: 現在{before}、1枚増やすと{after}",

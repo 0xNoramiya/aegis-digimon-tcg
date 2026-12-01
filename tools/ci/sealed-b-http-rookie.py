@@ -10,7 +10,7 @@ import subprocess
 import sys
 import types
 
-SOURCE = "5ddf7794da44aaa8adb6e1eeb1b13d8b840d3c49"
+SOURCE = "4acf9fa19e857ef8d969f91e42e4eb844d5fd1ad"
 ALLOW = {".github/workflows/sealed-b-http-rookie.yml", "tools/ci/sealed-b-http-rookie.py", "tools/ci/sealed-b-http-rookie.json"}
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -199,7 +199,7 @@ def source_checkpoint(out, label, expected_head):
     ci = {name: digest(ROOT / name) for name in sorted(ALLOW)}
     value = dict(head=head, status=status, indexSHA256=hashlib.sha256(raw_index).hexdigest(), sourceEntries=len(actual), source=actual, ci=ci, delta=sorted(changed))
     write_ledger(out, label + "-source", value)
-    if head != expected_head or status or changed != ALLOW or len(actual) != 20006 or any(actual[n][:2] != baseline[n] for n in baseline):
+    if head != expected_head or status or changed != ALLOW or len(actual) != 20670 or any(actual[n][:2] != baseline[n] for n in baseline):
         raise RuntimeError("Source/HEAD/status/allowlist guard failed: " + label)
     return {k: v for k, v in value.items() if k != "source"}
 
@@ -362,7 +362,7 @@ def main():
     out.mkdir(parents=True, exist_ok=False)
     meta = json.loads((ROOT / "tools/ci/sealed-b-http-rookie.json").read_text())
     expected_head = os.environ["GITHUB_SHA"]
-    if meta["source"] != SOURCE or meta["sourceEntries"] != 20006 or meta["specs"] != ['manual-mode.spec.ts', 'friendships.spec.ts', 'social-challenges.spec.ts', 'social-messages.spec.ts', 'large-trigger-resolution-plan.spec.ts', 'prevention-requires-each-suspension.spec.ts', 'quick-chat.spec.ts', 'olympos-preset-spelling.spec.ts', 'sealed-rookie-placement.spec.ts']:
+    if meta["source"] != SOURCE or meta["sourceEntries"] != 20670 or meta["specs"] != ['manual-mode.spec.ts', 'friendships.spec.ts', 'social-challenges.spec.ts', 'social-messages.spec.ts', 'large-trigger-resolution-plan.spec.ts', 'prevention-requires-each-suspension.spec.ts', 'quick-chat.spec.ts', 'olympos-preset-spelling.spec.ts', 'sealed-rookie-placement.spec.ts']:
         raise RuntimeError("Source metadata mismatch")
     git("merge-base", "--is-ancestor", SOURCE, "HEAD")
     env = dict(os.environ, NODE_ENV="test", TMPDIR=str(out.parent / "runtime"), PLAYWRIGHT_BROWSERS_PATH=str(out.parent / "browsers"))

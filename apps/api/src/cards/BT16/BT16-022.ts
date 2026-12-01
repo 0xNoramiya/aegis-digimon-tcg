@@ -15,7 +15,6 @@ const compiled: CompiledCard = {
     },
     {
       trigger: "WhenAttacking",
-      isInherited: true,
       actions: [
         {
           effectTextPart: "[When Attacking] Trash any 1 digivolution card of 1 of your opponent's Digimon.",
@@ -24,7 +23,6 @@ const compiled: CompiledCard = {
             filter: {
               controller: "opponent",
               kind: ["Digimon"],
-              digivolutionCards: "hasAny",
             },
             count: 1,
           },
