@@ -251,7 +251,7 @@ def transition(name, before, after, out):
     video_directory = str(ROOT / ".local/validation/videos")
     if name == "execute-social-messages":
         screenshot_files |= {p for p in changed if str(Path(p).parent) == video_directory and
-                             re.fullmatch(r"[a-f0-9]{32}\.webm", Path(p).name)}
+                             re.fullmatch(r"(?:page@)?[a-f0-9]{32}\.webm", Path(p).name)}
     screenshot_directories = {str(ROOT / ".local"), str(ROOT / ".local/validation")} if screenshot_files else set()
     if name == "execute-social-messages":
         screenshot_directories.add(video_directory)
@@ -452,8 +452,8 @@ def main():
         if len(all_cases) != 33 or sorted(map(identity, all_cases)) != sorted(map(identity, meta["expectedCases"])):
             raise RuntimeError("Current-head exact33 collection multiset changed")
         remaining = [case for case in all_cases if case["file"] in meta["executeSpecs"]]
-        if meta["executeSpecs"] != meta["specs"] or len(remaining) != 33 or sorted(map(identity, remaining)) != sorted(map(identity, meta["expectedExecuteCases"])):
-            raise RuntimeError("Exact33 current-head selection changed")
+        if meta["executeSpecs"] != meta["specs"][4:] or len(remaining) != 13 or sorted(map(identity, remaining)) != sorted(map(identity, meta["expectedExecuteCases"])):
+            raise RuntimeError("Exact13 unfinished source-identical selection changed")
         save(out, "continuation-case-inventory", dict(source=SOURCE, head=expected_head, cases=remaining,
              historicalCasesContributed=0, syntheticNativeRows=0))
         sequence(["execute-" + spec.removesuffix(".spec.ts") for spec in meta["executeSpecs"]], execute)
