@@ -10,6 +10,7 @@ export const deckOddsZhCN = {
   "deckOdds.empty": "选择关键卡，查看每个回合前抽到它们的概率。",
   "deckOdds.openingShort": "手牌",
   "deckOdds.turnShort": "T{turn}",
+  "deckOdds.anyKeyCard": "任一关键卡",
   "deckOdds.allKeyCards": "全部关键卡",
   "deckOdds.rookies": "等级3数码宝贝 ×{count}",
   "deckOdds.withOneMore": "{turn}前的{card}：现在{before}，多放一张为{after}",

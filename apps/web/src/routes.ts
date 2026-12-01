@@ -18,6 +18,7 @@ export interface AppRoute {
   settingsSectionId?: string;
   /** Shared replay links and the public replay list open the replays screen; `/replays` itself redirects to the profile. */
   replayId?: string;
+  tournamentReplay?: boolean;
   publicReplays?: boolean;
   tournament?: TournamentRoute;
   /** The public deck open on the community screen; absent on the browse list. */
@@ -130,6 +131,8 @@ export function routeFromPathname(pathname: string): AppRoute | undefined {
   if (["/profile", "/profile/replays", "/profile/customize", "/replays"].includes(normalized))
     return { screen: "settings", profile: true };
   if (normalized === "/replays/public") return { screen: "replays", publicReplays: true };
+  const tournamentGameId = /^\/replays\/tournament\/([^/]+)$/.exec(normalized)?.[1];
+  if (tournamentGameId) return { screen: "replays", replayId: safeDecode(tournamentGameId), tournamentReplay: true };
   const replayId = /^\/replays\/([^/]+)$/.exec(normalized)?.[1];
   if (replayId) return { screen: "replays", replayId: safeDecode(replayId) };
   if (normalized === "/settings") return { screen: "settings" };
@@ -142,6 +145,8 @@ export function pathForRoute(route: AppRoute): string {
   if (route.screen === "lobby" && route.rankedQueue) return "/play/ranked";
   if (route.screen === "settings" && route.profile) return "/profile";
   if (route.screen === "replays" && route.publicReplays) return "/replays/public";
+  if (route.screen === "replays" && route.replayId && route.tournamentReplay)
+    return `/replays/tournament/${encodeURIComponent(route.replayId)}`;
   if (route.screen === "replays") return route.replayId ? `/replays/${encodeURIComponent(route.replayId)}` : "/profile";
   if (route.screen === "community" && route.communityDeckId)
     return `/community/decks/${encodeURIComponent(route.communityDeckId)}`;

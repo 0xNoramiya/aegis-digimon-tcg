@@ -261,7 +261,7 @@ function PermanentViewBody({
               fate,
               cardName: [
                 cardName,
-                topId ? `(${topId})` : undefined,
+                !faceDown && topId ? `(${topId})` : undefined,
                 t("game.fieldReference", { reference: fieldReference }),
                 ...statusLabels,
                 perm.manualMarker,
@@ -428,8 +428,12 @@ function PermanentViewBody({
           cardWidth={permanentWidth}
         />
       ) : null}
-      {restrictions.length > 0 ? (
-        <PermanentRestrictionBadges restrictions={restrictions} forcedAttackGrants={forcedAttackGrants(perm)} />
+      {restrictions.length > 0 || perm.grantedEffectTexts.length > 0 ? (
+        <PermanentRestrictionBadges
+          restrictions={restrictions}
+          forcedAttackGrants={forcedAttackGrants(perm)}
+          grantedEffectTexts={[...perm.grantedEffectTexts]}
+        />
       ) : null}
       {onInspect && showInspect ? (
         <button

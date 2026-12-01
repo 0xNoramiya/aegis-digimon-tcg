@@ -20,6 +20,7 @@ import { setAutoHatchEnabled, useAutoHatch } from "../../autoHatch";
 import { setSkipNothingToDoEnabled } from "@/game/skipNothingToDo/setSkipNothingToDoEnabled";
 import { useSkipNothingToDo } from "@/game/skipNothingToDo/useSkipNothingToDo";
 import { setEffectConfirmationHoldEnabled, useEffectConfirmationHold } from "../../effectConfirmationHold";
+import { finaleZoomPreference } from "@/game/overlay/match/finaleZoomPreference";
 import { setHandAutoSortEnabled, useHandAutoSort } from "../../handAutoSort";
 import { arenaInputPreference } from "@/game/input/arenaInputPreference";
 import { useArenaInputEnabled } from "@/game/input/useArenaInputEnabled";
@@ -60,6 +61,7 @@ export function ArenaBoardSettings() {
   const skipNothingToDo = useSkipNothingToDo();
   const groupIdenticalTamers = useTamerGrouping();
   const effectConfirmationHold = useEffectConfirmationHold();
+  const finaleZoomEnabled = finaleZoomPreference.useEnabled();
   const effectPromptPosition = useEffectPromptPosition();
   const noticeDuration = useNoticeDuration();
   const noticeSize = useNoticeSize();
@@ -213,6 +215,14 @@ export function ArenaBoardSettings() {
             ))}
           </select>
           <small id={`${titleId}-card-confirmation-desc`}>{t("settings.cardConfirmationDesc")}</small>
+        </div>
+        <div className="game-arena-settings__row">
+          <Switch
+            checked={finaleZoomEnabled}
+            label={t("settings.finaleZoom")}
+            description={t("settings.finaleZoomDesc")}
+            onChange={finaleZoomPreference.setEnabled}
+          />
         </div>
         <div className="game-arena-settings__row">
           <Switch

@@ -10,6 +10,7 @@ export const deckOddsKo = {
   "deckOdds.empty": "핵심 카드를 고르면 각 턴까지 뽑을 확률을 보여 줍니다.",
   "deckOdds.openingShort": "패",
   "deckOdds.turnShort": "T{turn}",
+  "deckOdds.anyKeyCard": "핵심 카드 중 하나",
   "deckOdds.allKeyCards": "핵심 카드 전부",
   "deckOdds.rookies": "레벨 3 디지몬 ×{count}",
   "deckOdds.withOneMore": "{turn}까지 {card}: 지금 {before}, 1장 더 넣으면 {after}",

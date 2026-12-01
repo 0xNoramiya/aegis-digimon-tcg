@@ -24,6 +24,7 @@ export const SOUND_KINDS = [
   "protect",
   "prompt",
   "timerTick",
+  "timeWarning",
   "phase",
   "securityDeal",
   "optionUse",
@@ -299,6 +300,14 @@ export function audioRecipe(
     case "timerTick":
       play("tap", 0, 0.2);
       tone("pluck", 0, 0.06, 0.02, midi(93));
+      break;
+    case "timeWarning":
+      for (const beat of [0, 0.18]) {
+        play("tap", beat, 0.26);
+        tone("glass", beat, 0.32, 0.1, midi(93));
+        tone("body", beat, 0.2, 0.05, midi(69));
+      }
+      tone("glass", 0.36, 0.5, 0.09, midi(88));
       break;
     case "phase":
       play("slide", 0, 0.16);

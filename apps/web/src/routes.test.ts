@@ -35,6 +35,7 @@ describe("application routes", () => {
     ["/replays", { screen: "settings", profile: true }],
     ["/replays/saved-id", { screen: "replays", replayId: "saved-id" }],
     ["/replays/public", { screen: "replays", publicReplays: true }],
+    ["/replays/tournament/game-id", { screen: "replays", replayId: "game-id", tournamentReplay: true }],
     ["/whats-new", { screen: "releases" }],
   ])("parses %s", (pathname, expected) => {
     expect(routeFromPathname(pathname)).toEqual(expected);
@@ -44,6 +45,9 @@ describe("application routes", () => {
     expect(pathForRoute({ screen: "settings", profile: true })).toBe("/profile");
     expect(pathForRoute({ screen: "replays", replayId: "saved-id" })).toBe("/replays/saved-id");
     expect(pathForRoute({ screen: "replays" })).toBe("/profile");
+    expect(pathForRoute({ screen: "replays", replayId: "game-id", tournamentReplay: true })).toBe(
+      "/replays/tournament/game-id",
+    );
   });
 
   it("round-trips the public replay list", () => {

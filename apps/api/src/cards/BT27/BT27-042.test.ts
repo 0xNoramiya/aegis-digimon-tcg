@@ -18,8 +18,8 @@ const kingIn = (seat: 0 | 1, s: ReturnType<typeof setupEngine>) =>
   s.state.players[seat]!.battleArea.find(({ topCard }) => topCard.cardId === KING);
 
 describe("KingChessmon", () => {
-  it("offers the Japanese art under the canonical card", () => {
-    expect(getCardArts(KING).map((art) => art.artId)).toEqual([KING, `${KING}-J`]);
+  it("offers the Japanese and Chinese arts under the canonical card", () => {
+    expect(getCardArts(KING).map((art) => art.artId)).toEqual([KING, `${KING}-J`, `${KING}-C`]);
   });
 
   it("plays by Assembly for 5 less with Lv.5, Lv.4 and Lv.3 Chessmon cards from the trash", async () => {

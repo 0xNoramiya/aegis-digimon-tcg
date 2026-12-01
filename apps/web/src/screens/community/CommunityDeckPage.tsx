@@ -2,6 +2,7 @@ import { useTranslatedCardName } from "@/i18n/useTranslatedCardName";
 import { DeckGuide } from "@/screens/community/DeckGuide";
 import { DeckGuideEditor } from "@/screens/community/DeckGuideEditor";
 import { CardDetailDrawer } from "@/screens/CardDetailDrawer";
+import { CopyLinkButton } from "@/screens/CopyLinkButton";
 import { useEffect, useState } from "react";
 import { type CommunityDeck } from "@aegis/shared";
 import { communityApi } from "../../community/client";
@@ -160,6 +161,7 @@ export function CommunityDeckPage({
               variant="secondary"
               label={t("deck.exportPng")}
             />
+            <CopyLinkButton route={{ screen: "community", communityDeckId: deck.id }} />
             {isAdmin ? (
               <Button
                 variant={hidden ? "secondary" : "danger"}

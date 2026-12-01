@@ -46,6 +46,7 @@ const everydayCues: typeof cues = [
   { label: "Protect", kind: "protect" },
   { label: "Your move", kind: "prompt" },
   { label: "Timer tick", kind: "timerTick" },
+  { label: "Time warning", kind: "timeWarning" },
   { label: "Phase", kind: "phase" },
   { label: "Security deal", kind: "securityDeal" },
   { label: "Option", kind: "optionUse" },

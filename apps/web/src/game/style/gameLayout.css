@@ -33,14 +33,12 @@
   margin: var(--ds-space-2) var(--ds-space-3);
   border: 1px solid color-mix(in srgb, var(--ds-accent) 15%, transparent);
   border-radius: var(--ds-radius-md);
-  background:
-    linear-gradient(
-      135deg,
-      transparent 0 72%,
-      color-mix(in srgb, var(--ds-accent) 4%, transparent) 72% 72.4%,
-      transparent 72.4%
-    ),
-    color-mix(in srgb, var(--ds-sheet) 42%, transparent);
+  background: linear-gradient(
+    135deg,
+    transparent 0 72%,
+    color-mix(in srgb, var(--ds-accent) 4%, transparent) 72% 72.4%,
+    transparent 72.4%
+  );
 }
 
 .game-mobile-turn,

@@ -8,7 +8,8 @@ it("appends the policy after existing synchronized fields without changing their
   const metadata = (GameState as unknown as Record<symbol, Record<PropertyKey, unknown>>)[Symbol.metadata]!;
   const last = metadata[$numFields as unknown as PropertyKey] as number;
   expect(metadata[last]).toMatchObject({ name: "rulesPolicy" });
-  expect(metadata[last - 1]).toMatchObject({ name: "guestApproval" });
+  expect(metadata[last - 1]).toMatchObject({ name: "durationSeconds" });
+  expect(metadata[last - 2]).toMatchObject({ name: "guestApproval" });
 });
 
 it("defaults policy-absent state hydration to constructed and preserves explicit sealed policy", () => {
