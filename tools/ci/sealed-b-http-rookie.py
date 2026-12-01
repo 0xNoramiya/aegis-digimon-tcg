@@ -116,7 +116,7 @@ def load_monitor(meta, out, env):
     if binding["originalModuleSHA256"] != "1c085e12b80c8d3ef47d33f392f74de09016cac8396399ceec4cf5564e01dd43":
         raise RuntimeError("Unapproved monitor")
     raw = binding["source"].encode()
-    if hashlib.sha256(raw).hexdigest() != "a85773ec8576e0ad86ebd15f932bf6d39683adb983eb83fa84fa22ba5bfbb614":
+    if hashlib.sha256(raw).hexdigest() != "884a143ee391698cba489897a57cfcd0de7413f1860f50f0b40767abb9e64be6":
         raise RuntimeError("Monitor closure changed")
     functions = {n.name: hashlib.sha256(ast.get_source_segment(raw.decode(), n).encode()).hexdigest()
                  for n in ast.parse(raw).body if isinstance(n, ast.FunctionDef)}
