@@ -84,8 +84,7 @@ function markTaken(
  * A reveal exists to inform the other player, and a deck card turned face-up never reaches
  * the viewer's synchronized state, so the event is the only thing that can show it. The
  * viewer's own reveals are left out: when the viewer chooses among them, the decision
- * dialog already shows the same cards. The narration panel still lists the opponent's
- * reveals afterwards; this is the beat that makes the viewer look at them.
+ * dialog already shows the same cards.
  *
  * The opponent usually picks from a reveal in a later batch, so `recentReveals` carries each
  * seat's last revealed row across batches. A public hand addition matching that row replays
@@ -93,7 +92,7 @@ function markTaken(
  * row stays remembered until the rest of it goes back to the deck, usually after the
  * opponent orders it in a later batch.
  *
- * `coveredEventIndices` collects every event an outcome row stands in for, including that later
+ * `coveredEventIndices` collects every event a row stands in for, including that later
  * return, so the caller can leave those events out of the narration panels.
  */
 export function revealShowcasesFromEvents(
@@ -164,6 +163,7 @@ export function revealShowcasesFromEvents(
     if (reveal.key === last?.key) showcases[showcases.length - 1] = reveal;
     else showcases.push(reveal);
     recentReveals.set(event.seat, reveal);
+    coveredEventIndices.add(eventIndex);
   }
   return showcases;
 }

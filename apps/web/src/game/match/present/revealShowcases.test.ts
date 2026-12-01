@@ -155,7 +155,7 @@ describe("revealShowcasesFromEvents", () => {
       laterCovered,
     );
 
-    expect([...firstCovered]).toEqual([2]);
+    expect([...firstCovered]).toEqual([0, 1, 2]);
     expect(later).toEqual([]);
     expect([...laterCovered]).toEqual([1]);
     expect(recentReveals.size).toBe(0);
