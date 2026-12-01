@@ -1,5 +1,6 @@
 import type { Pool } from "pg";
 import { createMemoryDatabase } from "#api/db/createMemoryDatabase";
+import { registerMemoryDatabaseFunctions } from "#api/db/registerMemoryDatabaseFunctions";
 import type { IBackup } from "pg-mem";
 import { afterAll } from "vitest";
 
@@ -41,6 +42,7 @@ export function snapshotFixtures<T>(): (key: string, build: (pool: Pool) => Prom
       return cached.value;
     }
     const db = createMemoryDatabase({ noAstCoverageCheck: true });
+    registerMemoryDatabaseFunctions(db);
     const value = await build(new (db.adapters.createPg().Pool)() as Pool);
     cache.set(key, { value, backup: db.backup() });
     return value;

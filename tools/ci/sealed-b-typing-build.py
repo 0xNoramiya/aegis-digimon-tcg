@@ -13,7 +13,7 @@ import sys
 import threading
 import time
 
-SOURCE = "5ddf7794da44aaa8adb6e1eeb1b13d8b840d3c49"
+SOURCE = "4acf9fa19e857ef8d969f91e42e4eb844d5fd1ad"
 ALLOW = {".github/workflows/sealed-b-typing-build.yml", "tools/ci/sealed-b-typing-build.py", "tools/ci/sealed-b-typing-build.json"}
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(os.environ.get("B_EVIDENCE_ROOT", str(ROOT / ".local/sealed-b-typing-build/evidence")))
@@ -261,7 +261,7 @@ def source_checkpoint(out, label, expected_head):
     ci = {name: digest(ROOT / name) for name in sorted(ALLOW)}
     value = dict(head=head, status=status, indexSHA256=hashlib.sha256(raw_index).hexdigest(), sourceEntries=len(actual), source=actual, ci=ci, delta=sorted(changed))
     write_ledger(out, label + "-source", value)
-    if head != expected_head or status or changed != ALLOW or len(actual) != 20006 or any(actual[n][:2] != baseline[n] for n in baseline):
+    if head != expected_head or status or changed != ALLOW or len(actual) != 20670 or any(actual[n][:2] != baseline[n] for n in baseline):
         raise RuntimeError("Source/HEAD/status/allowlist guard failed: " + label)
     return {k: v for k, v in value.items() if k != "source"}
 

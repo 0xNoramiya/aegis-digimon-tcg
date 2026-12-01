@@ -88,7 +88,13 @@ export async function runRestrictionAction(ctx: EffectContext, action: Action, s
       // That Tamer is not a Digimon on the board, so it is matched as its "as if" Digimon only
       // when it attempts the digivolution.
       const locksTamersAsDigimon =
-        restriction === "digivolve" && scaledTarget.count === "all" && filter?.kind?.includes("Digimon") === true;
+        restriction === "digivolve" &&
+        scaledTarget.count === "all" &&
+        filter?.kind?.includes("Digimon") === true &&
+        filter.boundRef === undefined &&
+        filter.isSelfRef !== true &&
+        filter.lastPlayed !== true &&
+        filter.useTriggerSource !== true;
       const matchesAsDigimon = (seat: Seat, dynamic: boolean) =>
         createTrackedTamerAsDigimonMatch({
           ctx,
@@ -130,6 +136,7 @@ export async function runRestrictionAction(ctx: EffectContext, action: Action, s
               fromSourceKind: action.fromSourceKind as string[] | undefined,
               byOpponentEffectsOnly: action.byOpponentEffectsOnly === true ? true : undefined,
               byEffectsOnly: action.byEffectsOnly === true ? true : undefined,
+              exceptInBattle: action.exceptInBattle === true ? true : undefined,
             },
           );
         }
@@ -143,6 +150,7 @@ export async function runRestrictionAction(ctx: EffectContext, action: Action, s
             fromSourceKind: action.fromSourceKind as string[] | undefined,
             byOpponentEffectsOnly: action.byOpponentEffectsOnly === true ? true : undefined,
             byEffectsOnly: action.byEffectsOnly === true ? true : undefined,
+            exceptInBattle: action.exceptInBattle === true ? true : undefined,
             matchesAsDigimon: matchesAsDigimon(seat, false),
           });
         }
@@ -170,11 +178,13 @@ export async function runRestrictionAction(ctx: EffectContext, action: Action, s
       const fromSourceKind = action.fromSourceKind as string[] | undefined;
       const byOpponentEffectsOnly = action.byOpponentEffectsOnly === true ? true : undefined;
       const byEffectsOnly = action.byEffectsOnly === true ? true : undefined;
+      const exceptInBattle = action.exceptInBattle === true ? true : undefined;
       for (const id of ids) {
         ctx.fx.restrict(id, restriction, duration, {
           fromSourceKind,
           byOpponentEffectsOnly,
           byEffectsOnly,
+          exceptInBattle,
           continuous,
         });
         if (blocksCombatSuspend) {
@@ -182,6 +192,7 @@ export async function runRestrictionAction(ctx: EffectContext, action: Action, s
             fromSourceKind,
             byOpponentEffectsOnly,
             byEffectsOnly,
+            exceptInBattle,
             continuous,
           });
         }

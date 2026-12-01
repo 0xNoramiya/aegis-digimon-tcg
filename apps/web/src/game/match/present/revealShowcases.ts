@@ -9,6 +9,8 @@ import { runCardReveal } from "../cardReveal";
 export interface RevealShowcaseCard {
   cardId: string;
   artId?: string;
+  /** In an outcome row: whether this card went to the opponent's hand. */
+  taken?: boolean;
 }
 
 /** Cards one opponent effect revealed, held up centre-screen in the order they were revealed. */
@@ -20,6 +22,60 @@ export interface RevealShowcase {
   cards: readonly RevealShowcaseCard[];
   /** Positions of the physical reveal occurrences in this batch. */
   eventIndices: readonly number[];
+  /** The row replays after the pick, marking which cards went to the opponent's hand. */
+  outcome?: true;
+}
+
+function takenCards(event: ServerEvent, viewerSeat: Seat): { seat: Seat; cards: RevealShowcaseCard[] } | undefined {
+  if (
+    event.kind !== "cardsMoved" ||
+    event.to !== "hand" ||
+    event.handAddition === "staging" ||
+    event.seat === undefined ||
+    event.seat === viewerSeat ||
+    event.cardIds === undefined ||
+    event.cardIds.length === 0 ||
+    event.returnedPermanents !== undefined ||
+    event.fromSecurityCheck === true ||
+    event.from === "security"
+  )
+    return undefined;
+  const cards = event.cardIds.map((cardId, index) => {
+    const artId = event.artIds?.[index];
+    return { cardId, ...(artId ? { artId } : {}), taken: true };
+  });
+  return { seat: event.seat, cards };
+}
+
+function returnedRest(event: ServerEvent, row: RevealShowcase): boolean {
+  if (
+    event.kind !== "cardsMoved" ||
+    (event.to !== "deckBottom" && event.to !== "deckTop" && event.to !== "deck") ||
+    event.seat !== row.seat ||
+    event.cardIds === undefined ||
+    event.cardIds.length === 0
+  )
+    return false;
+  const rest = row.cards.filter((card) => !card.taken).map((card) => card.cardId);
+  return event.cardIds.every((cardId) => {
+    const index = rest.indexOf(cardId);
+    if (index === -1) return false;
+    rest.splice(index, 1);
+    return true;
+  });
+}
+
+function markTaken(
+  row: readonly RevealShowcaseCard[],
+  taken: readonly RevealShowcaseCard[],
+): RevealShowcaseCard[] | undefined {
+  const marked = row.map((card) => ({ ...card, taken: card.taken === true }));
+  for (const card of taken) {
+    const match = marked.find((candidate) => !candidate.taken && candidate.cardId === card.cardId);
+    if (match === undefined) return undefined;
+    match.taken = true;
+  }
+  return marked;
 }
 
 /**
@@ -28,34 +84,86 @@ export interface RevealShowcase {
  * A reveal exists to inform the other player, and a deck card turned face-up never reaches
  * the viewer's synchronized state, so the event is the only thing that can show it. The
  * viewer's own reveals are left out: when the viewer chooses among them, the decision
- * dialog already shows the same cards. The narration panel still lists the opponent's
- * reveals afterwards; this is the beat that makes the viewer look at them.
+ * dialog already shows the same cards.
+ *
+ * The opponent usually picks from a reveal in a later batch, so `recentReveals` carries each
+ * seat's last revealed row across batches. A public hand addition matching that row replays
+ * it as an outcome row; one that matches no reveal shows the taken cards alone. The outcome
+ * row stays remembered until the rest of it goes back to the deck, usually after the
+ * opponent orders it in a later batch.
+ *
+ * `coveredEventIndices` collects every event a row stands in for, including that later
+ * return, so the caller can leave those events out of the narration panels.
  */
 export function revealShowcasesFromEvents(
   fresh: readonly ServerEvent[],
   viewerSeat: Seat,
   nextKey: () => number,
+  recentReveals: Map<Seat, RevealShowcase> = new Map(),
+  coveredEventIndices: Set<number> = new Set(),
 ): RevealShowcase[] {
   const showcases: RevealShowcase[] = [];
   for (const [eventIndex, event] of fresh.entries()) {
+    const previous = showcases.at(-1);
+    if (previous?.outcome && returnedRest(event, previous)) {
+      showcases[showcases.length - 1] = { ...previous, eventIndices: [...previous.eventIndices, eventIndex] };
+      recentReveals.delete(previous.seat);
+      coveredEventIndices.add(eventIndex);
+      continue;
+    }
+    const earlierOutcome =
+      event.kind === "cardsMoved" && event.seat !== undefined ? recentReveals.get(event.seat) : undefined;
+    if (earlierOutcome?.outcome && returnedRest(event, earlierOutcome)) {
+      recentReveals.delete(earlierOutcome.seat);
+      coveredEventIndices.add(eventIndex);
+      continue;
+    }
+    const taken = takenCards(event, viewerSeat);
+    if (taken !== undefined) {
+      const last = showcases.at(-1);
+      const extended = last?.outcome && last.seat === taken.seat ? markTaken(last.cards, taken.cards) : undefined;
+      if (last && extended) {
+        showcases[showcases.length - 1] = {
+          ...last,
+          cards: extended,
+          eventIndices: [...last.eventIndices, eventIndex],
+        };
+        if (recentReveals.get(taken.seat)?.key === last.key) recentReveals.set(taken.seat, showcases.at(-1)!);
+        coveredEventIndices.add(eventIndex);
+        continue;
+      }
+      const reveal = recentReveals.get(taken.seat);
+      const outcomeRow = reveal ? markTaken(reveal.cards, taken.cards) : undefined;
+      const outcome: RevealShowcase = {
+        key: nextKey(),
+        seat: taken.seat,
+        ...(reveal && outcomeRow && reveal.sourceCardId !== undefined ? { sourceCardId: reveal.sourceCardId } : {}),
+        cards: outcomeRow ?? taken.cards,
+        eventIndices: [eventIndex],
+        outcome: true,
+      };
+      if (outcomeRow) recentReveals.set(taken.seat, outcome);
+      showcases.push(outcome);
+      coveredEventIndices.add(eventIndex);
+      continue;
+    }
     if (event.kind !== "cardRevealed" || event.seat === viewerSeat) continue;
     const card = { cardId: event.cardId, ...(event.artId ? { artId: event.artId } : {}) };
     const last = showcases.at(-1);
-    if (last && last.seat === event.seat && last.sourceCardId === event.sourceCardId) {
-      showcases[showcases.length - 1] = {
-        ...last,
-        cards: [...last.cards, card],
-        eventIndices: [...last.eventIndices, eventIndex],
-      };
-      continue;
-    }
-    showcases.push({
-      key: nextKey(),
-      seat: event.seat,
-      ...(event.sourceCardId !== undefined ? { sourceCardId: event.sourceCardId } : {}),
-      cards: [card],
-      eventIndices: [eventIndex],
-    });
+    const reveal: RevealShowcase =
+      last && !last.outcome && last.seat === event.seat && last.sourceCardId === event.sourceCardId
+        ? { ...last, cards: [...last.cards, card], eventIndices: [...last.eventIndices, eventIndex] }
+        : {
+            key: nextKey(),
+            seat: event.seat,
+            ...(event.sourceCardId !== undefined ? { sourceCardId: event.sourceCardId } : {}),
+            cards: [card],
+            eventIndices: [eventIndex],
+          };
+    if (reveal.key === last?.key) showcases[showcases.length - 1] = reveal;
+    else showcases.push(reveal);
+    recentReveals.set(event.seat, reveal);
+    coveredEventIndices.add(eventIndex);
   }
   return showcases;
 }

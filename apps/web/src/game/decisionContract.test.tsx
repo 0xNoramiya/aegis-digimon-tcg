@@ -25,6 +25,7 @@ type DecisionOptionKey = keyof NonNullable<DecisionRequest["options"]>;
  */
 const OPTION_CONSUMERS: Record<DecisionOptionKey, string | null> = {
   canCancelActivation: "overlay/choice/DecisionOverlay.tsx",
+  nothingToDo: null,
   singleHandCostBenefit: null,
   selectionGoal: null,
   effectControllerSeat: null,
@@ -55,6 +56,7 @@ const OPTION_CONSUMERS: Record<DecisionOptionKey, string | null> = {
   activation: "overlay/choice/DecisionOverlay.tsx",
   triggerKeys: "screen/model/triggerDetails.ts",
   triggerCardIds: "screen/model/triggerDetails.ts",
+  triggerSubjectPermanentIds: "screen/model/triggerDetails.ts",
   triggerTimings: "screen/model/triggerDetails.ts",
   triggerDescriptions: "screen/model/triggerDetails.ts",
   triggerReasons: "overlay/choice/DecisionOverlay.tsx",

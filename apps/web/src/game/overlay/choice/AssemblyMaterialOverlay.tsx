@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
 import { getCardDefinition, type AssemblyRequirement } from "@aegis/shared";
-import { Button } from "../../../design/primitives";
+import { Button, IconButton } from "../../../design/primitives";
 import { Icons } from "../../../design/icons";
 import { useTranslation, type Translate } from "../../../i18n";
 import {
@@ -128,6 +128,21 @@ export function AssemblyMaterialOverlay({
               {recipeLabels.length > 0 ? t("overlay.xrosAccepted", { slots: recipeLabels.join(" / ") }) : null}
             </div>
           </div>
+          <div className="material-prompt__header-actions">
+            <DecisionViewBoardButton size="sm" onOpenBoard={openBoard} />
+            {onCancel ? (
+              <IconButton
+                variant="ghost"
+                size="sm"
+                label={t("common.cancel")}
+                title={t("common.cancel")}
+                data-arena-cancel
+                onClick={onCancel}
+              >
+                <Icons.X size={18} />
+              </IconButton>
+            ) : null}
+          </div>
         </div>
 
         <div className="material-prompt__body">
@@ -185,27 +200,18 @@ export function AssemblyMaterialOverlay({
               })}
             </div>
           )}
-
-          <div style={{ fontSize: 12, color: "var(--ds-text-3)" }}>
+          <span className="material-prompt__status" role="status">
             {t("overlay.assemblySelected", { count: picks.length, needed })}
-          </div>
+          </span>
         </div>
-        <div className="material-prompt__footer">
+        <div className="material-prompt__footer material-prompt__footer--status">
           <div className="game-actions-row">
-            <Button full variant="secondary" onClick={onSkip}>
+            <Button variant="secondary" onClick={onSkip}>
               {t("overlay.assemblyPlayWithout")}
             </Button>
-            {onCancel ? (
-              <Button full variant="ghost" data-arena-cancel onClick={onCancel}>
-                {t("common.cancel")}
-              </Button>
-            ) : null}
-            <Button full icon={Icons.Sparkles} disabled={completed === undefined} onClick={() => onConfirm(picks)}>
+            <Button icon={Icons.Sparkles} disabled={completed === undefined} onClick={() => onConfirm(picks)}>
               {t("overlay.assemblyConfirm", { count: needed })}
             </Button>
-          </div>
-          <div className="effect-prompt-family__board-action">
-            <DecisionViewBoardButton onOpenBoard={openBoard} />
           </div>
         </div>
       </div>

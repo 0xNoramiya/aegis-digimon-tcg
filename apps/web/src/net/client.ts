@@ -32,6 +32,8 @@ import {
   type MatchQueueCounts,
 } from "@aegis/shared/matchmaking/MatchQueueCounts";
 import { getMatchQueueKey } from "@aegis/shared/matchmaking/getMatchQueueKey";
+import type { PrivateTurnOrder } from "@aegis/shared/protocol/PrivateTurnOrder";
+import { getPrivateTurnOrderEntry } from "@aegis/shared/protocol/getPrivateTurnOrderEntry";
 import { MATCH_QUEUE_WAITING_LIMIT } from "@aegis/shared/matchmaking/MatchQueueWaitingPlayer";
 import { sortLiveMatches } from "@aegis/shared/protocol/sortLiveMatches";
 import type { ReconnectSession } from "./reconnectSession";
@@ -285,7 +287,7 @@ export class AegisConnectionRouter {
     return requestActiveMatchClaim({ http, fetcher: this.dependencies.fetcher, roomId });
   }
 
-  async joinWithBot(roomId: string, botDeckId?: string, botSettings?: BotSettings): Promise<void> {
+  async joinWithBot(roomId: string, botDeckId?: string, botSettings?: BotSettings): Promise<string | undefined> {
     const room = this.roomsById.get(roomId)?.deref();
     if (!room) throw new Error("Bot join requires a connected room");
     const knownSlot = this.slotByRoomId.get(roomId);
@@ -302,6 +304,7 @@ export class AegisConnectionRouter {
       throw new Error(`Bot join failed (${response.status})${detail ? `: ${detail}` : ""}`);
     }
     console.info("[BOT_JOIN_CLIENT] bot joined", { roomId, slot });
+    return seatedBotDeckId(response);
   }
 
   private client(slot: DeploymentSlot): ColyseusClientPort {
@@ -488,7 +491,11 @@ export async function claimActiveMatch(match: ResumableMatch): Promise<Reconnect
 }
 
 /** Ask the owning server to seat a bot as the second player. */
-export async function joinWithBot(roomId: string, botDeckId?: string, botSettings?: BotSettings): Promise<void> {
+export async function joinWithBot(
+  roomId: string,
+  botDeckId?: string,
+  botSettings?: BotSettings,
+): Promise<string | undefined> {
   if (useProductionRouter()) return getProductionRouter().joinWithBot(roomId, botDeckId, botSettings);
   const room = legacyRoomsById.get(roomId)?.deref();
   if (!room) throw new Error("Bot join requires a connected room");
@@ -498,6 +505,13 @@ export async function joinWithBot(roomId: string, botDeckId?: string, botSetting
     body: JSON.stringify({ roomId, botDeckId, ...botSettings, reconnectionToken: room.reconnectionToken }),
   });
   if (!response.ok) throw new Error(`Bot join failed (${response.status})`);
+  return seatedBotDeckId(response);
+}
+
+async function seatedBotDeckId(response: Response): Promise<string | undefined> {
+  const body: unknown = await response.json().catch(() => undefined);
+  const botDeckId = typeof body === "object" && body !== null ? (body as { botDeckId?: unknown }).botDeckId : undefined;
+  return typeof botDeckId === "string" ? botDeckId : undefined;
 }
 
 /** Create an isolated one-human room for a match against the server bot. */
@@ -528,6 +542,7 @@ export interface PrivateRoomRules {
   roomId: string;
   unlimited: boolean;
   format: DeckFormat;
+  turnOrder: PrivateTurnOrder;
 }
 
 function privateRoomRules(value: {
@@ -535,12 +550,14 @@ function privateRoomRules(value: {
   unlimited?: boolean;
   format?: DeckFormat;
   gameMode?: GameMode;
+  turnOrder?: unknown;
 }): PrivateRoomRules {
   return {
     roomId: value.roomId,
     ...(value.gameMode === GameMode.MANUAL.value ? { gameMode: GameMode.MANUAL.value } : {}),
     unlimited: value.unlimited === true,
     format: deckFormat(value.format, value.unlimited),
+    turnOrder: getPrivateTurnOrderEntry({ turnOrder: value.turnOrder }).value,
   };
 }
 

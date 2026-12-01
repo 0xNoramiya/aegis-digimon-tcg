@@ -17,20 +17,7 @@ export function SealedBreedingActions({ state, player, room, enabled }: Props) {
     return null;
   }
   return (
-    <div
-      className="sealed-breeding-actions"
-      style={{
-        position: "relative",
-        zIndex: 21,
-        display: "flex",
-        flexDirection: "column",
-        alignSelf: "center",
-        gap: 4,
-        width: "18rem",
-        maxWidth: "calc(100vw - 2rem)",
-        flexShrink: 0,
-      }}
-    >
+    <div className="sealed-breeding-actions">
       {player.hand
         .filter((card) => {
           const definition = getCardDefinition(card.cardId);

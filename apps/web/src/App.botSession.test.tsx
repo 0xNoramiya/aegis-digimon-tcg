@@ -43,19 +43,36 @@ vi.mock("./game/GameScreen", () => ({
     startMode,
     joinOptions,
     unlimited,
+    botDeckId,
     onRematch,
   }: {
     startMode: StartMode;
     joinOptions: { deckId?: string };
     unlimited?: boolean;
-    onRematch?: (privateRoomCode?: string, unlimited?: boolean, privateHost?: boolean) => void;
+    botDeckId?: string;
+    onRematch?: (
+      privateRoomCode?: string,
+      unlimited?: boolean,
+      privateHost?: boolean,
+      format?: string,
+      gameMode?: string,
+      seatedBotDeckId?: string,
+    ) => void;
   }) => (
-    <div data-testid="match" data-deck-id={joinOptions.deckId} data-unlimited={String(unlimited)}>
+    <div
+      data-testid="match"
+      data-deck-id={joinOptions.deckId}
+      data-unlimited={String(unlimited)}
+      data-bot-deck-id={botDeckId ?? "random"}
+    >
       <span data-testid="match-status">
         {startMode}:{loadReconnectSession()?.roomId ?? "fresh"}
       </span>
       <button onClick={() => onRematch?.()}>Find rematch</button>
       <button onClick={() => onRematch?.("ABC234", true, true)}>Return to private lobby</button>
+      <button onClick={() => onRematch?.(undefined, undefined, undefined, undefined, undefined, "seated-preset")}>
+        Rematch the seated bot
+      </button>
     </div>
   ),
 }));
@@ -209,4 +226,32 @@ it("uses server host identity and Unlimited when a reloaded private match return
   const rules = await screen.findByTestId("private-rules");
   expect(rules.textContent).toBe("true");
   expect(rules.getAttribute("data-host")).toBe("true");
+});
+
+it("rematches the same preset a random bot deck was seated with", async () => {
+  window.history.replaceState(null, "", "/play");
+  render(
+    <I18nProvider>
+      <AegisClient
+        player={{ name: "Tamer", color: "Blue", shards: 0 }}
+        setPlayer={() => undefined}
+        decks={[DECKS[0]!]}
+        activeDeckId={DECKS[0]!.id}
+        setActiveDeckId={() => undefined}
+        saveDeck={() => undefined}
+        deleteDeck={() => undefined}
+        dark={false}
+        setDark={() => undefined}
+      />
+    </I18nProvider>,
+  );
+  fireEvent.click(await screen.findByRole("button", { name: "Start a new bot match" }));
+  const firstMatch = await screen.findByTestId("match");
+  expect(firstMatch.getAttribute("data-bot-deck-id")).toBe("random");
+
+  fireEvent.click(screen.getByRole("button", { name: "Rematch the seated bot" }));
+
+  const rematch = await screen.findByTestId("match");
+  expect(rematch).not.toBe(firstMatch);
+  expect(rematch.getAttribute("data-bot-deck-id")).toBe("seated-preset");
 });

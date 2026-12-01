@@ -22,6 +22,14 @@ export const replayApi = {
     if (!response.ok) throw new AccountApiError(response.status);
     return response.blob();
   },
+  async tournamentFile(gameId: string): Promise<Blob> {
+    const response = await fetch(`${accountApi.base}/replays/tournament/${encodeURIComponent(gameId)}/file`, {
+      credentials: "include",
+      cache: "no-store",
+    });
+    if (!response.ok) throw new AccountApiError(response.status);
+    return response.blob();
+  },
 };
 
 export const replayPath = (id: string) => `/replays/${encodeURIComponent(id)}`;

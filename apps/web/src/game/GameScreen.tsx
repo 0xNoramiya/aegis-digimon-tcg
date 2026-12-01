@@ -8,6 +8,7 @@ import type { BotSettings } from "@aegis/shared/bot/BotSettings";
 import { GameMode } from "@aegis/shared/manual/GameMode";
 import { getDecisionMaterialSelectionOrder } from "@/game/screen/model/getDecisionMaterialSelectionOrder";
 import { UsedDeckDialog } from "@/game/UsedDeckDialog";
+import { useReplayDownloadDecks } from "@/game/useReplayDownloadDecks";
 import { MatchQueueActivity } from "@/matchmaking/MatchQueueActivity";
 import { getMatchQueueSelection } from "@/matchmaking/getMatchQueueSelection";
 import { collectViewerCardArtIds } from "@/screens/cardLanguage/collectViewerCardArtIds";
@@ -40,6 +41,7 @@ import { PendingMatchBoard } from "./screen/layout/PendingMatchBoard";
 import { MatchIntroOverlay } from "@/game/overlay/match/MatchIntroOverlay";
 import { useMatchIntro } from "@/game/screen/hooks/useMatchIntro";
 import { pendingMatchNotice } from "./screen/model/pendingMatchNotice";
+import { ResumeActiveMatchAction } from "@/game/screen/layout/ResumeActiveMatchAction";
 import { getGuestApprovalView } from "@/game/screen/model/getGuestApprovalView";
 import { isMatchIntroStarting } from "@/game/screen/model/isMatchIntroStarting";
 import { GUEST_APPROVAL_CHANNEL } from "@aegis/shared/protocol/GuestApprovalMessage";
@@ -47,6 +49,7 @@ import { sourceHostChoiceFor } from "./screen/model/sourceHostChoice";
 import { BoardStage, type BoardAnchors } from "./screen/layout/BoardStage";
 import { useMatchChat } from "./chat/useMatchChat";
 import { useMatchChatWindow } from "./chat/useMatchChatWindow";
+import { useMatchChatEnabled } from "@/game/chat/matchChatEnabled/useMatchChatEnabled";
 import { BreedingDock } from "./screen/layout/BreedingDock";
 import { MatchOverlays } from "./screen/layout/MatchOverlays";
 
@@ -71,8 +74,8 @@ import {
   gameOverReason as modelGameOverReason,
   gameOverResult as modelGameOverResult,
   revealedZones as modelRevealedZones,
-  viewerTurnOrder as modelViewerTurnOrder,
 } from "./screen/model/gameOutcome";
+import { getOpeningTurnOrder } from "@/game/screen/model/getOpeningTurnOrder";
 import { actionGuards } from "./screen/model/actionGuards";
 import { dropZoneAt } from "./screen/dropZones";
 import {
@@ -82,6 +85,7 @@ import {
   reorderedHandInstanceIds,
 } from "./screen/model/handEntries";
 import { useAutoHatch } from "./screen/hooks/useAutoHatch";
+import { useNothingToDoPrompts } from "./screen/hooks/useNothingToDoPrompts";
 import { useBotMatchStartDeadline } from "./screen/hooks/useBotMatchStartDeadline";
 import { clientErrorReporter } from "@/clientErrors/clientErrorReporter";
 import { ClientErrorKind } from "@aegis/shared/clientErrors/ClientErrorKind";
@@ -136,6 +140,7 @@ import { useDecisionPing } from "@/game/useDecisionPing";
 import { resolveDecisionPromptKeys } from "@/game/resolveDecisionPromptKeys";
 import { isDecisionPingEnabled } from "@/design/decisionPing";
 import { useLowTimeWarning } from "@/game/useLowTimeWarning";
+import { viewerDecisionSeconds } from "@/game/viewerDecisionSeconds";
 import { usePresentationAudio, useReadoutAudio } from "./usePresentationAudio";
 import { audioBoardFromPresentedSeats } from "./match/present/presentationAudio";
 import { cardConfirmationPreference } from "@/game/cardConfirmation/cardConfirmationPreference";
@@ -194,6 +199,7 @@ export function GameScreen(props: Omit<Parameters<typeof GameScreenSession>[0], 
     presentationPacing,
     seriesGame,
     tournamentMatch,
+    awaitNextSeriesGame,
     demoConnection,
     replayMode,
   } = props;
@@ -201,13 +207,15 @@ export function GameScreen(props: Omit<Parameters<typeof GameScreenSession>[0], 
     () => replayMode || startMode === "spectator" || (!demoConnection && loadReconnectSession()?.spectator === true),
   );
   const matchConfig = useMemo(() => {
-    if (startMode === "spectator") return { mode: "spectator" as const, roomCode, spectatorFriendId, tournamentMatch };
+    if (startMode === "spectator") {
+      return { mode: "spectator" as const, roomCode, spectatorFriendId, tournamentMatch, awaitNextSeriesGame };
+    }
     if (seriesGame) return { mode: "series" as const, seriesGame };
     if (startMode === "casual" || startMode === "unlimited" || startMode === "ranked" || startMode === "beta")
       return undefined;
     if (startMode === "bot") return { mode: "bot" as MatchMode };
     return { mode: startMode, roomCode, waitForHost };
-  }, [startMode, roomCode, spectatorFriendId, waitForHost, seriesGame, tournamentMatch]);
+  }, [startMode, roomCode, spectatorFriendId, waitForHost, seriesGame, tournamentMatch, awaitNextSeriesGame]);
   const roomOptions = useMemo(
     () => ({
       ...joinOptions,
@@ -246,6 +254,7 @@ function GameScreenSession({
   botDeckId,
   botSettings,
   onExit,
+  onResumeMatch,
   onStartLesson,
   onRematch,
   onCopyUsedDeck,
@@ -261,6 +270,7 @@ function GameScreenSession({
   devProbe,
   presentationPacing,
   onSeriesNext,
+  onSpectateNextSeriesGame,
   onLeaveForfeitsChange,
   renderSeriesDeckPicker,
 }: {
@@ -282,6 +292,7 @@ function GameScreenSession({
   betaBattleMode?: boolean;
   unlimited?: boolean;
   onExit: (screen: Screen) => void;
+  onResumeMatch?: () => void;
   onStartLesson?: (lessonId: string) => void;
   onCopyUsedDeck?: (deck: DeckListing) => void;
   ownDeckIds?: ReadonlySet<string>;
@@ -295,6 +306,7 @@ function GameScreenSession({
     privateHost?: boolean,
     format?: import("@aegis/shared").DeckFormat,
     gameMode?: GameMode,
+    seatedBotDeckId?: string,
   ) => void;
   /** Only shapes what the report dialog says about follow-up questions; reporting needs no account. */
   signedIn?: boolean;
@@ -324,6 +336,8 @@ function GameScreenSession({
   seriesGame?: SeriesGameTicket;
   /** The series opened its next game; the caller remounts this screen on that ticket. */
   onSeriesNext?: (ticket: SeriesGameTicket) => void;
+  awaitNextSeriesGame?: boolean;
+  onSpectateNextSeriesGame?: () => void;
   /**
    * Receives a way to concede while leaving would forfeit a live match, and `undefined` once it
    * would not. Conceding keeps the player on the result so they can still keep the replay.
@@ -340,6 +354,11 @@ function GameScreenSession({
     () => replayMode || startMode === "spectator" || (!demoConnection && loadReconnectSession()?.spectator === true),
   );
   const usedDeck = spectating ? undefined : liveConnection.usedDeck;
+  const spectatorDecks = useReplayDownloadDecks(
+    spectating && !replayMode && liveConnection.replayDownload?.kind === "ready"
+      ? liveConnection.replayDownload
+      : undefined,
+  );
   const cardConfirmationMode = cardConfirmationPreference.useMode();
   const arenaLayout = useArenaLayout();
   const { narrowGameLayout, compactPiles, shortBoard, collapseNotices } = arenaLayout;
@@ -371,6 +390,21 @@ function GameScreenSession({
     );
     return () => clearTimeout(hop);
   }, [nextSeriesRoomId, seriesSeat]);
+  const spectatedSeriesContinues =
+    startMode === "spectator" &&
+    !replayMode &&
+    !demoConnection &&
+    state?.series?.phase === "starting" &&
+    !!state.series.nextRoomId;
+  const onSpectateNextSeriesGameRef = useRef(onSpectateNextSeriesGame);
+  onSpectateNextSeriesGameRef.current = onSpectateNextSeriesGame;
+  useEffect(() => {
+    if (!spectatedSeriesContinues) {
+      return;
+    }
+    const hop = setTimeout(() => onSpectateNextSeriesGameRef.current?.(), SERIES_HOP_DELAY_MS);
+    return () => clearTimeout(hop);
+  }, [spectatedSeriesContinues]);
   // A demo or showcase fabricates events with no batch boundary of their own, so its list
   // is presented as the one moment it describes.
   const cueBatches = useMemo(() => batches ?? [singleServerBatch(events)], [batches, events]);
@@ -379,6 +413,7 @@ function GameScreenSession({
   // stay cached as the fallback seat 0.
   const viewerSeat = viewerSeatOf(state, sessionId);
   const chat = useMatchChat({ room: connectedRoom, viewerSeat, spectating });
+  const matchChatEnabled = useMatchChatEnabled();
   const guestApproval = spectating ? undefined : getGuestApprovalView({ state, sessionId });
 
   const leaveForfeits =
@@ -397,10 +432,11 @@ function GameScreenSession({
 
   const botCalledRef = useRef(false);
   const [botError, setBotError] = useState<string>();
+  const [seatedBotDeckId, setSeatedBotDeckId] = useState<string>();
   useEffect(() => {
     if (!vsBot || botCalledRef.current || !room || status !== "connected") return;
     botCalledRef.current = true;
-    void joinWithBot(room.roomId, botDeckId, botSettings).catch((botJoinError: unknown) => {
+    void joinWithBot(room.roomId, botDeckId, botSettings).then(setSeatedBotDeckId, (botJoinError: unknown) => {
       console.error("[BOT_JOIN_CLIENT] failed", {
         roomId: room.roomId,
         error: botJoinError instanceof Error ? botJoinError.message : String(botJoinError),
@@ -501,8 +537,17 @@ function GameScreenSession({
   }>();
   const blockConfirmationSubmittedRef = useRef(false);
 
-  const { drag, dragHover, handleTapRef, handleDropRef, canDragRef, startHandDrag, startPermDrag, cancelDrag } =
-    useDragPlumbing({ manual: state?.gameMode === GameMode.MANUAL.value });
+  const {
+    drag,
+    dragPointer,
+    dragHover,
+    handleTapRef,
+    handleDropRef,
+    canDragRef,
+    startHandDrag,
+    startPermDrag,
+    cancelDrag,
+  } = useDragPlumbing({ manual: state?.gameMode === GameMode.MANUAL.value });
   canDragRef.current = null;
   const playDragStarted = drag?.kind === DragKind.Play && drag.started;
   useEffect(() => {
@@ -673,7 +718,7 @@ function GameScreenSession({
     presentationPacing,
     holdEffectsForConfirmation: vsBot && !spectating && effectConfirmationHold,
   });
-  const liveChat = connectedRoom ? chat : undefined;
+  const liveChat = connectedRoom && matchChatEnabled ? chat : undefined;
   const chatWindow = useMatchChatWindow({
     chat: liveChat,
     resultShown: !!state?.gameOver && !cues.resultPending,
@@ -756,7 +801,10 @@ function GameScreenSession({
       : undefined,
     promptKey: readoutPromptKey,
     timerSeconds: viewerTimerRunning
-      ? Math.ceil(viewerSeat === 0 ? state.timerRemaining0 : state.timerRemaining1)
+      ? Math.min(
+          Math.ceil(viewerSeat === 0 ? state.timerRemaining0 : state.timerRemaining1),
+          viewerDecisionSeconds(state, viewerSeat) ?? Number.POSITIVE_INFINITY,
+        )
       : undefined,
   });
   const devProbeRef = useRef(devProbe);
@@ -941,6 +989,11 @@ function GameScreenSession({
     opponentSecurityRef: oppSecRef,
   });
 
+  useNothingToDoPrompts({
+    room,
+    ready: status === "connected" && viewerSeat !== undefined && !!state && bothSeated(state),
+  });
+
   useAutoHatch({
     room,
     state,
@@ -1050,7 +1103,7 @@ function GameScreenSession({
     !opp ||
     !shownState ||
     !seats ||
-    !bothSeated(state) ||
+    (!spectating && !bothSeated(state)) ||
     guestApproval
   ) {
     const pendingSeries = state && viewerSeat !== undefined ? seriesView(state.series, viewerSeat) : undefined;
@@ -1114,6 +1167,8 @@ function GameScreenSession({
                     },
                   })}
                 />
+              ) : "resumable" in notice && notice.resumable && onResumeMatch ? (
+                <ResumeActiveMatchAction onResume={onResumeMatch} />
               ) : undefined
             }
             onAction={notice.exitTo ? () => onExit(notice.exitTo!) : undefined}
@@ -1205,6 +1260,7 @@ function GameScreenSession({
     setEvoCostChoice,
   };
   const matchSenders = matchIntents({
+    rulesPolicy: state.rulesPolicy,
     room,
     localConnection: demoConnection,
     decision,
@@ -1408,7 +1464,7 @@ function GameScreenSession({
     winnerSeat: state.winnerSeat,
   });
 
-  const viewerTurnOrder = modelViewerTurnOrder({ events, viewerSeat });
+  const viewerTurnOrder = getOpeningTurnOrder({ state, viewerSeat });
 
   const revealed = modelRevealedZones({ events, viewerSeat, resultShown: state.gameOver && !cues.resultPending });
 
@@ -1537,7 +1593,14 @@ function GameScreenSession({
   // What the resolving effect will do to each target the viewer has picked. The
   // fate is the server's own projection (`options.targetFate`); a prompt that
   // carries none badges nothing.
-  const fateBadges = pendingFateBadges({ decision: viewerDecision, picks, viewerSeat });
+  const fateBadges = pendingFateBadges({
+    decision: viewerDecision,
+    picks,
+    viewerSeat,
+    wouldBeDeletedPermanentIds: [combatWindows.evadeWindow, combatWindows.barrierWindow].flatMap((keywordWindow) =>
+      keywordWindow ? [keywordWindow.permanentId] : [],
+    ),
+  });
 
   const spotlight = spotlightRequest({
     breedingWindow,
@@ -1554,6 +1617,7 @@ function GameScreenSession({
   spotlightRequestRef.current = spotlight;
 
   const { memoryPrediction } = memoryPreviewInputs({
+    rulesPolicy: state.rulesPolicy,
     memory,
     dragIsPlay,
     drag,
@@ -1575,7 +1639,9 @@ function GameScreenSession({
     getCardName,
     showFieldReferences,
   });
-  const triggerNeedsFieldReferences = triggerDetails.some((detail) => detail.fieldReference !== undefined);
+  const triggerNeedsFieldReferences = triggerDetails.some(
+    (detail) => detail.fieldReference !== undefined || detail.subjectFieldReference !== undefined,
+  );
   const effectSourceMarks = findEffectSourceMarks({
     events,
     presentedStateVersion: cues.presentedStateVersion,
@@ -1625,63 +1691,61 @@ function GameScreenSession({
     fieldDecision && breedingYou.breeding ? decisionCandidateIdFor(breedingYou.breeding) : undefined;
   // One physical raising area moves into the utility row on a portrait screen.
   const yourBreedingDock = (
-    <>
-      <SealedBreedingActions state={state} player={you} room={room} enabled={breedingActionsOpen} />
-      <BreedingDock
-        sealed={state.rulesPolicy === GameRulesPolicy.SEALED.value}
-        eggDeckCount={breedingYou.eggDeckCount}
-        breeding={breedingYou.breeding}
-        keywordLabels={
-          breedingYou.breeding ? demoConnection?.keywordLabels?.[breedingYou.breeding.permanentId] : undefined
+    <BreedingDock
+      actions={<SealedBreedingActions state={state} player={you} room={room} enabled={breedingActionsOpen} />}
+      sealed={state.rulesPolicy === GameRulesPolicy.SEALED.value}
+      eggDeckCount={breedingYou.eggDeckCount}
+      breeding={breedingYou.breeding}
+      keywordLabels={
+        breedingYou.breeding ? demoConnection?.keywordLabels?.[breedingYou.breeding.permanentId] : undefined
+      }
+      pileWidth={arenaLayout.arenaRaisingWidth}
+      compactPiles={compactPiles}
+      burst={breedingYou.breeding ? permanentBursts.get(breedingYou.breeding.permanentId) : undefined}
+      effectSource={!!breedingYou.breeding && effectSourcePermanentIds.has(breedingYou.breeding.permanentId)}
+      effectLinked={!!breedingYou.breeding && effectLinkedPermanentIds.has(breedingYou.breeding.permanentId)}
+      highlight={!!breedingYou.breeding && decisionBreedingSourcePermanentId === breedingYou.breeding.permanentId}
+      eggDeckRiffling={deckRiffles.get(`${viewerSeat}:eggDeck`) ?? false}
+      actionsOpen={breedingActionsOpen}
+      canHatchEgg={canHatchEgg}
+      canMoveOut={canMoveOutOfBreeding}
+      slotCandidate={
+        (fieldDecision && !!breedingYou.breeding && decisionAllowsPermanent(breedingYou.breeding)) ||
+        (breedingActionsOpen && canMoveOutOfBreeding) ||
+        (!!breedingYou.breeding &&
+          (eligibleBase(breedingYou.breeding) ||
+            (dragIsPlay && digivolveTargetsOf(drag?.instanceId).includes(breedingYou.breeding.permanentId))))
+      }
+      slotPicked={breedingDecisionCandidateId !== undefined && picks.includes(breedingDecisionCandidateId)}
+      slotDrop={{ "data-drop": "breeding-you", ...dropIntentAttrs("breeding-you") }}
+      onHatch={onBreeding}
+      onInspect={() => {
+        if (!breedingYou.breeding) {
+          return;
         }
-        pileWidth={arenaLayout.arenaRaisingWidth}
-        compactPiles={compactPiles}
-        burst={breedingYou.breeding ? permanentBursts.get(breedingYou.breeding.permanentId) : undefined}
-        effectSource={!!breedingYou.breeding && effectSourcePermanentIds.has(breedingYou.breeding.permanentId)}
-        effectLinked={!!breedingYou.breeding && effectLinkedPermanentIds.has(breedingYou.breeding.permanentId)}
-        highlight={!!breedingYou.breeding && decisionBreedingSourcePermanentId === breedingYou.breeding.permanentId}
-        eggDeckRiffling={deckRiffles.get(`${viewerSeat}:eggDeck`) ?? false}
-        actionsOpen={breedingActionsOpen}
-        canHatchEgg={canHatchEgg}
-        canMoveOut={canMoveOutOfBreeding}
-        slotCandidate={
-          (fieldDecision && !!breedingYou.breeding && decisionAllowsPermanent(breedingYou.breeding)) ||
-          (breedingActionsOpen && canMoveOutOfBreeding) ||
-          (!!breedingYou.breeding &&
-            (eligibleBase(breedingYou.breeding) ||
-              (dragIsPlay && digivolveTargetsOf(drag?.instanceId).includes(breedingYou.breeding.permanentId))))
-        }
-        slotPicked={breedingDecisionCandidateId !== undefined && picks.includes(breedingDecisionCandidateId)}
-        slotDrop={{ "data-drop": "breeding-you", ...dropIntentAttrs("breeding-you") }}
-        onHatch={onBreeding}
-        onInspect={() => {
-          if (!breedingYou.breeding) {
-            return;
-          }
-          cancelDrag();
-          actions.showCardMenu(breedingYou.breeding.permanentId, Side.Viewer, { preserveSelection: true });
-        }}
-        onOpenEggDeck={
-          revealed ? () => overlayState.setRevealedZoneView({ side: Side.Viewer, zone: "eggDeck" }) : undefined
-        }
-        onSlotClick={
-          breedingDecisionCandidateId !== undefined &&
-          (picks.includes(breedingDecisionCandidateId) || decisionAllowsPick(breedingDecisionCandidateId))
-            ? () => toggleDecisionPick(breedingDecisionCandidateId)
-            : you.breeding
-              ? breedingSlotClickAction({
-                  breedingActionsOpen,
-                  canMove: canMoveOutOfBreeding,
-                  hasPendingSelection: !!handSel || !!linkSel || selPerm === you.breeding.permanentId,
-                }) === "move"
-                ? onBreeding
-                : onYourPerm(you.breeding)
-              : breedingActionsOpen
-                ? onBreeding
-                : undefined
-        }
-      />
-    </>
+        cancelDrag();
+        actions.showCardMenu(breedingYou.breeding.permanentId, Side.Viewer, { preserveSelection: true });
+      }}
+      onOpenEggDeck={
+        revealed ? () => overlayState.setRevealedZoneView({ side: Side.Viewer, zone: "eggDeck" }) : undefined
+      }
+      onSlotClick={
+        breedingDecisionCandidateId !== undefined &&
+        (picks.includes(breedingDecisionCandidateId) || decisionAllowsPick(breedingDecisionCandidateId))
+          ? () => toggleDecisionPick(breedingDecisionCandidateId)
+          : you.breeding
+            ? breedingSlotClickAction({
+                breedingActionsOpen,
+                canMove: canMoveOutOfBreeding,
+                hasPendingSelection: !!handSel || !!linkSel || selPerm === you.breeding.permanentId,
+              }) === "move"
+              ? onBreeding
+              : onYourPerm(you.breeding)
+            : breedingActionsOpen
+              ? onBreeding
+              : undefined
+      }
+    />
   );
   const tutorialLesson = spectating || replayMode ? undefined : findTutorialLesson(joinOptions.storyBattleId);
   const matchOverlays = (
@@ -1767,6 +1831,23 @@ function GameScreenSession({
               result: series?.outcome ?? gameOverResult,
               usedDeckName: usedDeck?.deckName,
               opponentDeckName: !spectating ? liveConnection.opponentDeck?.deckName : undefined,
+              playerDeckDialogs: spectatorDecks?.flatMap((deck, seat) =>
+                deck
+                  ? [
+                      {
+                        player: state.players[seat]?.displayName || t("log.player", { n: seat + 1 }),
+                        deckName: deck.deckName,
+                        dialog: (onClose: () => void) => (
+                          <UsedDeckDialog
+                            snapshot={{ ...deck, deckId: null }}
+                            onCopy={onCopyUsedDeck}
+                            onClose={onClose}
+                          />
+                        ),
+                      },
+                    ]
+                  : [],
+              ),
               opponentDeckDialog:
                 !spectating && liveConnection.opponentDeck
                   ? (onClose: () => void) => (
@@ -1895,6 +1976,7 @@ function GameScreenSession({
                   isPrivateMatch ? viewerSeat === 0 : undefined,
                   state?.format as import("@aegis/shared").DeckFormat | undefined,
                   state?.gameMode,
+                  seatedBotDeckId,
                 )
             : () => onExit("lobby")
       }
@@ -2202,7 +2284,13 @@ function GameScreenSession({
                     : actions
       }
       senders={matchSenders}
-      drag={{ state: drag, isPlay: dragIsPlay, cardId: dragCardId, hoveredIntent: hoveredDragIntent ?? undefined }}
+      drag={{
+        state: drag,
+        pointer: dragPointer,
+        isPlay: dragIsPlay,
+        cardId: dragCardId,
+        hoveredIntent: hoveredDragIntent ?? undefined,
+      }}
       breedingDock={yourBreedingDock}
       overlayStack={overlays}
       stageEl={stageEl}

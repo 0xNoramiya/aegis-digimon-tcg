@@ -1,6 +1,7 @@
 import { randomInt, randomUUID } from "node:crypto";
 import type { DeckFormat } from "@aegis/shared/deckFormat";
 import type { CommunityRandomResult } from "@aegis/shared/decks/CommunityRandomResult";
+import { CommunitySearchScope } from "@aegis/shared/decks/CommunitySearchScope";
 import {
   CardColor,
   COMMUNITY_PAGE_SIZE,
@@ -20,6 +21,7 @@ import {
   type CommunityReviewError,
   type CommunitySort,
 } from "@aegis/shared";
+import { allCards } from "@aegis/shared/cards/registry";
 import type { PoolClient } from "pg";
 import type { AccountStore } from "../accounts/AccountStore.js";
 import { reviewDeckName } from "./deckNameModeration.js";
@@ -27,6 +29,8 @@ import type { CommunityMatchupDeck } from "#api/community/CommunityMatchupDeck";
 import { isEligibleCommunityDeck } from "#api/community/isEligibleCommunityDeck";
 
 const SHOWN_COLORS = 3;
+const CARD_SEARCH_MIN_LENGTH = 3;
+const CARD_SEARCH_MAX_IDS = 200;
 const MATCHUP_DEFAULT_SCAN = 64;
 const DAY_MS = 86_400_000;
 const PERIOD_MS: Record<Exclude<CommunityPeriod, "all">, number> = { week: 7 * DAY_MS, month: 30 * DAY_MS };
@@ -37,6 +41,7 @@ export type CommunityDeckQuery = {
   colors: string[];
   withGuide: boolean;
   search: string;
+  searchScope: CommunitySearchScope;
   page: number;
   viewerId?: string;
 };
@@ -231,7 +236,13 @@ export class CommunityDeckStore {
     const search = query.search.trim().toLowerCase();
     if (search) {
       const pattern = param(`%${escapeLike(search)}%`);
-      filters.push(`(lower(p.name) LIKE ${pattern} OR lower(a.display_name) LIKE ${pattern})`);
+      const matches = [`lower(p.name) LIKE ${pattern}`];
+      const cardIds = query.searchScope === CommunitySearchScope.CARDS.value ? cardIdsNamed(search) : [];
+      if (cardIds.length) {
+        const ids = param(cardIds);
+        matches.push(`jsonb_exists_any(p.main_deck, ${ids}::text[])`, `jsonb_exists_any(p.egg_deck, ${ids}::text[])`);
+      }
+      filters.push(`(${matches.join(" OR ")})`);
     }
     const periodLikes =
       query.sort === "top" && query.period !== "all"
@@ -586,6 +597,14 @@ function deckColors(mainDeck: readonly string[]): string[] {
     .sort((a, b) => b[1] - a[1])
     .slice(0, SHOWN_COLORS)
     .map(([color]) => color);
+}
+
+function cardIdsNamed(search: string): string[] {
+  if (search.length < CARD_SEARCH_MIN_LENGTH) return [];
+  return allCards()
+    .filter((card) => card.nameEn.toLowerCase().includes(search) || card.nameJp?.toLowerCase().includes(search))
+    .slice(0, CARD_SEARCH_MAX_IDS)
+    .map((card) => card.cardId);
 }
 
 function escapeLike(text: string): string {

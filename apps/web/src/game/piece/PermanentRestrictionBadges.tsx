@@ -27,9 +27,11 @@ function BadgeIcon({ restriction }: { restriction: RestrictionBadge }) {
 export function PermanentRestrictionBadges({
   restrictions,
   forcedAttackGrants = [],
+  grantedEffectTexts = [],
 }: {
   restrictions: readonly RestrictionBadge[];
   forcedAttackGrants?: readonly ForcedAttackGrant[];
+  grantedEffectTexts?: readonly string[];
 }) {
   const { t } = useTranslation();
   const getCardName = useTranslatedCardName();
@@ -45,6 +47,19 @@ export function PermanentRestrictionBadges({
       : t(`redesign.arena.restriction.${restriction.kind}`);
   return (
     <div className="game-restriction-badges" aria-hidden="true">
+      {grantedEffectTexts.length > 0 ? (
+        <BadgeHint
+          className="game-restriction-badge"
+          data-granted-effect
+          data-label={t("overlay.grantedEffects")}
+          title={t("overlay.grantedEffects")}
+          hint={{ title: t("overlay.grantedEffects"), description: grantedEffectTexts.join(" ") }}
+        >
+          <i aria-hidden="true">
+            <Icons.Sparkles size={12} />
+          </i>
+        </BadgeHint>
+      ) : null}
       {visibleRestrictions.map((restriction) => (
         <BadgeHint
           key={restriction.kind}

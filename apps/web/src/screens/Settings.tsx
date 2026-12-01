@@ -1,6 +1,8 @@
 import { ArenaAppearanceControls } from "@/design/arenaAppearance/ArenaAppearanceControls";
 import { useTamerGrouping } from "@/design/tamerGrouping/useTamerGrouping";
 import { setTamerGroupingEnabled } from "@/design/tamerGrouping/setTamerGroupingEnabled";
+import { setSkipNothingToDoEnabled } from "@/game/skipNothingToDo/setSkipNothingToDoEnabled";
+import { useSkipNothingToDo } from "@/game/skipNothingToDo/useSkipNothingToDo";
 import { SpectatorAccessSetting } from "@/account/SpectatorAccessSetting";
 import { cardConfirmationModeLabelKey } from "@/game/cardConfirmation/cardConfirmationModeLabelKey";
 import { cardConfirmationModeValues } from "@/game/cardConfirmation/cardConfirmationModeValues";
@@ -37,6 +39,7 @@ import {
 } from "../design/sound";
 import { MUSIC_TRACK_LABEL_KEYS, MUSIC_TRACKS } from "../design/musicTracks";
 import { setEffectConfirmationHoldEnabled, useEffectConfirmationHold } from "../game/effectConfirmationHold";
+import { finaleZoomPreference } from "../game/overlay/match/finaleZoomPreference";
 import { isKeepAwakeEnabled, setKeepAwakeEnabled } from "../design/keepAwake";
 import { isDecisionPingEnabled, setDecisionPingEnabled } from "@/design/decisionPing";
 import { FieldLayout, setFieldLayout, useFieldLayout } from "../design/fieldLayout";
@@ -46,6 +49,8 @@ import { useHoverZoomPreference } from "@/design/useHoverZoomPreference";
 import { cardViewer3dPreference } from "@/game/overlay/viewer/cardViewer3d/cardViewer3dPreference";
 import { useCardViewer3dEnabled } from "@/game/overlay/viewer/cardViewer3d/useCardViewer3dEnabled";
 import { setChatSoundEnabled, useChatSoundEnabled } from "../game/chat/chatSound";
+import { setMatchChatEnabled } from "@/game/chat/matchChatEnabled/setMatchChatEnabled";
+import { useMatchChatEnabled } from "@/game/chat/matchChatEnabled/useMatchChatEnabled";
 import { CardSleevePicker, EggSleevePicker } from "../design/sleevePicker";
 import { TEXT_SCALES, setTextScale, useTextScale, type TextScale } from "../design/textScale";
 import { SEQUENTIAL_PACING_ENABLED } from "../features";
@@ -296,6 +301,7 @@ export function Settings({
   const cardConfirmationMode = cardConfirmationPreference.useMode();
   const motionMode = motionPreference.useMode();
   const effectConfirmationHold = useEffectConfirmationHold();
+  const finaleZoomEnabled = finaleZoomPreference.useEnabled();
   const [keepAwakeOn, setKeepAwakeOn] = useState(isKeepAwakeEnabled());
   const [decisionPingOn, setDecisionPingOn] = useState(isDecisionPingEnabled());
   const [effectSpeed, setEffectSpeedChoice] = useState<EffectSpeed>(getEffectSpeed);
@@ -306,10 +312,12 @@ export function Settings({
   };
   const fieldLayout = useFieldLayout();
   const groupIdenticalTamers = useTamerGrouping();
+  const skipNothingToDo = useSkipNothingToDo();
   const pileCountsShown = usePileCountsShown();
   const hoverZoom = useHoverZoomPreference();
   const cardViewer3d = useCardViewer3dEnabled();
   const chatSoundEnabled = useChatSoundEnabled();
+  const matchChatEnabled = useMatchChatEnabled();
   const handAutoSort = useHandAutoSort();
   const effectPromptPosition = useEffectPromptPosition();
   const noticeDuration = useNoticeDuration();
@@ -484,7 +492,7 @@ export function Settings({
               <div className="settings-row">
                 <Switch
                   checked={chatSoundEnabled}
-                  disabled={!soundOn}
+                  disabled={!soundOn || !matchChatEnabled}
                   label={t("chat.sound")}
                   description={t("chat.soundDesc")}
                   onChange={(next) => {
@@ -599,6 +607,14 @@ export function Settings({
               </SettingRow>
               <div className="settings-row">
                 <Switch
+                  checked={finaleZoomEnabled}
+                  label={t("settings.finaleZoom")}
+                  description={t("settings.finaleZoomDesc")}
+                  onChange={finaleZoomPreference.setEnabled}
+                />
+              </div>
+              <div className="settings-row">
+                <Switch
                   checked={effectConfirmationHold}
                   label={t("settings.effectConfirmationHold")}
                   description={t("settings.effectConfirmationHoldDesc")}
@@ -687,7 +703,7 @@ export function Settings({
                   label={(display) =>
                     t(
                       Object.values(MatchLogDisplay).find((entry) => entry.value === display)?.labelKey ??
-                        MatchLogDisplay.POPUPS.labelKey,
+                        MatchLogDisplay.HIDDEN.labelKey,
                     )
                   }
                   onSelect={matchLogDisplayPreference.set}
@@ -711,10 +727,26 @@ export function Settings({
               </div>
               <div className="settings-row">
                 <Switch
+                  checked={skipNothingToDo}
+                  label={t("settings.skipNothingToDo")}
+                  description={t("settings.skipNothingToDoDesc")}
+                  onChange={setSkipNothingToDoEnabled}
+                />
+              </div>
+              <div className="settings-row">
+                <Switch
                   checked={handAutoSort}
                   label={t("settings.handAutoSort")}
                   description={t("settings.handAutoSortDesc")}
                   onChange={setHandAutoSortEnabled}
+                />
+              </div>
+              <div className="settings-row">
+                <Switch
+                  checked={matchChatEnabled}
+                  label={t("chat.enabled")}
+                  description={t("chat.enabledDesc")}
+                  onChange={setMatchChatEnabled}
                 />
               </div>
               <div className="settings-row">

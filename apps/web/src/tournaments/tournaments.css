@@ -1309,6 +1309,10 @@
   flex-basis: 100%;
 }
 
+.tournaments-match-replay {
+  margin-left: auto;
+}
+
 .tournaments-my-match__presence {
   display: flex;
   flex-wrap: wrap;

@@ -103,7 +103,7 @@ describe("mobile portrait match layout", () => {
     // The log, the memory readout and the phase list are all reachable elsewhere on
     // mobile; only the action buttons (2nd child) survive.
     expect(portraitRules).toMatch(
-      /\.game-sidebar > div:first-child,\s*\.game-sidebar > div:nth-child\(3\),\s*\.game-sidebar > div:last-child \{\s*display:\s*none/,
+      /\.game-sidebar > \.game-sidebar__status,\s*\.game-sidebar > \.game-sidebar__log,\s*\.game-sidebar > \.game-sidebar__footer \{\s*display:\s*none/,
     );
     // The idle bar only repeats the viewer's own name and hand count.
     expect(portraitRules).toMatch(/\.game-action-bar--idle \{\s*display:\s*none/);
@@ -335,8 +335,9 @@ describe("the result splash owns the whole screen", () => {
     expect(gameCss).toMatch(/\.game-result__panel \{[^}]*container-type:\s*inline-size/);
     expect(gameCss).toMatch(/\.game-result__title \{[^}]*font-size:\s*clamp\([^)]*cqi/);
     expect(gameCss).toMatch(/\.game-result \.game-actions-row \{[^}]*grid-template-columns:\s*repeat\(/);
-    expect(gameCss).toMatch(/\.game-result__stats \{[^}]*grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)/);
-    expect(gameCss).toMatch(/\.game-result__stat \{[^}]*min-width:\s*0/);
+    expect(gameCss).toMatch(/\.game-result__stats \{[^}]*flex-wrap:\s*wrap/);
+    expect(gameCss).toMatch(/\.game-result__stat \{[^}]*flex:\s*1 1 0/);
+    expect(gameCss).toMatch(/\.game-result__stat \{[^}]*min-width:\s*min\(100%, 4\.5rem\)/);
   });
 });
 
@@ -377,7 +378,7 @@ describe("nothing on the phone board is clipped by its neighbour", () => {
 
   it("drops the action strip while it holds no action", () => {
     expect(portraitRules).toMatch(
-      /\.game-sidebar > div:nth-child\(2\):not\(:has\(button\)\) \{\s*display:\s*none !important/,
+      /\.game-sidebar > \.game-sidebar__actions:not\(:has\(button\)\) \{\s*display:\s*none !important/,
     );
   });
 
@@ -386,7 +387,7 @@ describe("nothing on the phone board is clipped by its neighbour", () => {
     // floor at 44px, and the sidebar's own clip took the missing 8px off the
     // bottom of the breeding step's only action.
     expect(phonePortraitRules).toMatch(
-      /\.game-sidebar > div:nth-child\(2\) \{[^}]*height:\s*auto[^}]*min-height:\s*calc\(44px/,
+      /\.game-sidebar > \.game-sidebar__actions \{[^}]*height:\s*auto[^}]*min-height:\s*calc\(44px/,
     );
   });
 
@@ -808,10 +809,10 @@ describe("landscape phone match layout", () => {
   it("gives the strip a column of its own beside the board", () => {
     expect(landscapeRules).toBeDefined();
     expect(landscapeRules).toMatch(/\.game-layout \{[^}]*grid-template-columns:\s*minmax\(0, 1fr\) auto/);
-    expect(landscapeRules).toMatch(/\.game-sidebar > div:nth-child\(2\) \{[^}]*width:\s*9rem/);
+    expect(landscapeRules).toMatch(/\.game-sidebar > \.game-sidebar__actions \{[^}]*width:\s*9rem/);
     // Same collapse as portrait: no action, no column.
     expect(landscapeRules).toMatch(
-      /\.game-sidebar > div:nth-child\(2\):not\(:has\(button\)\) \{\s*display:\s*none !important/,
+      /\.game-sidebar > \.game-sidebar__actions:not\(:has\(button\)\) \{\s*display:\s*none !important/,
     );
   });
 
@@ -872,7 +873,7 @@ describe("landscape phone match layout", () => {
   it("names an explicit card width for the battle rows", () => {
     // Even the compact Digimon (106px) is taller than a row here.
     expect(gameScreenSource).toMatch(/const LANDSCAPE_PHONE_PERMANENT_WIDTH = \d+;/);
-    expect(gameScreenSource).toMatch(/: landscapePhone\s*\?[^:]*:\s*LANDSCAPE_PHONE_PERMANENT_WIDTH/);
+    expect(gameScreenSource).toMatch(/: landscapePhone\s*\?\s*LANDSCAPE_PHONE_PERMANENT_WIDTH/);
     expect(gameScreenSource).toMatch(/width:\s*arenaPermanentWidth,/);
   });
 });

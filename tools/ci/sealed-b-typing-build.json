@@ -1,6 +1,6 @@
 {
-  "source": "5ddf7794da44aaa8adb6e1eeb1b13d8b840d3c49",
-  "sourceEntries": 20006,
+  "source": "4acf9fa19e857ef8d969f91e42e4eb844d5fd1ad",
+  "sourceEntries": 20670,
   "ciPaths": [
     ".github/workflows/sealed-b-typing-build.yml",
     "tools/ci/sealed-b-typing-build.py",
@@ -38,7 +38,7 @@
     "git": "70615bdf4a7666a674cf8e77b415e510abe87c2bc4ecfcfd6c2753e9d07fff05",
     "physical": "f7cfcde05ca43573928f3286cb3bdb5a6470206bb4133e20b028bbda22aedeaf",
     "write_ledger": "b127468a5a675137f95bb40137e066bc247458e538781752dab1041a44eed126",
-    "source_checkpoint": "56e1727685facb928a7d1ef8fe5f548e62692cf433b67e86bdd3c5514a5382ec",
+    "source_checkpoint": "11ec46693efb98424af80238e8841f4950571ef91f23af279a48208cbb591889",
     "physical_roots": "dbd0efba9659d3da25542f81761abbda27982aad29b38a8e9e10ea1a4bd6bcf7",
     "strict_json": "e5a535cfdc6e75d5dd475772b2de2983434f1a586cfae4828cb69579d5cf371a"
   },
@@ -79,11 +79,11 @@
     "GOMAXPROCS": "2"
   },
   "originalE2e": {
-    "count": 346,
-    "rootsSHA256": "51b2d347df83070545b8b0c6779130be47a67b85de6d1a3af2ecc61b75bd69ea",
-    "configSHA256": "55f498d30329c7f5d41cc4e8ad173bb669239e8b58b7223b277dba269e7d8a93"
+    "count": 364,
+    "rootsSHA256": "1fbac5dc0aa6048cffc1ea93678861fd98c8ff4ed043331c250bcc951beaedf5",
+    "configSHA256": "d975a380661e03417fa06ad883cb8469805c8b1415cec32dc7e4f1fcc6af50a5"
   },
-  "supportRoots": ["apps/api/test-support/createBrowserHttpApp.ts"],
+  "supportRoots": [],
   "integrity": "Conventional physical stage checkpoints, not immutable executable provenance",
   "rootBuildNoCheck": "Original API build uses noCheck. It is NOT API semantic coverage; separate fresh semantic declaration gate is mandatory.",
   "internalDefaults": "No script, original compiler guard, case deadline or native profile raised; native deadline remains absent, bounded by original 90-minute CI job.",

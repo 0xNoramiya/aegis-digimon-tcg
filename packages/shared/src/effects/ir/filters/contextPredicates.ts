@@ -15,6 +15,8 @@ export interface ContextPredicates {
   sameColorAsSelectionRef?: string;
   /** Share at least one color with the loose card paid by the current return cost. */
   sameColorAsReturned?: boolean;
+  /** Share at least one color with the Digimon deleted by the current deleteOwn cost (P-254). */
+  sameColorAsLastDeleted?: boolean;
   /** Printed play-cost ceiling from the currently attacking Digimon. */
   playCostLteAttackerLevel?: boolean;
   /**

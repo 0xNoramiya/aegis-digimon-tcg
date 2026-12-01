@@ -15,8 +15,8 @@ const TAMER = "BT12-092";
 const MEGA = "BT1-084";
 
 describe("Etemon", () => {
-  it("offers the Japanese art under the canonical card", () => {
-    expect(getCardArts(ETEMON).map((art) => art.artId)).toEqual(["BT27-040", "BT27-040-J"]);
+  it("offers the Japanese and Chinese arts under the canonical card", () => {
+    expect(getCardArts(ETEMON).map((art) => art.artId)).toEqual(["BT27-040", "BT27-040-J", "BT27-040-C"]);
   });
 
   it("On Play gives -3000 DP for each of your Digimon with [Chuumon], [Sukamon] or [Etemon] in their names", async () => {
@@ -64,7 +64,7 @@ describe("Etemon", () => {
         type: "digivolve",
         permanentId: s.perm("base").permanentId,
         instanceId: s.inst("etemon").instanceId,
-        useAlternateCost: false,
+        useAlternateCost: true,
       }),
     ).toEqual({ ok: true });
     await settle(() => s.perm("base").topCard.cardId === ETEMON);
@@ -271,5 +271,33 @@ describe("Etemon", () => {
 
     expect(s.perm("victim").stack).toHaveLength(1);
     expect(s.state.players[1]!.trash).toHaveLength(0);
+  });
+});
+
+describe("Etemon official rulings", () => {
+  it("resolves its Security effect before battling the attacker as a Security Digimon", async () => {
+    const s = setupEngine(
+      {
+        0: { battleArea: [{ card: SUKAMON }], security: [{ card: ETEMON, as: "etemon" }] },
+        1: { battleArea: [{ card: PLAIN_ROOKIE, dp: 10000, as: "attacker" }] },
+      },
+      { autoAcceptOptional: true, autoSelectCards: true },
+    );
+    s.state.turnSeat = 1;
+    await s.ready();
+    const attacker = s.perm("attacker").topCard.instanceId;
+    expect(
+      s.engine.applyIntent(1, {
+        type: "attack",
+        attackerPermanentId: s.perm("attacker").permanentId,
+        target: { kind: "player" },
+      }),
+    ).toEqual({ ok: true });
+    await settle(() => s.events.some((event) => event.kind === "attackEnded") && !s.state.pendingDecision);
+    const check = s.events.find((event) => event.kind === "securityChecked");
+    expect(check).toMatchObject({ revealedCardId: ETEMON, resolution: "battle" });
+    expect(s.state.players[1]!.battleArea).toHaveLength(0);
+    expect(s.state.players[1]!.trash.map((card) => card.instanceId)).toEqual([attacker]);
+    expect(s.state.players[0]!.trash.map((card) => card.instanceId)).toEqual([s.inst("etemon").instanceId]);
   });
 });

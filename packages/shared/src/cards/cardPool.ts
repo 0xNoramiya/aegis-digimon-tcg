@@ -1,4 +1,9 @@
-import { appOnlySets } from "#shared/cards/appOnlySets";
+import {
+  appOnlyReleaseDate,
+  appOnlySets,
+  unreleasedAppOnlyDate,
+  unreleasedAppOnlySets,
+} from "#shared/cards/appOnlySets";
 import { getLimitedCardAvailability } from "#shared/cards/getLimitedCardAvailability";
 import type { CardDefinition } from "./types.js";
 
@@ -8,6 +13,7 @@ type CardReference = Readonly<Pick<CardDefinition, "cardId" | "set">>;
 interface ProductRelease {
   date: ReleaseDate;
   label: string;
+  onlineDate?: ReleaseDate;
 }
 
 /**
@@ -102,11 +108,14 @@ const PRODUCT_RELEASES: Readonly<Record<string, ProductRelease>> = {
   BT26: { date: "2026-09-04", label: "BT26" },
   // Announced, not yet in stores as of this table's last verification (2026-09-11).
   EX13: { date: "2026-10-02", label: "EX13" },
+  BD01: { date: "2026-12-04", label: "BD01" },
+  BD02: { date: "2026-12-04", label: "BD02" },
   SD01: { date: "2026-12-04", label: "SD01" },
   SD02: { date: "2026-12-04", label: "SD02" },
   ED01: { date: "2026-12-04", label: "ED01" },
   ST25: { date: "2026-12-04", label: "ST25" },
-  BT27: { date: "2026-12-11", label: "BT27" },
+  ST26: { date: "2026-12-04", label: "ST26" },
+  BT27: { date: "2026-12-11", label: "BT27", onlineDate: "2026-12-04" },
   EX14: { date: "2027-01-22", label: "EX14" },
 };
 
@@ -173,9 +182,8 @@ const PROMO_PRODUCTS: ReadonlyArray<Readonly<PromoProduct>> = [
   // Announced (event window 2026-10-01–12-31), not yet distributed as of this table's
   // last verification (2026-09-11).
   { date: "2026-10-01", cardIds: "245 246 247 248 249 250" }, // Store Tournament 2026 Vol. 4
+  { date: "2027-01-01", cardIds: "251 252 253 254 255 256" },
 ];
-
-const APP_ONLY_RELEASE_DATE: ReleaseDate = "9999-12-31";
 
 const PROMO_RELEASE_DATES: Readonly<Record<string, ReleaseDate>> = Object.freeze(
   Object.fromEntries(
@@ -199,8 +207,11 @@ export function releaseDateForCard(card: CardReference): ReleaseDate | undefined
   if (card.set === "P") {
     return PROMO_RELEASE_DATES[card.cardId];
   }
+  if (unreleasedAppOnlySets.includes(card.set)) {
+    return unreleasedAppOnlyDate;
+  }
   if (appOnlySets.includes(card.set)) {
-    return APP_ONLY_RELEASE_DATE;
+    return appOnlyReleaseDate;
   }
   return PRODUCT_RELEASES[card.set]?.date;
 }
@@ -213,7 +224,7 @@ export function releaseDateForCard(card: CardReference): ReleaseDate | undefined
  * ahead of its 2026-10-02 street date), not to silently hide every uncatalogued card.
  */
 export function isBetaOnlyCard(card: CardReference, asOf: string = new Date().toISOString().slice(0, 10)): boolean {
-  const date = releaseDateForCard(card);
+  const date = PRODUCT_RELEASES[card.set]?.onlineDate ?? releaseDateForCard(card);
   return date !== undefined && date > asOf;
 }
 

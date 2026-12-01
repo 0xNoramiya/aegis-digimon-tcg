@@ -22,6 +22,7 @@ import { hasDistinctRepresentatives } from "@aegis/shared/effects/hasDistinctRep
 import { cardHasTrait, definitionOf, dpOf } from "../cards/cardData.js";
 import { extractCardAt, placePermanent as appendPermanent, setTopCard } from "../state/access.js";
 import { digiXrosZoneExpanderFor } from "../digiXros/zoneExpanders.js";
+import { isInstanceIdList } from "#api/engine/actions/isInstanceIdList";
 import {
   allowsDigiXrosMaterialsFromTrash,
   allowsExtraDigiXrosMaterials,
@@ -233,8 +234,11 @@ export function validateDigiXros(
   const requirement = digiXrosRequirementFor(instance.cardId)?.[0];
   if (requirement === undefined) return { ok: false, reason: "not-digixros" };
 
-  const materialIds = intent.digiXros.materialInstanceIds;
+  const materialIds = intent.digiXros?.materialInstanceIds;
+  if (!isInstanceIdList(materialIds)) return { ok: false, reason: "invalid-material" };
   if (materialIds.length === 0) return { ok: false, reason: "no-materials" };
+  if (intent.digiXros.expanderPermanentIds !== undefined && !isInstanceIdList(intent.digiXros.expanderPermanentIds))
+    return { ok: false, reason: "invalid-expander" };
   if (materialIds.some((id) => deps.reservedMaterialInstanceIds?.(instance).includes(id)))
     return { ok: false, reason: "invalid-material" };
   if (new Set(materialIds).size !== materialIds.length) return { ok: false, reason: "invalid-material" };
@@ -269,8 +273,12 @@ export function validateDigiXros(
   // same quota rule — a grant carrying no explicit count is worth one material — so the direct
   // playCard/DigiXros verb must not be the stricter of the two.
   const ledgerZones = deps.digiXrosExpandedZones?.(seat, instance.instanceId) ?? [];
+  const ledgerCounts = deps.digiXrosExpandedZoneCounts?.(seat, instance.instanceId);
+  const ledgerUnderTamerQuota = ["underTamers", "underMyTamers", "underTamer", "digivolutionCards"]
+    .filter((zone) => ledgerZones.includes(zone))
+    .reduce((total, zone) => total + (ledgerCounts?.[zone] ?? 1), 0);
+  underTamerMax += ledgerUnderTamerQuota;
   if (ledgerZones.includes("trash")) {
-    const ledgerCounts = deps.digiXrosExpandedZoneCounts?.(seat, instance.instanceId);
     trashMax += ledgerCounts === undefined ? 1 : (ledgerCounts.trash ?? 1);
   }
   const expanderPermanentIds = intent.digiXros.expanderPermanentIds ?? [];
@@ -309,7 +317,8 @@ export function validateDigiXros(
       return { ok: false, reason: "invalid-expander" };
     }
   }
-  const requiresSingleUnderTamerHost = singleUnderTamerHost && !unrestrictedUnderTamerHost;
+  const requiresSingleUnderTamerHost =
+    singleUnderTamerHost && !unrestrictedUnderTamerHost && ledgerUnderTamerQuota === 0;
   let resolvedUnderTamerHost = selectedUnderTamerHost;
 
   // Resolve each chosen material to its source zone, gated by the unlocked maxima.

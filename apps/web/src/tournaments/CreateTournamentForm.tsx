@@ -1,6 +1,6 @@
 import { TournamentRoundStartMode } from "@aegis/shared/tournaments/TournamentRoundStartMode";
 import { TournamentCategory } from "@aegis/shared/tournaments/TournamentCategory";
-import type { DeckFormat } from "@aegis/shared/deckFormat";
+import { deckFormatSettings, type DeckFormat } from "@aegis/shared/deckFormat";
 import { DeckFormatSelector } from "@/screens/DeckFormatSelector";
 import type { TournamentClockSettings } from "@aegis/shared/tournaments/TournamentClockSettings";
 import { TournamentClockFields } from "@/tournaments/TournamentClockFields";
@@ -101,6 +101,7 @@ export function CreateTournamentForm({ onCreated, onCancel, canCreateOfficial = 
   const [points, setPoints] = useState<TournamentPoints | null>(null);
   const [allowBots, setAllowBots] = useState(false);
   const [randomBotStyles, setRandomBotStyles] = useState(false);
+  const [allowBetaCards, setAllowBetaCards] = useState(false);
   const [banlistMode, setBanlistMode] = useState<BanlistMode>("none");
   const [banlistSetId, setBanlistSetId] = useState(() => banlistSetOptions()[0] ?? "BT10");
   const [errors, setErrors] = useState<TournamentValidationError[]>([]);
@@ -110,9 +111,15 @@ export function CreateTournamentForm({ onCreated, onCancel, canCreateOfficial = 
   const isOfficial = canCreateOfficial && official;
   const showTopCut = playsScoredRounds(structure);
   const startsAtMs = new Date(startsAt).getTime();
+  const alysionFormat = deckFormatSettings(format).set === "alysion";
   const banlist = useMemo<BanlistPolicy>(
-    () => (banlistMode === "as_of_set" ? { mode: "as_of_set", setId: banlistSetId } : { mode: banlistMode }),
-    [banlistMode, banlistSetId],
+    () =>
+      alysionFormat
+        ? { mode: "alysion" }
+        : banlistMode === "as_of_set"
+          ? { mode: "as_of_set", setId: banlistSetId }
+          : { mode: banlistMode === "alysion" ? "current" : banlistMode },
+    [alysionFormat, banlistMode, banlistSetId],
   );
   const { offsetSeconds } = useServerClock();
   const preview = useMemo(() => previewBanlist(banlist, formNow()), [banlist, offsetSeconds]);
@@ -174,6 +181,7 @@ export function CreateTournamentForm({ onCreated, onCancel, canCreateOfficial = 
       maxPlayers,
       allowBots,
       randomBotStyles: allowBots && randomBotStyles,
+      allowBetaCards: format === "standard" && allowBetaCards,
       banlist,
     };
     const result = await tournamentApi.create(input);
@@ -397,43 +405,64 @@ export function CreateTournamentForm({ onCreated, onCancel, canCreateOfficial = 
               <DeckFormatSelector value={format} onChange={setFormat} showBanlist={false} />
             </div>
 
-            <div className="aegis-field">
-              <label className="aegis-field__label" htmlFor={`${formId}-banlist`}>
-                {t("tournaments.create.banlist")}
-              </label>
-              <select
-                id={`${formId}-banlist`}
-                className="aegis-field__control"
-                value={banlistMode}
-                onChange={(event) => setBanlistMode(event.target.value as BanlistMode)}
-              >
-                <option value="none">{t("tournaments.banlist.none")}</option>
-                <option value="current">{t("tournaments.banlist.current")}</option>
-                <option value="as_of_set">{t("tournaments.banlist.asOfSetOption")}</option>
-              </select>
-              <span className="aegis-field__message">{t("tournaments.create.banlistNoneHint")}</span>
-              <FieldError message={errorFor("banlist")} />
-            </div>
-
-            {banlistMode === "as_of_set" ? (
-              <div className="aegis-field">
-                <label className="aegis-field__label" htmlFor={`${formId}-set`}>
-                  {t("tournaments.create.set")}
-                </label>
-                <select
-                  id={`${formId}-set`}
-                  className="aegis-field__control"
-                  value={banlistSetId}
-                  onChange={(event) => setBanlistSetId(event.target.value)}
-                >
-                  {banlistSetOptions().map((setId) => (
-                    <option key={setId} value={setId}>
-                      {setId}
-                    </option>
-                  ))}
-                </select>
+            {format === "standard" ? (
+              <div className="create-tournament__toggle create-tournament__wide">
+                <Switch
+                  checked={allowBetaCards}
+                  onChange={setAllowBetaCards}
+                  label={t("tournaments.create.allowBetaCards")}
+                  description={t("tournaments.create.allowBetaCardsDesc")}
+                />
+                {allowBetaCards ? (
+                  <p className="create-tournament__callout create-tournament__callout--warning" role="note">
+                    <Icons.CircleAlert size={16} aria-hidden="true" />
+                    {t("tournaments.betaCards.warning")}
+                  </p>
+                ) : null}
               </div>
             ) : null}
+
+            {alysionFormat ? null : (
+              <>
+                <div className="aegis-field">
+                  <label className="aegis-field__label" htmlFor={`${formId}-banlist`}>
+                    {t("tournaments.create.banlist")}
+                  </label>
+                  <select
+                    id={`${formId}-banlist`}
+                    className="aegis-field__control"
+                    value={banlistMode}
+                    onChange={(event) => setBanlistMode(event.target.value as BanlistMode)}
+                  >
+                    <option value="none">{t("tournaments.banlist.none")}</option>
+                    <option value="current">{t("tournaments.banlist.current")}</option>
+                    <option value="as_of_set">{t("tournaments.banlist.asOfSetOption")}</option>
+                  </select>
+                  <span className="aegis-field__message">{t("tournaments.create.banlistNoneHint")}</span>
+                  <FieldError message={errorFor("banlist")} />
+                </div>
+
+                {banlistMode === "as_of_set" ? (
+                  <div className="aegis-field">
+                    <label className="aegis-field__label" htmlFor={`${formId}-set`}>
+                      {t("tournaments.create.set")}
+                    </label>
+                    <select
+                      id={`${formId}-set`}
+                      className="aegis-field__control"
+                      value={banlistSetId}
+                      onChange={(event) => setBanlistSetId(event.target.value)}
+                    >
+                      {banlistSetOptions().map((setId) => (
+                        <option key={setId} value={setId}>
+                          {setId}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                ) : null}
+              </>
+            )}
 
             <div className="create-tournament__wide">
               <BanlistPreviewSection preview={preview} />
