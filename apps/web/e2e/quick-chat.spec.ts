@@ -139,8 +139,10 @@ for (const width of [390, 1440]) {
       await expect(menu).toHaveCount(0);
       await expect(more).toBeFocused();
       await more.press("ArrowDown");
+      await expect(menu.getByRole("menuitem", { name: "Challenge", exact: true })).toBeFocused();
+      await menu.getByRole("menuitem", { name: "Challenge", exact: true }).press("ArrowDown");
       await expect(menu.getByRole("menuitem", { name: "Remove friend" })).toBeFocused();
-      await page.getByRole("heading", { name: "Aegis", exact: true }).click();
+      await chat.getByRole("heading", { name: "Friends", exact: true }).click();
       await expect(menu).toHaveCount(0);
       await expect(more).toBeVisible();
       await page.setViewportSize({ width, height: 600 });
