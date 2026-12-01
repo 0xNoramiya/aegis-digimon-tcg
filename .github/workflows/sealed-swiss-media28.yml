@@ -18,7 +18,7 @@ jobs:
         ports: ["55439:5432"]
         options: >-
           --memory=1536m --cpus=2
-          --health-cmd 'pg_isready -U postgres -d aegis_sealed_test'
+          --health-cmd "pg_isready -U postgres -d aegis_sealed_test"
           --health-interval 2s --health-timeout 5s --health-retries 30
     steps:
       - uses: actions/checkout@v7

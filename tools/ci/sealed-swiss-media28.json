@@ -4,7 +4,7 @@
   "owningSpec": "apps/web/e2e/sealed-swiss-rounds.spec.ts",
   "owningSpecSHA256": "5764fd07b5696de91feebf48ad82912ae0b66725611faba02eeb6db9a7c139ac",
   "fileSHA256": {
-    ".github/workflows/sealed-swiss-media28.yml": "bdac0e5074320d2851863df3a96b71616f35dd3bc9ff27afd55f73e5f08a7f17",
+    ".github/workflows/sealed-swiss-media28.yml": "8e9e1aeae50515b85207f001d3730b5feff3e2b03731f4d22eb432a41e69d0df",
     "tools/ci/sealed-swiss-media28-art.zip": "8ca0226a52d40f2e4da11784455b7df70153a3cdbbf765be7b086aee55bcfc81",
     "tools/ci/sealed-swiss-media28-monitor.py": "3079692378cb85559ddfc3b29b1f5a08629a719bd0933d26a2c70ed54855ed7c",
     "tools/ci/sealed-swiss-media28-serve.py": "1843ac5ac828ba3a3d9fe2aa4dbdaea9a7b4baedd6d338220a4c74e0f8648357",
