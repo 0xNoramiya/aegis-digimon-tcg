@@ -60,8 +60,14 @@ for (const width of [390, 1440]) {
       const session = await backend.accounts.issueSession(owner);
       await context.addCookies([{ name: "aegis_session", value: session.id, domain: "127.0.0.1", path: "/" }]);
       await page.goto("/tournaments/new");
-      await page.getByRole("checkbox", { name: "Sealed Swiss · six packs", exact: true }).check();
-      await selector.selectOption("EX13");
+      await page
+        .locator("form.create-tournament")
+        .getByRole("checkbox", { name: "Sealed Swiss · six packs", exact: true })
+        .check();
+      await page
+        .locator("form.create-tournament")
+        .getByRole("combobox", { name: "Booster series", exact: true })
+        .selectOption("EX13");
       await expect(page.getByText("6 packs", { exact: true })).toBeVisible();
       await expect(page.locator(".sealed-product details")).not.toHaveAttribute("open");
       expect(

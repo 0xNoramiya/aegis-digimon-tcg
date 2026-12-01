@@ -18,16 +18,16 @@
     "sha256": "1543d3e034ab14d9e8dceed0d6ed56f42025780791da1418230e10e4e21172c0"
   },
   "current": {
-    "url": "/audio/aegis-cues-v2.wav?v=d8dc255a97d1",
-    "seconds": 42.760729166666664,
+    "url": "/audio/aegis-cues-v2.wav?v=72b10013db10",
+    "seconds": 43.66372916666667,
     "peak": 0.197052001953125,
     "peakDbFS": -14.10838297107757,
-    "rms": 0.012722894980406638,
-    "dc": -0.0000014475113791418698,
+    "rms": 0.012771336297747985,
+    "dc": -0.0000014065968008597548,
     "maximumStep": 0.17266845703125,
     "boundaryStep": 0,
-    "bytes": 4105074,
-    "sha256": "d8dc255a97d1944501d2f544ae9049a3944aeab8c628355b6ade7c89924488c7"
+    "bytes": 4191762,
+    "sha256": "72b10013db107f2ceebdb9b1cad6afda5971f935011515e076e106a30ab18e4f"
   },
   "examples": [
     {
@@ -52,7 +52,7 @@
         "bytes": 15404
       },
       "current": {
-        "offset": 9.556916666666666,
+        "offset": 10.459916666666667,
         "duration": 0.139375,
         "metrics": {
           "seconds": 0.139375,
@@ -89,7 +89,7 @@
         "bytes": 27308
       },
       "current": {
-        "offset": 20.286979166666665,
+        "offset": 21.189979166666667,
         "duration": 0.248,
         "metrics": {
           "seconds": 0.248,
@@ -126,7 +126,7 @@
         "bytes": 38828
       },
       "current": {
-        "offset": 26.906979166666666,
+        "offset": 27.80997916666667,
         "duration": 0.268,
         "metrics": {
           "seconds": 0.268,
@@ -374,7 +374,7 @@
         "bytes": 75884
       },
       "current": {
-        "offset": 33.376729166666664,
+        "offset": 34.27972916666667,
         "duration": 0.738,
         "metrics": {
           "seconds": 0.738,
@@ -412,7 +412,7 @@
         "bytes": 77804
       },
       "current": {
-        "offset": 35.107729166666665,
+        "offset": 36.010729166666664,
         "duration": 0.943,
         "metrics": {
           "seconds": 0.943,
@@ -450,7 +450,7 @@
         "bytes": 79724
       },
       "current": {
-        "offset": 37.248729166666664,
+        "offset": 38.15172916666667,
         "duration": 1.148,
         "metrics": {
           "seconds": 1.148,
@@ -488,7 +488,7 @@
         "bytes": 86444
       },
       "current": {
-        "offset": 38.421729166666665,
+        "offset": 39.324729166666664,
         "duration": 1.353,
         "metrics": {
           "seconds": 1.353,

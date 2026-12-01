@@ -109,13 +109,16 @@ describe("deck formats", () => {
       "ST6-16",
       "BD01-02",
       "BD04-10",
+      "P-001",
       "P-015",
+      "P-022",
+      "P-027",
       "SD01-02",
       "SD02-04",
       "BD06-06",
     ])
       expect(formatCardViolation(id, "alysion")).toBeUndefined();
-    for (const id of ["BT5-001", "ST7-01", "P-001", "P-022", "EX1-001", "BT27-006"])
+    for (const id of ["BT5-001", "ST7-01", "P-028", "P-029", "EX1-001", "BT27-006"])
       expect(formatCardViolation(id, "alysion")).toContain("Alysion card pool");
     expect(formatCopyLimit("BT2-047", "alysion")).toBe(1);
     expect(formatCopyLimit("BT3-103", "alysion")).toBe(1);
@@ -126,7 +129,10 @@ describe("deck formats", () => {
   });
   it("keeps app-only Alysion cards out of every tabletop format", () => {
     for (const format of ["standard", "unlimited", "pauper", "BT13", "AD1:unlimited"] as const)
-      expect(formatCardViolation("BD01-03", format)).toContain("Alysion format only");
+      expect(formatCardViolation("BD04-10", format)).toContain("Alysion format only");
+  });
+  it("allows BD01 and BD02 in tabletop formats because ST25 and ST26 print them", () => {
+    for (const id of ["BD01-03", "BD02-02", "BD02-08"]) expect(formatCardViolation(id, "standard")).toBeUndefined();
   });
   it("set Unlimited lifts bans while retaining the historical pool and printed limits", () => {
     expect(formatCopyLimit("BT5-109", "BT13:unlimited")).toBe(4);

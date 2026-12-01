@@ -53,6 +53,7 @@ export type SeriesFailure =
   | "game_not_found"
   | "game_already_claimed"
   | "game_already_finished"
+  | "game_voided"
   | "deck_not_frozen"
   | "room_mismatch"
   | "deadline_not_reached"
@@ -615,6 +616,7 @@ export class SeriesStore {
 
       const outcome = gameResultOf(input, series);
       if (!outcome) return failure("not_a_participant");
+      if (game.status === "voided" && outcome.result !== "voided") return failure("game_voided");
       if (game.status === "finished" || game.status === "voided") {
         if (game.result !== outcome.result)
           throw new ConflictingGameResultError(game.id, game.result ?? "voided", outcome.result);
@@ -942,9 +944,38 @@ export class SeriesStore {
         [tournamentId],
       )
     ).rows.map(toMatch);
+    const replayGameIds = await readFinishedReplayGameIds(this.accounts.pool, tournamentId);
     return Promise.all(
-      matches.map(async (match) => toScoreView(match, await readSeriesByMatch(this.accounts.pool, match.matchId))),
+      matches.map(async (match) => ({
+        ...toScoreView(match, await readSeriesByMatch(this.accounts.pool, match.matchId)),
+        replayGameIds: replayGameIds.get(match.matchId) ?? [],
+      })),
     );
+  }
+
+  async saveGameReplay(gameId: string, archive: Buffer, now: number = Date.now()): Promise<void> {
+    await this.accounts.ensureReady();
+    await this.accounts.pool.query(
+      `INSERT INTO tournament_game_replays (game_id, archive, byte_size, created_at)
+       VALUES ($1, decode($2,'base64'), $3, $4) ON CONFLICT (game_id) DO NOTHING`,
+      [gameId, archive.toString("base64"), archive.length, now],
+    );
+  }
+
+  async finishedGameReplay(gameId: string): Promise<Buffer | undefined> {
+    await this.accounts.ensureReady();
+    const row = (
+      await this.accounts.pool.query<{ archive: string }>(
+        `SELECT encode(r.archive,'base64') AS archive FROM tournament_game_replays r
+         JOIN tournament_games g ON g.id = r.game_id
+         JOIN match_series s ON s.id = g.series_id
+         JOIN tournament_matches m ON m.id = s.tournament_match_id
+         JOIN tournaments t ON t.id = m.tournament_id
+         WHERE r.game_id = $1 AND t.status = 'finished'`,
+        [gameId],
+      )
+    ).rows[0];
+    return row ? Buffer.from(row.archive, "base64") : undefined;
   }
 
   /**
@@ -1225,6 +1256,24 @@ function toScoreView(match: MatchDetails, series: SeriesRecord | undefined): Ser
     winnerParticipantId: winnerOf(match, series),
     pairingReason: match.pairingReason,
   };
+}
+
+async function readFinishedReplayGameIds(db: Queryable, tournamentId: string): Promise<Map<string, string[]>> {
+  const rows = (
+    await db.query<{ match_id: string; game_id: string }>(
+      `SELECT s.tournament_match_id AS match_id, g.id AS game_id FROM tournament_game_replays r
+       JOIN tournament_games g ON g.id = r.game_id
+       JOIN match_series s ON s.id = g.series_id
+       JOIN tournament_matches m ON m.id = s.tournament_match_id
+       JOIN tournaments t ON t.id = m.tournament_id
+       WHERE m.tournament_id = $1 AND t.status = 'finished'
+       ORDER BY g.game_index`,
+      [tournamentId],
+    )
+  ).rows;
+  const byMatch = new Map<string, string[]>();
+  for (const row of rows) byMatch.set(row.match_id, [...(byMatch.get(row.match_id) ?? []), row.game_id]);
+  return byMatch;
 }
 
 function matchStatusOf(match: MatchDetails, series: SeriesRecord | undefined): MatchStatus {

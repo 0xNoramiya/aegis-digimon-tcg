@@ -530,6 +530,11 @@ function optionUseCandidates(
       return;
     if (!def.kinds.includes(CardKind.Option)) return;
     if (
+      filter?.sameColorAsLastDeleted === true &&
+      !def.colors.some((color) => ctx.lastDeletedColors?.includes(color) === true)
+    )
+      return;
+    if (
       action.waiveColorRequirement !== true &&
       ctx.game.optionColorRequirementMet?.(seat, candidate.instanceId, def) === false
     )

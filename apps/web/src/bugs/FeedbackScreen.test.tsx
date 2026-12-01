@@ -27,9 +27,10 @@ const item: FeedbackRecord = {
   hasReporterAccount: true,
   reopenedAt: null,
   confirmedBug: false,
+  hasReplayFile: false,
 };
 
-const counts = { new: 1, triaged: 0, in_progress: 0, resolved: 0, wont_fix: 0, duplicate: 0 };
+const counts = { new: 1, triaged: 0, in_progress: 0, resolved: 0, wont_fix: 0, duplicate: 0, withdrawn: 0 };
 const page = (items: FeedbackRecord[], nextBefore: number | null = null, reopenedCount = 0): FeedbackPage => ({
   items,
   nextBefore,
@@ -66,6 +67,7 @@ const investigation = {
   hasReplay: false,
   upvotes: null,
   comments: [],
+  teamReply: null,
   tally: null,
   canModerate: true,
 };

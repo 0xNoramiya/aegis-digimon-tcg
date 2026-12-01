@@ -22,7 +22,7 @@ async function completePacks() {
     await vi.advanceTimersByTimeAsync(0);
   });
   fireEvent.click(screen.getByRole("checkbox", { name: "Skip animations" }));
-  fireEvent.click(screen.getByRole("button", { name: /^Open all packs/ }));
+  fireEvent.click(screen.getByRole("button", { name: /^Open all/ }));
   fireEvent.click(screen.getByRole("button", { name: "Back to deck building" }));
 }
 
@@ -348,7 +348,7 @@ it("admits only finalized packs across cancellation, polling and browser-session
   expect(document.querySelector('[data-pool-card="BT4-010"]')).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "Open packs" }));
   fireEvent.click(screen.getByRole("checkbox", { name: "Skip animations" }));
-  fireEvent.click(screen.getByRole("button", { name: "Open all packs (5)" }));
+  fireEvent.click(screen.getByRole("button", { name: "Open all (5)" }));
   expect(screen.getByRole("heading", { name: "All cards (60)" })).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Back to deck building" }));
   expect(document.querySelector('[data-pool-card="BT4-010"]')).toBeTruthy();

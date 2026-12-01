@@ -255,7 +255,7 @@ async function revealPool({ page }: { page: Page }) {
   await page.getByRole("button", { name: "Open packs", exact: true }).click();
   await waitForPackOpeningScene({ page });
   await togglePackOpeningCheckbox({ page, name: "Skip animations" });
-  await activatePackOpeningButton({ page, name: "Open all packs (6)" });
+  await activatePackOpeningButton({ page, name: "Open all (6)" });
   await expect(page.locator(".pack-result-card")).toHaveCount(72);
   await activatePackOpeningButton({ page, name: "Back to deck building" });
   await page.clock.resume();

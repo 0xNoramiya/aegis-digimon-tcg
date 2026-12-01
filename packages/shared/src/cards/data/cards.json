@@ -100320,6 +100320,157 @@
     "nameJp": "オーガモンX抗体"
   },
   {
+    "cardId": "P-251",
+    "set": "P",
+    "rarity": "P",
+    "maxCountInDeck": 4,
+    "nameEn": "OmniShoutmon (X Antibody)",
+    "nameJp": "オメガシャウトモンX抗体/フレアロックダマシー",
+    "colors": ["Red", "Yellow"],
+    "kinds": ["Digimon", "Option"],
+    "level": 5,
+    "playCost": 4,
+    "dp": 9000,
+    "evoCosts": [
+      {
+        "color": "Red",
+        "level": 4,
+        "memoryCost": 4
+      },
+      {
+        "color": "Yellow",
+        "level": 4,
+        "memoryCost": 4
+      }
+    ],
+    "forms": ["Ultimate"],
+    "attributes": ["Vaccine"],
+    "types": ["Dragonkin", "X Antibody"],
+    "effectText": "[Digivolve] [OmniShoutmon]: Cost 1/Lv.4 w/[Xros Heart] trait: Cost 4 \n\n＜Raid＞ \n＜Armor Purge＞ \n[When Digivolving] You may play 1 [Xros Heart] trait Tamer card from your hand without paying the cost. Then, if [OmniShoutmon] or [X Antibody] is in this Digimon's digivolution cards, by attacking with this Digimon, this Digimon gains ＜Piercing＞ and ＜Security A. +1＞ for the turn.\n[Rule] Trait: Has [Xros Heart].",
+    "isDualCard": true,
+    "dualEffect": "Flare Rock Soul",
+    "optionEffect": "＜Use Req. ([Xros Heart] trait)＞\n[Main] Delete 1 of your opponent's Digimon with the highest DP.\n＜Arts Digivolve＞",
+    "optionColorRequirements": ["Red"],
+    "imageId": "P-251"
+  },
+  {
+    "cardId": "P-252",
+    "set": "P",
+    "rarity": "P",
+    "maxCountInDeck": 4,
+    "nameEn": "Renamon",
+    "nameJp": "レナモン",
+    "colors": ["Blue"],
+    "kinds": ["Digimon"],
+    "level": 3,
+    "playCost": 3,
+    "dp": 2000,
+    "evoCosts": [
+      {
+        "color": "Blue",
+        "level": 2,
+        "memoryCost": 0
+      }
+    ],
+    "forms": ["Rookie"],
+    "attributes": ["Data"],
+    "types": ["Beastkin", "ALYSION"],
+    "effectText": "[Start of Your Main Phase] If you have a Tamer with [Ice-Snow] in its text or the [ALYSION] trait, trash the bottom 2 digivolution cards of 1 of your opponent's Digimon. Then, if they have no Digimon with digivolution cards, gain 1 memory.\n[Rule] Trait: Has [Ice-Snow] Type.",
+    "inheritedEffectText": "[When Attacking] If this Digimon has the [Ice-Snow] trait, you may change the attack target to 1 of your opponent's unsuspended Digimon with the fewest digivolution cards.",
+    "imageId": "P-252"
+  },
+  {
+    "cardId": "P-253",
+    "set": "P",
+    "rarity": "P",
+    "maxCountInDeck": 4,
+    "nameEn": "RizeGreymon (X Antibody)",
+    "nameJp": "ライズグレイモンX抗体/サンライズバスター",
+    "colors": ["Yellow", "Red"],
+    "kinds": ["Digimon", "Option"],
+    "level": 5,
+    "playCost": 5,
+    "dp": 9000,
+    "evoCosts": [
+      {
+        "color": "Yellow",
+        "level": 4,
+        "memoryCost": 4
+      },
+      {
+        "color": "Red",
+        "level": 4,
+        "memoryCost": 4
+      }
+    ],
+    "forms": ["Ultimate"],
+    "attributes": ["Vaccine"],
+    "types": ["Cyborg", "X Antibody"],
+    "effectText": "[Digivolve] [RizeGreymon]: Cost 1 \n\n＜Barrier＞ \n＜Decode (Lv.5 or lower w/[Agumon]/[Greymon] in name)＞ \n[When Digivolving] You may play 1 yellow or red Tamer card from your hand without paying the cost. Then, if [RizeGreymon] or [X Antibody] is in this Digimon's digivolution cards, you may activate 1 [Main] effect on this card's Option side.",
+    "isDualCard": true,
+    "dualEffect": "Sunrise Buster",
+    "optionEffect": "[Main] 1 of your opponent's Digimon gets -12000 DP for the turn.\n＜Arts Digivolve＞",
+    "optionColorRequirements": ["Yellow"],
+    "imageId": "P-253"
+  },
+  {
+    "cardId": "P-254",
+    "set": "P",
+    "rarity": "P",
+    "maxCountInDeck": 4,
+    "nameEn": "Matrix Conversion",
+    "nameJp": "マトリクスコンバージョン!!",
+    "colors": ["Black", "Purple"],
+    "kinds": ["Option"],
+    "playCost": 3,
+    "dp": 0,
+    "evoCosts": [],
+    "forms": ["-"],
+    "attributes": ["-"],
+    "types": [],
+    "effectText": "＜Use Req. ([Myotismon]/[Diaboromon] in text)＞\n[Main] ＜Draw 2＞ and trash 2 cards in your hand. Then, place this card in the battle area.\n[End of Your Turn] ＜Delay＞\n・By deleting 1 of your [VenomMyotismon] or [Diaboromon], you may play or use 1 card with the same color as the deleted Digimon and [MaloMyotismon] or [Armageddemon] in its text from your trash without paying the cost.",
+    "securityEffectText": "[Security] 1 of your opponent's Digimon can't attack for the turn. Then, add this card to the hand.",
+    "imageId": "P-254"
+  },
+  {
+    "cardId": "P-255",
+    "set": "P",
+    "rarity": "P",
+    "maxCountInDeck": 4,
+    "nameEn": "Omnimon Incursion",
+    "nameJp": "オメガモン襲来",
+    "colors": ["White"],
+    "kinds": ["Option"],
+    "playCost": 6,
+    "dp": 0,
+    "evoCosts": [],
+    "forms": ["-"],
+    "attributes": ["-"],
+    "types": ["Royal Knight"],
+    "effectText": "[Main] You may play 1 play cost 6 or lower card with [Omnimon] or [Royal Knight] in its text from your hand without paying the cost. Then, place this card in the battle area.\n[Opponent's Turn] When any of your [Royal Knight] trait Digimon leave the battle area other than by your effects, ＜Delay＞\n・You may play 1 [Omnimon] from your hand or under any of your [King Drasil_7D6] on the field without paying the cost.",
+    "securityEffectText": "[Security] 1 of your opponent's Digimon can't attack for the turn. Then, add this card or 1 [Omnimon] from your trash to the hand.",
+    "imageId": "P-255"
+  },
+  {
+    "cardId": "P-256",
+    "set": "P",
+    "rarity": "P",
+    "maxCountInDeck": 4,
+    "nameEn": "Folder Continent",
+    "nameJp": "フォルダ大陸",
+    "colors": ["White"],
+    "kinds": ["Option"],
+    "playCost": 2,
+    "dp": 0,
+    "evoCosts": [],
+    "forms": ["-"],
+    "attributes": ["-"],
+    "types": ["NSp", "DS", "NSo", "WG", "ME", "VB"],
+    "effectText": "While you have no face-up [Folder Continent] security cards, you can ignore this card's color requirements.\n[Security] [All Turns] All of your level 3 or higher Digimon get +2000 DP.\n[Main] Add your top security card to the hand and place this card face up as the top security card. Then, if it's your turn, you may play 1 [NSp], [DS], [NSo], [WG], [ME] or [VB] trait card from your hand with the play cost reduced by 3.",
+    "securityEffectText": "[Security] You may play 1 play cost 5 or lower card with the [NSp], [DS], [NSo], [WG], [ME] or [VB] trait from your hand or trash without paying the cost.",
+    "imageId": "P-256"
+  },
+  {
     "cardId": "RB1-001",
     "set": "RB1",
     "nameEn": "Gurimon",

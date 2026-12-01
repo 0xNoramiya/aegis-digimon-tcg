@@ -68,7 +68,25 @@ describe("useLowTimeWarning", () => {
 
     hook.rerender({ state: buildClock({ viewerSeconds: 29 }), spectating: false });
     expect(playAttentionSound).toHaveBeenCalledTimes(2);
-    expect(playAttentionSound).toHaveBeenCalledWith("timerTick");
+    expect(playAttentionSound).toHaveBeenCalledWith("timeWarning");
+  });
+
+  it("warns at thirty and ten seconds on the viewer's decision clock with a full match bank", () => {
+    const decisionClock = (decisionSeconds: number) =>
+      ({
+        ...buildClock({ viewerSeconds: 300 }),
+        inactivitySeat: 0,
+        inactivityRemainingSeconds: decisionSeconds,
+      }) as GameState;
+    const hook = renderWarning({ state: decisionClock(31) });
+
+    hook.rerender({ state: decisionClock(30), spectating: false });
+    expect(hook.result.current.notice?.body).toEqual({ variant: "timeWarning", seconds: 30 });
+
+    hook.rerender({ state: decisionClock(11), spectating: false });
+    hook.rerender({ state: decisionClock(10), spectating: false });
+    expect(hook.result.current.notice?.body).toEqual({ variant: "timeWarning", seconds: 10 });
+    expect(playAttentionSound).toHaveBeenCalledTimes(2);
   });
 
   it("stays quiet when the viewer's turn starts below a threshold", () => {

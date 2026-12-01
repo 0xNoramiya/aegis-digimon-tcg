@@ -75,7 +75,7 @@ for (const width of [390, 1440]) {
         path: `${evidence}/swiss-opening-${width}-${dark ? "dark" : "light"}.png`,
         fullPage: true,
       });
-      await activatePackOpeningButton({ page, name: "Open all packs (5)" });
+      await activatePackOpeningButton({ page, name: "Open all (5)" });
       await expect(page.locator(".pack-result-card")).toHaveCount(60);
       await expect(page.locator(".sealed-builder__header")).toContainText("6 / 6 packs opened");
       await activatePackOpeningButton({ page, name: "Back to deck building" });
@@ -174,7 +174,7 @@ async function openAndReadyPool({ page, pool }: OpponentPoolParams) {
   await page.getByRole("button", { name: "Open packs", exact: true }).click();
   await waitForPackOpeningScene({ page });
   await togglePackOpeningCheckbox({ page, name: "Skip animations" });
-  await activatePackOpeningButton({ page, name: "Open all packs (6)" });
+  await activatePackOpeningButton({ page, name: "Open all (6)" });
   await expect(page.locator(".pack-result-card")).toHaveCount(72);
   await activatePackOpeningButton({ page, name: "Back to deck building" });
   await page.clock.resume();

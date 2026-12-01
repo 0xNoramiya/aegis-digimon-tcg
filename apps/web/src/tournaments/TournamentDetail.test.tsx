@@ -1075,6 +1075,111 @@ it("shows the players, final score and authoritative winner, including bot seats
   expect(screen.getByText("Round 2, table 1")).toBeTruthy();
 });
 
+it("opens each archived game replay of a finished match in play order", () => {
+  const onOpenReplay = vi.fn<(gameId: string) => void>();
+  render(
+    <I18nProvider>
+      <TournamentMatchHistory
+        onOpenReplay={onOpenReplay}
+        detail={{
+          participants: [
+            { id: "alice", accountId: "a", displayName: "Alice", kind: "human", status: "active", seed: null },
+            { id: "bob", accountId: "b", displayName: "Bob", kind: "human", status: "active", seed: null },
+          ],
+          matches: [
+            {
+              id: "match",
+              round: 1,
+              position: 0,
+              player0AccountId: "a",
+              player1AccountId: "b",
+              winnerAccountId: "a",
+              status: "finished",
+            },
+          ],
+          series: [
+            {
+              matchId: "match",
+              seriesId: "series",
+              status: "resolved",
+              participantIds: ["alice", "bob"],
+              winnerSeat: 0,
+              participant0Id: "a",
+              participant1Id: "b",
+              wins0: 2,
+              wins1: 0,
+              currentGameIndex: null,
+              joinDeadlineAt: null,
+              seriesDeadlineAt: null,
+              winnerParticipantId: "a",
+              replayGameIds: ["game-1", "game-2"],
+            },
+          ],
+        }}
+      />
+    </I18nProvider>,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Replays: Alice · Bob" }));
+  const menu = screen.getByRole("menu", { name: "Replays" });
+  expect(
+    within(menu)
+      .getAllByRole("menuitem")
+      .map((item) => item.textContent),
+  ).toEqual(["Game 1", "Game 2"]);
+  fireEvent.click(within(menu).getByRole("menuitem", { name: "Replay game 2: Alice · Bob" }));
+  expect(onOpenReplay).toHaveBeenCalledWith("game-2");
+  expect(screen.queryByRole("menu")).toBeNull();
+});
+
+it("opens a single archived game replay without a menu", () => {
+  const onOpenReplay = vi.fn<(gameId: string) => void>();
+  render(
+    <I18nProvider>
+      <TournamentMatchHistory
+        onOpenReplay={onOpenReplay}
+        detail={{
+          participants: [
+            { id: "alice", accountId: "a", displayName: "Alice", kind: "human", status: "active", seed: null },
+            { id: "bob", accountId: "b", displayName: "Bob", kind: "human", status: "active", seed: null },
+          ],
+          matches: [
+            {
+              id: "match",
+              round: 1,
+              position: 0,
+              player0AccountId: "a",
+              player1AccountId: "b",
+              winnerAccountId: "a",
+              status: "finished",
+            },
+          ],
+          series: [
+            {
+              matchId: "match",
+              seriesId: "series",
+              status: "resolved",
+              participantIds: ["alice", "bob"],
+              winnerSeat: 0,
+              participant0Id: "a",
+              participant1Id: "b",
+              wins0: 1,
+              wins1: 0,
+              currentGameIndex: null,
+              joinDeadlineAt: null,
+              seriesDeadlineAt: null,
+              winnerParticipantId: "a",
+              replayGameIds: ["game-1"],
+            },
+          ],
+        }}
+      />
+    </I18nProvider>,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Replay game 1: Alice · Bob" }));
+  expect(onOpenReplay).toHaveBeenCalledWith("game-1");
+  expect(screen.queryByRole("menu")).toBeNull();
+});
+
 it("refuses an HTML authorization response instead of joining a casual game", async () => {
   vi.stubGlobal(
     "fetch",

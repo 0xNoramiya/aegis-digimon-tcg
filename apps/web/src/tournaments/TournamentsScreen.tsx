@@ -21,6 +21,7 @@ type TournamentsScreenParams = {
   onDecks?: () => void;
   onJoinGame?: (ticket: TournamentGameTicket) => void;
   onWatchMatch?: (target: TournamentSpectateTarget) => void;
+  onOpenReplay?: (gameId: string) => void;
   view?: TournamentRoute;
   onViewChange?: (view: TournamentRoute) => void;
 };
@@ -38,6 +39,7 @@ export function TournamentsScreen({
   onViewChange,
   onJoinGame,
   onWatchMatch,
+  onOpenReplay,
   onDecks = () => undefined,
 }: TournamentsScreenParams) {
   const { t } = useTranslation();
@@ -154,6 +156,7 @@ export function TournamentsScreen({
             onDecks={onDecks}
             onJoinGame={onJoinGame}
             onWatchMatch={onWatchMatch}
+            onOpenReplay={onOpenReplay}
             accountId={account?.id}
             accountDisplayName={account?.displayName}
             accountIsAdmin={account?.isAdmin === true}

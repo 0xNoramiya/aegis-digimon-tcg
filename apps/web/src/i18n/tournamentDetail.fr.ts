@@ -70,8 +70,6 @@ export const tournamentDetailFr = {
   "tournaments.catalog.mineOrganized": "Organisés par vous",
   "tournaments.catalog.mineEmpty":
     "Vous n'avez encore rejoint ni organisé aucun événement. Parcourez la liste pour en trouver un.",
-  "tournaments.detail.copyLink": "Copier le lien",
-  "tournaments.detail.linkCopied": "Lien copié",
   "tournaments.detail.spotsLeft": "{count} restantes",
   "tournaments.detail.passwordNote":
     "Cet événement exige un mot de passe. Demandez-le à l'organisateur avant de vous inscrire.",

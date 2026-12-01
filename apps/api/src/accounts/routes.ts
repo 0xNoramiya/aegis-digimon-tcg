@@ -163,7 +163,7 @@ export function installAccountRoutes(
   const replayCapture = ReplayCapturer.fromEnvironment();
   installRankedRoutes({ app, accounts: store, session: sessionFromRequest, replayCapture });
   installAchievementRoutes({ app, accounts: store, session: sessionFromRequest });
-  installReplayRoutes({ app, library: replays, session: sessionFromRequest });
+  installReplayRoutes({ app, library: replays, session: sessionFromRequest, series });
   const communityDecks = new CommunityDeckStore(store);
   const matchupResults = new DeckMatchupResultStore(store);
   installDeckSimulationRoutes({

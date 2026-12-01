@@ -29,8 +29,8 @@ export function installBotRoutes(app: Express): void {
       ...(botStyle === undefined ? {} : { botStyle }),
     };
     const local = roomRegistry.get(roomId);
-    let status: number;
-    if (local) status = local.requestBot(options);
+    let result: { status: number; botDeckId?: string };
+    if (local) result = local.requestBot(options);
     else {
       const [listing] = await matchMaker.query({ roomId });
       if (!listing) {
@@ -38,13 +38,14 @@ export function installBotRoutes(app: Express): void {
         return;
       }
       try {
-        status = await matchMaker.remoteRoomCall<AegisRoom, "requestBot">(roomId, "requestBot", [options]);
+        result = await matchMaker.remoteRoomCall<AegisRoom, "requestBot">(roomId, "requestBot", [options]);
       } catch {
         res.status(409).json({ error: "room_unavailable" });
         return;
       }
     }
-    if (status === 200) res.json({ ok: true });
+    const { status, botDeckId: seatedBotDeckId } = result;
+    if (status === 200) res.json({ ok: true, botDeckId: seatedBotDeckId });
     else res.status(status).json({ error: status === 403 ? "room_authorization_required" : "room_ineligible" });
   });
 }

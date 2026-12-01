@@ -5,20 +5,26 @@ import { migrations } from "#api/db/migrations/index";
 import { runMigrations } from "#api/db/migrator";
 
 const connectionString = process.env.SEALED_TEST_DATABASE_URL;
-if (!connectionString?.startsWith("postgres://postgres@127.0.0.1:55439/")) {
+if (connectionString !== undefined && connectionString !== "postgres://postgres@127.0.0.1:55439/aegis_sealed_test") {
   throw new Error("Sealed migration tests require isolated loopback Postgres 55439");
 }
 
 const forumIds = ["061-replay-featured-deck-icons", "062-feedback-forum", "063-replay-frame-limit"];
-const sealedIds = ["064-private-sealed", "065-private-sealed-results", "066-sealed-tournaments"];
+const upstreamIds = [
+  "064-feedback-report-replay-files",
+  "065-tournament-game-replays",
+  "066-feedback-withdrawn-status",
+];
+const sealedIds = ["067-private-sealed", "068-private-sealed-results", "069-sealed-tournaments"];
 
-it("inserts canonical sealed migrations after the complete upstream registry", () => {
-  expect(migrations.slice(-10).map((migration) => migration.id)).toEqual([
+it("appends canonical sealed migrations after the complete upstream registry", () => {
+  expect(migrations.slice(-13).map((migration) => migration.id)).toEqual([
     "057-deck-matchup-results",
     "058-optional-ranked-region",
     "059-competitive-archetypes",
     "060-tournament-beta-cards",
     ...forumIds,
+    ...upstreamIds,
     ...sealedIds,
   ]);
   const ids = migrations.map((migration) => migration.id);
@@ -26,9 +32,14 @@ it("inserts canonical sealed migrations after the complete upstream registry", (
   expect(ids).toEqual([...ids].sort());
 });
 
-for (const through of [null, "056", "057", "060", "063"]) {
+for (const through of [null, "056", "057", "060", "063", "066"]) {
   const upgrade = through !== null;
-  it(`applies canonical sealed migrations on ${upgrade ? `an upstream ${through} upgrade` : "a fresh installation"}`, async () => {
+  it(`applies canonical sealed migrations on ${upgrade ? `an upstream ${through} upgrade` : "a fresh installation"}`, async ({
+    skip,
+  }) => {
+    if (!connectionString) {
+      skip();
+    }
     const schema = `sealed_migrations_${randomUUID().replaceAll("-", "")}`;
     const admin = new Pool({ connectionString });
     const pool = new Pool({ connectionString, options: `-c search_path=${schema}` });
@@ -45,7 +56,7 @@ for (const through of [null, "056", "057", "060", "063"]) {
           ["00000000-0000-0000-0000-0000000000bb", "00000000-0000-0000-0000-0000000000aa"],
         );
       }
-      if (through === "060" || through === "063") {
+      if (through === "060" || through === "063" || through === "066") {
         await pool.query("UPDATE tournaments SET allow_beta_cards=true");
       }
       const ledger = upgrade ? (await pool.query("SELECT * FROM schema_migrations ORDER BY id")).rows : [];
@@ -57,11 +68,14 @@ for (const through of [null, "056", "057", "060", "063"]) {
           "059-competitive-archetypes",
           "060-tournament-beta-cards",
           ...forumIds,
+          ...upstreamIds,
           ...sealedIds,
         ];
       } else if (through === "060") {
-        expectedApplied = [...forumIds, ...sealedIds];
+        expectedApplied = [...forumIds, ...upstreamIds, ...sealedIds];
       } else if (through === "063") {
+        expectedApplied = [...upstreamIds, ...sealedIds];
+      } else if (through === "066") {
         expectedApplied = sealedIds;
       }
       expect(await runMigrations(pool, migrations)).toEqual(expectedApplied);
@@ -78,7 +92,7 @@ for (const through of [null, "056", "057", "060", "063"]) {
         ).toEqual(ledger);
       }
       expect((await pool.query("SELECT allow_beta_cards FROM tournaments")).rows).toEqual(
-        upgrade ? [{ allow_beta_cards: through === "060" || through === "063" }] : [],
+        upgrade ? [{ allow_beta_cards: through === "060" || through === "063" || through === "066" }] : [],
       );
       expect(await runMigrations(pool, migrations)).toEqual([]);
       expect((await pool.query("SELECT count(*) FROM private_sealed_results")).rows[0].count).toBe("0");

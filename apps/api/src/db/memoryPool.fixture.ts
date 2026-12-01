@@ -1,6 +1,6 @@
 import type { Pool } from "pg";
-import { DataType } from "pg-mem";
 import { createMemoryDatabase } from "#api/db/createMemoryDatabase";
+import { registerMemoryDatabaseFunctions } from "#api/db/registerMemoryDatabaseFunctions";
 
 /**
  * Test-only in-memory Postgres.
@@ -14,23 +14,6 @@ import { createMemoryDatabase } from "#api/db/createMemoryDatabase";
  */
 export function createMemoryPool(): Pool {
   const db = createMemoryDatabase({ noAstCoverageCheck: true });
-  db.public.registerFunction({
-    name: "decode",
-    args: [DataType.text, DataType.text],
-    returns: DataType.bytea,
-    implementation: (value: string, format: BufferEncoding) => Buffer.from(value, format),
-  });
-  db.public.registerFunction({
-    name: "encode",
-    args: [DataType.bytea, DataType.text],
-    returns: DataType.text,
-    implementation: (value: Buffer, format: BufferEncoding) => Buffer.from(value).toString(format),
-  });
-  db.public.registerFunction({
-    name: "strpos",
-    args: [DataType.text, DataType.text],
-    returns: DataType.integer,
-    implementation: (value: string, part: string) => value.indexOf(part) + 1,
-  });
+  registerMemoryDatabaseFunctions(db);
   return new (db.adapters.createPg().Pool)() as Pool;
 }

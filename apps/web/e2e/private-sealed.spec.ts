@@ -92,7 +92,7 @@ for (const width of [390, 1440]) {
       await expect(page.getByRole("heading", { name: "All cards (12)", exact: true })).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await page.screenshot({ path: `${evidence}/opening-${width}-${dark ? "dark" : "light"}.png`, fullPage: true });
-      await activatePackOpeningButton({ page, name: "Open all packs (5)" });
+      await activatePackOpeningButton({ page, name: "Open all (5)" });
       await expect(page.locator(".pack-result-card")).toHaveCount(60);
       await expect(page.locator(".sealed-builder__header")).toContainText("6 / 6 packs opened");
       await activatePackOpeningButton({ page, name: "Back to deck building" });
@@ -258,7 +258,7 @@ test("two independent guests build, play, sideboard and finish BO3 from the real
       await expect(page.locator(".pack-opening canvas")).toBeVisible();
       const soloBefore = await page.evaluate(() => localStorage.getItem("aegis:booster-progress:v2"));
       await togglePackOpeningCheckbox({ page, name: "Skip animations" });
-      await activatePackOpeningButton({ page, name: "Open all packs (6)" });
+      await activatePackOpeningButton({ page, name: "Open all (6)" });
       await expect(page.getByRole("heading", { name: "All cards (72)", exact: true })).toBeVisible();
       const allocation = page === host ? own : other;
       expect(

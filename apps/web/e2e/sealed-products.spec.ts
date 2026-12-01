@@ -20,10 +20,19 @@ for (const setId of ["EX13", "BT26"]) {
     const session = await backend.accounts.issueSession(owner);
     await context.addCookies([{ name: "aegis_session", value: session.id, domain: "127.0.0.1", path: "/" }]);
     await page.goto("/tournaments/new");
-    await page.getByRole("checkbox", { name: "Sealed Swiss · six packs", exact: true }).check();
-    await page.getByRole("combobox", { name: "Booster series", exact: true }).selectOption(setId);
+    await page
+      .locator("form.create-tournament")
+      .getByRole("checkbox", { name: "Sealed Swiss · six packs", exact: true })
+      .check();
+    await page
+      .locator("form.create-tournament")
+      .getByRole("combobox", { name: "Booster series", exact: true })
+      .selectOption(setId);
     await expect(page.locator(".sealed-product__art")).toHaveAttribute("src", `/sets/${setId}.jpg`);
-    await page.getByRole("textbox", { name: "Name", exact: true }).fill(`Selected ${setId} series`);
+    await page
+      .locator("form.create-tournament")
+      .getByRole("textbox", { name: "Name", exact: true })
+      .fill(`Selected ${setId} series`);
     await page.screenshot({
       path: `${evidence}/swiss-create-${setId}.png`,
       fullPage: true,
@@ -31,7 +40,10 @@ for (const setId of ["EX13", "BT26"]) {
     const response = page.waitForResponse(
       (result) => result.url().endsWith("/tournaments") && result.request().method() === "POST",
     );
-    await page.getByRole("button", { name: "Create tournament", exact: true }).click();
+    await page
+      .locator("form.create-tournament")
+      .getByRole("button", { name: "Create tournament", exact: true })
+      .click();
     const created = await response;
     expect(created.status()).toBe(201);
     const event = await created.json();

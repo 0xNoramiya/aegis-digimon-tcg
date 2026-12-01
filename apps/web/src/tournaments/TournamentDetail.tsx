@@ -25,7 +25,7 @@ import { TournamentBracket } from "@/tournaments/TournamentBracket";
 import { TournamentBotPortrait } from "@/tournaments/TournamentBotPortrait";
 import { TournamentTab } from "@/tournaments/TournamentTab";
 import { TournamentReportButton } from "@/tournaments/TournamentReportButton";
-import { TournamentCopyLinkButton } from "@/tournaments/TournamentCopyLinkButton";
+import { CopyLinkButton } from "@/screens/CopyLinkButton";
 import { TournamentCrumb } from "@/tournaments/TournamentCrumb";
 import { TournamentScheduleTimeline } from "@/tournaments/TournamentScheduleTimeline";
 import { TournamentStandingsTable } from "@/tournaments/TournamentStandingsTable";
@@ -65,6 +65,7 @@ export function TournamentDetail({
   onBack,
   onJoinGame,
   onWatchMatch,
+  onOpenReplay,
   onMyTournaments,
   tab: requestedTabProp,
   onTabChange,
@@ -80,6 +81,7 @@ export function TournamentDetail({
   onDecks?: () => void;
   onJoinGame?: (ticket: TournamentGameTicket) => void;
   onWatchMatch?: (target: TournamentSpectateTarget) => void;
+  onOpenReplay?: (gameId: string) => void;
   onMyTournaments?: () => void;
 }) {
   const { t, locale } = useTranslation();
@@ -376,7 +378,10 @@ export function TournamentDetail({
             <Badge tone={isTournamentClosed(detail) ? "neutral" : "success"}>{t(statusKey(detail.status))}</Badge>
           </div>
           <div className="tournaments-detail__head-actions">
-            <TournamentCopyLinkButton tournamentId={detail.id} />
+            <CopyLinkButton
+              size="sm"
+              route={{ screen: "tournaments", tournament: { kind: "detail", id: detail.id } }}
+            />
             {detail.discordUrl ? (
               <a
                 className="aegis-button aegis-button--secondary aegis-button--sm"
@@ -464,7 +469,11 @@ export function TournamentDetail({
                 {sealedBuilder}
                 {entryProgress}
                 <MyMatchPanel detail={detail} accountId={accountId} onJoinGame={onJoinGame} onChanged={refresh} />
-                {isElimination ? bracketPanel : <TournamentMatchHistory detail={detail} onWatchMatch={onWatchMatch} />}
+                {isElimination ? (
+                  bracketPanel
+                ) : (
+                  <TournamentMatchHistory detail={detail} onWatchMatch={onWatchMatch} onOpenReplay={onOpenReplay} />
+                )}
                 {isElimination ? null : (
                   <TopCutBracket detail={detail} accountId={accountId} onWatchMatch={onWatchMatch} />
                 )}
@@ -484,7 +493,7 @@ export function TournamentDetail({
         <div className="tournaments-detail__stack">
           {isElimination ? bracketPanel : null}
           {isElimination ? null : <TopCutBracket detail={detail} accountId={accountId} onWatchMatch={onWatchMatch} />}
-          <TournamentMatchHistory detail={detail} onWatchMatch={onWatchMatch} />
+          <TournamentMatchHistory detail={detail} onWatchMatch={onWatchMatch} onOpenReplay={onOpenReplay} />
           {isElimination ? null : standingsPanel}
         </div>
       ) : null}

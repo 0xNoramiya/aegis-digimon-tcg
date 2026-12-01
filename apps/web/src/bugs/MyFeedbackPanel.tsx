@@ -1,8 +1,10 @@
+import { FeedbackStatus } from "@aegis/shared/feedback/FeedbackStatus";
 import { isClosedFeedbackStatus } from "@aegis/shared/feedback/isClosedFeedbackStatus";
+import { isWithdrawableFeedbackStatus } from "@aegis/shared/feedback/isWithdrawableFeedbackStatus";
 import { MAX_FEEDBACK_REOPEN_COMMENT } from "@aegis/shared/feedback/limits";
 import { type OwnFeedbackReport } from "@aegis/shared/feedback/types";
 import { useEffect, useId, useRef, useState } from "react";
-import { Alert, Badge, Button } from "@/design/primitives";
+import { Alert, Badge, Button, Dialog } from "@/design/primitives";
 import { Icons } from "@/design/icons";
 import { useTranslation } from "@/i18n/useTranslation";
 import { BugReportApiError, ownFeedbackApi } from "@/bugs/client";
@@ -179,7 +181,9 @@ function OwnFeedbackCard({
   const current = progressStep(report.status);
   const currentIndex = FEEDBACK_PROGRESS_STEPS.indexOf(current);
   const closed = isClosedFeedbackStatus(report.status);
-  const reopened = report.history.some((entry) => entry.byReporter);
+  const withdrawn = isWithdrawal(report.status);
+  const reopened = report.history.some((entry) => entry.byReporter && !isWithdrawal(entry.to));
+  const canWithdraw = isWithdrawableFeedbackStatus(report.status) && !report.confirmedBug;
   const canReopen = report.reopenDeadline !== null && report.reopenDeadline > Date.now();
   // The team's latest closing move, which is what the reply belongs to.
   const answer = [...report.history]
@@ -221,18 +225,20 @@ function OwnFeedbackCard({
         </button>
       </header>
 
-      <ol className="my-feedback-progress" aria-label={t("myFeedback.progress")}>
-        {FEEDBACK_PROGRESS_STEPS.map((step, index) => (
-          <li
-            key={step}
-            data-state={index < currentIndex ? "done" : index === currentIndex ? "current" : "todo"}
-            aria-current={index === currentIndex ? "step" : undefined}
-          >
-            <span className="my-feedback-progress__dot" />
-            <span>{t(`myFeedback.step.${step}`)}</span>
-          </li>
-        ))}
-      </ol>
+      {report.status === FeedbackStatus.WITHDRAWN.value ? null : (
+        <ol className="my-feedback-progress" aria-label={t("myFeedback.progress")}>
+          {FEEDBACK_PROGRESS_STEPS.map((step, index) => (
+            <li
+              key={step}
+              data-state={index < currentIndex ? "done" : index === currentIndex ? "current" : "todo"}
+              aria-current={index === currentIndex ? "step" : undefined}
+            >
+              <span className="my-feedback-progress__dot" />
+              <span>{t(`myFeedback.step.${step}`)}</span>
+            </li>
+          ))}
+        </ol>
+      )}
 
       {expanded ? (
         <div id={bodyId} className="my-feedback-card__body">
@@ -254,10 +260,13 @@ function OwnFeedbackCard({
               ) : null}
             </section>
           ) : (
-            <p className="my-feedback-card__pending">{t("myFeedback.noReplyYet")}</p>
+            <p className="my-feedback-card__pending">
+              {t(withdrawn ? "myFeedback.withdrawnNote" : "myFeedback.noReplyYet")}
+            </p>
           )}
           {reopened && !closed ? <p className="my-feedback-card__pending">{t("myFeedback.reopenedNote")}</p> : null}
           {canReopen ? <ReopenForm report={report} onReopened={onUpdate} /> : null}
+          {canWithdraw ? <WithdrawControl report={report} onWithdrawn={onUpdate} /> : null}
           <section>
             <h3>{t("myFeedback.history")}</h3>
             <ol className="my-feedback-history">
@@ -266,9 +275,11 @@ function OwnFeedbackCard({
                   <time dateTime={new Date(entry.at).toISOString()}>{date(entry.at)}</time> ·{" "}
                   {entry.from === null
                     ? t("myFeedback.step.new")
-                    : entry.byReporter
-                      ? t("myFeedback.historyReopened", { comment: entry.comment ?? "" })
-                      : t(`feedback.status.${entry.to}`)}
+                    : entry.byReporter && isWithdrawal(entry.to)
+                      ? t("myFeedback.historyWithdrawn")
+                      : entry.byReporter
+                        ? t("myFeedback.historyReopened", { comment: entry.comment ?? "" })
+                        : t(`feedback.status.${entry.to}`)}
                 </li>
               ))}
             </ol>
@@ -276,6 +287,69 @@ function OwnFeedbackCard({
         </div>
       ) : null}
     </article>
+  );
+}
+
+function isWithdrawal(status: FeedbackStatus): boolean {
+  return status === FeedbackStatus.WITHDRAWN.value;
+}
+
+function WithdrawControl({
+  report,
+  onWithdrawn,
+}: {
+  report: OwnFeedbackReport;
+  onWithdrawn: (report: OwnFeedbackReport) => void;
+}) {
+  const { t } = useTranslation();
+  const titleId = useId();
+  const [confirming, setConfirming] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failure, setFailure] = useState<"not_withdrawable" | "generic">();
+
+  const close = () => {
+    if (sending) return;
+    setConfirming(false);
+    setFailure(undefined);
+  };
+
+  const submit = async () => {
+    setSending(true);
+    setFailure(undefined);
+    try {
+      onWithdrawn(await ownFeedbackApi.withdraw(report.id));
+    } catch (error) {
+      const code = error instanceof BugReportApiError ? error.code : undefined;
+      setFailure(code === "not_withdrawable" ? code : "generic");
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <div className="my-feedback-withdraw">
+      <Button size="sm" variant="ghost" icon={Icons.Ban} onClick={() => setConfirming(true)}>
+        {t("myFeedback.withdraw")}
+      </Button>
+      {confirming ? (
+        <Dialog className="my-feedback-withdraw-dialog" labelledBy={titleId} onClose={close}>
+          <header className="aegis-dialog__header">
+            <h2 id={titleId}>{t("myFeedback.withdraw")}</h2>
+          </header>
+          <p className="my-feedback-withdraw-dialog__report">{report.summary}</p>
+          <p>{t("myFeedback.withdrawConfirm")}</p>
+          {failure ? <Alert tone="danger" title={t(`myFeedback.withdrawFailure.${failure}`)} /> : null}
+          <footer className="my-feedback-withdraw-dialog__actions">
+            <Button size="sm" variant="secondary" disabled={sending} onClick={close}>
+              {t("common.cancel")}
+            </Button>
+            <Button size="sm" variant="danger" icon={Icons.Ban} disabled={sending} onClick={() => void submit()}>
+              {sending ? t("myFeedback.withdrawSending") : t("myFeedback.withdrawSubmit")}
+            </Button>
+          </footer>
+        </Dialog>
+      ) : null}
+    </div>
   );
 }
 
@@ -302,12 +376,13 @@ function ReopenForm({
   const [sending, setSending] = useState(false);
   const [failure, setFailure] = useState<ReopenFailure | "generic">();
   const deadline = new Date(report.reopenDeadline!).toLocaleDateString(locale, { dateStyle: "medium" });
+  const withdrawn = isWithdrawal(report.status);
 
   if (!open) {
     return (
       <div className="my-feedback-reopen">
         <Button variant="secondary" icon={Icons.RotateCcw} onClick={() => setOpen(true)}>
-          {t("myFeedback.reopen")}
+          {t(withdrawn ? "myFeedback.restore" : "myFeedback.reopen")}
         </Button>
         <p>{t("myFeedback.reopenHint", { date: deadline })}</p>
       </div>
@@ -335,7 +410,7 @@ function ReopenForm({
         if (comment.trim() && !sending) void submit();
       }}
     >
-      <label htmlFor={fieldId}>{t("myFeedback.reopenLabel")}</label>
+      <label htmlFor={fieldId}>{t(withdrawn ? "myFeedback.restoreLabel" : "myFeedback.reopenLabel")}</label>
       <textarea
         id={fieldId}
         rows={3}
