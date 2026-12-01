@@ -46,10 +46,13 @@ export type FeedbackReopenFailure =
   | "reopen_window_closed"
   | "not_found";
 
+export type FeedbackWithdrawFailure = "not_withdrawable" | "not_found";
+
 export type OwnFeedbackPage = {
   items: OwnFeedbackReport[];
   nextBefore: number | null;
   confirmedBugs: number;
+  aegisCoins: number;
 };
 
 export type FeedbackTriageUpdate = {

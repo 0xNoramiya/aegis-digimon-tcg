@@ -1,10 +1,10 @@
+import type { SetupEngineOptions } from "#api/engine/testkit/harness";
 import { getCardDefinition } from "@aegis/shared";
 import { describe, expect, it } from "vitest";
 import { matchingAlternateDigivolutionRequirement } from "#api/engine/cards/cardData";
 import { runtimeCompiledCard } from "#api/engine/effects/interpreter";
 import { playByAssembly } from "#api/engine/testkit/assembly";
 import { assertNoLoudGap, settle, setupEngine, type PermanentSpec } from "#api/engine/testkit/harness";
-import type { SetupEngineOptions } from "#api/engine/testkit/harness";
 import { observe } from "#api/engine/testkit/observe";
 import "#api/cards/index";
 import { compiled } from "./BT27-018.js";

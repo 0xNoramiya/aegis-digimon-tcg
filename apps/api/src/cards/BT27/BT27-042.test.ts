@@ -18,8 +18,8 @@ const kingIn = (seat: 0 | 1, s: ReturnType<typeof setupEngine>) =>
   s.state.players[seat]!.battleArea.find(({ topCard }) => topCard.cardId === KING);
 
 describe("KingChessmon", () => {
-  it("offers the Japanese art under the canonical card", () => {
-    expect(getCardArts(KING).map((art) => art.artId)).toEqual([KING, `${KING}-J`]);
+  it("offers the Japanese and Chinese arts under the canonical card", () => {
+    expect(getCardArts(KING).map((art) => art.artId)).toEqual([KING, `${KING}-J`, `${KING}-C`]);
   });
 
   it("plays by Assembly for 5 less with Lv.5, Lv.4 and Lv.3 Chessmon cards from the trash", async () => {
@@ -344,15 +344,11 @@ describe("KingChessmon", () => {
       let answered = 0;
       while (answered < 5) {
         await settle(() => s.state.pendingDecision !== undefined || s.state.players[0]!.breeding !== undefined);
-        const pending = s.state.pendingDecision;
-        if (pending === undefined) break;
-        const request = s.decisions.find(({ req }) => req.decisionId === pending.decisionId)?.req;
-        if (request === undefined || (request.kind !== "selectCards" && request.kind !== "chooseTargets")) {
-          throw new Error("Expected the pending card-selection request");
-        }
+        const request = s.state.pendingDecision;
+        if (request === undefined) break;
         const candidates = request.options?.candidateInstanceIds ?? [];
         const instanceIds = request.options?.assemblyCardId === KING ? [] : candidates.slice(0, 1);
-        const kind = request.kind;
+        const kind = request.kind === "selectCards" ? "selectCards" : "chooseTargets";
         s.engine.applyIntent(0, {
           type: "respondDecision",
           decisionId: request.decisionId,

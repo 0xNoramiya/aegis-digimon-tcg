@@ -11,7 +11,7 @@ mkdirSync(out, { recursive: true });
 const save = (name, value) => writeFileSync(join(out, name), `${JSON.stringify(value, null, 2)}\n`);
 const hash = (value) => createHash("sha256").update(value).digest("hex");
 const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 ** 2 }).trim();
-const sourceCandidate = "2a442d64e799857983ba7040940a06747fb6b35e";
+const sourceCandidate = "4acf9fa19e857ef8d969f91e42e4eb844d5fd1ad";
 const head = git("rev-parse", "HEAD");
 const result = {
   head,
@@ -133,7 +133,7 @@ try {
   save("dependency-generated-inputs-before.json", inputsBefore);
   before = inventory();
   save("inventory-before.json", before);
-  if (before.count !== 20339 || before.sha256 !== "d032197b13e63f7c9c8a9ebc7348c5be460dcd8283d42f419239475f786afc2a")
+  if (before.count !== 20670 || before.sha256 !== "0679f19adda52c36be2611a918ff51ae953a05c5e63a7afedf32a56371a4a2d6")
     throw new Error("Source inventory differs from pinned candidate");
   const cwd = join(root, "apps/api");
   const require = createRequire(join(cwd, "package.json"));
@@ -149,14 +149,14 @@ try {
     }),
   );
   result.configSha256 = hash(JSON.stringify(config));
-  if (result.configSha256 !== "71a0ac17f929210c552650fbd614b0d8341d53adccb42490bb90b84997e0bd30")
+  if (result.configSha256 !== "3823f60f6adac15feb6dbeefecde0ade8d09a9cb05692998f909d68318a02f27")
     throw new Error("Original API config mismatch");
   save("native-config-before.json", config);
   const roots = config.files.map((file) => relative(root, join(cwd, file)));
   save("native-root-inventory.json", { count: roots.length, sha256: hash(JSON.stringify(roots)), roots, config });
   if (
-    roots.length !== 6793 ||
-    hash(JSON.stringify(roots)) !== "8273291ff9e9edd7bdb128eb7157f243209213d0b507fca7e4cac65141bbdcab"
+    roots.length !== 6878 ||
+    hash(JSON.stringify(roots)) !== "41f5512ffcc21b6d0ecb1b9760c0caddac9f814dd0725dcbfa669f0aff0e6f9c"
   )
     throw new Error("Original ordered API roots mismatch");
   result.supportTyping =

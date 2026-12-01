@@ -12,11 +12,18 @@ describe("computeDeckDrawOdds", () => {
       mulligan: false,
     });
     expect(odds.deckSize).toBe(50);
-    expect(odds.rows.map((row) => row.key)).toEqual(["card:BT1-085", "card:BT1-090", "combo", "rookies"]);
+    expect(odds.rows.map((row) => row.key)).toEqual(["card:BT1-085", "card:BT1-090", "any", "combo", "rookies"]);
     expect(odds.rows.every((row) => row.curve.length === DRAW_ODDS_LAST_TURN + 1)).toBe(true);
     expect(odds.rows.find((row) => row.key === "rookies")?.copies).toBe(8);
-    const [tamer, option, combo] = odds.rows;
+    const [tamer, option, any, combo] = odds.rows;
     expect(combo!.curve[3]!).toBeLessThan(Math.min(tamer!.curve[3]!, option!.curve[3]!));
+    expect(any!.copies).toBe(6);
+    expect(any!.curve[3]!).toBeGreaterThan(Math.max(tamer!.curve[3]!, option!.curve[3]!));
+  });
+
+  it("shows the any key card row only when two or more key cards are picked", () => {
+    const odds = computeDeckDrawOdds({ main: FULL_DECK, keyCardIds: ["BT1-090"], goingFirst: true, mulligan: false });
+    expect(odds.rows.map((row) => row.key)).toEqual(["card:BT1-090", "rookies"]);
   });
 
   it("shows how one more copy raises the chance and hides it at the copy limit", () => {

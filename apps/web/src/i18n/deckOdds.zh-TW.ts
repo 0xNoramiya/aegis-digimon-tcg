@@ -10,6 +10,7 @@ export const deckOddsZhTW = {
   "deckOdds.empty": "選擇關鍵卡，查看每個回合前抽到它們的機率。",
   "deckOdds.openingShort": "手牌",
   "deckOdds.turnShort": "T{turn}",
+  "deckOdds.anyKeyCard": "任一關鍵卡",
   "deckOdds.allKeyCards": "全部關鍵卡",
   "deckOdds.rookies": "等級3數碼寶貝 ×{count}",
   "deckOdds.withOneMore": "{turn}前的{card}：現在{before}，多放一張為{after}",

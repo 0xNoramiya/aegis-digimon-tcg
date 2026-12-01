@@ -422,7 +422,7 @@ describe("shuffle random source", () => {
         .filter((file) => readFileSync(`${apiSource}${domain}/${file}`, "utf8").includes("Math.random"))
         .map((file) => `${domain}/${file}`),
     );
-    expect(offenders.sort()).toEqual(["engine/botDeck.ts", "engine/effects/verbs/securityStack.ts"]);
+    expect(offenders.sort()).toEqual(["engine/effects/verbs/securityStack.ts", "engine/playableBotPreset.ts"]);
   });
 });
 

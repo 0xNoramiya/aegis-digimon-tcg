@@ -38,7 +38,7 @@ export function PoolCard({
   const banned = formatCopyLimit(cardId, format) === 0;
   const blocked = banned || pairConflict;
   const hasCopies = inDeck > 0;
-  const beta = isBetaCard(cardId);
+  const beta = isBetaCard(cardId, format);
   return (
     <div
       className="deck-pool-card"
@@ -59,33 +59,33 @@ export function PoolCard({
           }}
         />
         {blocked ? <div className="deck-pool-card__tint" /> : null}
+        {banLabel || beta ? (
+          <div className="deck-pool-card__badges">
+            {banLabel ? (
+              <div className="deck-pool-card__restriction" data-tone={blocked ? "danger" : "warning"}>
+                {banLabel}
+              </div>
+            ) : null}
+            {beta ? (
+              <div className="deck-pool-card__restriction" data-tone="beta" title={t("beta.cardHint")}>
+                {t("beta.tag")}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+        <button
+          className="deck-pool-card__info"
+          data-shifted={Boolean(banLabel || beta)}
+          onClick={(e) => {
+            e.stopPropagation();
+            onOpen();
+          }}
+          aria-label={t("deck.cardInfo")}
+          title={t("deck.cardDetails")}
+        >
+          <Icons.InfoMark size={15} />
+        </button>
       </div>
-      {banLabel || beta ? (
-        <div className="deck-pool-card__badges">
-          {banLabel ? (
-            <div className="deck-pool-card__restriction" data-tone={blocked ? "danger" : "warning"}>
-              {banLabel}
-            </div>
-          ) : null}
-          {beta ? (
-            <div className="deck-pool-card__restriction" data-tone="beta" title={t("beta.cardHint")}>
-              {t("beta.tag")}
-            </div>
-          ) : null}
-        </div>
-      ) : null}
-      <button
-        className="deck-pool-card__info"
-        data-shifted={Boolean(banLabel || beta)}
-        onClick={(e) => {
-          e.stopPropagation();
-          onOpen();
-        }}
-        aria-label={t("deck.cardInfo")}
-        title={t("deck.cardDetails")}
-      >
-        ℹ
-      </button>
       <div className="deck-pool-card-actions">
         {hasCopies ? (
           <div className="deck-pool-card-stepper">
@@ -121,7 +121,7 @@ export function PoolCard({
             }}
             disabled={atMax || banned}
           >
-            <Icons.Plus size={14} />
+            <Icons.Plus size={12} />
             {banned ? t("common.banned") : atMax ? t("common.max") : t("common.add")}
           </button>
         )}

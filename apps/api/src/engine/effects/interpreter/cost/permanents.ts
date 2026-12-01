@@ -177,6 +177,15 @@ export async function payDeleteOwnCost(ctx: EffectContext, cost: Cost): Promise<
     if (level !== undefined && level > 0) maxLevel = Math.max(maxLevel ?? 0, level);
     if (perm !== undefined) maxDP = Math.max(maxDP ?? 0, perm.currentDP);
   }
+  ctx.lastDeletedColors = [
+    ...new Set(
+      permanentIds.flatMap((id) => {
+        const perm = ctx.game.permanentById(id);
+        if (perm?.topCard === undefined) return [];
+        return ctx.game.effectiveColors?.(perm) ?? ctx.game.definitionOf(perm.topCard).colors;
+      }),
+    ),
+  ];
   if (maxLevel !== undefined) ctx.lastDeletedLevel = maxLevel;
   if (maxDP !== undefined) ctx.lastDeletedDP = maxDP;
   if (cost.bindResultAs !== undefined) {

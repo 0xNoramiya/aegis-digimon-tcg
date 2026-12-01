@@ -60,6 +60,7 @@ const INTENT_FIELDS: { [T in Intent["type"]]: readonly Exclude<keyof Extract<Int
   respondBarrier: ["permanentId", "accept"],
   respondDecision: ["decisionId", "response"],
   surrender: [],
+  showNothingToDoPrompts: ["show"],
 };
 
 /** Keep only the fields the intent's type defines; an unknown type keeps only its `type`. */
@@ -286,6 +287,7 @@ function buildRecord(entries: Entry[], matchId: string): ReplayRecord {
       unlimited: header.unlimited === true,
       betaBattle: header.betaBattle === true,
       ...(typeof header.devScenario === "string" ? { devScenario: header.devScenario as string } : {}),
+      ...(header.keepTurnOpenWithoutActions === true ? { keepTurnOpenWithoutActions: true as const } : {}),
     },
     seats: [seats[0]!, seats[1]!],
     inputs,

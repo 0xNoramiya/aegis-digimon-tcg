@@ -11,6 +11,7 @@ const reduceHandAndSecurity: Action[] = [
     to: "deckBottom",
     condition: { kind: "handAtLeast", controller: "opponent", value: 8 },
     optional: true,
+    allowCostWithoutTarget: true,
     cost: {
       kind: "return",
       target: { filter: { controller: "opponent", zone: "hand" }, count: "all" },
@@ -31,7 +32,11 @@ export const compiled: CompiledCard = {
           kind: "WaiveColorRequirement",
           condition: {
             kind: "youHave",
-            filter: { controller: "mine", nameOrTrait: [{ tokens: ["DATA SQUAD"], match: "trait" }] },
+            filter: {
+              controller: "mine",
+              zone: ["battleArea", "breeding"],
+              nameOrTrait: [{ tokens: ["DATA SQUAD"], match: "trait" }],
+            },
           },
         },
       ],

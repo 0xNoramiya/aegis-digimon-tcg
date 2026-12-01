@@ -673,6 +673,19 @@ describe("recording results", () => {
     );
   });
 
+  it("discards a result for a game the series deadline already voided", async () => {
+    const series = await startSeries();
+    const game = await openGame(series.id, "room-1", START + 10_000);
+    await fixture.store.resolveSeriesByDeadline({
+      seriesId: series.id,
+      policy: { kind: "swiss", onTie: "draw" },
+      now: series.seriesDeadlineAt!,
+    });
+    expect(
+      await fixture.store.recordGameResult(winner(game, "room-1", fixture.bob, series.seriesDeadlineAt! + 60_000)),
+    ).toEqual({ ok: false, reason: "game_voided" });
+  });
+
   it("refuses a result from a room the game was never bound to", async () => {
     const series = await startSeries();
     const game = await openGame(series.id, "room-1", START + 10_000);
@@ -935,4 +948,31 @@ it("rejects issued authorizations and late results after the tournament is cance
       finishedAt: START + 8000,
     }),
   ).toEqual({ ok: false, reason: "tournament_cancelled" });
+});
+
+describe("tournament game replays", () => {
+  it("withholds a game's replay until the tournament finishes", async () => {
+    const series = await startSeries();
+    const gameId = await openGame(series.id, "room-replay", START + 10_000);
+    const archive = Buffer.from([0x1f, 0x8b, 1, 2, 3]);
+    await fixture.store.saveGameReplay(gameId, archive);
+
+    expect(await fixture.store.finishedGameReplay(gameId)).toBeUndefined();
+    expect((await fixture.store.scoreViews(fixture.tournamentId))[0]?.replayGameIds).toEqual([]);
+
+    await fixture.accounts.pool.query("UPDATE tournaments SET status='finished' WHERE id=$1", [fixture.tournamentId]);
+
+    expect(await fixture.store.finishedGameReplay(gameId)).toEqual(archive);
+    expect((await fixture.store.scoreViews(fixture.tournamentId))[0]?.replayGameIds).toEqual([gameId]);
+  });
+
+  it("keeps the first replay saved for a game", async () => {
+    const series = await startSeries();
+    const gameId = await openGame(series.id, "room-replay", START + 10_000);
+    await fixture.store.saveGameReplay(gameId, Buffer.from([1]));
+    await fixture.store.saveGameReplay(gameId, Buffer.from([2]));
+    await fixture.accounts.pool.query("UPDATE tournaments SET status='finished' WHERE id=$1", [fixture.tournamentId]);
+
+    expect(await fixture.store.finishedGameReplay(gameId)).toEqual(Buffer.from([1]));
+  });
 });

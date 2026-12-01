@@ -1,6 +1,6 @@
+import type { BoardSpec } from "#api/engine/scenario/types";
 import { describe, expect, it } from "vitest";
 import { setupEngine, settle } from "#api/engine/testkit/harness";
-import type { BoardSpec } from "#api/engine/scenario/types";
 import { advance } from "#api/engine/testkit/advance";
 import "#api/cards/index";
 

@@ -1,5 +1,7 @@
 import { reviewDeckGuide } from "#api/community/reviewDeckGuide";
 import { isDeckFormat } from "@aegis/shared/deckFormat";
+import type { CommunitySearchScope } from "@aegis/shared/decks/CommunitySearchScope";
+import { parseCommunitySearchScope } from "@aegis/shared/decks/parseCommunitySearchScope";
 import {
   CardColor,
   COMMUNITY_MODERATION_ACTIONS,
@@ -362,6 +364,7 @@ function parseListQuery(query: Request["query"]): {
   colors: string[];
   withGuide: boolean;
   search: string;
+  searchScope: CommunitySearchScope;
   page: number;
 } {
   const text = (key: string) => (typeof query[key] === "string" ? query[key] : "");
@@ -377,6 +380,7 @@ function parseListQuery(query: Request["query"]): {
     colors: [...new Set(colors)],
     withGuide: text("guide") === "1",
     search: text("q").slice(0, MAX_SEARCH),
+    searchScope: parseCommunitySearchScope(query.scope),
     page,
   };
 }
