@@ -1102,6 +1102,34 @@ body:has([data-prompt-surface]:not([hidden] *), .mulligan-sheet) .game-battle-sc
     .game-actions-row {
     flex-direction: row;
   }
+  .game-modal__panel.material-prompt.effect-prompt-family[data-prompt-surface] .material-prompt__footer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: var(--ds-space-3);
+    padding-top: var(--ds-space-4);
+    border-top: 1px solid var(--ds-line);
+  }
+  .game-modal__panel.material-prompt.effect-prompt-family[data-prompt-surface]
+    .material-prompt__footer
+    :is(.game-actions-row, .effect-prompt-family__board-action) {
+    display: contents;
+  }
+  .game-modal__panel.material-prompt.effect-prompt-family[data-prompt-surface]
+    .material-prompt__footer
+    :is(.decision-overlay__view-board, [data-arena-cancel]) {
+    order: -1;
+  }
+  .game-modal__panel.material-prompt.effect-prompt-family[data-prompt-surface]
+    .material-prompt__footer
+    .decision-overlay__view-board {
+    order: -2;
+  }
+  .game-modal__panel.material-prompt.effect-prompt-family[data-prompt-surface]
+    .material-prompt__footer:not(:has([data-arena-cancel]))
+    .decision-overlay__view-board {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Physical hand choices must outrank the shared corner and mobile sheet rules,
