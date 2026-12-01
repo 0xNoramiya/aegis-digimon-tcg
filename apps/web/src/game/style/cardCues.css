@@ -811,7 +811,7 @@
 }
 
 .battle-showcase--reveal .battle-showcase__art > div {
-  width: min(260px, 28vw, 30dvh) !important;
+  width: min(200px, 28vw, 24dvh) !important;
   height: auto !important;
   aspect-ratio: 5 / 7;
 }
