@@ -266,6 +266,14 @@ export function assemblyPossible(
     const qualifying = candidates.filter((candidate) =>
       requirement.materials.some((slot) => assemblyMaterialMatchesSlot(candidate.definition, slot, destination)),
     );
-    return qualifying.length >= needed;
+    const completes = (selected: AssemblyCandidateDefinition[], start: number): boolean => {
+      if (selected.length === needed) return true;
+      for (let index = start; index < qualifying.length; index += 1) {
+        const extended = [...selected, qualifying[index]!];
+        if (selectionFits(requirement, extended, destination) && completes(extended, index + 1)) return true;
+      }
+      return false;
+    };
+    return completes([], 0);
   });
 }
