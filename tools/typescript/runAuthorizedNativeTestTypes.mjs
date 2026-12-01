@@ -11,7 +11,7 @@ mkdirSync(out, { recursive: true });
 const save = (name, value) => writeFileSync(join(out, name), `${JSON.stringify(value, null, 2)}\n`);
 const hash = (value) => createHash("sha256").update(value).digest("hex");
 const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 ** 2 }).trim();
-const sourceCandidate = "4acf9fa19e857ef8d969f91e42e4eb844d5fd1ad";
+const sourceCandidate = "525b040dafcd449b2a17b219dbfd2aa2151bd4bf";
 const head = git("rev-parse", "HEAD");
 const result = {
   head,
@@ -133,7 +133,7 @@ try {
   save("dependency-generated-inputs-before.json", inputsBefore);
   before = inventory();
   save("inventory-before.json", before);
-  if (before.count !== 20670 || before.sha256 !== "0679f19adda52c36be2611a918ff51ae953a05c5e63a7afedf32a56371a4a2d6")
+  if (before.count !== 20670 || before.sha256 !== "28d4575e718ce87bc6b21f2212e583fea5c8b355d818e0ca7328abc736ac79fb")
     throw new Error("Source inventory differs from pinned candidate");
   const cwd = join(root, "apps/api");
   const require = createRequire(join(cwd, "package.json"));
