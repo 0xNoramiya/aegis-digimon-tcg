@@ -10,7 +10,7 @@ import subprocess
 import sys
 import types
 
-SOURCE = "18b2d2776d39f91f43390fb32acba0870d2555ee"
+SOURCE = "914abb00427526818d8c59527e65d30e9eb08171"
 ALLOW = {".github/workflows/sealed-b-http-rookie.yml", "tools/ci/sealed-b-http-rookie.py", "tools/ci/sealed-b-http-rookie.json"}
 ROOT = Path(__file__).resolve().parents[2]
 

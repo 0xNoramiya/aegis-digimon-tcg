@@ -1,5 +1,5 @@
 {
-  "source": "18b2d2776d39f91f43390fb32acba0870d2555ee",
+  "source": "914abb00427526818d8c59527e65d30e9eb08171",
   "sourceEntries": 20670,
   "monitor": {
     "originalModuleSHA256": "1c085e12b80c8d3ef47d33f392f74de09016cac8396399ceec4cf5564e01dd43",
@@ -78,7 +78,7 @@
     "olympos-preset-spelling.spec.ts",
     "sealed-rookie-placement.spec.ts"
   ],
-  "caseInventoryPolicy": "Collect exact original33; execute only original13 never launched in run46580457183 on source18b. Actual20 same-source native passes retained separately; historical7/16 contribute0; no synthetic native rows or unselected skips.",
+  "caseInventoryPolicy": "Collect original33; execute actual failed3 large-trigger plus unlaunched10 on new source. Prior actual20 at18b source-qualified by unchanged owning bodies/setup and native resolved dependency closure excluding ScenarioPage. No fabricated native passes or unselected skips; old7/16 contribute0.",
   "databaseScopeConflict": "Source fixtures deliberately retain existing createMemoryDatabase pg-mem owner; no real PostgreSQL claim or substitute.",
   "expectedCases": [
     {
@@ -405,18 +405,12 @@
   "excludedCases": {
     "swiss": "Frozen previously accepted gameplay; no rerun authorized."
   },
-  "qualifiedCurrentAcceptance": {
-    "source": "18b2d2776d39f91f43390fb32acba0870d2555ee",
-    "ci": "b908a8697e1dc4e303d8234107b2d439883966a5",
-    "run": 46580457183,
-    "actualNativePassed": 20,
-    "nativeRowsContributedToNewReport": 0,
-    "physicalFinalizerFailureRetained": true,
-    "executedSpecFiles": [
-      "manual-mode.spec.ts",
-      "friendships.spec.ts",
-      "social-challenges.spec.ts",
-      "social-messages.spec.ts"
-    ]
+  "qualifiedPriorActual20": {
+    "actualSource": "18b2d2776d39f91f43390fb32acba0870d2555ee",
+    "actualRun": 46580457183,
+    "passed": 20,
+    "qualifiedForSource": "914abb00427526818d8c59527e65d30e9eb08171",
+    "proof": "/root/.hermes/cache/scratch/6383-fix-20261201/engine-ci/scenario-dom-source-repair/passed20-domain-proof.json",
+    "nativeRowsContributedToNewReport": 0
   }
 }
