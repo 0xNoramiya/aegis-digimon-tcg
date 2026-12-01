@@ -1,6 +1,6 @@
 import { findBoosterProduct } from "@aegis/shared/packOpening/findBoosterProduct";
 import { getSealedPoolManifest } from "@/sealed/getSealedPoolManifest";
-import { useCallback, useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { DeckEditor } from "@/screens/DeckEditor";
 import type { DeckListing } from "@/game/decks";
 import { validateSealedDeck } from "@aegis/shared/sealed/validateSealedDeck";
@@ -16,6 +16,7 @@ import { SealedOpening } from "@/sealed/SealedOpening";
 import "@/sealed/sealed.css";
 
 type Props = {
+  observedPool?: SealedOwnPool;
   loadPool: (signal: AbortSignal) => Promise<ApiResult<SealedOwnPool>>;
   readyDeck: (input: PrivateSealedReady) => Promise<ApiResult<SealedOwnPool>>;
   unreadyDeck?: (input: Pick<PrivateSealedReady, "window" | "revision">) => Promise<ApiResult<SealedOwnPool>>;
@@ -24,12 +25,40 @@ type Props = {
   waitingText?: string;
 };
 
-export function SealedPoolBuilder({ loadPool, readyDeck, unreadyDeck, onReady, policy, waitingText }: Props) {
+export function SealedPoolBuilder({
+  observedPool,
+  loadPool,
+  readyDeck,
+  unreadyDeck,
+  onReady,
+  policy,
+  waitingText,
+}: Props) {
   const { t } = useTranslation();
-  const [pool, setPool] = useState<SealedOwnPool>();
+  const [pool, setPool] = useState<SealedOwnPool | undefined>(observedPool);
   const [loadFailed, setLoadFailed] = useState(false);
-  const load = useCallback((signal: AbortSignal) => loadPool(signal), [loadPool]);
-  const apply = useCallback((result: Awaited<ReturnType<typeof load>>) => {
+  const request = useRef<AbortController | undefined>(undefined);
+  const controlled = observedPool !== undefined;
+  useEffect(() => () => request.current?.abort(), [controlled, loadPool, observedPool?.window]);
+  const load = useCallback(
+    async (signal: AbortSignal) => {
+      const own = new AbortController();
+      const abort = () => own.abort();
+      signal.addEventListener("abort", abort, { once: true });
+      if (signal.aborted) {
+        own.abort();
+      }
+      request.current?.abort();
+      request.current = own;
+      try {
+        return { result: await loadPool(own.signal), signal: own.signal };
+      } finally {
+        signal.removeEventListener("abort", abort);
+      }
+    },
+    [loadPool],
+  );
+  const apply = useCallback((result: ApiResult<SealedOwnPool>) => {
     if (result.ok) {
       setPool((previous) => {
         if (previous && previous.window === result.value.window && previous.revision > result.value.revision) {
@@ -42,7 +71,20 @@ export function SealedPoolBuilder({ loadPool, readyDeck, unreadyDeck, onReady, p
       setLoadFailed(result.error.status !== 404);
     }
   }, []);
-  const { refresh } = usePolledRequest(load, apply, 3000);
+  const applyLoaded = useCallback(
+    (loaded: Awaited<ReturnType<typeof load>>) => {
+      if (!loaded.signal.aborted) {
+        apply(loaded.result);
+      }
+    },
+    [apply],
+  );
+  const { refresh } = usePolledRequest(load, applyLoaded, 3000, !controlled);
+  useEffect(() => {
+    if (observedPool) {
+      apply({ ok: true, value: observedPool });
+    }
+  }, [apply, observedPool]);
   if (!pool) {
     return loadFailed ? (
       <Alert tone="danger">
@@ -93,6 +135,13 @@ function SealedLoadedPoolBuilder({
   const [sourceWindow, setSourceWindow] = useState<SealedOwnPool["window"]>();
   const [serverLocked, setServerLocked] = useState(false);
   const [busy, setBusy] = useState(false);
+  const active = useRef(false);
+  useEffect(() => {
+    active.current = true;
+    return () => {
+      active.current = false;
+    };
+  }, []);
   const [error, setError] = useState(false);
   const [opening, setOpening] = useState(false);
   const source = useSealedPackOpeningSource(pool);
@@ -153,6 +202,9 @@ function SealedLoadedPoolBuilder({
             revision: pool.revision,
             window: pool.window,
           });
+    if (!active.current) {
+      return;
+    }
     setBusy(false);
     if (result.ok) {
       setPool(result.value);

@@ -389,3 +389,44 @@ it("can reopen a ready deck without reconstructing its local pack history", asyn
   fireEvent.click(await screen.findByRole("button", { name: "Edit deck" }));
   expect(unready).toHaveBeenCalledWith({ revision: 4, window: "initial" });
 });
+it("uses the authoritative parent pool without a second periodic fetch and applies its server lock", async () => {
+  vi.useFakeTimers();
+  const pool: SealedOwnPool = {
+    configuration: getSealedConfiguration({ setId: "BT4" }),
+    packs: [Array.from({ length: 40 }, () => ({ cardId: "BT4-009" }))],
+    revision: 0,
+    window: "initial",
+    deck: null,
+    ready: false,
+    editable: true,
+    deadlineAt: Date.now() + 600000,
+  };
+  const loadPool = vi.fn(async () => ({ ok: true as const, value: pool }));
+  const readyDeck = vi.fn<PropsReady>();
+  const onReady = vi.fn();
+  const view = render(
+    <I18nProvider>
+      <SealedPoolBuilder observedPool={pool} loadPool={loadPool} readyDeck={readyDeck} onReady={onReady} />
+    </I18nProvider>,
+  );
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(6000);
+  });
+  expect(loadPool).not.toHaveBeenCalled();
+  const locked: SealedOwnPool = {
+    ...pool,
+    revision: 1,
+    ready: true,
+    deck: { mainDeck: Array<string>(40).fill("BT4-009"), eggDeck: [], revision: 1 },
+  };
+  view.rerender(
+    <I18nProvider>
+      <SealedPoolBuilder observedPool={locked} loadPool={loadPool} readyDeck={readyDeck} onReady={onReady} />
+    </I18nProvider>,
+  );
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(6000);
+  });
+  expect(screen.getByRole("status", { name: "Ready · deck locked" })).toBeTruthy();
+  expect(loadPool).not.toHaveBeenCalled();
+});

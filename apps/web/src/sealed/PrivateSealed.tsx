@@ -47,11 +47,13 @@ export function PrivateSealed({
     return { code: invitation && invitation.toUpperCase() !== saved ? "" : saved, version: 0, active: true };
   });
   const currentResource = useRef(resource);
+  const currentView = useRef<PrivateSealedView | undefined>(undefined);
   const { code } = resource;
   const isCurrent = useCallback(() => currentResource.current === resource && resource.active, [resource]);
   function replaceResource({ code: nextCode, active = true }: ReplaceResourceParams) {
     const next = { code: nextCode, version: currentResource.current.version + 1, active };
     currentResource.current = next;
+    currentView.current = undefined;
     setResource(next);
   }
   const [invitation, setInvitation] = useState(() => new URLSearchParams(location.search).get("privateSealed") ?? "");
@@ -66,6 +68,26 @@ export function PrivateSealed({
 
   const [setId, setSetId] = useState(() => listSealedProducts()[0]!.value);
   const [view, setView] = useState<PrivateSealedView>();
+  const acceptView = useCallback((next: PrivateSealedView) => {
+    const previous = currentView.current;
+    if (
+      previous &&
+      (next.pool.revision < previous.pool.revision ||
+        previous.status === Status.COMPLETE.value ||
+        previous.status === Status.CANCELLED.value ||
+        (next.status !== Status.COMPLETE.value &&
+          next.status !== Status.CANCELLED.value &&
+          (next.gameNumber < previous.gameNumber ||
+            (next.gameNumber === previous.gameNumber &&
+              previous.status === Status.PLAYING.value &&
+              next.pool.window !== null))))
+    ) {
+      return previous;
+    }
+    currentView.current = next;
+    setView(next);
+    return next;
+  }, []);
   const [ticket, setTicket] = useState<PrivateSealedGameTicket>();
   const [error, setError] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -84,25 +106,28 @@ export function PrivateSealed({
     },
     [code, resource, isCurrent],
   );
-  const apply = useCallback((loaded: Awaited<ReturnType<typeof load>>) => {
-    if (!loaded || loaded.resource !== currentResource.current || !loaded.resource.active) {
-      return;
-    }
-    const result = loaded.result;
-    if (result.ok) {
-      setView(result.value);
-      setLoadFailed(false);
-      setLookupUnavailable(false);
-      setResultPending(false);
-    } else {
-      setLoadFailed(result.error.code !== "result_pending");
-      setLookupUnavailable(
-        ((result.error.status === 404 || result.error.status === 409) && result.error.code === "series_not_found") ||
-          (result.error.status === 403 && result.error.code === "seat_required"),
-      );
-      setResultPending(result.error.code === "result_pending");
-    }
-  }, []);
+  const apply = useCallback(
+    (loaded: Awaited<ReturnType<typeof load>>) => {
+      if (!loaded || loaded.resource !== currentResource.current || !loaded.resource.active) {
+        return;
+      }
+      const result = loaded.result;
+      if (result.ok) {
+        acceptView(result.value);
+        setLoadFailed(false);
+        setLookupUnavailable(false);
+        setResultPending(false);
+      } else {
+        setLoadFailed(result.error.code !== "result_pending");
+        setLookupUnavailable(
+          ((result.error.status === 404 || result.error.status === 409) && result.error.code === "series_not_found") ||
+            (result.error.status === 403 && result.error.code === "seat_required"),
+        );
+        setResultPending(result.error.code === "result_pending");
+      }
+    },
+    [acceptView],
+  );
   const { refresh: refreshRequest } = usePolledRequest(
     load,
     apply,
@@ -121,12 +146,15 @@ export function PrivateSealed({
         return { ok: false as const, error: { status: 0, code: "client_resource_superseded" } };
       }
       const result = await requestPrivateSealed<PrivateSealedView>({ code, signal });
+      if (!isCurrent()) {
+        return { ok: false as const, error: { status: 0, code: "client_resource_superseded" } };
+      }
       if (!result.ok) {
         return result;
       }
-      return { ok: true as const, value: result.value.pool };
+      return { ok: true as const, value: acceptView(result.value).pool };
     },
-    [code, isCurrent],
+    [code, isCurrent, acceptView],
   );
   const readyDeck = useCallback(
     async (input: PrivateSealedReady | Pick<PrivateSealedReady, "window" | "revision">) => {
@@ -141,13 +169,14 @@ export function PrivateSealed({
       if (!result.ok) {
         return result;
       }
-      if (isCurrent()) {
-        setView(result.value);
-        setError(false);
+      if (!isCurrent()) {
+        return { ok: false as const, error: { status: 0, code: "client_resource_superseded" } };
       }
-      return { ok: true as const, value: result.value.pool };
+      const accepted = acceptView(result.value);
+      setError(false);
+      return { ok: true as const, value: accepted.pool };
     },
-    [code, isCurrent],
+    [code, isCurrent, acceptView],
   );
   async function enter(action?: "join") {
     if (!isCurrent()) {
@@ -171,7 +200,7 @@ export function PrivateSealed({
     updateInvitationQuery(result.value.code);
     setInvitation(result.value.code);
     replaceResource({ code: result.value.code });
-    setView(result.value);
+    acceptView(result.value);
     setError(false);
     setLoadFailed(false);
     setLookupUnavailable(false);
@@ -208,7 +237,7 @@ export function PrivateSealed({
       return;
     }
     if (result.ok) {
-      setView(result.value);
+      acceptView(result.value);
       setTicket(undefined);
     } else {
       setError(true);
@@ -345,6 +374,7 @@ export function PrivateSealed({
                     {!lookupUnavailable && view.players.length === 2 && view.status !== Status.PLAYING.value ? (
                       <SealedPoolBuilder
                         key={`${code}:${resource.version}:${view.pool.window}`}
+                        observedPool={view.pool}
                         loadPool={loadPool}
                         readyDeck={readyDeck}
                         unreadyDeck={readyDeck}
