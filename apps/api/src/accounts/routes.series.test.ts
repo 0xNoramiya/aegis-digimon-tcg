@@ -242,6 +242,7 @@ describe("GET /tournaments/:id", () => {
         winnerParticipantId: null,
         // A legacy bracket row was never paired by the Swiss pairer, so it has no reason to give.
         pairingReason: null,
+        replayGameIds: [],
       },
     ]);
 

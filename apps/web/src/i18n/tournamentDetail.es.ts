@@ -70,8 +70,6 @@ export const tournamentDetailEs = {
   "tournaments.catalog.mineOrganized": "Organizados por ti",
   "tournaments.catalog.mineEmpty":
     "Aún no te has unido ni has organizado ningún evento. Explora la lista para encontrar uno.",
-  "tournaments.detail.copyLink": "Copiar enlace",
-  "tournaments.detail.linkCopied": "Enlace copiado",
   "tournaments.detail.spotsLeft": "quedan {count}",
   "tournaments.detail.passwordNote": "Este evento requiere contraseña. Pídela al organizador antes de inscribirte.",
   "tournaments.detail.registrationCloses": "Las inscripciones cierran {time}",

@@ -119,6 +119,7 @@ describe("friends-only replay archives", () => {
         const account = [owner, friend, stranger].find((actor) => actor.id === req.headers["x-test-account"]);
         return account ? { id: "session", account, expiresAt: Date.now() + 60_000 } : undefined;
       },
+      series: { finishedGameReplay: async () => undefined },
     });
     httpServer = createServer(app);
     await new Promise<void>((resolve) => httpServer!.listen(0, "127.0.0.1", resolve));

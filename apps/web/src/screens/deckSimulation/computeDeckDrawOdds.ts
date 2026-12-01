@@ -9,7 +9,7 @@ export const MAX_KEY_CARDS = 4;
 const DEFAULT_MAX_COPIES = 4;
 const ROOKIE_LEVEL = 3;
 
-export type DeckDrawOddsRowKind = "card" | "combo" | "rookies";
+export type DeckDrawOddsRowKind = "card" | "any" | "combo" | "rookies";
 
 export interface DeckDrawOddsRow {
   key: string;
@@ -54,12 +54,11 @@ export function computeDeckDrawOdds({ main, keyCardIds, goingFirst, mulligan }: 
     };
   });
   if (keyCards.length > 1) {
-    rows.push({
-      key: "combo",
-      kind: "combo",
-      copies: keyCards.reduce((sum, card) => sum + card.copies, 0),
-      curve: curveFor(keyCards.map((card) => card.copies)),
-    });
+    const keyCopies = keyCards.reduce((sum, card) => sum + card.copies, 0);
+    rows.push(
+      { key: "any", kind: "any", copies: keyCopies, curve: curveFor([keyCopies]) },
+      { key: "combo", kind: "combo", copies: keyCopies, curve: curveFor(keyCards.map((card) => card.copies)) },
+    );
   }
   const rookies = Object.entries(main).reduce((sum, [cardId, count]) => {
     const definition = getCardDefinition(cardId);

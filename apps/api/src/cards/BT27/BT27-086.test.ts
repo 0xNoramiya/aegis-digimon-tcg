@@ -1,9 +1,9 @@
+import type { SetupEngineOptions } from "#api/engine/testkit/harness";
 import { EffectTiming, getCardDefinition } from "@aegis/shared";
 import { describe, expect, it } from "vitest";
 import { runtimeCompiledCard } from "#api/engine/effects/interpreter";
 import { advance } from "#api/engine/testkit/advance";
 import { assertNoLoudGap, drainMicrotasks, settle, setupEngine } from "#api/engine/testkit/harness";
-import type { SetupEngineOptions } from "#api/engine/testkit/harness";
 import "#api/cards/index";
 import { compiled } from "./BT27-086.js";
 

@@ -611,6 +611,7 @@ export function useMatchCues({
   const topResolutions = useMemo(createStackTopResolutions, []);
   const showcaseKeyRef = useRef(0);
   const revealShowcaseKeyRef = useRef(0);
+  const recentRevealsRef = useRef(new Map<Seat, RevealShowcase>());
   const dpPulseKeyRef = useRef(0);
   const freezePulseKeyRef = useRef(0);
   const effectSourceKeyRef = useRef(0);
@@ -1009,6 +1010,7 @@ export function useMatchCues({
       securityClausesReadRef,
       showcaseKeyRef,
       revealShowcaseKeyRef,
+      recentRevealsRef,
       cardSiteRef,
       effectSourceKeyRef,
       deckRiffleKeyRef,
@@ -1207,6 +1209,15 @@ export function useMatchCues({
     lastClauseAt: narration.size > 0 ? Math.max(...[...narration.values()].map((item) => item.createdAt)) : undefined,
     queueActivity,
     queue,
+    viewerConceded: batches.some((batch) =>
+      batch.events.some(
+        (event) =>
+          event.kind === "gameOver" &&
+          event.reason === "surrender" &&
+          event.result.outcome === "win" &&
+          event.result.winnerSeat !== viewerSeat,
+      ),
+    ),
   });
 
   const finale = useMatchFinale({ batches, gameOver: state?.gameOver === true, queue, board: anchors.board });

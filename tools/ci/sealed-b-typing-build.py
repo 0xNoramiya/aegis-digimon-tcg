@@ -13,7 +13,7 @@ import sys
 import threading
 import time
 
-SOURCE = "8925dbe3a2e34a59d54f92c24c77a5a7eca78ddd"
+SOURCE = "4acf9fa19e857ef8d969f91e42e4eb844d5fd1ad"
 ALLOW = {".github/workflows/sealed-b-typing-build.yml", "tools/ci/sealed-b-typing-build.py", "tools/ci/sealed-b-typing-build.json"}
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(os.environ.get("B_EVIDENCE_ROOT", str(ROOT / ".local/sealed-b-typing-build/evidence")))
@@ -261,7 +261,7 @@ def source_checkpoint(out, label, expected_head):
     ci = {name: digest(ROOT / name) for name in sorted(ALLOW)}
     value = dict(head=head, status=status, indexSHA256=hashlib.sha256(raw_index).hexdigest(), sourceEntries=len(actual), source=actual, ci=ci, delta=sorted(changed))
     write_ledger(out, label + "-source", value)
-    if head != expected_head or status or changed != ALLOW or len(actual) != 20340 or any(actual[n][:2] != baseline[n] for n in baseline):
+    if head != expected_head or status or changed != ALLOW or len(actual) != 20670 or any(actual[n][:2] != baseline[n] for n in baseline):
         raise RuntimeError("Source/HEAD/status/allowlist guard failed: " + label)
     return {k: v for k, v in value.items() if k != "source"}
 
@@ -507,7 +507,7 @@ def main():
     selection = os.environ.get("AEGIS_B_TYPING_SELECTION", "full")
     if selection not in ("full", "root-build-only"):
         raise RuntimeError("Unknown typing/build selection")
-    expected_stages = ["install", "shared-build", "root-build"] if selection == "root-build-only" else ["install", "shared-build", "api-declarations", "support", "e2e", "root-build"]
+    expected_stages = ["install", "shared-build", "root-build"] if selection == "root-build-only" else ["install", "shared-build", "api-declarations", *(["support"] if policy["supportRoots"] else []), "e2e", "root-build"]
     completed = []
     independent_errors = []
     primary = None
@@ -580,7 +580,10 @@ def main():
             check_coverage(policy["supportRoots"], support)
             config = dict(extends=str(api / "tsconfig.tests.json"), compilerOptions=dict(rootDir=str(api), typeRoots=[str(api / "node_modules/@types"), str(ROOT / "node_modules/@types")], paths={"#api/*": [str(api / "dist/*.d.ts")], "@aegis/shared/*": [str(ROOT / "packages/shared/dist/*.d.ts")]}), files=[str(ROOT / p) for p in support], include=[], exclude=[], references=[dict(path=str(ROOT / "packages/shared"))])
             save("support.tsconfig", config)
-            native_stage("support", api, OUT / "support.tsconfig.json", 1536, 768, api_profile, lambda: consumed("support"))
+            if support:
+                native_stage("support", api, OUT / "support.tsconfig.json", 1536, 768, api_profile, lambda: consumed("support"))
+            else:
+                save("support-not-applicable", dict(roots=support, semanticExecuted=False, passed=False, reason="Pinned source has no test-support TypeScript roots"))
             try:
                 native_stage("e2e", web, Path("e2e/tsconfig.json"), 11264, 4096, native_profile, lambda: consumed("e2e"))
             except BaseException as error:

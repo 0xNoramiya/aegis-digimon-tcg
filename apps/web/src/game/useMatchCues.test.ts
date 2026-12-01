@@ -822,6 +822,38 @@ describe("match cues", () => {
     expect(vi.getTimerCount()).toBe(0);
   });
 
+  it("leaves the winning direct attack to the finale instead of announcing it first", async () => {
+    const { result, rerender } = renderCues();
+    await advance(0);
+    rerender([ATTACK, { kind: "gameOver", result: { outcome: "win", winnerSeat: 1 }, reason: "security" }]);
+    await advance(0);
+    expect(result.current.attackAnnouncement).toBeNull();
+    await advance(TIMINGS.attackAnnounce / 2);
+    expect(result.current.attackAnnouncement).toBeNull();
+  });
+
+  it("leaves an attack on empty security to the finale even when the match ends in a later batch", async () => {
+    const emptySecurity = {
+      players: [
+        { battleArea: [], trash: [], hand: [], securityCount: 0 },
+        { battleArea: [], trash: [], hand: [], securityCount: 3 },
+      ],
+    } as unknown as GameState;
+    const { result, rerender } = renderCuesOverBoard(emptySecurity);
+    await advance(0);
+    rerender([ATTACK]);
+    await advance(TIMINGS.attackAnnounce / 2);
+    expect(result.current.attackAnnouncement).toBeNull();
+  });
+
+  it("announces a direct attack that does not end the match", async () => {
+    const { result, rerender } = renderCues();
+    await advance(0);
+    rerender([ATTACK]);
+    await advance(TIMINGS.attackAnnounce / 2);
+    expect(result.current.attackAnnouncement).not.toBeNull();
+  });
+
   it("finishes a visible phase ribbon before presenting a fast bot's next play", async () => {
     const { result, rerender } = renderCues();
     const main: ServerEvent = {
@@ -1562,6 +1594,27 @@ describe("match cues", () => {
     expect(result.current.phaseBanner?.phase).toBe("Active");
     expect(result.current.heldPhaseState?.players[1]?.battleArea[0]?.isSuspended).toBe(false);
     expect(result.current.heldSuspendedIds.has("late")).toBe(false);
+  });
+
+  it("shows the Unsuspend ribbon before a Start of Turn prompt instead of after its answer", async () => {
+    const state = {
+      phase: Phase.Active,
+      pendingDecision: { seat: 1, decisionId: "start-of-turn", payloadJson: "{}" },
+      players: [0, 1].map(() => ({
+        hand: [],
+        handCount: 5,
+        deckCount: 40,
+        eggDeckCount: 4,
+        battleArea: [],
+        trash: [],
+      })),
+    } as unknown as GameState;
+    const { result, rerender } = renderCuesOverBoard(state);
+    await advance(0);
+    rerender([{ kind: "phaseChanged", phase: "Active", turnSeat: 1, turnCount: 2 }]);
+    await advance(0);
+
+    expect(result.current.phaseBanner?.phase).toBe("Active");
   });
 
   it("releases a suspended breeding permanent along with the battle area", async () => {
@@ -5044,7 +5097,7 @@ describe("the narration feed", () => {
     const { result, rerender } = renderCuesAwaitingAnswer();
     const events: ServerEvent[] = [
       theirEffect("BT1-001"),
-      { kind: "cardRevealed", seat: 1, cardId: "BT1-001", sourceCardId: "BT1-001" },
+      { kind: "cardsMoved", instanceIds: ["returned"], from: "hand", to: "deckBottom", seat: 1, cardIds: ["BT1-001"] },
     ];
     rerender({ events, decisionPending: false });
     await advance(0);
@@ -5846,7 +5899,7 @@ it("highlights the opponent's Plutomon when its All Turns hand-trash effect acti
 });
 
 describe("Taiki hand-play reveal on a single narration slot", () => {
-  it("keeps all four cards readable alongside their On Play clause", async () => {
+  it("holds all four cards centre-stage beside their On Play clause, with no side panel", async () => {
     const feed = batchFeed();
     const state = {
       players: [
@@ -5905,13 +5958,14 @@ describe("Taiki hand-play reveal on a single narration slot", () => {
     }));
     rerender(feed([play, effect, ...reveals]));
     await advance(SHOWCASE_TOTAL_MS + TIMINGS.cardBurst + TIMINGS.effectSourceHold + TIMINGS.narrationCardsLag);
-    expect(result.current.sidePanels.at(-1)?.cards.map((card) => card.cardId)).toEqual(cardIds);
+    expect(result.current.revealShowcase?.cards.map((card) => card.cardId)).toEqual(cardIds);
+    expect(result.current.sidePanels.some((panel) => panel.titleKey === "panel.revealedCards")).toBe(false);
     expect(result.current.notices.at(-1)?.body).toMatchObject({
       variant: "effect",
       cardId: "BT10-087",
     });
     await advance(1000);
-    expect(result.current.sidePanels.at(-1)?.cards.map((card) => card.cardId)).toEqual(cardIds);
+    expect(result.current.sidePanels.some((panel) => panel.titleKey === "panel.revealedCards")).toBe(false);
   });
 });
 

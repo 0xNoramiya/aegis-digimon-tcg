@@ -46,6 +46,8 @@ import type { Intent, IntentResult } from "@aegis/shared";
 import { MemoryGauge } from "./MemoryGauge.js";
 import type { VisibilityPort } from "./state/access.js";
 import { GameStateAccess, markRoutedUsedOption } from "./state/access.js";
+import { attachPendingDpChanges } from "#api/engine/gameEngine/attachPendingDpChanges";
+import type { EffectDpChange } from "@aegis/shared/protocol/events";
 import { CombatController } from "./combat/controller.js";
 import { printedKeywordsOf } from "./combat/keywords.js";
 import { canGainCollisionBlocker } from "./combat/legality.js";
@@ -338,6 +340,7 @@ export class GameEngine {
   readonly digivolveSupport: DigivolveSupport;
   /** The player-decision API (ctx.ask.*) backed by the DecisionManager. */
   readonly decisionApi: DecisionApi;
+  readonly nothingToDoPromptSeats = new Set<Seat>();
   /** The stack-resolver's controller prompts (chooseOrder / askOptional). */
   readonly resolverDecisions: ResolverDecisions;
   /** Lobby readiness per seat (analogue of RoomManager AllPlayerIsReady). */
@@ -410,6 +413,7 @@ export class GameEngine {
   readonly dpDeleteBudget = new DpDeleteBudgetLedger();
   /** Monotonic source of instanceIds for token spawn. */
   instanceSeq = 0;
+  readonly pendingDpChanges: EffectDpChange[] = [];
 
   constructor(
     readonly state: GameState,
@@ -439,7 +443,7 @@ export class GameEngine {
         trackGrantsOfCardsCrossingField(this, event);
         // The same seam marks the movement that routes a used Option out of its no-area slot,
         // whichever area the Option's own effect sent it to.
-        hooks.emit(markRoutedUsedOption(this.state, event));
+        hooks.emit(attachPendingDpChanges(this.pendingDpChanges, markRoutedUsedOption(this.state, event)));
       },
     };
     // TODO(effect-framework): import "../cards" is done at boot for side-effect
@@ -512,12 +516,17 @@ export class GameEngine {
           // An earlier action in the same effect can grant a restriction before its next
           // choice. Publish the live ledger before humans or policies observe that choice.
           this.projection.syncRestrictions();
+          if (!this.searchRollout) this.projection.syncFieldEffects();
           this.hooks.requestDecision(seat, req);
         },
       },
       { pendingEffectCandidates: (spec) => pendingEffectCandidates(this, spec) },
     );
-    this.decisionApi = createDecisionApi(this.decisions, (seat) => this.continuous.blocksCostReduction(seat, "play"));
+    this.decisionApi = createDecisionApi(
+      this.decisions,
+      (seat) => this.continuous.blocksCostReduction(seat, "play"),
+      (seat) => this.nothingToDoPromptSeats.has(seat),
+    );
     this.resolverDecisions = createResolverDecisions(
       this.decisions,
       () => this.recomputeContinuousEffects(),
@@ -750,12 +759,14 @@ export class GameEngine {
       matchSetupStarted: this.matchSetupStarted,
       bothReadyFired: this.bothReadyFired,
       readySeats: [...this.readySeats],
+      nothingToDoPromptSeats: [...this.nothingToDoPromptSeats],
       stagedDecks: this.stagedDecks,
       crossedMemoryRushAttackers: [...this.crossedMemoryRushAttackers],
       justLinked: [...this.justLinked],
       continuousDpSeedState: [...this.continuousDpSeedState],
       declinedAttackArts: [...this.declinedAttackArts],
       announcedSubTriggerEffectKeys: [...this.announcedSubTriggerEffectKeys],
+      pendingDpChanges: this.pendingDpChanges.map((change) => ({ ...change })),
     };
   }
 
@@ -771,7 +782,10 @@ export class GameEngine {
     this.bothReadyFired = snapshot.bothReadyFired;
     this.stagedDecks.length = 0;
     this.stagedDecks.push(...snapshot.stagedDecks);
+    this.pendingDpChanges.length = 0;
+    this.pendingDpChanges.push(...(snapshot.pendingDpChanges ?? []).map((change) => ({ ...change })));
     replaceSet({ target: this.readySeats, values: snapshot.readySeats });
+    replaceSet({ target: this.nothingToDoPromptSeats, values: snapshot.nothingToDoPromptSeats ?? [] });
     replaceSet({ target: this.crossedMemoryRushAttackers, values: snapshot.crossedMemoryRushAttackers });
     replaceSet({ target: this.justLinked, values: snapshot.justLinked });
     replaceSet({ target: this.declinedAttackArts, values: snapshot.declinedAttackArts });
@@ -836,6 +850,7 @@ export class GameEngine {
         intent.type !== "ready" &&
         intent.type !== "mulligan" &&
         intent.type !== "surrender" &&
+        intent.type !== "showNothingToDoPrompts" &&
         !(intent.type === "respondDecision" && this.state.turnCount === 0)
       ) {
         return { ok: false, reason: "unknown-intent" };

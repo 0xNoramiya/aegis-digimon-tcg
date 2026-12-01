@@ -6,6 +6,33 @@ import { advance } from "#api/engine/testkit/advance";
 import "#api/cards/index";
 
 describe("MirageGaogamon: Burst Mode", () => {
+  it("digivolves from a black level 6 for its printed cost of 5", async () => {
+    const s = setupEngine(
+      {
+        0: {
+          battleArea: [{ card: "BT11-072", as: "base" }],
+          hand: [{ card: "BT27-035", as: "card" }],
+          deck: ["BT1-009"],
+        },
+      },
+      { autoDeclineOptional: true },
+    );
+    await s.ready();
+    s.state.memory = 10;
+    expect(
+      s.engine.applyIntent(0, {
+        type: "digivolve",
+        permanentId: s.perm("base").permanentId,
+        instanceId: s.inst("card").instanceId,
+        useAlternateCost: false,
+      }),
+    ).toEqual({ ok: true });
+    await settle();
+
+    expect(s.perm("base").topCard.cardId).toBe("BT27-035");
+    expect(s.state.memory).toBe(5);
+  });
+
   it("returns hidden hand cards down to seven and moves only the top security to deck bottom", async () => {
     const s = setupEngine(
       {
@@ -99,6 +126,20 @@ describe("MirageGaogamon: Burst Mode boundaries", () => {
     await advance(s.engine).fire(EffectTiming.WhenDigivolving, s.perm("source"));
     expect(s.state.players[1]!.hand).toHaveLength(8);
     expect(s.state.players[1]!.security).toHaveLength(1);
+  });
+  it("still returns the opponent's hand down to seven when their security is empty", async () => {
+    const s = setupEngine(
+      {
+        0: { battleArea: [{ card: "BT27-035", as: "source" }] },
+        1: { hand: Array(9).fill("BT1-009"), security: [] },
+      },
+      { autoAcceptOptional: true, autoSelectCards: true },
+    );
+    await s.ready();
+    expect(s.state.players[1]!.security).toHaveLength(0);
+    await advance(s.engine).fire(EffectTiming.WhenDigivolving, s.perm("source"));
+    expect(s.state.players[1]!.hand).toHaveLength(7);
+    expect(s.state.players[1]!.deck.slice(-2).map((c) => c.cardId)).toEqual(["BT1-009", "BT1-009"]);
   });
   it("returns exactly one hand card when the opponent has eight", async () => {
     const s = setupEngine(

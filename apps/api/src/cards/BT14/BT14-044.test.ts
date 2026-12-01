@@ -57,6 +57,32 @@ describe("BT14-044", () => {
     await ownTurn;
   });
 
+  it("shows the granted suspension penalty on the opposing Digimon", async () => {
+    const s = setupEngine(
+      {
+        0: { battleArea: [{ card: "BT14-044", as: "palmon" }] },
+        1: { battleArea: [{ card: "BT14-042", as: "target" }] },
+      },
+      { autoSelectCards: true, autoAcceptOptional: true },
+    );
+    s.state.memory = 10;
+    const ownTurn = s.engine.runOneTurn();
+    await advance(s.engine).waitForMainPhase(0);
+    await settle(() =>
+      s.events.some(
+        (event) =>
+          event.kind === "effectResolved" && event.sourceCardId === "BT14-044" && event.timing === "OnStartMainPhase",
+      ),
+    );
+
+    expect([...s.perm("target").grantedEffectTexts]).toEqual([
+      "[All Turns] When this Digimon becomes suspended, lose 2 memory.",
+    ]);
+
+    advance(s.engine).endMainPhaseIfOpen(0);
+    await ownTurn;
+  });
+
   it("naturally reduces one qualifying evolution from an inherited Palmon source", async () => {
     const s = setupEngine({
       0: {

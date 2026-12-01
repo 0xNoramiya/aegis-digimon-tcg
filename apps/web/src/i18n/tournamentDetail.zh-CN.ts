@@ -62,8 +62,6 @@ export const tournamentDetailZhCN = {
   "tournaments.catalog.mineEntries": "已报名",
   "tournaments.catalog.mineOrganized": "你主办的赛事",
   "tournaments.catalog.mineEmpty": "你还没有参加或主办任何赛事。浏览列表找一个吧。",
-  "tournaments.detail.copyLink": "复制链接",
-  "tournaments.detail.linkCopied": "链接已复制",
   "tournaments.detail.spotsLeft": "剩余 {count}",
   "tournaments.detail.passwordNote": "此赛事需要密码。报名前请向主办方索取。",
   "tournaments.detail.registrationCloses": "报名截止 {time}",

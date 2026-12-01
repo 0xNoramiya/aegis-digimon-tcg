@@ -18,8 +18,8 @@ const queenIn = (s: ReturnType<typeof setupEngine>) =>
   s.state.players[0]!.battleArea.find(({ topCard }) => topCard.cardId === QUEEN);
 
 describe("QueenChessmon", () => {
-  it("offers the Japanese art under the canonical card", () => {
-    expect(getCardArts(QUEEN).map((art) => art.artId)).toEqual([QUEEN, `${QUEEN}-J`]);
+  it("offers the Japanese and Chinese arts under the canonical card", () => {
+    expect(getCardArts(QUEEN).map((art) => art.artId)).toEqual([QUEEN, `${QUEEN}-J`, `${QUEEN}-C`]);
   });
 
   it("plays by Assembly for 5 less and De-Digivolves an opponent's Digimon by 3 on play", async () => {

@@ -10,6 +10,7 @@ export const deckOddsDe = {
   "deckOdds.empty": "Wählen Sie Schlüsselkarten, um zu sehen, wie wahrscheinlich Sie sie bis zu jedem Zug haben.",
   "deckOdds.openingShort": "Hand",
   "deckOdds.turnShort": "Z{turn}",
+  "deckOdds.anyKeyCard": "Beliebige Schlüsselkarte",
   "deckOdds.allKeyCards": "Alle Schlüsselkarten",
   "deckOdds.rookies": "Level-3-Digimon ×{count}",
   "deckOdds.withOneMore": "{card} bis {turn}: jetzt {before}, mit einer Kopie mehr {after}",

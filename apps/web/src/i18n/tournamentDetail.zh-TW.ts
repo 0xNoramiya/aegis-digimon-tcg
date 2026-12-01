@@ -62,8 +62,6 @@ export const tournamentDetailZhTW = {
   "tournaments.catalog.mineEntries": "已報名",
   "tournaments.catalog.mineOrganized": "你主辦的錦標賽",
   "tournaments.catalog.mineEmpty": "你還沒有參加或主辦任何錦標賽。瀏覽列表找一個吧。",
-  "tournaments.detail.copyLink": "複製連結",
-  "tournaments.detail.linkCopied": "已複製連結",
   "tournaments.detail.spotsLeft": "剩餘 {count}",
   "tournaments.detail.passwordNote": "此錦標賽需要密碼。報名前請向主辦者索取。",
   "tournaments.detail.registrationCloses": "報名截止 {time}",

@@ -1,7 +1,7 @@
+import type { BoardSpec } from "#api/engine/scenario/types";
 import { describe, expect, it } from "vitest";
 import { getCardDefinition } from "@aegis/shared/cards/registry";
 import { setupEngine, settle } from "#api/engine/testkit/harness";
-import type { BoardSpec } from "#api/engine/scenario/types";
 import { advance } from "#api/engine/testkit/advance";
 import { compiled } from "#api/cards/BT27/BT27-065";
 import "#api/cards/index";
