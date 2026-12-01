@@ -1,4 +1,6 @@
-import { Badge, Panel } from "@/design/primitives";
+import { Badge, Button, Panel } from "@/design/primitives";
+import { MenuButton } from "@/design/MenuButton";
+import { Icons } from "@/design/icons";
 import { useTranslation } from "@/i18n/useTranslation";
 import { describePresence } from "@/tournaments/describePresence";
 import { matchStatusKey } from "@/tournaments/labels";
@@ -11,9 +13,10 @@ type Props = {
   detail: Pick<TournamentDetail, "matches" | "series" | "participants"> &
     Partial<Pick<TournamentDetail, "id" | "canSpectate">>;
   onWatchMatch?: (target: TournamentSpectateTarget) => void;
+  onOpenReplay?: (gameId: string) => void;
 };
 
-export function TournamentMatchHistory({ detail, onWatchMatch }: Props) {
+export function TournamentMatchHistory({ detail, onWatchMatch, onOpenReplay }: Props) {
   const { t, locale } = useTranslation();
   return (
     <Panel>
@@ -79,11 +82,59 @@ export function TournamentMatchHistory({ detail, onWatchMatch }: Props) {
                     onWatch={onWatchMatch}
                   />
                 ) : null}
+                {onOpenReplay && series?.replayGameIds?.length ? (
+                  <TournamentReplayControl
+                    gameIds={series.replayGameIds}
+                    players={`${names[0]} · ${names[1]}`}
+                    onOpenReplay={onOpenReplay}
+                  />
+                ) : null}
               </li>
             );
           })}
         </ul>
       )}
     </Panel>
+  );
+}
+
+type ReplayControlProps = {
+  gameIds: readonly string[];
+  players: string;
+  onOpenReplay: (gameId: string) => void;
+};
+
+function TournamentReplayControl({ gameIds, players, onOpenReplay }: ReplayControlProps) {
+  const { t } = useTranslation();
+  const [onlyGame] = gameIds;
+  if (gameIds.length === 1 && onlyGame) {
+    return (
+      <Button
+        className="tournaments-match-replay"
+        variant="secondary"
+        size="sm"
+        icon={Icons.Play}
+        aria-label={t("tournaments.history.replayGameFor", { game: 1, players })}
+        onClick={() => onOpenReplay(onlyGame)}
+      >
+        {t("tournaments.history.replay")}
+      </Button>
+    );
+  }
+  return (
+    <span className="tournaments-match-replay">
+      <MenuButton
+        label={t("tournaments.history.replay")}
+        ariaLabel={t("tournaments.history.replaysFor", { players })}
+        menuLabel={t("tournaments.history.replays")}
+        icon={Icons.Play}
+        items={gameIds.map((gameId, index) => ({
+          key: gameId,
+          label: t("tournaments.history.game", { game: index + 1 }),
+          ariaLabel: t("tournaments.history.replayGameFor", { game: index + 1, players }),
+          onSelect: () => onOpenReplay(gameId),
+        }))}
+      />
+    </span>
   );
 }

@@ -428,8 +428,12 @@ function PermanentViewBody({
           cardWidth={permanentWidth}
         />
       ) : null}
-      {restrictions.length > 0 ? (
-        <PermanentRestrictionBadges restrictions={restrictions} forcedAttackGrants={forcedAttackGrants(perm)} />
+      {restrictions.length > 0 || perm.grantedEffectTexts.length > 0 ? (
+        <PermanentRestrictionBadges
+          restrictions={restrictions}
+          forcedAttackGrants={forcedAttackGrants(perm)}
+          grantedEffectTexts={[...perm.grantedEffectTexts]}
+        />
       ) : null}
       {onInspect && showInspect ? (
         <button

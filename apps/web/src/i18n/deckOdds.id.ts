@@ -10,6 +10,7 @@ export const deckOddsId = {
   "deckOdds.empty": "Pilih kartu kunci untuk melihat peluang memilikinya di setiap giliran.",
   "deckOdds.openingShort": "Tangan",
   "deckOdds.turnShort": "G{turn}",
+  "deckOdds.anyKeyCard": "Kartu kunci mana pun",
   "deckOdds.allKeyCards": "Semua kartu kunci",
   "deckOdds.rookies": "Digimon level 3 ×{count}",
   "deckOdds.withOneMore": "{card} sampai {turn}: {before} sekarang, {after} dengan satu salinan lagi",

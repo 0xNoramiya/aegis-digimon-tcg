@@ -1,7 +1,4 @@
 import {
-  ALL_FAMOUS_DECKS,
-  famousDeckById,
-  famousDeckGroups,
   allCards,
   CardKind,
   formatCardViolation,
@@ -9,17 +6,9 @@ import {
   type DeckFormat,
   type FamousDeck,
 } from "@aegis/shared";
-import { RANDOM_SET_BOT_DECK_PREFIX } from "@aegis/shared/decks/randomSetBotDeckPrefix";
 import { validateDecklist } from "./deckValidation.js";
+import { playableBotPreset } from "./playableBotPreset.js";
 import { BOT_DECKS, type Decklist } from "./testDecks.js";
-
-function findRandomSetPool(requestedDeckId: string | undefined): readonly FamousDeck[] {
-  if (!requestedDeckId?.startsWith(RANDOM_SET_BOT_DECK_PREFIX)) {
-    return [];
-  }
-  const collection = requestedDeckId.slice(RANDOM_SET_BOT_DECK_PREFIX.length);
-  return famousDeckGroups().find((group) => group.collection === collection)?.decks ?? [];
-}
 
 /**
  * The deck the bot actually sits down with, guaranteed to pass the same gate the room
@@ -34,18 +23,13 @@ function findRandomSetPool(requestedDeckId: string | undefined): readonly Famous
  * This runs the authoritative gate for both requested and random presets. If the
  * requested preset cannot be played, the bot draws from the same legal catalog pool.
  */
-export function playableBotDeck(requestedDeckId: string | undefined, format: DeckFormat = "standard"): Decklist {
-  const requested = requestedDeckId === undefined ? undefined : famousDeckById(requestedDeckId);
-  if (requested && validateDecklist(requested.decklist, { format }).ok) {
-    return { mainDeck: [...requested.decklist.mainDeck], eggDeck: [...requested.decklist.eggDeck] };
-  }
-
-  const isLegal = (preset: FamousDeck) => validateDecklist(preset.decklist, { format }).ok;
-  const setCandidates = findRandomSetPool(requestedDeckId).filter(isLegal);
-  const candidates = setCandidates.length > 0 ? setCandidates : ALL_FAMOUS_DECKS.filter(isLegal);
-  if (candidates.length > 0) {
-    const selected = candidates[Math.floor(Math.random() * candidates.length)]!;
-    return { mainDeck: [...selected.decklist.mainDeck], eggDeck: [...selected.decklist.eggDeck] };
+export function playableBotDeck(
+  requestedDeckId: string | undefined,
+  format: DeckFormat = "standard",
+  preset: FamousDeck | undefined = playableBotPreset(requestedDeckId, format),
+): Decklist {
+  if (preset) {
+    return { mainDeck: [...preset.decklist.mainDeck], eggDeck: [...preset.decklist.eggDeck] };
   }
 
   const fallback = BOT_DECKS.find((deck) => validateDecklist(deck, { format }).ok);

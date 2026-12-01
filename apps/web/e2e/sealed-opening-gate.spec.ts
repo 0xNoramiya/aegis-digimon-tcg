@@ -103,7 +103,7 @@ test("keeps unfinished reveals empty through reload and admits only completed pa
   await page.getByRole("button", { name: "Open packs", exact: true }).click();
   await waitForPackOpeningScene({ page });
   await togglePackOpeningCheckbox({ page, name: "Skip animations" });
-  await activatePackOpeningButton({ page, name: "Open all packs (4)" });
+  await activatePackOpeningButton({ page, name: "Open all (4)" });
   await activatePackOpeningButton({ page, name: "Back to deck building" });
   await page.clock.resume();
   await expect(page.locator(".sealed-builder__header")).toContainText("6 / 6 packs opened");

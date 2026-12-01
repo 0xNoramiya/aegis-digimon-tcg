@@ -176,6 +176,19 @@ describe("forum routes", () => {
     expect(await coins(harness.skeptic)).toBe(0);
   });
 
+  it("pays nobody when the reporter withdraws, and closes voting", async () => {
+    const id = await report("Misread my own card");
+    await vote(id, harness.believer, "yes");
+    await vote(id, harness.skeptic, "no", "That is how the card is printed.");
+
+    expect((await call("POST", `/feedback/mine/${id}/withdraw`, harness.reporter)).status).toBe(200);
+
+    for (const cookie of [harness.believer, harness.skeptic, harness.reporter]) expect(await coins(cookie)).toBe(0);
+    expect((await vote(id, harness.believer, "no")).status).toBe(409);
+    const decided = await json<ForumPage>(await call("GET", "/feedback/bugs?state=decided", harness.skeptic));
+    expect(decided.items.find((item) => item.id === id)).toMatchObject({ status: "withdrawn", outcome: null });
+  });
+
   it("pays nobody for a duplicate", async () => {
     const original = await report("Original");
     const id = await report("Same thing");
@@ -192,6 +205,20 @@ describe("forum routes", () => {
     const decided = await json<ForumPage>(await call("GET", "/feedback/bugs?state=decided", harness.believer));
     expect(decided.items.map((item) => item.id)).toContain(id);
     expect(decided.items.find((item) => item.id === id)?.outcome).toBeNull();
+  });
+
+  it("shows the team reply once closed and lets only admins keep commenting", async () => {
+    const id = await report("Closed thread");
+    expect((await json<ForumDetail>(await call("GET", `/feedback/bugs/${id}`, harness.believer))).teamReply).toBeNull();
+
+    await decide(id, 0, "resolved", true);
+    const decided = await json<ForumDetail>(await call("GET", `/feedback/bugs/${id}`, harness.believer));
+    expect(decided.teamReply).toBe("Thanks for the report.");
+
+    const note = { body: "The forum replay runs on the current code." };
+    expect((await call("POST", `/feedback/bugs/${id}/comments`, harness.believer, note)).status).toBe(409);
+    const commented = await json<ForumDetail>(await call("POST", `/feedback/bugs/${id}/comments`, harness.admin, note));
+    expect(commented.comments).toMatchObject([{ authorName: "Vn", body: note.body }]);
   });
 
   it("answers 404 when an admin removes a vote with a malformed voter ID", async () => {

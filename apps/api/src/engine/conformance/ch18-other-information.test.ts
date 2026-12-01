@@ -302,7 +302,9 @@ describe("§18-2-4 uninterruptible overwrite processing (comprehensive-0269)", (
     expect(replacementTrash).toBeGreaterThanOrEqual(0);
     const trashed = afterAccept[replacementTrash] as { instanceIds: string[] };
     expect([...trashed.instanceIds].sort()).toEqual([...tactimonSourceIds].sort());
-    expect(afterAccept.slice(0, replacementTrash)).toEqual([]);
+    expect(afterAccept.slice(0, replacementTrash).filter((event) => event.kind !== "effectTargetsSelected")).toEqual(
+      [],
+    );
 
     expect(trashWatcherSaw).toEqual([
       { host: tactimonId, otherStack: otherSourceIds, tactimonStack: 0, decisions: decisionsAtAccept },

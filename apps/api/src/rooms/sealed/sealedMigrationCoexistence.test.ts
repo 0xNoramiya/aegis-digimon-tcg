@@ -5,20 +5,26 @@ import { migrations } from "#api/db/migrations/index";
 import { runMigrations } from "#api/db/migrator";
 
 const connectionString = process.env.SEALED_TEST_DATABASE_URL;
-if (!connectionString?.startsWith("postgres://postgres@127.0.0.1:55439/")) {
+if (connectionString !== undefined && connectionString !== "postgres://postgres@127.0.0.1:55439/aegis_sealed_test") {
   throw new Error("Sealed migration tests require isolated loopback Postgres 55439");
 }
 
 const forumIds = ["061-replay-featured-deck-icons", "062-feedback-forum", "063-replay-frame-limit"];
-const sealedIds = ["064-private-sealed", "065-private-sealed-results"];
+const upstreamIds = [
+  "064-feedback-report-replay-files",
+  "065-tournament-game-replays",
+  "066-feedback-withdrawn-status",
+];
+const sealedIds = ["067-private-sealed", "068-private-sealed-results"];
 
 it("appends canonical sealed migrations after the complete upstream registry", () => {
-  expect(migrations.slice(-9).map((migration) => migration.id)).toEqual([
+  expect(migrations.slice(-12).map((migration) => migration.id)).toEqual([
     "057-deck-matchup-results",
     "058-optional-ranked-region",
     "059-competitive-archetypes",
     "060-tournament-beta-cards",
     ...forumIds,
+    ...upstreamIds,
     ...sealedIds,
   ]);
   const ids = migrations.map((migration) => migration.id);
@@ -26,9 +32,14 @@ it("appends canonical sealed migrations after the complete upstream registry", (
   expect(ids).toEqual([...ids].sort());
 });
 
-for (const upgradeFrom of [undefined, "057", "060", "063"]) {
+for (const upgradeFrom of [undefined, "057", "060", "063", "066"]) {
   const upgrade = upgradeFrom !== undefined;
-  it(`applies canonical sealed migrations on ${upgrade ? `an upstream ${upgradeFrom} upgrade` : "a fresh installation"}`, async () => {
+  it(`applies canonical sealed migrations on ${upgrade ? `an upstream ${upgradeFrom} upgrade` : "a fresh installation"}`, async ({
+    skip,
+  }) => {
+    if (!connectionString) {
+      skip();
+    }
     const schema = `sealed_migrations_${randomUUID().replaceAll("-", "")}`;
     const admin = new Pool({ connectionString });
     const pool = new Pool({ connectionString, options: `-c search_path=${schema}` });
@@ -52,11 +63,14 @@ for (const upgradeFrom of [undefined, "057", "060", "063"]) {
           "059-competitive-archetypes",
           "060-tournament-beta-cards",
           ...forumIds,
+          ...upstreamIds,
           ...sealedIds,
         ];
       } else if (upgradeFrom === "060") {
-        expectedApplied = [...forumIds, ...sealedIds];
+        expectedApplied = [...forumIds, ...upstreamIds, ...sealedIds];
       } else if (upgradeFrom === "063") {
+        expectedApplied = [...upstreamIds, ...sealedIds];
+      } else if (upgradeFrom === "066") {
         expectedApplied = sealedIds;
       }
       expect(await runMigrations(pool, migrations)).toEqual(expectedApplied);

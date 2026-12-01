@@ -39,7 +39,7 @@ interface DragTrack {
 }
 
 function isControl(target: EventTarget): boolean {
-  return target instanceof Element && target.closest("button, select, label, a") !== null;
+  return target instanceof Element && target.closest("button, select, input, label, a") !== null;
 }
 
 type PackOpeningParams = {
@@ -70,6 +70,7 @@ export function PackOpeningEngine({ source, onBack, backLabel }: PackOpeningPara
   const [batchIndex, setBatchIndex] = useState(restored?.batchIndex ?? 0);
   const [summaryPage, setSummaryPage] = useState(restored?.summaryPage ?? 0);
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const [requestedPackCount, setRequestedPackCount] = useState(1);
   const stage = useRef<HTMLElement>(null);
   const carousel = useRef(createCarouselState());
   const drag = useRef<DragTrack | undefined>(undefined);
@@ -77,6 +78,7 @@ export function PackOpeningEngine({ source, onBack, backLabel }: PackOpeningPara
   const boosterSet = sets.find((set) => set.setId === setId) ?? sets[0];
   const setProgress = progress.activeBox?.setId === setId ? progress.activeBox : undefined;
   const remainingPacks = source.remainingPacks ?? totalPacks - (setProgress?.packs.length ?? 0);
+  const chosenPackCount = Math.max(1, Math.min(requestedPackCount, remainingPacks));
   const availableCards = useMemo(() => {
     if (allocation) {
       return (source.completedAllocation ?? allocation).flat();
@@ -291,7 +293,7 @@ export function PackOpeningEngine({ source, onBack, backLabel }: PackOpeningPara
     setRevealedCount(revealedCount + 1);
   }, [phase, revealedCount, cards.length, source.completeOpening]);
 
-  function openRemainingPacks() {
+  function openPacks(count: number) {
     if (
       !boosterSet ||
       (!choosing && phase !== PackOpeningPhase.INTRO.value && phase !== PackOpeningPhase.SUMMARY.value) ||
@@ -299,7 +301,7 @@ export function PackOpeningEngine({ source, onBack, backLabel }: PackOpeningPara
     ) {
       return;
     }
-    const drawn = drawPacks({ setId, count: remainingPacks });
+    const drawn = drawPacks({ setId, count: Math.min(count, remainingPacks) });
     if (drawn.length === 0) {
       return;
     }
@@ -330,6 +332,51 @@ export function PackOpeningEngine({ source, onBack, backLabel }: PackOpeningPara
       setPhase(PackOpeningPhase.CHARGING.value);
     }
   }
+
+  const bulkOpenControls = (
+    <div className="pack-opening__bulk">
+      <div className="pack-opening__bulk-group" role="group" aria-label="Open several packs">
+        <button
+          type="button"
+          className="pack-opening__step"
+          aria-label="Fewer packs"
+          disabled={chosenPackCount <= 1}
+          onClick={() => setRequestedPackCount(chosenPackCount - 1)}
+        >
+          −
+        </button>
+        <input
+          className="pack-opening__count-input"
+          type="number"
+          inputMode="numeric"
+          aria-label="Packs to open"
+          min={1}
+          max={remainingPacks}
+          value={chosenPackCount}
+          onChange={(event) => {
+            if (Number.isFinite(event.target.valueAsNumber)) {
+              setRequestedPackCount(Math.trunc(event.target.valueAsNumber));
+            }
+          }}
+        />
+        <button
+          type="button"
+          className="pack-opening__step"
+          aria-label="More packs"
+          disabled={chosenPackCount >= remainingPacks}
+          onClick={() => setRequestedPackCount(chosenPackCount + 1)}
+        >
+          +
+        </button>
+        <button type="button" className="pack-opening__bulk-open" onClick={() => openPacks(chosenPackCount)}>
+          Open {chosenPackCount} {chosenPackCount === 1 ? "pack" : "packs"}
+        </button>
+      </div>
+      <button type="button" className="pack-opening__open-all" onClick={() => openPacks(remainingPacks)}>
+        Open all ({remainingPacks})
+      </button>
+    </div>
+  );
 
   function revealAll() {
     source.completeOpening?.();
@@ -471,6 +518,28 @@ export function PackOpeningEngine({ source, onBack, backLabel }: PackOpeningPara
           />
         </Suspense>
 
+        {!boxEmpty && (phase === PackOpeningPhase.INTRO.value || choosing) && inspectedIndex === undefined ? (
+          <>
+            <button
+              type="button"
+              className="pack-opening__nav pack-opening__nav--previous"
+              aria-label="Previous pack"
+              disabled={!choosing}
+              onClick={() => rotateBy(1)}
+            >
+              <Icons.ChevronLeft size={24} />
+            </button>
+            <button
+              type="button"
+              className="pack-opening__nav pack-opening__nav--next"
+              aria-label="Next pack"
+              disabled={!choosing}
+              onClick={() => rotateBy(-1)}
+            >
+              <Icons.ChevronRight size={24} />
+            </button>
+          </>
+        ) : null}
         {inspectedIndex !== undefined ? (
           <button type="button" className="pack-opening__zoom-back" onClick={() => setInspectedIndex(undefined)}>
             ← Back to cards
@@ -567,39 +636,35 @@ export function PackOpeningEngine({ source, onBack, backLabel }: PackOpeningPara
               )}
             </div>
           ) : phase === PackOpeningPhase.INTRO.value || choosing ? (
-            <div className="pack-opening__panel">
-              <p className="pack-opening__hint">
-                {remainingPacks} / {totalPacks} packs remaining in this box
+            <div className="pack-opening__panel pack-opening__panel--hud">
+              <p className="pack-opening__remaining">
+                <Icons.Package size={16} />
+                <span>
+                  <strong>{remainingPacks}</strong> / {totalPacks} packs left
+                </span>
               </p>
-              <Button size="lg" sound={false} onClick={openRemainingPacks}>
-                Open all packs ({remainingPacks})
-              </Button>
-              <div className="pack-opening__carousel-controls">
+              <div className="pack-opening__primary">
                 <button
                   type="button"
-                  className="pack-opening__arrow"
-                  aria-label="Previous pack"
+                  className="pack-opening__spin"
+                  aria-label="Spin"
+                  title="Spin"
                   disabled={!choosing}
-                  onClick={() => rotateBy(1)}
+                  onClick={spinRoulette}
                 >
-                  ‹
+                  <Icons.Dices size={22} />
                 </button>
-                <Button variant="secondary" sound={false} disabled={!choosing} onClick={spinRoulette}>
-                  Spin
-                </Button>
-                <Button sound={false} disabled={!choosing} onClick={openFrontPack}>
+                <Button
+                  size="lg"
+                  sound={false}
+                  disabled={!choosing}
+                  className="pack-opening__open-pack"
+                  onClick={openFrontPack}
+                >
                   Open pack
                 </Button>
-                <button
-                  type="button"
-                  className="pack-opening__arrow"
-                  aria-label="Next pack"
-                  disabled={!choosing}
-                  onClick={() => rotateBy(-1)}
-                >
-                  ›
-                </button>
               </div>
+              {bulkOpenControls}
             </div>
           ) : null}
 
@@ -641,12 +706,12 @@ export function PackOpeningEngine({ source, onBack, backLabel }: PackOpeningPara
           ) : null}
 
           {phase === PackOpeningPhase.SUMMARY.value ? (
-            <div className="pack-opening__panel pack-opening__panel--summary">
+            <div className="pack-opening__panel pack-opening__panel--hud">
               {cards.length > pageSize ? (
                 <div className="pack-opening__pager" role="group" aria-label="Opened packs">
                   <button
                     type="button"
-                    className="pack-opening__arrow"
+                    className="pack-opening__page"
                     aria-label="Previous opened pack"
                     disabled={summaryPage === 0}
                     onClick={() => {
@@ -654,14 +719,14 @@ export function PackOpeningEngine({ source, onBack, backLabel }: PackOpeningPara
                       setSummaryPage((page) => page - 1);
                     }}
                   >
-                    ‹
+                    <Icons.ChevronLeft size={18} />
                   </button>
                   <span className="pack-opening__pager-label" aria-live="polite">
                     Pack <strong>{summaryPage + 1}</strong> / {Math.ceil(cards.length / pageSize)}
                   </span>
                   <button
                     type="button"
-                    className="pack-opening__arrow"
+                    className="pack-opening__page"
                     aria-label="Next opened pack"
                     disabled={(summaryPage + 1) * pageSize >= cards.length}
                     onClick={() => {
@@ -669,23 +734,27 @@ export function PackOpeningEngine({ source, onBack, backLabel }: PackOpeningPara
                       setSummaryPage((page) => page + 1);
                     }}
                   >
-                    ›
+                    <Icons.ChevronRight size={18} />
                   </button>
                 </div>
-              ) : null}
-              <div className="pack-opening__actions pack-opening__actions--summary">
+              ) : (
+                <p className="pack-opening__remaining">
+                  <Icons.Package size={16} />
+                  <span>
+                    <strong>{remainingPacks}</strong> / {totalPacks} packs left
+                  </span>
+                </p>
+              )}
+              <div className="pack-opening__primary">
                 {remainingPacks > 0 ? (
-                  <>
-                    <Button variant="secondary" sound={false} onClick={openAnotherPack}>
-                      Open another pack
-                    </Button>
-                    <Button sound={false} onClick={openRemainingPacks}>
-                      Open all packs ({remainingPacks})
-                    </Button>
-                  </>
+                  <Button size="lg" sound={false} className="pack-opening__open-pack" onClick={openAnotherPack}>
+                    Open another pack
+                  </Button>
                 ) : allocation ? null : (
                   <Button
+                    size="lg"
                     sound={false}
+                    className="pack-opening__open-pack"
                     onClick={() => {
                       startNextBox(setId);
                       restart();
@@ -695,6 +764,7 @@ export function PackOpeningEngine({ source, onBack, backLabel }: PackOpeningPara
                   </Button>
                 )}
               </div>
+              {remainingPacks > 0 ? bulkOpenControls : null}
             </div>
           ) : null}
         </footer>

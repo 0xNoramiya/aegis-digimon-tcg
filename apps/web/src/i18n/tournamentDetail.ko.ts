@@ -70,8 +70,6 @@ export const tournamentDetailKo = {
   "tournaments.catalog.mineEntries": "참가 신청함",
   "tournaments.catalog.mineOrganized": "내가 주최한 대회",
   "tournaments.catalog.mineEmpty": "아직 참가하거나 주최한 대회가 없습니다. 목록에서 찾아보세요.",
-  "tournaments.detail.copyLink": "링크 복사",
-  "tournaments.detail.linkCopied": "링크를 복사했습니다",
   "tournaments.detail.spotsLeft": "{count}자리 남음",
   "tournaments.detail.passwordNote": "이 대회는 비밀번호가 필요합니다. 참가 신청 전에 주최자에게 문의하세요.",
   "tournaments.detail.registrationCloses": "참가 신청 마감 {time}",

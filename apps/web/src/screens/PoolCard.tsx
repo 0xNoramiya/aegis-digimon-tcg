@@ -72,33 +72,33 @@ export function PoolCard({
           }}
         />
         {blocked ? <div className="deck-pool-card__tint" /> : null}
+        {banLabel || beta ? (
+          <div className="deck-pool-card__badges">
+            {banLabel ? (
+              <div className="deck-pool-card__restriction" data-tone={blocked ? "danger" : "warning"}>
+                {banLabel}
+              </div>
+            ) : null}
+            {beta ? (
+              <div className="deck-pool-card__restriction" data-tone="beta" title={t("beta.cardHint")}>
+                {t("beta.tag")}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+        <button
+          className="deck-pool-card__info"
+          data-shifted={Boolean(banLabel || beta)}
+          onClick={(e) => {
+            e.stopPropagation();
+            onOpen();
+          }}
+          aria-label={t("deck.cardInfo")}
+          title={t("deck.cardDetails")}
+        >
+          <Icons.InfoMark size={15} />
+        </button>
       </div>
-      {banLabel || beta ? (
-        <div className="deck-pool-card__badges">
-          {banLabel ? (
-            <div className="deck-pool-card__restriction" data-tone={blocked ? "danger" : "warning"}>
-              {banLabel}
-            </div>
-          ) : null}
-          {beta ? (
-            <div className="deck-pool-card__restriction" data-tone="beta" title={t("beta.cardHint")}>
-              {t("beta.tag")}
-            </div>
-          ) : null}
-        </div>
-      ) : null}
-      <button
-        className="deck-pool-card__info"
-        data-shifted={Boolean(banLabel || beta)}
-        onClick={(e) => {
-          e.stopPropagation();
-          onOpen();
-        }}
-        aria-label={t("deck.cardInfo")}
-        title={t("deck.cardDetails")}
-      >
-        ℹ
-      </button>
       {owned !== undefined ? (
         <span className="deck-pool-card__ownership">{t("sealed.owned", { remaining: owned - inDeck, owned })}</span>
       ) : null}
@@ -138,7 +138,7 @@ export function PoolCard({
             }}
             disabled={atMax || banned || disabled}
           >
-            <Icons.Plus size={14} />
+            <Icons.Plus size={12} />
             {banned ? t("common.banned") : atMax ? t("common.max") : t("common.add")}
           </button>
         )}

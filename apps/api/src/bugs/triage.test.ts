@@ -135,6 +135,7 @@ describe("admin feedback triage", () => {
     const id = await report("broken", harness.reporter);
     const cases: [Record<string, unknown>, string][] = [
       [{ status: "closed" }, "invalid_status"],
+      [{ status: "withdrawn", finalReply: "Withdrawn for you." }, "invalid_status"],
       [{ status: "triaged", revision: -1 }, "invalid_revision"],
       [{ status: "resolved" }, "final_reply_required"],
       [{ status: "wont_fix", finalReply: "   " }, "final_reply_required"],
@@ -473,5 +474,76 @@ describe("reporter reopens a closed report", () => {
     expect(await closedAt(id)).toBe(first);
     await triage(id, { status: "in_progress", revision: 2 });
     expect(await closedAt(id)).toBeNull();
+  });
+});
+
+describe("reporter withdraws a report", () => {
+  function withdraw(id: number, cookie = harness.reporter): Promise<Response> {
+    return call("POST", `/feedback/mine/${id}/withdraw`, cookie);
+  }
+
+  it("closes a new or triaged report as withdrawn and records the reporter's move", async () => {
+    const fresh = await report("my mistake", harness.reporter);
+    const response = await withdraw(fresh);
+    expect(response.status).toBe(200);
+    const withdrawn = await json<OwnFeedbackReport>(response);
+    expect(withdrawn).toMatchObject({ status: "withdrawn", finalReply: null });
+    expect(withdrawn.reopenDeadline).toBeGreaterThan(Date.now());
+    expect(withdrawn.history.at(-1)).toMatchObject({ from: "new", to: "withdrawn", byReporter: true, comment: null });
+
+    const triaged = await report("also a mistake", harness.reporter);
+    await triage(triaged, { status: "triaged" });
+    expect((await withdraw(triaged)).status).toBe(200);
+
+    const detail = await json<FeedbackDetail>(await call("GET", `/admin/feedback/${triaged}`, harness.admin));
+    expect(detail).toMatchObject({ status: "withdrawn", reopenedAt: null, revision: 2 });
+    expect(detail.history.at(-1)).toMatchObject({
+      from: "triaged",
+      to: "withdrawn",
+      byReporter: true,
+      actorName: "Kai",
+    });
+    const inbox = await json<FeedbackListPage>(await call("GET", "/admin/feedback?status=withdrawn", harness.admin));
+    expect(inbox.items.map((item) => item.id)).toEqual([triaged, fresh]);
+    expect(inbox.counts.withdrawn).toBe(2);
+    expect(inbox.reopenedCount).toBe(0);
+    expect((await notifications()).items).toHaveLength(1);
+  });
+
+  it("refuses reports already in progress, closed, confirmed or withdrawn", async () => {
+    const working = await report("working", harness.reporter);
+    await triage(working, { status: "in_progress" });
+    const closed = await report("closed", harness.reporter);
+    await triage(closed, { status: "resolved", finalReply: "Fixed." });
+    const confirmed = await report("confirmed", harness.reporter);
+    await triage(confirmed, { status: "triaged", confirmedBug: true });
+    const twice = await report("twice", harness.reporter);
+    await withdraw(twice);
+
+    for (const id of [working, closed, confirmed, twice]) {
+      const response = await withdraw(id);
+      expect([id, response.status, await response.json()]).toEqual([id, 409, { error: "not_withdrawable" }]);
+    }
+    const own = await json<OwnFeedbackReport>(await call("GET", `/feedback/mine/${confirmed}`, harness.reporter));
+    expect(own).toMatchObject({ status: "triaged", confirmedBug: true });
+  });
+
+  it("lets only the signed-in reporter withdraw", async () => {
+    const id = await report("mine", harness.reporter);
+    expect((await withdraw(id, harness.stranger)).status).toBe(404);
+    expect((await withdraw(id, harness.admin)).status).toBe(404);
+    expect((await withdraw(id, "")).status).toBe(401);
+    expect((await withdraw(999)).status).toBe(404);
+    const own = await json<OwnFeedbackReport>(await call("GET", `/feedback/mine/${id}`, harness.reporter));
+    expect(own.status).toBe("new");
+  });
+
+  it("can be undone once through the reopen flow", async () => {
+    const id = await report("changed my mind", harness.reporter);
+    await withdraw(id);
+
+    const response = await call("POST", `/feedback/mine/${id}/reopen`, harness.reporter, { comment: "It was real." });
+    expect(response.status).toBe(200);
+    expect(await json<OwnFeedbackReport>(response)).toMatchObject({ status: "triaged", reopenDeadline: null });
   });
 });

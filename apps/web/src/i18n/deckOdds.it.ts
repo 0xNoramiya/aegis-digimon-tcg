@@ -10,6 +10,7 @@ export const deckOddsIt = {
   "deckOdds.empty": "Scegli le carte chiave per vedere la probabilità di averle entro ogni turno.",
   "deckOdds.openingShort": "Mano",
   "deckOdds.turnShort": "T{turn}",
+  "deckOdds.anyKeyCard": "Qualsiasi carta chiave",
   "deckOdds.allKeyCards": "Tutte le carte chiave",
   "deckOdds.rookies": "Digimon di livello 3 ×{count}",
   "deckOdds.withOneMore": "{card} entro {turn}: {before} ora, {after} con una copia in più",

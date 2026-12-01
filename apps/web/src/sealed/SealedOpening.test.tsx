@@ -96,7 +96,7 @@ it("uses the original lifecycle with immutable allocated cards and restores the 
   expect(screen.getByTestId("original-scene").dataset.phase).toBe("revealing");
   fireEvent.click(screen.getByRole("button", { name: "Reveal all" }));
   fireEvent.click(screen.getByRole("checkbox", { name: "Skip animations" }));
-  fireEvent.click(screen.getByRole("button", { name: "Open all packs (5)" }));
+  fireEvent.click(screen.getByRole("button", { name: "Open all (5)" }));
   expect(screen.getByRole("heading", { name: "All cards (10)" })).toBeTruthy();
   expect(screen.queryByRole("button", { name: "Start next box" })).toBeNull();
   expect(screen.getByRole("combobox", { name: "Booster set" })).toHaveProperty("disabled", true);
@@ -122,7 +122,8 @@ it("preserves the solo default box size, selection and random data source", asyn
   );
   await screen.findByTestId("original-scene");
   expect(screen.getByRole("combobox", { name: "Booster set" })).toHaveProperty("disabled", false);
-  expect(screen.getByText("24 / 24 packs remaining in this box")).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Open all (24)" })).toBeTruthy();
+  expect(screen.getByRole("spinbutton", { name: "Packs to open" }).getAttribute("max")).toBe("24");
   fireEvent.click(screen.getByRole("checkbox", { name: "Skip animations" }));
   fireEvent.click(screen.getByRole("button", { name: "Open pack" }));
   await waitFor(() => expect(drawBoosterPack).toHaveBeenCalledTimes(1));
@@ -133,7 +134,7 @@ it("restores all six pack summaries after reconnect and equivalent manifest poll
   const view = render(openSealed());
   await screen.findByTestId("original-scene");
   fireEvent.click(screen.getByRole("checkbox", { name: "Skip animations" }));
-  fireEvent.click(screen.getByRole("button", { name: "Open all packs (6)" }));
+  fireEvent.click(screen.getByRole("button", { name: "Open all (6)" }));
   const expected = pool.packs.flat().map((card) => ({ cardId: card.cardId, artId: card.artId ?? card.cardId }));
   expect(
     [...document.querySelectorAll<HTMLElement>(".pack-result-card")].map((card) => ({
@@ -189,7 +190,7 @@ it("keeps the original fast controls usable when session storage is unavailable"
   render(openSealed());
   await screen.findByTestId("original-scene");
   fireEvent.click(screen.getByRole("checkbox", { name: "Skip animations" }));
-  fireEvent.click(screen.getByRole("button", { name: "Open all packs (6)" }));
+  fireEvent.click(screen.getByRole("button", { name: "Open all (6)" }));
   expect(screen.getByRole("heading", { name: "All cards (12)" })).toBeTruthy();
   expect(screen.getByRole("alert")).toBeTruthy();
   vi.restoreAllMocks();

@@ -1,5 +1,5 @@
-import { privateSealedResults } from "#api/db/migrations/065-private-sealed-results";
-import { privateSealed } from "#api/db/migrations/064-private-sealed";
+import { privateSealedResults } from "#api/db/migrations/068-private-sealed-results";
+import { privateSealed } from "#api/db/migrations/067-private-sealed";
 import { tournamentDiscordGuild } from "#api/db/migrations/048-tournament-discord-guild";
 import { slimDeckMatchLedger } from "#api/db/migrations/049-slim-deck-match-ledger";
 import { accountRoles } from "#api/db/migrations/050-account-roles";
@@ -22,6 +22,9 @@ import { tournamentBetaCards } from "#api/db/migrations/060-tournament-beta-card
 import { replayFeaturedDeckIcons } from "#api/db/migrations/061-replay-featured-deck-icons";
 import { feedbackForum } from "#api/db/migrations/062-feedback-forum";
 import { replayFrameLimit } from "#api/db/migrations/063-replay-frame-limit";
+import { feedbackReportReplayFiles } from "#api/db/migrations/064-feedback-report-replay-files";
+import { tournamentGameReplays } from "#api/db/migrations/065-tournament-game-replays";
+import { feedbackWithdrawnStatus } from "#api/db/migrations/066-feedback-withdrawn-status";
 import type { Migration } from "../migrator.js";
 import { initialSchema } from "./001-initial-schema.js";
 import { tournamentProgramColumns } from "./002-tournament-program-columns.js";
@@ -133,6 +136,9 @@ export const migrations: readonly Migration[] = [
   replayFeaturedDeckIcons,
   feedbackForum,
   replayFrameLimit,
+  feedbackReportReplayFiles,
+  tournamentGameReplays,
+  feedbackWithdrawnStatus,
   privateSealed,
   privateSealedResults,
 ];

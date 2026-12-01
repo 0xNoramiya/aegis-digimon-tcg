@@ -8,6 +8,7 @@ import type { BotSettings } from "@aegis/shared/bot/BotSettings";
 import { GameMode } from "@aegis/shared/manual/GameMode";
 import { getDecisionMaterialSelectionOrder } from "@/game/screen/model/getDecisionMaterialSelectionOrder";
 import { UsedDeckDialog } from "@/game/UsedDeckDialog";
+import { useReplayDownloadDecks } from "@/game/useReplayDownloadDecks";
 import { MatchQueueActivity } from "@/matchmaking/MatchQueueActivity";
 import { getMatchQueueSelection } from "@/matchmaking/getMatchQueueSelection";
 import { collectViewerCardArtIds } from "@/screens/cardLanguage/collectViewerCardArtIds";
@@ -139,6 +140,7 @@ import { useDecisionPing } from "@/game/useDecisionPing";
 import { resolveDecisionPromptKeys } from "@/game/resolveDecisionPromptKeys";
 import { isDecisionPingEnabled } from "@/design/decisionPing";
 import { useLowTimeWarning } from "@/game/useLowTimeWarning";
+import { viewerDecisionSeconds } from "@/game/viewerDecisionSeconds";
 import { usePresentationAudio, useReadoutAudio } from "./usePresentationAudio";
 import { audioBoardFromPresentedSeats } from "./match/present/presentationAudio";
 import { cardConfirmationPreference } from "@/game/cardConfirmation/cardConfirmationPreference";
@@ -304,6 +306,7 @@ function GameScreenSession({
     privateHost?: boolean,
     format?: import("@aegis/shared").DeckFormat,
     gameMode?: GameMode,
+    seatedBotDeckId?: string,
   ) => void;
   /** Only shapes what the report dialog says about follow-up questions; reporting needs no account. */
   signedIn?: boolean;
@@ -351,6 +354,11 @@ function GameScreenSession({
     () => replayMode || startMode === "spectator" || (!demoConnection && loadReconnectSession()?.spectator === true),
   );
   const usedDeck = spectating ? undefined : liveConnection.usedDeck;
+  const spectatorDecks = useReplayDownloadDecks(
+    spectating && !replayMode && liveConnection.replayDownload?.kind === "ready"
+      ? liveConnection.replayDownload
+      : undefined,
+  );
   const cardConfirmationMode = cardConfirmationPreference.useMode();
   const arenaLayout = useArenaLayout();
   const { narrowGameLayout, compactPiles, shortBoard, collapseNotices } = arenaLayout;
@@ -424,10 +432,11 @@ function GameScreenSession({
 
   const botCalledRef = useRef(false);
   const [botError, setBotError] = useState<string>();
+  const [seatedBotDeckId, setSeatedBotDeckId] = useState<string>();
   useEffect(() => {
     if (!vsBot || botCalledRef.current || !room || status !== "connected") return;
     botCalledRef.current = true;
-    void joinWithBot(room.roomId, botDeckId, botSettings).catch((botJoinError: unknown) => {
+    void joinWithBot(room.roomId, botDeckId, botSettings).then(setSeatedBotDeckId, (botJoinError: unknown) => {
       console.error("[BOT_JOIN_CLIENT] failed", {
         roomId: room.roomId,
         error: botJoinError instanceof Error ? botJoinError.message : String(botJoinError),
@@ -792,7 +801,10 @@ function GameScreenSession({
       : undefined,
     promptKey: readoutPromptKey,
     timerSeconds: viewerTimerRunning
-      ? Math.ceil(viewerSeat === 0 ? state.timerRemaining0 : state.timerRemaining1)
+      ? Math.min(
+          Math.ceil(viewerSeat === 0 ? state.timerRemaining0 : state.timerRemaining1),
+          viewerDecisionSeconds(state, viewerSeat) ?? Number.POSITIVE_INFINITY,
+        )
       : undefined,
   });
   const devProbeRef = useRef(devProbe);
@@ -1819,6 +1831,23 @@ function GameScreenSession({
               result: series?.outcome ?? gameOverResult,
               usedDeckName: usedDeck?.deckName,
               opponentDeckName: !spectating ? liveConnection.opponentDeck?.deckName : undefined,
+              playerDeckDialogs: spectatorDecks?.flatMap((deck, seat) =>
+                deck
+                  ? [
+                      {
+                        player: state.players[seat]?.displayName || t("log.player", { n: seat + 1 }),
+                        deckName: deck.deckName,
+                        dialog: (onClose: () => void) => (
+                          <UsedDeckDialog
+                            snapshot={{ ...deck, deckId: null }}
+                            onCopy={onCopyUsedDeck}
+                            onClose={onClose}
+                          />
+                        ),
+                      },
+                    ]
+                  : [],
+              ),
               opponentDeckDialog:
                 !spectating && liveConnection.opponentDeck
                   ? (onClose: () => void) => (
@@ -1947,6 +1976,7 @@ function GameScreenSession({
                   isPrivateMatch ? viewerSeat === 0 : undefined,
                   state?.format as import("@aegis/shared").DeckFormat | undefined,
                   state?.gameMode,
+                  seatedBotDeckId,
                 )
             : () => onExit("lobby")
       }

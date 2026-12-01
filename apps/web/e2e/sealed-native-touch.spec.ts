@@ -127,7 +127,7 @@ for (const height of [844, 540]) {
         );
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         await togglePackOpeningCheckbox({ page, name: "Skip animations" });
-        await activatePackOpeningButton({ page, name: "Open all packs (6)" });
+        await activatePackOpeningButton({ page, name: "Open all (6)" });
         await expect(page.locator(".pack-result-card")).toHaveCount(72);
         expect(
           await page.locator(".pack-result-card").evaluateAll((elements) =>
@@ -235,7 +235,7 @@ for (const dark of [false, true]) {
     await pausePackOpeningAnimations({ page });
     await page.getByRole("button", { name: "Open packs", exact: true }).click();
     await togglePackOpeningCheckbox({ page, name: "Skip animations" });
-    await activatePackOpeningButton({ page, name: "Open all packs (6)" });
+    await activatePackOpeningButton({ page, name: "Open all (6)" });
     await expect(page.locator(".pack-opening")).toHaveAttribute("data-phase", "summary");
     await expect(page.locator(".pack-result-card")).toHaveCount(72);
     expect(

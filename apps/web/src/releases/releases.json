@@ -1,5 +1,160 @@
 [
   {
+    "version": "1.86.0-beta",
+    "releasedAt": "2026-11-30",
+    "summaryKey": "releases.1.86.0-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.86.0-beta.feature.clockWarning"
+      },
+      {
+        "textKey": "releases.1.86.0-beta.feature.opponentReveals"
+      },
+      {
+        "textKey": "releases.1.86.0-beta.feature.promos"
+      },
+      {
+        "textKey": "releases.1.86.0-beta.feature.fieldEffects"
+      },
+      {
+        "textKey": "releases.1.86.0-beta.feature.withdraw"
+      },
+      {
+        "textKey": "releases.1.86.0-beta.feature.communitySearch"
+      },
+      {
+        "textKey": "releases.1.86.0-beta.feature.deckBuilder"
+      },
+      {
+        "textKey": "releases.1.86.0-beta.feature.tournamentReplays"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.86.0-beta.fix.assembly"
+      },
+      {
+        "textKey": "releases.1.86.0-beta.fix.cards"
+      },
+      {
+        "textKey": "releases.1.86.0-beta.fix.engine"
+      },
+      {
+        "textKey": "releases.1.86.0-beta.fix.board"
+      }
+    ]
+  },
+  {
+    "version": "1.85.1-beta",
+    "releasedAt": "2026-11-28",
+    "summaryKey": "releases.1.85.1-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.85.1-beta.fix.colorChange"
+      }
+    ]
+  },
+  {
+    "version": "1.85.0-beta",
+    "releasedAt": "2026-11-28",
+    "summaryKey": "releases.1.85.0-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.85.0-beta.feature.packCount"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.feature.famousDecks"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.feature.matchDuration"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.feature.replayCopy"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.feature.watchLinks"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.feature.fullscreen"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.feature.emptyTurns"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.85.0-beta.fix.craniamon"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.fix.bt27035"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.fix.ex3063"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.fix.reductionPrompt"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.fix.revealedPicks"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.fix.linkOrder"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.fix.concede"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.fix.voidedTournament"
+      },
+      {
+        "textKey": "releases.1.85.0-beta.fix.screens"
+      }
+    ]
+  },
+  {
+    "version": "1.84.0-beta",
+    "releasedAt": "2026-11-26",
+    "summaryKey": "releases.1.84.0-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.84.0-beta.feature.feedbackReplay"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.84.0-beta.fix.bdTabletop"
+      },
+      {
+        "textKey": "releases.1.84.0-beta.fix.pendingDeletionHost"
+      }
+    ]
+  },
+  {
+    "version": "1.83.0-beta",
+    "releasedAt": "2026-11-26",
+    "summaryKey": "releases.1.83.0-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.83.0-beta.feature.forumTeamReply"
+      },
+      {
+        "textKey": "releases.1.83.0-beta.feature.alysionPromos"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.83.0-beta.fix.board3dPhones"
+      },
+      {
+        "textKey": "releases.1.83.0-beta.fix.violetTiming"
+      },
+      {
+        "textKey": "releases.1.83.0-beta.fix.serverStability"
+      }
+    ]
+  },
+  {
     "version": "1.82.1-beta",
     "releasedAt": "2026-11-26",
     "summaryKey": "releases.1.82.1-beta.summary",

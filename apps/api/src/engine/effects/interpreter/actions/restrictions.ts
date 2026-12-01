@@ -88,7 +88,13 @@ export async function runRestrictionAction(ctx: EffectContext, action: Action, s
       // That Tamer is not a Digimon on the board, so it is matched as its "as if" Digimon only
       // when it attempts the digivolution.
       const locksTamersAsDigimon =
-        restriction === "digivolve" && scaledTarget.count === "all" && filter?.kind?.includes("Digimon") === true;
+        restriction === "digivolve" &&
+        scaledTarget.count === "all" &&
+        filter?.kind?.includes("Digimon") === true &&
+        filter.boundRef === undefined &&
+        filter.isSelfRef !== true &&
+        filter.lastPlayed !== true &&
+        filter.useTriggerSource !== true;
       const matchesAsDigimon = (seat: Seat, dynamic: boolean) =>
         createTrackedTamerAsDigimonMatch({
           ctx,
