@@ -55,14 +55,17 @@ test.describe("manual table", () => {
   }
 
   async function prepare(first: Page, second: Page, initialBreedingChoice = "End breeding") {
+    let chooser: Page | undefined;
     await expect
       .poll(async () => {
         const firstReady = await first.getByRole("button", { name: "First", exact: true }).isVisible();
         const secondReady = await second.getByRole("button", { name: "First", exact: true }).isVisible();
+        if (firstReady) chooser = first;
+        else if (secondReady) chooser = second;
         return firstReady || secondReady;
       })
       .toBe(true);
-    const chooser = (await first.getByRole("button", { name: "First", exact: true }).isVisible()) ? first : second;
+    if (chooser === undefined) throw new Error("Expected the visible turn-order chooser");
     await chooser.getByRole("button", { name: "First", exact: true }).click();
     await first.getByRole("button", { name: "Keep hand", exact: true }).click();
     await second.getByRole("button", { name: "Keep hand", exact: true }).click();
