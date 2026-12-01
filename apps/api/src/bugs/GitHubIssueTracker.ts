@@ -68,6 +68,7 @@ const CLOSE_REASONS: Record<ClosedFeedbackStatus, "completed" | "not_planned" | 
   resolved: "completed",
   wont_fix: "not_planned",
   duplicate: "duplicate",
+  withdrawn: "not_planned",
 };
 
 export type GitHubIssueTrackerOptions = {

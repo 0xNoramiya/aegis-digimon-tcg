@@ -254299,5 +254299,606 @@
     ],
     "coverage": "full",
     "residual": []
+  },
+  "P-251": {
+    "effects": [
+      {
+        "trigger": "Static",
+        "actions": [],
+        "keywords": [
+          { "keyword": "Raid", "raw": "＜Raid＞" },
+          { "keyword": "Armor Purge", "raw": "＜Armor Purge＞" }
+        ]
+      },
+      {
+        "trigger": "Rule",
+        "actions": [
+          {
+            "kind": "GrantStatic",
+            "target": { "filter": { "isSelfRef": true }, "count": 1, "isSelf": true },
+            "grant": "trait",
+            "tokens": ["Xros Heart"]
+          }
+        ]
+      },
+      {
+        "trigger": "WhenDigivolving",
+        "actions": [
+          {
+            "kind": "PlayWithoutCost",
+            "effectTextPart": "[When Digivolving] You may play 1 [Xros Heart] trait Tamer card from your hand without paying the cost.",
+            "target": {
+              "filter": {
+                "controller": "mine",
+                "kind": ["Tamer"],
+                "nameOrTrait": [{ "tokens": ["Xros Heart"], "match": "trait" }]
+              },
+              "count": 1,
+              "upTo": true
+            },
+            "from": ["hand"],
+            "payCost": false,
+            "optional": true
+          },
+          {
+            "kind": "GainKeyword",
+            "effectTextPart": "Then, if [OmniShoutmon] or [X Antibody] is in this Digimon's digivolution cards, by attacking with this Digimon, this Digimon gains ＜Piercing＞ and ＜Security A. +1＞ for the turn.",
+            "target": { "filter": { "isSelfRef": true }, "count": 1, "isSelf": true },
+            "keyword": { "keyword": "Piercing", "raw": "＜Piercing＞" },
+            "keywords": [
+              { "keyword": "Piercing", "raw": "＜Piercing＞" },
+              { "keyword": "SecurityAttack", "amount": 1, "raw": "＜Security A. +1＞" }
+            ],
+            "duration": "forTheTurn",
+            "cost": { "kind": "attack", "raw": "by attacking with this Digimon" },
+            "optional": true,
+            "condition": {
+              "kind": "selfDigivolutionStackHasTrait",
+              "filter": {
+                "nameOrTrait": [
+                  { "tokens": ["OmniShoutmon"], "match": "nameExact" },
+                  { "tokens": ["X Antibody"], "match": "nameExact" }
+                ]
+              },
+              "raw": "[OmniShoutmon] or [X Antibody] is in this Digimon's digivolution cards"
+            }
+          }
+        ]
+      },
+      {
+        "trigger": "Static",
+        "actions": [
+          {
+            "kind": "WaiveColorRequirement",
+            "target": { "filter": { "isSelfRef": true }, "count": 1, "isSelf": true },
+            "condition": {
+              "kind": "youHave",
+              "filter": {
+                "controllerDefault": "mine",
+                "zone": ["battleArea", "breeding"],
+                "nameOrTrait": [{ "tokens": ["Xros Heart"], "match": "trait" }]
+              },
+              "raw": "you have a card with the [Xros Heart] trait"
+            }
+          }
+        ]
+      },
+      {
+        "trigger": "Main",
+        "actions": [
+          {
+            "kind": "Delete",
+            "effectTextPart": "[Main] Delete 1 of your opponent's Digimon with the highest DP.",
+            "target": {
+              "filter": { "controller": "opponent", "kind": ["Digimon"], "superlative": "highestDP" },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ],
+    "coverage": "full",
+    "residual": [],
+    "digivolutionRequirement": [
+      { "namesExact": ["OmniShoutmon"], "cost": 1, "isAlternate": true },
+      { "level": 4, "traits": ["Xros Heart"], "cost": 4, "isAlternate": true }
+    ]
+  },
+  "P-252": {
+    "effects": [
+      {
+        "trigger": "StartOfYourMainPhase",
+        "condition": {
+          "kind": "youHave",
+          "filter": {
+            "controllerDefault": "mine",
+            "zone": "battleArea",
+            "kind": ["Tamer"],
+            "nameOrTrait": [
+              { "tokens": ["Ice-Snow"], "match": "text" },
+              { "tokens": ["ALYSION"], "match": "trait" }
+            ]
+          },
+          "raw": "you have a Tamer with [Ice-Snow] in its text or the [ALYSION] trait"
+        },
+        "actions": [
+          {
+            "kind": "TrashDigivolution",
+            "effectTextPart": "[Start of Your Main Phase] If you have a Tamer with [Ice-Snow] in its text or the [ALYSION] trait, trash the bottom 2 digivolution cards of 1 of your opponent's Digimon.",
+            "target": { "filter": { "controller": "opponent", "kind": ["Digimon"] }, "count": 1 },
+            "amount": 2,
+            "fromTop": false
+          },
+          {
+            "kind": "GainMemory",
+            "effectTextPart": "Then, if they have no Digimon with digivolution cards, gain 1 memory.",
+            "amount": 1,
+            "condition": {
+              "kind": "opponentHasNone",
+              "filter": { "digivolutionCards": "hasAny", "controllerDefault": "opponent", "kind": ["Digimon"] },
+              "raw": "they have no Digimon with digivolution cards"
+            }
+          }
+        ]
+      },
+      {
+        "trigger": "Rule",
+        "actions": [
+          {
+            "kind": "GrantStatic",
+            "target": { "filter": { "isSelfRef": true }, "count": 1, "isSelf": true },
+            "grant": "trait",
+            "tokens": ["Ice-Snow"]
+          }
+        ]
+      },
+      {
+        "trigger": "WhenAttacking",
+        "isInherited": true,
+        "actions": [
+          {
+            "kind": "RedirectAttack",
+            "effectTextPart": "If this Digimon has the [Ice-Snow] trait, you may change the attack target to 1 of your opponent's unsuspended Digimon with the fewest digivolution cards.",
+            "target": {
+              "filter": {
+                "controller": "opponent",
+                "kind": ["Digimon"],
+                "unsuspended": true,
+                "superlative": "lowestDigivolutionCards"
+              },
+              "count": 1
+            },
+            "optional": true,
+            "condition": {
+              "kind": "selfHasTrait",
+              "filter": { "nameOrTrait": [{ "tokens": ["Ice-Snow"], "match": "trait" }] },
+              "raw": "this Digimon has the [Ice-Snow] trait"
+            }
+          }
+        ]
+      }
+    ],
+    "coverage": "full",
+    "residual": []
+  },
+  "P-253": {
+    "effects": [
+      {
+        "trigger": "Static",
+        "actions": [],
+        "keywords": [
+          { "keyword": "Barrier", "raw": "＜Barrier＞" },
+          { "keyword": "Decode", "raw": "＜Decode (Lv.5 or lower w/[Agumon]/[Greymon] in name)＞" }
+        ]
+      },
+      {
+        "trigger": "AllTurns",
+        "actions": [
+          {
+            "kind": "Replacement",
+            "event": "wouldLeavePlay",
+            "leaveCause": "otherThanBattle",
+            "sourceFilter": { "isSelfRef": true },
+            "actions": [
+              {
+                "kind": "PlayWithoutCost",
+                "target": {
+                  "filter": {
+                    "controller": "mine",
+                    "kind": ["Digimon"],
+                    "hostFilter": { "isSelfRef": true },
+                    "levelComparison": { "op": "lte", "value": 5 },
+                    "nameOrTrait": [{ "tokens": ["Agumon", "Greymon"], "match": "name" }]
+                  },
+                  "count": 1
+                },
+                "from": ["digivolutionCards"],
+                "payCost": false,
+                "playedByDecode": true,
+                "optional": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trigger": "WhenDigivolving",
+        "actions": [
+          {
+            "kind": "PlayWithoutCost",
+            "effectTextPart": "[When Digivolving] You may play 1 yellow or red Tamer card from your hand without paying the cost.",
+            "target": {
+              "filter": { "controller": "mine", "kind": ["Tamer"], "colors": ["Yellow", "Red"] },
+              "count": 1,
+              "upTo": true
+            },
+            "from": ["hand"],
+            "payCost": false,
+            "optional": true
+          },
+          {
+            "kind": "ActivateMain",
+            "effectTextPart": "Then, if [RizeGreymon] or [X Antibody] is in this Digimon's digivolution cards, you may activate 1 [Main] effect on this card's Option side.",
+            "optional": true,
+            "condition": {
+              "kind": "selfDigivolutionStackHasTrait",
+              "filter": {
+                "nameOrTrait": [
+                  { "tokens": ["RizeGreymon"], "match": "nameExact" },
+                  { "tokens": ["X Antibody"], "match": "nameExact" }
+                ]
+              },
+              "raw": "[RizeGreymon] or [X Antibody] is in this Digimon's digivolution cards"
+            }
+          }
+        ]
+      },
+      {
+        "trigger": "Main",
+        "actions": [
+          {
+            "kind": "ModifyDP",
+            "effectTextPart": "[Main] 1 of your opponent's Digimon gets -12000 DP for the turn.",
+            "target": { "filter": { "controller": "opponent", "kind": ["Digimon"] }, "count": 1 },
+            "amount": -12000,
+            "duration": "forTheTurn"
+          }
+        ]
+      }
+    ],
+    "coverage": "full",
+    "residual": [],
+    "digivolutionRequirement": [{ "namesExact": ["RizeGreymon"], "cost": 1, "isAlternate": true }]
+  },
+  "P-254": {
+    "effects": [
+      {
+        "trigger": "Static",
+        "actions": [
+          {
+            "kind": "WaiveColorRequirement",
+            "target": { "filter": { "isSelfRef": true }, "count": 1, "isSelf": true },
+            "condition": {
+              "kind": "youHave",
+              "filter": {
+                "controllerDefault": "mine",
+                "zone": ["battleArea", "breeding"],
+                "nameOrTrait": [{ "tokens": ["Myotismon", "Diaboromon"], "match": "text" }]
+              },
+              "raw": "you have a card with [Myotismon] or [Diaboromon] in its text"
+            }
+          }
+        ]
+      },
+      {
+        "trigger": "Main",
+        "actions": [
+          {
+            "kind": "Draw",
+            "effectTextPart": "[Main] ＜Draw 2＞ and trash 2 cards in your hand.",
+            "controller": "mine",
+            "amount": 2
+          },
+          {
+            "kind": "Trash",
+            "effectTextPart": "[Main] ＜Draw 2＞ and trash 2 cards in your hand.",
+            "target": { "filter": { "controller": "mine", "zone": "hand" }, "count": 2 }
+          },
+          { "kind": "PlaceInBattleAreaSelf", "effectTextPart": "Then, place this card in the battle area." }
+        ]
+      },
+      {
+        "trigger": "EndOfYourTurn",
+        "keywords": [{ "keyword": "Delay", "raw": "＜Delay＞" }],
+        "actions": [
+          {
+            "kind": "CostGatedBlock",
+            "effectTextPart": "By deleting 1 of your [VenomMyotismon] or [Diaboromon], you may play or use 1 card with the same color as the deleted Digimon and [MaloMyotismon] or [Armageddemon] in its text from your trash without paying the cost.",
+            "cost": {
+              "kind": "deleteOwn",
+              "target": {
+                "filter": {
+                  "controller": "mine",
+                  "kind": ["Digimon"],
+                  "nameOrTrait": [{ "tokens": ["VenomMyotismon", "Diaboromon"], "match": "nameExact" }]
+                },
+                "count": 1
+              },
+              "raw": "By deleting 1 of your [VenomMyotismon] or [Diaboromon]"
+            },
+            "optional": true,
+            "abortOnDecline": true,
+            "actions": [
+              {
+                "kind": "Modal",
+                "choose": 1,
+                "labels": ["Play a card from the trash", "Use an Option from the trash"],
+                "options": [
+                  [
+                    {
+                      "kind": "PlayWithoutCost",
+                      "target": {
+                        "filter": {
+                          "controller": "mine",
+                          "sameColorAsLastDeleted": true,
+                          "nameOrTrait": [{ "tokens": ["MaloMyotismon", "Armageddemon"], "match": "text" }],
+                          "kind": ["Digimon", "Tamer"]
+                        },
+                        "count": 1,
+                        "upTo": true
+                      },
+                      "from": ["trash"],
+                      "payCost": false,
+                      "optional": true
+                    }
+                  ],
+                  [
+                    {
+                      "kind": "UseOptionWithoutCost",
+                      "filter": {
+                        "controller": "mine",
+                        "sameColorAsLastDeleted": true,
+                        "nameOrTrait": [{ "tokens": ["MaloMyotismon", "Armageddemon"], "match": "text" }],
+                        "kind": ["Option"]
+                      },
+                      "from": ["trash"],
+                      "payCost": false,
+                      "optional": true
+                    }
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trigger": "Security",
+        "isSecurity": true,
+        "actions": [
+          {
+            "kind": "Restrict",
+            "effectTextPart": "[Security] 1 of your opponent's Digimon can't attack for the turn.",
+            "target": { "filter": { "controller": "opponent", "kind": ["Digimon"] }, "count": 1 },
+            "restriction": "attack",
+            "duration": "forTheTurn"
+          },
+          { "kind": "AddToHandSelf", "effectTextPart": "Then, add this card to the hand." }
+        ]
+      }
+    ],
+    "coverage": "full",
+    "residual": []
+  },
+  "P-255": {
+    "effects": [
+      {
+        "trigger": "Main",
+        "actions": [
+          {
+            "kind": "PlayWithoutCost",
+            "effectTextPart": "[Main] You may play 1 play cost 6 or lower card with [Omnimon] or [Royal Knight] in its text from your hand without paying the cost.",
+            "target": {
+              "filter": {
+                "controller": "mine",
+                "kind": ["Digimon", "Tamer"],
+                "playCostLte": 6,
+                "nameOrTrait": [{ "tokens": ["Omnimon", "Royal Knight"], "match": "text" }]
+              },
+              "count": 1,
+              "upTo": true
+            },
+            "from": ["hand"],
+            "payCost": false,
+            "optional": true
+          },
+          { "kind": "PlaceInBattleAreaSelf", "effectTextPart": "Then, place this card in the battle area." }
+        ]
+      },
+      {
+        "trigger": "OpponentsTurn",
+        "keywords": [{ "keyword": "Delay", "raw": "＜Delay＞" }],
+        "actions": [
+          {
+            "kind": "SubTrigger",
+            "event": "whenLeavesPlay",
+            "leaveCause": "otherThanYourEffect",
+            "sourceFilter": {
+              "controller": "mine",
+              "kind": ["Digimon"],
+              "nameOrTrait": [{ "tokens": ["Royal Knight"], "match": "trait" }]
+            },
+            "actions": [
+              {
+                "kind": "PlayWithoutCost",
+                "effectTextPart": "You may play 1 [Omnimon] from your hand or under any of your [King Drasil_7D6] on the field without paying the cost.",
+                "target": {
+                  "filter": {
+                    "controller": "mine",
+                    "kind": ["Digimon"],
+                    "nameOrTrait": [{ "tokens": ["Omnimon"], "match": "nameExact" }],
+                    "or": [
+                      { "zone": "hand" },
+                      {
+                        "zone": "digivolutionCards",
+                        "hostFilter": {
+                          "controller": "mine",
+                          "nameOrTrait": [{ "tokens": ["King Drasil_7D6"], "match": "nameExact" }]
+                        }
+                      }
+                    ]
+                  },
+                  "count": 1,
+                  "upTo": true
+                },
+                "from": ["hand", "digivolutionCards"],
+                "payCost": false,
+                "optional": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trigger": "Security",
+        "isSecurity": true,
+        "actions": [
+          {
+            "kind": "Restrict",
+            "effectTextPart": "[Security] 1 of your opponent's Digimon can't attack for the turn.",
+            "target": { "filter": { "controller": "opponent", "kind": ["Digimon"] }, "count": 1 },
+            "restriction": "attack",
+            "duration": "forTheTurn"
+          },
+          {
+            "kind": "Modal",
+            "effectTextPart": "Then, add this card or 1 [Omnimon] from your trash to the hand.",
+            "choose": 1,
+            "labels": ["Add this card to the hand", "Add 1 [Omnimon] from your trash to the hand"],
+            "options": [
+              [{ "kind": "AddToHandSelf" }],
+              [
+                {
+                  "kind": "Return",
+                  "target": {
+                    "filter": {
+                      "controller": "mine",
+                      "zone": "trash",
+                      "nameOrTrait": [{ "tokens": ["Omnimon"], "match": "nameExact" }]
+                    },
+                    "count": 1
+                  },
+                  "to": "hand"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "coverage": "full",
+    "residual": []
+  },
+  "P-256": {
+    "effects": [
+      {
+        "trigger": "Static",
+        "actions": [
+          {
+            "kind": "WaiveColorRequirement",
+            "target": { "filter": { "isSelfRef": true }, "count": 1, "isSelf": true },
+            "condition": {
+              "kind": "youHaveNone",
+              "filter": {
+                "controllerDefault": "mine",
+                "zone": "security",
+                "faceUp": true,
+                "nameOrTrait": [{ "tokens": ["Folder Continent"], "match": "nameExact" }]
+              },
+              "raw": "you have no face-up [Folder Continent] security cards"
+            }
+          }
+        ]
+      },
+      {
+        "trigger": "AllTurns",
+        "isSecurity": true,
+        "actions": [
+          {
+            "kind": "ModifyDP",
+            "target": {
+              "filter": { "controller": "mine", "kind": ["Digimon"], "levelComparison": { "op": "gte", "value": 3 } },
+              "count": "all"
+            },
+            "amount": 2000,
+            "duration": "permanent"
+          }
+        ]
+      },
+      {
+        "trigger": "Main",
+        "actions": [
+          {
+            "kind": "SecurityManipulation",
+            "effectTextPart": "[Main] Add your top security card to the hand",
+            "op": "toHand",
+            "controller": "mine",
+            "amount": 1,
+            "toTop": true
+          },
+          {
+            "kind": "SecurityManipulation",
+            "effectTextPart": "and place this card face up as the top security card.",
+            "op": "placeAsSecurity",
+            "controller": "mine",
+            "toTop": true,
+            "faceUp": true
+          },
+          {
+            "kind": "PlayWithoutCost",
+            "effectTextPart": "Then, if it's your turn, you may play 1 [NSp], [DS], [NSo], [WG], [ME] or [VB] trait card from your hand with the play cost reduced by 3.",
+            "target": {
+              "filter": {
+                "controller": "mine",
+                "kind": ["Digimon", "Tamer"],
+                "nameOrTrait": [{ "tokens": ["NSp", "DS", "NSo", "WG", "ME", "VB"], "match": "trait" }]
+              },
+              "count": 1,
+              "upTo": true
+            },
+            "from": ["hand"],
+            "payCost": true,
+            "reduceCostBy": 3,
+            "optional": true,
+            "condition": { "kind": "isYourTurn", "raw": "it's your turn" }
+          }
+        ]
+      },
+      {
+        "trigger": "Security",
+        "isSecurity": true,
+        "actions": [
+          {
+            "kind": "PlayWithoutCost",
+            "effectTextPart": "[Security] You may play 1 play cost 5 or lower card with the [NSp], [DS], [NSo], [WG], [ME] or [VB] trait from your hand or trash without paying the cost.",
+            "target": {
+              "filter": {
+                "controller": "mine",
+                "kind": ["Digimon", "Tamer"],
+                "playCostLte": 5,
+                "nameOrTrait": [{ "tokens": ["NSp", "DS", "NSo", "WG", "ME", "VB"], "match": "trait" }]
+              },
+              "count": 1,
+              "upTo": true
+            },
+            "from": ["hand", "trash"],
+            "payCost": false,
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "coverage": "full",
+    "residual": []
   }
 }

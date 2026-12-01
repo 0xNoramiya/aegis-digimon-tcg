@@ -1275,6 +1275,10 @@ function LoadedAegisClient({
                   onDecks={() => navigate({ screen: "deck" })}
                   view={route.tournament ?? { kind: "catalog" }}
                   onViewChange={(tournament) => navigate({ screen: "tournaments", tournament })}
+                  onOpenReplay={(replayId) => {
+                    setReplayCloseRoute(route);
+                    navigate({ screen: "replays", replayId, tournamentReplay: true });
+                  }}
                   onWatchMatch={(target) => {
                     startMatch("spectator");
                     setSpectatedTournamentMatch(target);
@@ -1339,6 +1343,7 @@ function LoadedAegisClient({
                   key={route.replayId}
                   replayId={route.replayId}
                   onCopyDeck={(deck) => saveDeck(copyDeckPreset(deck, decks), false)}
+                  tournamentReplay={route.tournamentReplay}
                   onCloseLink={() => {
                     navigate(replayCloseRoute);
                     setReplayCloseRoute(PROFILE_ROUTE);
@@ -1467,7 +1472,7 @@ function LoadedAegisClient({
                       .then(({ getMatchExitScreen }) => navigateScreen(getMatchExitScreen({ storyBattleId, next })))
                       .catch(() => navigateScreen(next));
                   }}
-                  onRematch={(privateRoomCode, roomUnlimited, roomHost, roomFormat, roomGameMode) => {
+                  onRematch={(privateRoomCode, roomUnlimited, roomHost, roomFormat, roomGameMode, seatedBotDeckId) => {
                     if (tournamentGame) {
                       clearReconnectSession();
                       setTournamentGame(undefined);
@@ -1491,6 +1496,7 @@ function LoadedAegisClient({
                       navigateScreen("lobby");
                       return;
                     }
+                    if (seatedBotDeckId) setBotDeckId(seatedBotDeckId);
                     setMatchNumber((current) => current + 1);
                   }}
                 />

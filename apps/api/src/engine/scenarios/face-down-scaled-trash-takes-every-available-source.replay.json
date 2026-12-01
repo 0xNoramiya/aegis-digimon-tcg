@@ -1518,7 +1518,7 @@
         "useAlternateCost": true,
         "alternateRequirementIndex": 1
       },
-      "engineEvents": 118,
+      "engineEvents": 119,
       "stateVersion": 84
     },
     {
@@ -1533,7 +1533,7 @@
         },
         "decisionId": "dec-15"
       },
-      "engineEvents": 123,
+      "engineEvents": 124,
       "stateVersion": 86
     },
     {
@@ -1543,7 +1543,7 @@
       "intent": {
         "type": "hatchEgg"
       },
-      "engineEvents": 133,
+      "engineEvents": 134,
       "stateVersion": 96
     },
     {
@@ -1555,7 +1555,7 @@
         "instanceId": "s0-af93607ad8ea8bce648d524667359c70e78f397de2764fb08419411963c063f4",
         "permanentId": "perm-6"
       },
-      "engineEvents": 136,
+      "engineEvents": 137,
       "stateVersion": 98
     },
     {
@@ -1566,7 +1566,7 @@
         "type": "playCard",
         "instanceId": "s0-38a57926a92aac67381ab1aeae86098e920b13c148f7c58bcdc865d70ab877a4"
       },
-      "engineEvents": 139,
+      "engineEvents": 140,
       "stateVersion": 100
     },
     {
@@ -1585,7 +1585,7 @@
         },
         "decisionId": "dec-16"
       },
-      "engineEvents": 147,
+      "engineEvents": 148,
       "stateVersion": 102
     },
     {
@@ -1595,7 +1595,7 @@
       "intent": {
         "type": "hatchEgg"
       },
-      "engineEvents": 154,
+      "engineEvents": 155,
       "stateVersion": 109
     },
     {
@@ -1607,7 +1607,7 @@
         "instanceId": "s1-b48f9a5b08a223e65ede62e41cd070c7d14369afc883294b5e112ea702212404",
         "permanentId": "perm-8"
       },
-      "engineEvents": 157,
+      "engineEvents": 158,
       "stateVersion": 111
     },
     {
@@ -1619,7 +1619,7 @@
         "effectKey": "EX9-034/ir-27-1",
         "sourceInstanceId": "s1-b48f9a5b08a223e65ede62e41cd070c7d14369afc883294b5e112ea702212404"
       },
-      "engineEvents": 160,
+      "engineEvents": 161,
       "stateVersion": 113
     },
     {
@@ -1634,7 +1634,7 @@
         "vortex": false,
         "attackerPermanentId": "perm-4"
       },
-      "engineEvents": 165,
+      "engineEvents": 166,
       "stateVersion": 117
     },
     {
@@ -1649,7 +1649,7 @@
         "vortex": false,
         "attackerPermanentId": "perm-3"
       },
-      "engineEvents": 170,
+      "engineEvents": 171,
       "stateVersion": 121
     },
     {
@@ -1663,7 +1663,7 @@
         "useAlternateCost": true,
         "alternateRequirementIndex": 0
       },
-      "engineEvents": 174,
+      "engineEvents": 175,
       "stateVersion": 125
     },
     {
@@ -1678,7 +1678,7 @@
         },
         "decisionId": "dec-17"
       },
-      "engineEvents": 183,
+      "engineEvents": 184,
       "stateVersion": 131
     },
     {
@@ -1693,7 +1693,7 @@
         },
         "decisionId": "dec-18"
       },
-      "engineEvents": 183,
+      "engineEvents": 184,
       "stateVersion": 131
     },
     {
@@ -1708,7 +1708,7 @@
         },
         "decisionId": "dec-19"
       },
-      "engineEvents": 187,
+      "engineEvents": 188,
       "stateVersion": 135
     },
     {
@@ -1718,7 +1718,7 @@
       "intent": {
         "type": "endPhase"
       },
-      "engineEvents": 199,
+      "engineEvents": 200,
       "stateVersion": 146
     },
     {
@@ -1729,7 +1729,7 @@
         "type": "playCard",
         "instanceId": "hidden-s0-da51923c3db1bc7d36a18c3b"
       },
-      "engineEvents": 200,
+      "engineEvents": 201,
       "stateVersion": 147
     },
     {
@@ -1744,7 +1744,7 @@
         },
         "decisionId": "dec-20"
       },
-      "engineEvents": 206,
+      "engineEvents": 207,
       "stateVersion": 149
     },
     {
@@ -1754,7 +1754,7 @@
       "intent": {
         "type": "endPhase"
       },
-      "engineEvents": 216,
+      "engineEvents": 217,
       "stateVersion": 158
     },
     {
@@ -1766,7 +1766,7 @@
         "effectKey": "EX9-034/ir-27-1",
         "sourceInstanceId": "s1-b48f9a5b08a223e65ede62e41cd070c7d14369afc883294b5e112ea702212404"
       },
-      "engineEvents": 217,
+      "engineEvents": 218,
       "stateVersion": 159
     },
     {
@@ -1777,7 +1777,7 @@
         "type": "playCard",
         "instanceId": "s1-71f80fbfb128fbd07ce3fedeef9061cff4695122c2be31f75da0b5a1d6b0377b"
       },
-      "engineEvents": 222,
+      "engineEvents": 223,
       "stateVersion": 163
     },
     {
@@ -1792,7 +1792,7 @@
         },
         "decisionId": "dec-21"
       },
-      "engineEvents": 229,
+      "engineEvents": 230,
       "stateVersion": 165
     },
     {
@@ -1810,7 +1810,7 @@
         },
         "decisionId": "dec-22"
       },
-      "engineEvents": 230,
+      "engineEvents": 231,
       "stateVersion": 166
     },
     {
@@ -1821,7 +1821,7 @@
         "type": "moveFromBreeding",
         "permanentId": "perm-6"
       },
-      "engineEvents": 238,
+      "engineEvents": 239,
       "stateVersion": 173
     },
     {
@@ -1840,7 +1840,7 @@
         },
         "decisionId": "dec-23"
       },
-      "engineEvents": 244,
+      "engineEvents": 245,
       "stateVersion": 175
     },
     {
@@ -1852,7 +1852,7 @@
         "effectKey": "P-104/ir-27-0",
         "sourceInstanceId": "hidden-s0-da51923c3db1bc7d36a18c3b"
       },
-      "engineEvents": 247,
+      "engineEvents": 248,
       "stateVersion": 178
     },
     {
@@ -1867,7 +1867,7 @@
         },
         "decisionId": "dec-24"
       },
-      "engineEvents": 249,
+      "engineEvents": 250,
       "stateVersion": 180
     },
     {
@@ -1882,7 +1882,7 @@
         },
         "decisionId": "dec-25"
       },
-      "engineEvents": 249,
+      "engineEvents": 250,
       "stateVersion": 180
     },
     {
@@ -1897,7 +1897,7 @@
         "vortex": false,
         "attackerPermanentId": "perm-6"
       },
-      "engineEvents": 254,
+      "engineEvents": 255,
       "stateVersion": 183
     },
     {
@@ -1912,7 +1912,7 @@
         },
         "decisionId": "dec-26"
       },
-      "engineEvents": 255,
+      "engineEvents": 256,
       "stateVersion": 184
     },
     {
@@ -1927,7 +1927,7 @@
         },
         "decisionId": "dec-27"
       },
-      "engineEvents": 256,
+      "engineEvents": 257,
       "stateVersion": 185
     },
     {
@@ -1944,7 +1944,7 @@
         },
         "decisionId": "dec-28"
       },
-      "engineEvents": 260,
+      "engineEvents": 261,
       "stateVersion": 188
     },
     {
@@ -1956,7 +1956,7 @@
         "instanceId": "s0-ffc842c05bda38840bd5b9d0610ad122fe34db5abd1df30340d4545b533e2811",
         "permanentId": "perm-6"
       },
-      "engineEvents": 273,
+      "engineEvents": 274,
       "stateVersion": 200
     },
     {
@@ -1971,7 +1971,7 @@
         },
         "decisionId": "dec-29"
       },
-      "engineEvents": 278,
+      "engineEvents": 279,
       "stateVersion": 202
     },
     {
@@ -1986,7 +1986,7 @@
         },
         "decisionId": "dec-30"
       },
-      "engineEvents": 279,
+      "engineEvents": 280,
       "stateVersion": 203
     },
     {
@@ -2002,7 +2002,7 @@
         },
         "decisionId": "dec-31"
       },
-      "engineEvents": 282,
+      "engineEvents": 283,
       "stateVersion": 205
     },
     {
@@ -2013,7 +2013,7 @@
         "type": "moveFromBreeding",
         "permanentId": "perm-8"
       },
-      "engineEvents": 293,
+      "engineEvents": 294,
       "stateVersion": 216
     },
     {
@@ -2025,7 +2025,7 @@
         "effectKey": "EX9-034/ir-27-0",
         "sourceInstanceId": "s1-b48f9a5b08a223e65ede62e41cd070c7d14369afc883294b5e112ea702212404"
       },
-      "engineEvents": 296,
+      "engineEvents": 297,
       "stateVersion": 218
     },
     {
@@ -2042,7 +2042,7 @@
         },
         "decisionId": "dec-32"
       },
-      "engineEvents": 300,
+      "engineEvents": 301,
       "stateVersion": 221
     },
     {
@@ -2057,7 +2057,7 @@
         },
         "decisionId": "dec-33"
       },
-      "engineEvents": 302,
+      "engineEvents": 303,
       "stateVersion": 223
     },
     {
@@ -2072,7 +2072,7 @@
         },
         "decisionId": "dec-34"
       },
-      "engineEvents": 307,
+      "engineEvents": 308,
       "stateVersion": 225
     },
     {
@@ -2087,7 +2087,7 @@
         },
         "decisionId": "dec-35"
       },
-      "engineEvents": 308,
+      "engineEvents": 309,
       "stateVersion": 226
     }
   ],

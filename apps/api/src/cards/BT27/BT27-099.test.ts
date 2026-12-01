@@ -14,8 +14,8 @@ describe("Surtr Brander", () => {
     expect(getCardDefinition(SURTR)?.colors).toEqual(["Yellow"]);
   });
 
-  it("offers the Japanese art under the canonical card", () => {
-    expect(getCardArts(SURTR).map((art) => art.artId)).toEqual(["BT27-099", "BT27-099-J"]);
+  it("offers the Japanese and Chinese arts under the canonical card", () => {
+    expect(getCardArts(SURTR).map((art) => art.artId)).toEqual(["BT27-099", "BT27-099-J", "BT27-099-C"]);
   });
 
   it("gives -6000 DP, adds the top security card to hand, and becomes the top security card", async () => {

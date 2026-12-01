@@ -70,8 +70,6 @@ export const tournamentDetailJa = {
   "tournaments.catalog.mineEntries": "参加登録済み",
   "tournaments.catalog.mineOrganized": "あなたが主催",
   "tournaments.catalog.mineEmpty": "まだイベントに参加も主催もしていません。一覧から探してみましょう。",
-  "tournaments.detail.copyLink": "リンクをコピー",
-  "tournaments.detail.linkCopied": "リンクをコピーしました",
   "tournaments.detail.spotsLeft": "残り{count}",
   "tournaments.detail.passwordNote": "このイベントにはパスワードが必要です。参加登録の前に主催者に確認してください。",
   "tournaments.detail.registrationCloses": "参加登録締切 {time}",

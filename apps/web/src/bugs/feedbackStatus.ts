@@ -8,6 +8,7 @@ export const FEEDBACK_STATUS_TONE: Record<FeedbackStatus, BadgeTone> = {
   [FeedbackStatus.RESOLVED.value]: "success",
   [FeedbackStatus.WONT_FIX.value]: "danger",
   [FeedbackStatus.DUPLICATE.value]: "neutral",
+  [FeedbackStatus.WITHDRAWN.value]: "neutral",
 };
 
 export const FEEDBACK_PROGRESS_CLOSED = "closed";

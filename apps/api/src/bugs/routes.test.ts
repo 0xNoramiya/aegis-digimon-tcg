@@ -475,6 +475,18 @@ describe("closing the GitHub issue from triage", () => {
     expect(closedIssues).toEqual([{ issueNumber: 42, status: "wont_fix" }]);
   });
 
+  it("closes the linked issue when the reporter withdraws the report", async () => {
+    const id = await fileReport();
+
+    const response = await fetch(`${harness.url}/account/feedback/mine/${id}/withdraw`, {
+      method: "POST",
+      headers: { Cookie: harness.cookie },
+    });
+
+    expect(response.status).toBe(200);
+    expect(closedIssues).toEqual([{ issueNumber: 42, status: "withdrawn" }]);
+  });
+
   it("keeps the triage when GitHub refuses to close the issue", async () => {
     const cookie = await admin();
     const id = await fileReport();

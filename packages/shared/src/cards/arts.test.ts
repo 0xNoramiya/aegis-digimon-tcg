@@ -44,6 +44,9 @@ it("offers Atratusmon alternate artwork in both languages while keeping original
     "BT27-052_P2",
     "BT27-052-J",
     "BT27-052_P1-J",
+    "BT27-052-C",
+    "BT27-052_P1-C",
+    "BT27-052_P2-C",
   ]);
   expect(cardImageUrls("BT27-052")[0]).toContain("/BT27-052.webp");
   expect(cardImageUrls("BT27-052", "BT27-052_P1")[0]).toContain("/BT27-052_P1.webp");
@@ -56,6 +59,8 @@ it("offers BanchoLeomon alternate artwork in both languages while keeping origin
     "BT27-053-J",
     "BT27-053_P1",
     "BT27-053_P1-J",
+    "BT27-053-C",
+    "BT27-053_P1-C",
   ]);
   expect(cardImageUrls("BT27-053")[0]).toContain("/BT27-053.webp");
   expect(cardImageUrls("BT27-053", "BT27-053_P1")[0]).toContain("/BT27-053_P1.webp");
@@ -153,6 +158,9 @@ it("offers King Drasil alternate artwork in both languages while keeping origina
     "BT27-104_P2",
     "BT27-104-J",
     "BT27-104_P1-J",
+    "BT27-104-C",
+    "BT27-104_P1-C",
+    "BT27-104_P2-C",
   ]);
   expect(cardImageUrls("BT27-104")[0]).toContain("/BT27-104.webp");
   expect(cardImageUrls("BT27-104", "BT27-104_P1")[0]).toContain("/BT27-104_P1.webp");

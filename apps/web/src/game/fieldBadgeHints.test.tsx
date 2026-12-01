@@ -67,6 +67,16 @@ it("Discord 1555363063300096090: shows a digivolve lock such as Rosemon's Option
   expect(screen.getByRole("tooltip").textContent).toContain("stops this card from digivolving");
 });
 
+it("shows a granted triggered effect such as Palmon's suspension penalty on the recipient", () => {
+  const recipient = blockerWithStack();
+  recipient.cannotAttack = false;
+  recipient.grantedEffectTexts.push("[All Turns] When this Digimon becomes suspended, lose 2 memory.");
+  renderPermanent(vi.fn<() => void>(), recipient);
+
+  fireEvent.click(document.querySelector('[data-label="Granted effects"]')!);
+  expect(screen.getByRole("tooltip").textContent).toContain("When this Digimon becomes suspended, lose 2 memory.");
+});
+
 // A phone whose primary pointer reads as fine (an S Pen, a paired mouse) skips the
 // `(pointer: coarse)` stylesheet rule, so the badge itself receives the finger.
 it.each([

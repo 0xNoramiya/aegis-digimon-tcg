@@ -23,11 +23,13 @@ function cloudErrorKey(cause: unknown): TranslationKey {
 export function ReplaysScreen({
   onViewingChange,
   replayId,
+  tournamentReplay = false,
   onCloseLink,
   onCopyDeck,
 }: {
   onViewingChange?: (viewing: boolean) => void;
   replayId: string;
+  tournamentReplay?: boolean;
   onCloseLink?: () => void;
   onCopyDeck?: (deck: DeckListing) => void;
 }) {
@@ -68,6 +70,7 @@ export function ReplaysScreen({
     // A copy in this browser plays first. Otherwise the owner reads the file from their own Drive,
     // and everyone else gets a public copy through our API.
     const load = async () => {
+      if (tournamentReplay) return replayApi.tournamentFile(replayId);
       const local = await findLocalReplay(replayId);
       if (local) return replayBlob(localReplayFile(local));
       const saved = await replayApi.shared(replayId).catch(() => undefined);
@@ -95,7 +98,7 @@ export function ReplaysScreen({
     return () => {
       active = false;
     };
-  }, [replayId]);
+  }, [replayId, tournamentReplay]);
   const close = () => {
     setReplay(undefined);
     onCloseLink?.();
@@ -106,7 +109,7 @@ export function ReplaysScreen({
         replay={replay}
         onClose={close}
         initialIndex={initialIndex}
-        shareId={replayId === replay.id ? undefined : replayId}
+        shareId={tournamentReplay || replayId === replay.id ? undefined : replayId}
         onCopyDeck={onCopyDeck}
       />
     );

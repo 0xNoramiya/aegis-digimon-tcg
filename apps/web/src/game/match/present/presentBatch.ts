@@ -208,6 +208,7 @@ export function presentServerBatch({
   securityClausesReadRef,
   showcaseKeyRef,
   revealShowcaseKeyRef,
+  recentRevealsRef,
   cardSiteRef,
   effectSourceKeyRef,
   deckRiffleKeyRef,
@@ -332,6 +333,7 @@ export function presentServerBatch({
   securityClausesReadRef: MutableRefObject<Set<string>>;
   showcaseKeyRef: MutableRefObject<number>;
   revealShowcaseKeyRef: MutableRefObject<number>;
+  recentRevealsRef: MutableRefObject<Map<Seat, RevealShowcase>>;
   cardSiteRef: MutableRefObject<{
     locate: EffectSourceLookup;
     seatOf: (instanceId: string) => Seat | undefined;
@@ -768,9 +770,16 @@ export function presentServerBatch({
     const showcasePlays = queue.getMode() === "live";
     // A security check owns the centre of the screen and reads its card's reveals beside it,
     // so a reveal it causes stays in the narration panel instead of competing for the stage.
+    const showcasedEventIndices = new Set<number>();
     const revealShowcases =
       showcasePlays && !securityPresentation && revealOnStageRef.current === null
-        ? revealShowcasesFromEvents(fresh, viewerSeat, () => (revealShowcaseKeyRef.current += 1))
+        ? revealShowcasesFromEvents(
+            fresh,
+            viewerSeat,
+            () => (revealShowcaseKeyRef.current += 1),
+            recentRevealsRef.current,
+            showcasedEventIndices,
+          )
         : [];
     const arrivalPresentations = new Map<ServerEvent, ArrivalPresentation>();
     const revealCompletionGates = new Map(
@@ -830,6 +839,11 @@ export function presentServerBatch({
     // source still focuses, so the viewer can see which copies paid their activation cost.
     const groupedAt = new Set(sequenced?.grouped.map(({ eventIndex }) => eventIndex));
     const { announcement, opened, panelAt } = collected;
+    for (let index = opened.length - 1; index >= 0; index -= 1) {
+      if (!showcasedEventIndices.has(panelAt[index]!)) continue;
+      opened.splice(index, 1);
+      panelAt.splice(index, 1);
+    }
     const kept = collected.raised.flatMap((notice, index) =>
       groupedAt.has(collected.noticeAt[index]!) ? [] : [{ notice, at: collected.noticeAt[index]! }],
     );

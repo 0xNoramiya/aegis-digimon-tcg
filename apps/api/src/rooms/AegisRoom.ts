@@ -131,6 +131,7 @@ import type { BotExperimentRecord } from "#api/bot/experiment/BotExperimentRecor
 import { createBotArmOptions } from "#api/bot/experiment/createBotArmOptions";
 import type { DefaultBotDeck } from "#api/bot/defaultBotProgram";
 import { playableBotDeck } from "../engine/botDeck.js";
+import { playableBotPreset } from "../engine/playableBotPreset.js";
 import { accountStore } from "../accounts/runtime.js";
 import type { AccountStore, DeckSnapshot, Tournament } from "#api/accounts/AccountStore";
 import { seriesStore } from "../tournaments/runtime.js";
@@ -496,6 +497,7 @@ export class AegisRoom extends Room<{
   private isBetaBattleRoom = false;
   private isUnlimitedRoom = false;
   private customBotDeck?: SeatJoinOptions["deck"];
+  private botPresetId?: string;
   private isTournamentRoom = false;
   private tournamentMatchId: string | undefined;
   private tournamentGameId: string | undefined;
@@ -2959,12 +2961,12 @@ export class AegisRoom extends Room<{
     botDeckId?: string;
     botDifficulty?: BotDifficulty;
     botStyle?: BotStyle;
-  }): number {
+  }): { status: number; botDeckId?: string } {
     if (
       (botDifficulty !== undefined && !isBotDifficulty(botDifficulty)) ||
       (botStyle !== undefined && !isBotStyle(botStyle))
     ) {
-      return 400;
+      return { status: 400 };
     }
     const player = this.clients.find(
       (client) =>
@@ -2972,8 +2974,10 @@ export class AegisRoom extends Room<{
         `${this.roomId}:${client.reconnectionToken}` === reconnectionToken &&
         this.seatByClient.has(client.sessionId),
     );
-    if (!player) return 403;
-    return this.addBot({ botDeckId, botDifficulty, botStyle }) ? 200 : 409;
+    if (!player) return { status: 403 };
+    return this.addBot({ botDeckId, botDifficulty, botStyle })
+      ? { status: 200, botDeckId: this.botPresetId }
+      : { status: 409 };
   }
 
   private assignBotExperimentArm(): BotExperimentRecord | undefined {
@@ -3038,8 +3042,10 @@ export class AegisRoom extends Room<{
     // random pool inside playableBotDeck, and any remaining failure must leave the room
     // exactly as it was rather than half-seated.
     let deck;
+    let preset;
     try {
-      deck = this.customBotDeck ?? playableBotDeck(botDeckId, this.state.format as DeckFormat);
+      preset = this.customBotDeck ? undefined : playableBotPreset(botDeckId, this.state.format as DeckFormat);
+      deck = this.customBotDeck ?? playableBotDeck(botDeckId, this.state.format as DeckFormat, preset);
     } catch (error) {
       logError("[AegisRoom] addBot could not resolve a legal bot deck", error);
       return false;
@@ -3151,6 +3157,7 @@ export class AegisRoom extends Room<{
       return false;
     }
     this.botExperimentRecord = experimentRecord;
+    this.botPresetId = preset?.deckId;
 
     // The bot never sends its own `ready` intent (it isn't a Colyseus client, so it
     // has no seatByClient entry for applyIntent to route through) — starting the
@@ -3367,6 +3374,11 @@ export class AegisRoom extends Room<{
       if (this.state.gameOver) {
         this.replayFinished = true;
         for (const client of this.clients) this.sendReplayDownload(client);
+        if (this.tournamentGameId) {
+          void this.saveTournamentGameReplay(this.tournamentGameId).catch((error: unknown) =>
+            this.debugError("[AegisRoom] failed to save tournament replay", error),
+          );
+        }
       }
     }
     this.broadcast(EVENT_CHANNEL, this.stampClose(closed, batch), { afterNextPatch: true });
@@ -3481,6 +3493,31 @@ export class AegisRoom extends Room<{
     ) {
       return;
     }
+    const message = await this.spectatorReplayDownload();
+    if (!message) {
+      if (this.clients.includes(client)) {
+        client.send(REPLAY_CHANNEL, { kind: "unavailable", reason: "recording_limit" });
+      }
+      return;
+    }
+    if (
+      message.kind !== "ready" ||
+      !(await canSpectatePlayers({
+        accounts: this.accounts(),
+        ownerIds: [this.deckOwnerBySeat.get(0), this.deckOwnerBySeat.get(1)],
+        viewerId: owner,
+      }))
+    ) {
+      return;
+    }
+    const indexId = owner ? await this.replayIndex(SPECTATOR_REPLAY_SEAT, owner, message) : undefined;
+    if (this.clients.includes(client)) {
+      client.send(REPLAY_CHANNEL, { ...message, ...(indexId ? { indexId } : {}) });
+    }
+  }
+
+  private async spectatorReplayDownload(): Promise<ReplayDownloadMessage | undefined> {
+    if (!this.replayRecording) return undefined;
     const preferences: AccountPreferences[] = await Promise.all(
       ([0, 1] as const).map(async (seat): Promise<AccountPreferences> => {
         const id = this.deckOwnerBySeat.get(seat);
@@ -3499,30 +3536,17 @@ export class AegisRoom extends Room<{
         hiddenIdentities,
         decks: buildReplayDecks({ decks: this.initialDeckBySeat, sharedSeats }),
       });
-      if (!file) {
-        if (this.clients.includes(client)) {
-          client.send(REPLAY_CHANNEL, { kind: "unavailable", reason: "recording_limit" });
-        }
-        return;
-      }
+      if (!file) return undefined;
       pending = replayDownload(file, SPECTATOR_REPLAY_SEAT);
       this.spectatorReplayDownloads.set(key, pending);
     }
-    const message = await pending;
-    if (
-      message.kind !== "ready" ||
-      !(await canSpectatePlayers({
-        accounts: this.accounts(),
-        ownerIds: [this.deckOwnerBySeat.get(0), this.deckOwnerBySeat.get(1)],
-        viewerId: owner,
-      }))
-    ) {
-      return;
-    }
-    const indexId = owner ? await this.replayIndex(SPECTATOR_REPLAY_SEAT, owner, message) : undefined;
-    if (this.clients.includes(client)) {
-      client.send(REPLAY_CHANNEL, { ...message, ...(indexId ? { indexId } : {}) });
-    }
+    return pending;
+  }
+
+  private async saveTournamentGameReplay(gameId: string): Promise<void> {
+    const message = await this.spectatorReplayDownload();
+    if (message?.kind !== "ready") return;
+    await this.series().saveGameReplay(gameId, Buffer.from(message.data, "base64"));
   }
 
   protected replays(): Pick<ReplayLibrary, "record"> {

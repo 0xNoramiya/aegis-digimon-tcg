@@ -458,6 +458,11 @@ function candidateLooseInstancesIncludingReserved(
           !def.colors.some((color) => ctx.lastReturnedColors?.includes(color) === true)
         )
           continue;
+        if (
+          matchedFilter?.sameColorAsLastDeleted === true &&
+          !def.colors.some((color) => ctx.lastDeletedColors?.includes(color) === true)
+        )
+          continue;
         if (matchedFilter?.faceUp === true && cand.faceUp !== true) continue;
         if (matchedFilter?.faceUp === false && cand.faceUp === true) continue;
         if (matchedFilter?.faceDown === true && cand.faceUp === true) continue;

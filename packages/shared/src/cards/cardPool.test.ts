@@ -36,6 +36,15 @@ describe("release dates", () => {
     expect(isBetaOnlyCard(card("BT10-001"), "2026-09-11")).toBe(false);
   });
 
+  it.each(["P-251", "P-252", "P-253", "P-254", "P-255", "P-256"])(
+    "keeps %s in beta until its 2027-01-01 release",
+    (cardId) => {
+      expect(releaseDateForCard(card(cardId))).toBe("2027-01-01");
+      expect(isBetaOnlyCard(card(cardId), "2026-12-31")).toBe(true);
+      expect(isBetaOnlyCard(card(cardId), "2027-01-01")).toBe(false);
+    },
+  );
+
   it.each(["EX14-012", "EX14-054"])("keeps %s in beta until the EX14 release", (cardId) => {
     expect(releaseDateForCard(card(cardId))).toBe("2027-01-22");
     expect(isBetaOnlyCard(card(cardId), "2026-10-15")).toBe(true);

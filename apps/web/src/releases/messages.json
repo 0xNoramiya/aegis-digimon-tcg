@@ -1,4 +1,82 @@
 {
+  "releases.1.86.0-beta.summary": {
+    "en": "This update adds clock warnings, clearer opponent reveals, six new promo cards and many board and rules fixes.",
+    "pt-BR": "Esta atualização adiciona avisos de relógio, revelações do oponente mais claras, seis novas cartas promocionais e várias correções de tabuleiro e regras.",
+    "es": "Esta actualización añade avisos de reloj, revelaciones del rival más claras, seis nuevas cartas promocionales y muchas correcciones de tablero y reglas.",
+    "it": "Questo aggiornamento aggiunge avvisi sull'orologio, rivelazioni dell'avversario più chiare, sei nuove carte promo e molte correzioni di campo e regole."
+  },
+  "releases.1.86.0-beta.feature.clockWarning": {
+    "en": "A sound and a warning play when your decision clock runs low.",
+    "pt-BR": "Um som e um aviso tocam quando seu relógio de decisão está acabando.",
+    "es": "Un sonido y un aviso se activan cuando tu reloj de decisión se agota.",
+    "it": "Un suono e un avviso ti segnalano quando l'orologio delle decisioni sta per scadere."
+  },
+  "releases.1.86.0-beta.feature.opponentReveals": {
+    "en": "Cards your opponent reveals or adds to hand now appear in a larger outcome row.",
+    "pt-BR": "Cartas que o oponente revela ou coloca na mão agora aparecem em uma fileira de resultado maior.",
+    "es": "Las cartas que el rival revela o añade a la mano ahora aparecen en una fila de resultado más grande.",
+    "it": "Le carte che l'avversario rivela o aggiunge alla mano ora appaiono in una riga di esito più grande."
+  },
+  "releases.1.86.0-beta.feature.promos": {
+    "en": "Added promo cards P-251 to P-256, released on 2027-01-01.",
+    "pt-BR": "Adicionadas as cartas promocionais P-251 a P-256, lançadas em 01/01/2027.",
+    "es": "Añadidas las cartas promocionales P-251 a P-256, publicadas el 01/01/2027.",
+    "it": "Aggiunte le carte promo da P-251 a P-256, disponibili dal 01/01/2027."
+  },
+  "releases.1.86.0-beta.feature.fieldEffects": {
+    "en": "Field cards show granted effects, and a highlight marks new or harmful field effects.",
+    "pt-BR": "Cartas no campo mostram efeitos concedidos, e um destaque marca efeitos de campo novos ou prejudiciais.",
+    "es": "Las cartas en el campo muestran efectos otorgados, y un resaltado marca efectos de campo nuevos o perjudiciales.",
+    "it": "Le carte in campo mostrano gli effetti conferiti e un'evidenziazione segnala effetti di campo nuovi o dannosi."
+  },
+  "releases.1.86.0-beta.feature.withdraw": {
+    "en": "You can now withdraw your own feedback reports.",
+    "pt-BR": "Agora você pode retirar seus próprios relatos de feedback.",
+    "es": "Ahora puedes retirar tus propios reportes de feedback.",
+    "it": "Ora puoi ritirare le tue segnalazioni di feedback."
+  },
+  "releases.1.86.0-beta.feature.communitySearch": {
+    "en": "Community search looks in titles by default, can search cards, and keeps filters in the link.",
+    "pt-BR": "A busca da comunidade procura nos títulos por padrão, pode buscar cartas e mantém os filtros no link.",
+    "es": "La búsqueda de la comunidad busca en títulos por defecto, puede buscar cartas y conserva los filtros en el enlace.",
+    "it": "La ricerca della community cerca nei titoli per impostazione predefinita, può cercare carte e mantiene i filtri nel link."
+  },
+  "releases.1.86.0-beta.feature.deckBuilder": {
+    "en": "Deck builder pool cards have new info and quantity controls.",
+    "pt-BR": "As cartas do acervo no construtor de decks têm novos controles de informação e quantidade.",
+    "es": "Las cartas del catálogo en el constructor de mazos tienen nuevos controles de información y cantidad.",
+    "it": "Le carte della raccolta nel deck builder hanno nuovi controlli di informazioni e quantità."
+  },
+  "releases.1.86.0-beta.feature.tournamentReplays": {
+    "en": "Tournament series link the replay of each game, and final attack zoom moved to match settings.",
+    "pt-BR": "Séries de torneio mostram o replay de cada jogo, e o zoom do ataque final foi para as configurações de partida.",
+    "es": "Las series de torneo enlazan el replay de cada partida, y el zoom del ataque final pasó a los ajustes de partida.",
+    "it": "Le serie dei tornei collegano il replay di ogni partita e lo zoom dell'attacco finale è nelle impostazioni della partita."
+  },
+  "releases.1.86.0-beta.fix.assembly": {
+    "en": "Assembly is offered only with a legal material set, in a clearer dialog.",
+    "pt-BR": "Assembly só é oferecido com um conjunto de materiais válido, em um diálogo mais claro.",
+    "es": "Assembly solo se ofrece con un conjunto de materiales válido, en un diálogo más claro.",
+    "it": "Assembly viene offerto solo con un set di materiali valido, in una finestra più chiara."
+  },
+  "releases.1.86.0-beta.fix.cards": {
+    "en": "Optional promo plays are asked in the card selection.",
+    "pt-BR": "Jogadas opcionais de promos são perguntadas na seleção de cartas.",
+    "es": "Las jugadas opcionales de promos se preguntan en la selección de cartas.",
+    "it": "Le giocate opzionali delle promo vengono chieste nella selezione delle carte."
+  },
+  "releases.1.86.0-beta.fix.engine": {
+    "en": "Fixed digivolve locks, linked targets when trashing sources, attack-cost keywords and deleted-cost colors.",
+    "pt-BR": "Corrigidos bloqueios de digivolução, alvos vinculados ao descartar fontes, palavras-chave de custo de ataque e cores de custo deletado.",
+    "es": "Corregidos bloqueos de digievolución, objetivos vinculados al descartar fuentes, palabras clave de coste de ataque y colores de coste eliminado.",
+    "it": "Corretti blocchi di digievoluzione, bersagli collegati quando si scartano fonti, parole chiave del costo d'attacco e colori del costo eliminato."
+  },
+  "releases.1.86.0-beta.fix.board": {
+    "en": "Fixed clock overlap with zone counters, scrolling effect toasts and oversized reveal cards.",
+    "pt-BR": "Corrigidos o relógio sobre os contadores de zona, avisos de efeito rolando e cartas reveladas grandes demais.",
+    "es": "Corregidos el reloj sobre los contadores de zona, avisos de efecto con desplazamiento y cartas reveladas demasiado grandes.",
+    "it": "Corretti l'orologio sopra i contatori di zona, i messaggi d'effetto che scorrevano e le carte rivelate troppo grandi."
+  },
   "releases.1.85.1-beta.summary": {
     "en": "This patch shows the chosen color when an effect changes a Digimon's color.",
     "pt-BR": "Este patch mostra a cor escolhida quando um efeito muda a cor de um Digimon.",

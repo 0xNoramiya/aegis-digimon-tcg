@@ -489,16 +489,18 @@ function FeedbackDetailPanel({
             <li key={index}>
               {entry.from === null
                 ? t("feedback.triage.historyCreated")
-                : entry.byReporter
-                  ? t("feedback.triage.historyReopened", {
-                      actor: entry.actorName ?? t("feedback.anonymous"),
-                      comment: entry.comment ?? "",
-                    })
-                  : t("feedback.triage.historyChange", {
-                      actor: entry.actorName ?? t("feedback.triage.formerAdmin"),
-                      from: t(`feedback.status.${entry.from}`),
-                      to: t(`feedback.status.${entry.to}`),
-                    })}{" "}
+                : entry.byReporter && entry.to === FeedbackStatus.WITHDRAWN.value
+                  ? t("feedback.triage.historyWithdrawn", { actor: entry.actorName ?? t("feedback.anonymous") })
+                  : entry.byReporter
+                    ? t("feedback.triage.historyReopened", {
+                        actor: entry.actorName ?? t("feedback.anonymous"),
+                        comment: entry.comment ?? "",
+                      })
+                    : t("feedback.triage.historyChange", {
+                        actor: entry.actorName ?? t("feedback.triage.formerAdmin"),
+                        from: t(`feedback.status.${entry.from}`),
+                        to: t(`feedback.status.${entry.to}`),
+                      })}{" "}
               · <time dateTime={new Date(entry.at).toISOString()}>{relativeTime({ at: entry.at, locale })}</time>
             </li>
           ))}
@@ -584,12 +586,14 @@ function ResolutionForm({
   const reply = draft.finalReply.trim();
   const duplicateOfId = Number(draft.duplicateOfId);
   const problem =
-    closed && !reply
-      ? "final_reply_required"
-      : draft.status === FeedbackStatus.DUPLICATE.value &&
-          !(Number.isSafeInteger(duplicateOfId) && duplicateOfId > 0 && duplicateOfId !== detail.id)
-        ? "invalid_duplicate_target"
-        : undefined;
+    draft.status === FeedbackStatus.WITHDRAWN.value
+      ? "reporter_withdrawal"
+      : closed && !reply
+        ? "final_reply_required"
+        : draft.status === FeedbackStatus.DUPLICATE.value &&
+            !(Number.isSafeInteger(duplicateOfId) && duplicateOfId > 0 && duplicateOfId !== detail.id)
+          ? "invalid_duplicate_target"
+          : undefined;
   const notifies =
     draft.status !== detail.status ||
     (pending.confirmedBug && !detail.confirmedBug) ||
@@ -639,13 +643,14 @@ function ResolutionForm({
       <h3 id={`${formId}-title`}>{t("feedback.triage.resolution")}</h3>
       <fieldset className="feedback-segments">
         <legend>{t("feedback.triage.status")}</legend>
-        {FEEDBACK_STATUSES.map((status) => (
+        {triageStatuses(detail.status).map((status) => (
           <label key={status}>
             <input
               type="radio"
               name={`${formId}-status`}
               value={status}
               checked={draft.status === status}
+              disabled={status === FeedbackStatus.WITHDRAWN.value}
               onChange={() => update({ status })}
             />
             <span>{t(`feedback.status.${status}`)}</span>
@@ -772,6 +777,10 @@ const KNOWN_FAILURES = [
   "duplicate_target_required",
   "invalid_duplicate_target",
 ] as const;
+
+function triageStatuses(current: FeedbackStatus): readonly FeedbackStatus[] {
+  return FEEDBACK_STATUSES.filter((status) => status !== FeedbackStatus.WITHDRAWN.value || status === current);
+}
 
 function isKnownFailure(code: string): code is (typeof KNOWN_FAILURES)[number] {
   return KNOWN_FAILURES.includes(code as (typeof KNOWN_FAILURES)[number]);

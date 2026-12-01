@@ -1,5 +1,50 @@
 [
   {
+    "version": "1.86.0-beta",
+    "releasedAt": "2026-11-30",
+    "summaryKey": "releases.1.86.0-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.86.0-beta.feature.clockWarning"
+      },
+      {
+        "textKey": "releases.1.86.0-beta.feature.opponentReveals"
+      },
+      {
+        "textKey": "releases.1.86.0-beta.feature.promos"
+      },
+      {
+        "textKey": "releases.1.86.0-beta.feature.fieldEffects"
+      },
+      {
+        "textKey": "releases.1.86.0-beta.feature.withdraw"
+      },
+      {
+        "textKey": "releases.1.86.0-beta.feature.communitySearch"
+      },
+      {
+        "textKey": "releases.1.86.0-beta.feature.deckBuilder"
+      },
+      {
+        "textKey": "releases.1.86.0-beta.feature.tournamentReplays"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.86.0-beta.fix.assembly"
+      },
+      {
+        "textKey": "releases.1.86.0-beta.fix.cards"
+      },
+      {
+        "textKey": "releases.1.86.0-beta.fix.engine"
+      },
+      {
+        "textKey": "releases.1.86.0-beta.fix.board"
+      }
+    ]
+  },
+  {
     "version": "1.85.1-beta",
     "releasedAt": "2026-11-28",
     "summaryKey": "releases.1.85.1-beta.summary",
