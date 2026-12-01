@@ -1,5 +1,5 @@
 {
-  "source": "4acf9fa19e857ef8d969f91e42e4eb844d5fd1ad",
+  "source": "0ebc6b429b4d2303b50375d787ed43477c11fffc",
   "sourceEntries": 20670,
   "ciPaths": [
     ".github/workflows/sealed-b-typing-build.yml",
@@ -81,7 +81,7 @@
   "originalE2e": {
     "count": 364,
     "rootsSHA256": "1fbac5dc0aa6048cffc1ea93678861fd98c8ff4ed043331c250bcc951beaedf5",
-    "configSHA256": "d975a380661e03417fa06ad883cb8469805c8b1415cec32dc7e4f1fcc6af50a5"
+    "configSHA256": "4bfbf26d4260bf02ae3985d7affb3a628c6a71aca0158cdf8a5355ac330f83ba"
   },
   "supportRoots": [],
   "integrity": "Conventional physical stage checkpoints, not immutable executable provenance",

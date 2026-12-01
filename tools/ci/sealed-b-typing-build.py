@@ -13,7 +13,7 @@ import sys
 import threading
 import time
 
-SOURCE = "4acf9fa19e857ef8d969f91e42e4eb844d5fd1ad"
+SOURCE = "0ebc6b429b4d2303b50375d787ed43477c11fffc"
 ALLOW = {".github/workflows/sealed-b-typing-build.yml", "tools/ci/sealed-b-typing-build.py", "tools/ci/sealed-b-typing-build.json"}
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(os.environ.get("B_EVIDENCE_ROOT", str(ROOT / ".local/sealed-b-typing-build/evidence")))
