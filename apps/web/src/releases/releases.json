@@ -1,5 +1,20 @@
 [
   {
+    "version": "1.89.0-beta",
+    "releasedAt": "2026-12-12",
+    "summaryKey": "releases.1.89.0-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.89.0-beta.feature.cards"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.0-beta.fix.artsAlternateDigivolve"
+      }
+    ]
+  },
+  {
     "version": "1.88.7-beta",
     "releasedAt": "2026-12-12",
     "summaryKey": "releases.1.88.7-beta.summary",
