@@ -62,7 +62,7 @@ describe("BT28-039 Magnamon (X Antibody)", () => {
       types: ["Holy Warrior", "X Antibody", "Royal Knight"],
       isDualCard: true,
       dualEffect: "Shining Gold Solar Storm",
-      optionColorRequirements: ["Yellow"],
+      optionColorRequirements: ["Yellow", "Blue"],
       rarity: "SR",
     });
     expect(runtimeCompiledCard(cardId)).toMatchObject({ coverage: "full", residual: [] });
@@ -178,12 +178,25 @@ describe("BT28-039 Magnamon (X Antibody)", () => {
     expect(s.perm("mine").currentDP).toBe(8000);
   });
 
-  it("needs a yellow card or an [Armor Form] Digimon to use its Option side", async () => {
-    const s = setupEngine({ 0: { battleArea: [{ card: redLevel5 }], hand: [{ card: cardId, as: "option" }] } });
-    s.state.memory = 10;
-    await s.ready();
-    expect(
-      s.engine.applyIntent(0, { type: "playCard", instanceId: s.inst("option").instanceId, useAs: "option" }),
-    ).toEqual({ ok: false, reason: "color-requirement-unmet" });
-  });
+  it.each([
+    { field: [redLevel5], expected: { ok: false, reason: "color-requirement-unmet" } },
+    { field: [yellowLevel5], expected: { ok: false, reason: "color-requirement-unmet" } },
+    { field: [yellowLevel5, blueLevel5], expected: { ok: true } },
+  ])(
+    "needs yellow and blue cards or an [Armor Form] Digimon to use its Option side ($field)",
+    async ({ field, expected }) => {
+      const s = setupEngine(
+        {
+          0: { battleArea: field.map((card) => ({ card })), hand: [{ card: cardId, as: "option" }] },
+          1: { battleArea: [{ card: opponentLevel6 }] },
+        },
+        { autoDeclineOptional: true, autoSelectCards: true },
+      );
+      s.state.memory = 10;
+      await s.ready();
+      expect(
+        s.engine.applyIntent(0, { type: "playCard", instanceId: s.inst("option").instanceId, useAs: "option" }),
+      ).toEqual(expected);
+    },
+  );
 });

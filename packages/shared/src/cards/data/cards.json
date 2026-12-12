@@ -114019,7 +114019,7 @@
     "isDualCard": true,
     "dualEffect": "Shining Gold Solar Storm",
     "optionEffect": "＜Use Req. ([Armor Form] trait)＞\n[Main] For each of your opponent's Digimon, activate the effect below:\n・Until your opponent's turn ends, 1 of your Digimon gets +3000 DP and 1 of their Digimon gets -6000 DP.\n＜Arts Digivolve＞",
-    "optionColorRequirements": ["Yellow"],
+    "optionColorRequirements": ["Yellow", "Blue"],
     "imageId": "BT28-039"
   },
   {
