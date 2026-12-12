@@ -111,7 +111,7 @@ export interface DigivolutionRequirement {
    * available; printed base DP alone is not sufficient.
    */
   opponentDigimonDpMin?: number;
-  baseDpMin?: number;
+  dpMin?: number;
   /** This alternate hand-evolution path is unavailable from the breeding area. */
   battleAreaOnly?: boolean;
   /**

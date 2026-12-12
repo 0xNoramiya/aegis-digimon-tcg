@@ -109,7 +109,7 @@ export const compiled: CompiledCard = {
   residual: [],
   digivolutionRequirement: [
     { names: ["Magnamon"], cost: 4, isAlternate: true },
-    { traits: ["Armor Form"], baseDpMin: 10000, cost: 4, isAlternate: true },
+    { traits: ["Armor Form"], dpMin: 10000, cost: 4, isAlternate: true },
   ],
 };
 

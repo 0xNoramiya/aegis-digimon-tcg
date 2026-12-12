@@ -480,7 +480,7 @@ export function alternateRequirementAvailable(
       return false;
     }
   }
-  if (requirement.baseDpMin !== undefined && permanent.currentDP < requirement.baseDpMin) {
+  if (requirement.dpMin !== undefined && permanent.currentDP < requirement.dpMin) {
     return false;
   }
   if (requirement.minNameStackNames !== undefined) {
