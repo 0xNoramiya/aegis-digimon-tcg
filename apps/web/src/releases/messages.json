@@ -1,4 +1,22 @@
 {
+  "releases.1.89.0-beta.summary": {
+    "en": "New EX14 and BT28 cards.",
+    "pt-BR": "Novas cartas de EX14 e BT28.",
+    "es": "Nuevas cartas de EX14 y BT28.",
+    "it": "Nuove carte EX14 e BT28."
+  },
+  "releases.1.89.0-beta.feature.cards": {
+    "en": "New cards: EX14-051 Lucemon: Chaos Mode, BT28-039 Magnamon (X Antibody) and BT28-101 Invitation to the Underworld.",
+    "pt-BR": "Novas cartas: EX14-051 Lucemon: Chaos Mode, BT28-039 Magnamon (X Antibody) e BT28-101 Invitation to the Underworld.",
+    "es": "Nuevas cartas: EX14-051 Lucemon: Chaos Mode, BT28-039 Magnamon (X Antibody) y BT28-101 Invitation to the Underworld.",
+    "it": "Nuove carte: EX14-051 Lucemon: Chaos Mode, BT28-039 Magnamon (X Antibody) e BT28-101 Invitation to the Underworld."
+  },
+  "releases.1.89.0-beta.fix.artsAlternateDigivolve": {
+    "en": "Arts Digivolve now offers only Digimon that meet the card's alternate digivolution conditions, such as a minimum DP.",
+    "pt-BR": "Arts Digivolve agora oferece apenas Digimon que cumprem as condições de digivolução alternativa da carta, como um DP mínimo.",
+    "es": "Arts Digivolve ahora ofrece solo Digimon que cumplen las condiciones de digievolución alternativa de la carta, como un DP mínimo.",
+    "it": "Arts Digivolve ora offre solo Digimon che soddisfano le condizioni di digievoluzione alternativa della carta, come un DP minimo."
+  },
   "releases.1.88.7-beta.summary": {
     "en": "Trigger order, ranked result and deck builder fixes.",
     "pt-BR": "Correções na ordem de efeitos, no resultado ranqueado e no construtor de decks.",
