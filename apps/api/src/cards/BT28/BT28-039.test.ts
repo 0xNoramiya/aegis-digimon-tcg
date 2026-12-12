@@ -16,6 +16,7 @@ const redLevel5 = "BT1-020";
 const opponentLevel5 = "BT1-038";
 const opponentLevel6 = "EX6-058";
 const filler = "BT1-013";
+const armorForm6000 = "BT25-037";
 
 function digivolve(s: EngineSetup, alternateRequirementIndex?: number) {
   return s.engine.applyIntent(0, {
@@ -197,6 +198,35 @@ describe("BT28-039 Magnamon (X Antibody)", () => {
       expect(
         s.engine.applyIntent(0, { type: "playCard", instanceId: s.inst("option").instanceId, useAs: "option" }),
       ).toEqual(expected);
+    },
+  );
+  it.each([
+    { opponents: [opponentLevel5], digivolves: false, dp: 9000 },
+    { opponents: [opponentLevel5, opponentLevel5], digivolves: true, dp: 12000 },
+  ])(
+    "Arts Digivolves onto an [Armor Form] Digimon only at 10000 DP or more ($dp DP)",
+    async ({ opponents, digivolves }) => {
+      const s = setupEngine(
+        {
+          0: { battleArea: [{ card: armorForm6000, as: "mine" }], hand: [{ card: cardId, as: "option" }] },
+          1: { battleArea: opponents.map((card) => ({ card })) },
+        },
+        { autoDeclineOptional: true, autoSelectCards: true },
+      );
+      s.state.memory = 10;
+      await s.ready();
+      expect(
+        s.engine.applyIntent(0, { type: "playCard", instanceId: s.inst("option").instanceId, useAs: "option" }),
+      ).toEqual({ ok: true });
+      await settle(
+        () =>
+          s.state.pendingDecision === undefined &&
+          (s.perm("mine").topCard.cardId === cardId || s.state.players[0]!.trash.length > 0),
+      );
+
+      expect(s.decisions.some(({ req }) => (req.promptText ?? "").includes("Arts Digivolve"))).toBe(digivolves);
+      expect(s.perm("mine").topCard.cardId).toBe(digivolves ? cardId : armorForm6000);
+      expect(s.state.players[0]!.trash.map((card) => card.cardId)).toEqual(digivolves ? [] : [cardId]);
     },
   );
 });

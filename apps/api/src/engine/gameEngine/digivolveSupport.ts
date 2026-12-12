@@ -33,7 +33,7 @@ import type { DecisionApi, EffectContext, Primitives, TriggerInfo } from "../eff
 import type { UseTracker } from "../effects/kernel.js";
 import type { PooledRuleDeletion } from "./ruleDeletions.js";
 import type { PlayMode } from "../actions/index.js";
-import { alternatePlacementCards } from "../actions/digivolve.js";
+import { alternatePlacementCards, alternateRequirementAvailable } from "../actions/digivolve.js";
 import { looseZoneOfInstance } from "../effects/verbs/looseInstances.js";
 
 /** The use-ledger key a ＜Digisorption＞ redirector spends once per turn. */
@@ -348,12 +348,13 @@ export class DigivolveSupport {
     sourceZone: ZoneRef | undefined,
   ): boolean {
     const baseDefinition = effectiveDigivolutionBase(this.deps.continuous, base, definitionOf(base.topCard.cardId));
+    if (matchingEvoCost(definition, baseDefinition) !== undefined) return true;
+    const alternate = matchingAlternateDigivolutionRequirement(definition, baseDefinition, {
+      grantedBaseExactNames: this.deps.continuous.grantedExactNames(base.permanentId),
+      ...(sourceZone === undefined ? {} : { sourceZone }),
+    });
     return (
-      matchingEvoCost(definition, baseDefinition) !== undefined ||
-      matchingAlternateDigivolutionRequirement(definition, baseDefinition, {
-        grantedBaseExactNames: this.deps.continuous.grantedExactNames(base.permanentId),
-        ...(sourceZone === undefined ? {} : { sourceZone }),
-      }) !== undefined
+      alternate !== undefined && alternateRequirementAvailable(this.deps.state, base.controllerSeat, base, alternate)
     );
   }
 
