@@ -480,6 +480,9 @@ export function alternateRequirementAvailable(
       return false;
     }
   }
+  if (requirement.dpMin !== undefined && permanent.currentDP < requirement.dpMin) {
+    return false;
+  }
   if (requirement.minNameStackNames !== undefined) {
     const requiredNames = requirement.minNameStackNames;
     const matching = permanent.stack.filter((card) => {
