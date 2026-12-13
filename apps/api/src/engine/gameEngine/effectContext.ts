@@ -3,6 +3,7 @@ import { printedHandColorWaiver } from "#api/engine/gameEngine/printedHandColorW
 import { observeEffectActivation } from "#api/engine/effects/activationPresentation";
 import { resolveDerivedDuringAttackStep } from "#api/engine/gameEngine/resolveDerivedDuringAttackStep";
 import type { ArmedSubTrigger } from "#api/engine/gameEngine/subTriggerIdentity";
+import { linkOccurrenceIdentity } from "#api/engine/gameEngine/linkOccurrenceIdentity";
 import type { CollectedEffect } from "#api/engine/effects/collect";
 import { clearPreparedDigiXrosPlay, preparedDigiXrosMaterials } from "./timing/payCost.js";
 import { retirePendingAttackWatchers } from "./subTriggers.js";
@@ -939,6 +940,10 @@ export function buildPrimitives(engine: GameEngine): Primitives {
     inHandCost: (instanceId, controllerSeat) => projectInHandCost(engine, instanceId, controllerSeat),
     fireLinkEvent: async (instanceIds, targetPermanentId) => {
       const watcherTrigger = { subjectPermanentId: targetPermanentId, linkedCardInstanceIds: instanceIds };
+      const occurrence = `|${linkOccurrenceIdentity(targetPermanentId, instanceIds)}`;
+      for (const key of engine.consumedSubTriggerKeys) {
+        if (key.endsWith(occurrence)) engine.consumedSubTriggerKeys.delete(key);
+      }
       const fireWhenLinkingWindows = async (): Promise<void> => {
         for (const instanceId of instanceIds) {
           await fireTimingForInstance(engine, EffectTiming.OnLinking, instanceId, {

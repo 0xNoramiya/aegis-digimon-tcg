@@ -278,7 +278,9 @@ function alternateDigivolveMatches(
     );
     if (evo) {
       const cost = tamerOntoSpec?.costOverride ?? evo.memoryCost;
+      const requirementIndex = matches.length > 0 ? requirements.length : undefined;
       matches.push({
+        requirementIndex,
         req: {
           cost,
           isAlternate: true,
@@ -643,6 +645,16 @@ export function getDigivolveCostOptions(
   // Alternate digivolution requirements (named paths + any derived Tamer-onto path).
   const interchangeableAlternates = new Set<EvoCostOption>();
   for (const { req, requirementIndex } of alternateDigivolveMatches(handCardId, hand, base, baseDef, viewer)) {
+    if (
+      requirementIndex !== undefined &&
+      projectedRoutes?.some((route) => route.permanentId === base.permanentId) &&
+      requirementIndex === digivolutionRequirementsFor(handCardId)?.length &&
+      !projectedRoutes.some(
+        (route) => route.permanentId === base.permanentId && route.alternateRequirementIndex === requirementIndex,
+      )
+    ) {
+      continue;
+    }
     const opponentDigimonDpMin = req.opponentDigimonDpMin;
     if (
       opponentDigimonDpMin !== undefined &&

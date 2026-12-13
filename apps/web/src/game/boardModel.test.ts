@@ -1073,6 +1073,24 @@ describe("Tamer-onto digivolution cost paths (BT17-012 family)", () => {
   // [Agunimon]: Cost 1) alongside a generic "onto any red Tamer as level 3" effect.
   // The client must offer the named cost onto a named base, and the derived generic
   // cost onto an unnamed same-color Tamer — never the stale compiled entry.
+  it("keeps the named and color routes distinct and hides the locked color route", () => {
+    const base = permOf("BT12-088");
+    const routes = [-1, 0, 2].map((alternateRequirementIndex) => ({
+      permanentId: base.permanentId,
+      alternateRequirementIndex,
+      projectedCost: alternateRequirementIndex === 2 ? 3 : 2,
+    }));
+    const choices = (prices: typeof routes) =>
+      getDigivolveCostOptions("BT17-011", base, undefined, undefined, prices).map(
+        ({ cost, alternateRequirementIndex }) => [cost, alternateRequirementIndex],
+      );
+    expect(choices(routes)).toEqual([
+      [2, 0],
+      [3, 2],
+    ]);
+    expect(choices(routes.slice(0, 2))).toEqual([[2, 0]]);
+  });
+
   it("offers cost 2 onto Takuya Kanbara (named Tamer path)", () => {
     const opts = getDigivolveCostOptions("BT17-012", permOf("BT7-085"));
     expect(opts.some((o) => o.type === "alternate" && o.cost === 2)).toBe(true);

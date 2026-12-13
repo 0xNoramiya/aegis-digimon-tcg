@@ -411,6 +411,43 @@ describe("BT17-011 Agunimon — KB Q&A rulings", () => {
     });
   });
 
+  it.each([
+    [0, 2, false],
+    [2, 3, true],
+  ] as const)(
+    "resolves Takuya route %i without a separate treatment prompt",
+    async (alternateRequirementIndex, cost, watcherFired) => {
+      const s = setupEngine(
+        {
+          0: {
+            battleArea: [
+              { card: TAKUYA, as: "base" },
+              { card: YOLEI_AND_KARI, as: "watcher" },
+            ],
+            hand: [{ card: "BT17-011", as: "agunimon" }],
+            deck: [INERT_RED_LV3, INERT_RED_LV3],
+          },
+        },
+        { autoAcceptOptional: true, autoSelectCards: true },
+      );
+      s.state.memory = 5;
+      await s.ready();
+      expect(
+        s.engine.applyIntent(0, {
+          type: "digivolve",
+          permanentId: s.perm("base").permanentId,
+          instanceId: s.inst("agunimon").instanceId,
+          alternateRequirementIndex,
+        }),
+      ).toEqual({ ok: true });
+      await settle(() => s.perm("base").topCard?.cardId === "BT17-011");
+      await drainMicrotasks();
+      expect(s.decisions.some(({ req }) => req.promptText?.includes("as if it is a level"))).toBe(false);
+      expect(s.perm("watcher").isSuspended).toBe(watcherFired);
+      expect(s.state.memory).toBe(5 - cost + Number(watcherFired));
+    },
+  );
+
   it("cannot attack the turn it digivolves from a Tamer played that same turn (Q2726)", async () => {
     const attackPlayer = (s: EngineSetup) =>
       s.engine.applyIntent(0, {
