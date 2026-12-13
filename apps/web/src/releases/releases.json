@@ -1,5 +1,31 @@
 [
   {
+    "version": "1.89.1-beta",
+    "releasedAt": "2026-12-13",
+    "summaryKey": "releases.1.89.1-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.1-beta.fix.hybrids"
+      },
+      {
+        "textKey": "releases.1.89.1-beta.fix.ancientGarurumon"
+      },
+      {
+        "textKey": "releases.1.89.1-beta.fix.sekkamon"
+      },
+      {
+        "textKey": "releases.1.89.1-beta.fix.deletion"
+      },
+      {
+        "textKey": "releases.1.89.1-beta.fix.weatherdramon"
+      },
+      {
+        "textKey": "releases.1.89.1-beta.fix.lucemon"
+      }
+    ]
+  },
+  {
     "version": "1.89.0-beta",
     "releasedAt": "2026-12-12",
     "summaryKey": "releases.1.89.0-beta.summary",

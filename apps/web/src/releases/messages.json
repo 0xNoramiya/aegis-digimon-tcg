@@ -1,4 +1,46 @@
 {
+  "releases.1.89.1-beta.summary": {
+    "en": "Hybrid digivolution choices and card effect fixes.",
+    "pt-BR": "Escolhas de digievolução dos Híbridos e correções de efeitos de cartas.",
+    "es": "Opciones de digievolución de los Híbridos y correcciones de efectos de cartas.",
+    "it": "Scelte di digievoluzione degli Ibridi e correzioni agli effetti delle carte."
+  },
+  "releases.1.89.1-beta.fix.hybrids": {
+    "en": "When both Hybrid routes are available, choose the cost directly. Evolving by Tamer name no longer triggers Bacchusmon.",
+    "pt-BR": "Quando as duas rotas de um Híbrido estiverem disponíveis, escolha o custo diretamente. Evoluir pelo nome do Domador não ativa mais Bacchusmon.",
+    "es": "Cuando ambas rutas de un Híbrido estén disponibles, elige el coste directamente. Evolucionar por el nombre del Domador ya no activa a Bacchusmon.",
+    "it": "Quando entrambe le opzioni di un Ibrido sono disponibili, scegli direttamente il costo. Evolvere usando il nome del Domatore non attiva più Bacchusmon."
+  },
+  "releases.1.89.1-beta.fix.ancientGarurumon": {
+    "en": "AncientGarurumon now returns the Tamer and Hybrid to your hand with a single prompt.",
+    "pt-BR": "AncientGarurumon agora devolve o Domador e o Híbrido à sua mão com uma única confirmação.",
+    "es": "AncientGarurumon ahora devuelve el Domador y el Híbrido a tu mano con una sola confirmación.",
+    "it": "AncientGarurumon ora riprende in mano il Domatore e l’Ibrido con una sola conferma."
+  },
+  "releases.1.89.1-beta.fix.sekkamon": {
+    "en": "Sekkamon can now unsuspend your Digimon when protection prevents trashing the opposing digivolution cards.",
+    "pt-BR": "Sekkamon agora pode reativar seu Digimon quando uma proteção impede o descarte das cartas de digievolução do oponente.",
+    "es": "Sekkamon ahora puede reactivar a tu Digimon cuando una protección impide descartar las cartas de digievolución del rival.",
+    "it": "Sekkamon ora può riattivare il tuo Digimon quando una protezione impedisce di scartare le carte digievoluzione avversarie."
+  },
+  "releases.1.89.1-beta.fix.deletion": {
+    "en": "A granted On Deletion effect no longer activates after the deleted card leaves the trash.",
+    "pt-BR": "Um efeito concedido de Ao Ser Deletado não é mais ativado depois que a carta deletada sai do lixo.",
+    "es": "Un efecto de eliminación otorgado ya no se activa cuando la carta eliminada ha salido de la papelera.",
+    "it": "Un effetto conferito di eliminazione non si attiva più se la carta eliminata ha lasciato gli scarti."
+  },
+  "releases.1.89.1-beta.fix.weatherdramon": {
+    "en": "Weatherdramon offers another battle when linked again to the same Digimon.",
+    "pt-BR": "Weatherdramon oferece outra batalha ao ser vinculado novamente ao mesmo Digimon.",
+    "es": "Weatherdramon ofrece otra batalla al volver a vincularse al mismo Digimon.",
+    "it": "Weatherdramon propone una nuova battaglia quando viene collegato di nuovo allo stesso Digimon."
+  },
+  "releases.1.89.1-beta.fix.lucemon": {
+    "en": "After Lucemon: Chaos Mode (EX14-051) pays its cost, the opponent now decides whether to delete one of their Digimon or Tamers.",
+    "pt-BR": "Após o pagamento do custo de Lucemon: Chaos Mode (EX14-051), o oponente agora decide se deleta um de seus Digimon ou Domadores.",
+    "es": "Tras pagar el coste de Lucemon: Chaos Mode (EX14-051), el rival decide si elimina uno de sus Digimon o Domadores.",
+    "it": "Dopo il pagamento del costo di Lucemon: Chaos Mode (EX14-051), l’avversario decide se eliminare uno dei propri Digimon o Domatori."
+  },
   "releases.1.89.0-beta.summary": {
     "en": "New EX14 and BT28 cards.",
     "pt-BR": "Novas cartas de EX14 e BT28.",
