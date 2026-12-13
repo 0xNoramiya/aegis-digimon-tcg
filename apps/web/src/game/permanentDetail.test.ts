@@ -26,6 +26,15 @@ function permanent(): Permanent {
 }
 
 describe("buildPermanentDetail", () => {
+  it("keeps Beelzemon's De-Digivolve action out of the active badges", () => {
+    const beelzemon = new Permanent();
+    beelzemon.topCard = instance("top", "EX14-055");
+    beelzemon.keywords.push("Execute", "SecurityAttack", "DeDigivolve", "Decode");
+
+    expect(buildPermanentDetail(beelzemon).keywords).toEqual(["Execute", "SecurityAttack", "Decode"]);
+    expect(beelzemon.keywords).toContain("DeDigivolve");
+  });
+
   it("reads the live figures the server resolved", () => {
     const detail = buildPermanentDetail(permanent());
     expect(detail).toMatchObject({
