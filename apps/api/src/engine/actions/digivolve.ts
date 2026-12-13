@@ -121,6 +121,8 @@ export function digivolveMechanicOf(check: Extract<DigivolveCheck, { ok: true }>
   return "normal";
 }
 
+export type ChooseTamerAsDigimonParams = { evolving: CardInstance; asDigimon: CardDefinition };
+
 /** Result of validating a digivolve intent without mutating anything. */
 export type DigivolveCheck =
   | { ok: false; reason: DigivolveRejection }
@@ -155,6 +157,7 @@ export type DigivolveCheck =
       printedCost: number;
       /** The Digimon a Tamer base digivolves as, when it digivolves as if it is one (KB Q1157). */
       baseAsDigimon: CardDefinition | undefined;
+      baseAsDigimonOptional: boolean;
     };
 
 /**
@@ -198,6 +201,7 @@ export interface DigivolveDeps {
     into: CardDefinition,
     baseAsDigimon?: CardDefinition,
   ): number;
+  chooseTamerAsDigimon?(params: ChooseTamerAsDigimonParams): Promise<boolean>;
   /** Prompt for and pay optional costs immediately before paying this digivolve's memory cost. */
   activateInteractiveDigivolveReduction?(
     state: GameState,
@@ -697,6 +701,7 @@ export function validateDigivolve(
   // digivolves, so a Digimon can't-digivolve rule blocks that route. A named Tamer requirement
   // on such a card stays legal under the rule, but then the Tamer digivolves as a Tamer.
   let baseAsDigimon: CardDefinition | undefined;
+  let baseAsDigimonOptional = false;
   const baseIsTamer =
     isTamer(baseDef) && !(deps.effectiveBaseKinds?.(state, permanent) ?? baseDef.kinds).includes(CardKind.Digimon);
   if (usedAlternate && baseIsTamer) {
@@ -710,7 +715,10 @@ export function validateDigivolve(
       };
       const locked = deps.digivolveLockedAsDigimon?.(state, permanent, asDigimon) === true;
       if (locked && treatment.kind === "asDigimon") return { ok: false, reason: "invalid-evolution" };
-      if (!locked) baseAsDigimon = asDigimon;
+      if (!locked) {
+        baseAsDigimon = asDigimon;
+        baseAsDigimonOptional = treatment.kind === "asDigimonOrTamer";
+      }
     }
   }
   // One of evoCost / altRequirement / baseGranted is guaranteed defined (we rejected the
@@ -786,6 +794,7 @@ export function validateDigivolve(
     cost,
     printedCost: printed,
     baseAsDigimon,
+    baseAsDigimonOptional,
   };
 }
 
@@ -833,6 +842,13 @@ async function digivolveDeclared(
   costTriggers: DigivolveCostTriggers | undefined,
 ): Promise<{ ok: false; reason: DigivolveRejection } | { ok: true; outcome: DigivolveOutcome }> {
   const { permanent, definition } = check;
+  const baseAsDigimon =
+    check.baseAsDigimonOptional &&
+    deps.chooseTamerAsDigimon !== undefined &&
+    check.baseAsDigimon !== undefined &&
+    !(await deps.chooseTamerAsDigimon({ evolving: check.evolving, asDigimon: check.baseAsDigimon }))
+      ? undefined
+      : check.baseAsDigimon;
   await deps.prepareDigivolveCost?.(state, seat, permanent, check.evolving, definition);
   // A ＜Blast Digivolve＞ waiver skips every other cost modifier (including consumeOnce-marked
   // continuous ones, which must NOT be spent on a digivolve that already pays nothing).
@@ -850,7 +866,7 @@ async function digivolveDeclared(
           permanent,
           definition,
           check.evolving.instanceId,
-          check.baseAsDigimon,
+          baseAsDigimon,
         )) ?? 0);
   const cost = Math.max(0, baseCost - interactiveReduction);
   const player = playerAt(state, seat)!;
@@ -915,7 +931,7 @@ async function digivolveDeclared(
   const previousDefinition = definitionOf(permanent.topCard);
   const previousLevel = previousDefinition?.level;
   const baseWasDigimon =
-    check.baseAsDigimon !== undefined ||
+    baseAsDigimon !== undefined ||
     (deps.effectiveBaseKinds?.(state, permanent) ?? previousDefinition?.kinds ?? []).includes(CardKind.Digimon);
 
   // (2) Take the evolving card out of hand and stack it on. The prior top becomes
