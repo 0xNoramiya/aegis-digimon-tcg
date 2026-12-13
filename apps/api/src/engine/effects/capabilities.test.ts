@@ -1045,6 +1045,7 @@ describe("TrashDigivolution scope:acrossDigimon (EX12-035)", () => {
     const fx = {
       trashDigivolutionCards: async (pid: string, ids: string[]) => {
         trashed.push({ pid, ids });
+        return ids;
       },
     } as unknown as Primitives;
 
@@ -1131,6 +1132,7 @@ describe("TrashDigivolution scope:acrossDigimon (EX12-035)", () => {
     const fx = {
       trashDigivolutionCards: async (pid: string, ids: string[]) => {
         trashed.push({ pid, ids });
+        return ids;
       },
     } as unknown as Primitives;
 

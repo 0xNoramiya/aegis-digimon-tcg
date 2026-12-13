@@ -5,7 +5,7 @@ import { buildSubTriggerEffectKey } from "#api/engine/gameEngine/buildSubTrigger
 import { currentCausingEffectBody } from "#api/engine/gameEngine/currentCausingEffectBody";
 import { withCausingEffectBody } from "#api/engine/gameEngine/withCausingEffectBody";
 import { observeEffectActivation } from "../effects/activationPresentation.js";
-import { EffectTiming, KEYWORDS, type Seat } from "@aegis/shared";
+import { EffectTiming, getCardDefinition, KEYWORDS, type Seat } from "@aegis/shared";
 import { rootZoneOfLooseInstance } from "../effects/primitives.js";
 import { type SubTriggerSubscription, type SubTriggerTurnLedger } from "../effects/subtriggers.js";
 import { permanentIdentityOf } from "../effects/index.js";
@@ -520,10 +520,21 @@ export function armedSubTriggers(
     if (sub.matches !== undefined && !sub.matches(ctx)) continue;
     if (sub.canFire !== undefined && !sub.canFire(ctx)) continue;
     const selfTrashedInstanceId = selfTrashedSourceInstanceId(sub, payload);
+    const deletedHost =
+      sub.event === "onDeletionOf" &&
+      payload.deletedPermanentId !== undefined &&
+      sub.sourcePermanentId === payload.deletedPermanentId
+        ? engine.access.permanentById(payload.deletedPermanentId)?.topCard
+        : undefined;
+    const deletedHostInstanceId =
+      deletedHost === undefined || getCardDefinition(deletedHost.cardId)?.isToken === true
+        ? undefined
+        : deletedHost.instanceId;
     armed.push({
       sub,
       ctx,
       occurrence,
+      ...(deletedHostInstanceId === undefined ? {} : { deletedHostInstanceId }),
       ...(selfTrashedInstanceId === undefined
         ? {}
         : { sourceTrashArrival: trashArrivalOf(engine.state, selfTrashedInstanceId) }),
@@ -713,7 +724,15 @@ function pendingWatcherSourceStillResident(engine: GameEngine, item: ArmedSubTri
   // A deferred hand-trash watcher cannot activate after its battlefield host
   // leaves in the same rule-check fixpoint (BT25-084/Q6399). Self deletion
   // grants deliberately activate from their deleted host (BT15-039).
-  if (sub.event === "onDeletionOf" && sub.sourcePermanentId === item.ctx.trigger.deletedPermanentId) return true;
+  if (sub.event === "onDeletionOf" && sub.sourcePermanentId === item.ctx.trigger.deletedPermanentId) {
+    const host = item.deletedHostInstanceId;
+    return (
+      host === undefined ||
+      (sub.sourcePermanentId !== undefined &&
+        engine.access.permanentById(sub.sourcePermanentId)?.topCard?.instanceId === host) ||
+      trashArrivalOf(engine.state, host) !== undefined
+    );
+  }
   // "When this card is trashed from ..." activates from the trash. A card that left the trash
   // before activation can't activate it, even if it came back: a used Option is in no area
   // until it is trashed again (Q5160, Q6383, Q6396).

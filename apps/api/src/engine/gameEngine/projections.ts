@@ -15,6 +15,7 @@ import {
 import { hasSummoningSickness } from "../combat/legality.js";
 import { effectiveKinds } from "../effects/continuous.js";
 import { resolveKeywords } from "../combat/keywords.js";
+import { tamerOntoDigivolveLevel } from "#api/engine/cards/tamerOntoDigivolve";
 import { lookupDefinition } from "../cards/cardData.js";
 import { linkEligible } from "../effects/mindLink.js";
 import { canActivate } from "../effects/kernel.js";
@@ -870,6 +871,9 @@ export class BoardProjection {
         // (-1) cannot stand in for them: when a printed EvoCost also matches the server takes
         // the printed one, and a card may print several alternates at different costs.
         const alternateIndices = (digivolutionRequirementsFor(instance.cardId) ?? []).map((_, index) => index);
+        if (alternateIndices.length > 0 && tamerOntoDigivolveLevel(instance.cardId) !== undefined) {
+          alternateIndices.push(alternateIndices.length);
+        }
         const priceRoute = (permanentId: string, alternateRequirementIndex: number, projectedCost: number): void => {
           const route = new DigivolveRoute();
           route.permanentId = permanentId;

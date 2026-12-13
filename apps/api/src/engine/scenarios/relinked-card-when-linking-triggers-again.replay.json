@@ -1,0 +1,1183 @@
+{
+  "seed": 764721827,
+  "rules": {
+    "unlimited": false,
+    "betaBattle": false,
+    "deckFormat": "standard",
+    "keepTurnOpenWithoutActions": true
+  },
+  "seats": [
+    {
+      "deck": {
+        "eggDeck": ["P-176", "P-176", "P-176", "P-176"],
+        "mainDeck": [
+          "EX13-049",
+          "EX13-049",
+          "EX13-049",
+          "EX13-049",
+          "BT20-051",
+          "BT20-051",
+          "EX13-055",
+          "EX13-055",
+          "EX13-055",
+          "EX13-055",
+          "EX13-057",
+          "EX13-057",
+          "EX13-057",
+          "EX13-057",
+          "EX13-072",
+          "EX13-072",
+          "BT20-087",
+          "BT20-087",
+          "EX5-070",
+          "EX5-070",
+          "P-204",
+          "P-204",
+          "P-204",
+          "BT20-048",
+          "BT20-048",
+          "BT20-048",
+          "EX13-060",
+          "EX13-060",
+          "EX13-060",
+          "BT27-015",
+          "BT27-015",
+          "BT27-015",
+          "BT27-015",
+          "BT27-013",
+          "BT27-013",
+          "BT27-013",
+          "BT27-008",
+          "BT27-008",
+          "BT27-008",
+          "BT27-008",
+          "BT27-009",
+          "BT27-009",
+          "BT27-009",
+          "BT27-103",
+          "BT27-103",
+          "BT27-103",
+          "BT20-053",
+          "LM-061",
+          "LM-054",
+          "BT19-089"
+        ],
+        "eggDeckArts": ["P-176", "P-176", "P-176", "P-176"],
+        "mainDeckArts": [
+          "EX13-049_P1",
+          "EX13-049_P1",
+          "EX13-049_P1",
+          "EX13-049_P1",
+          "BT20-051",
+          "BT20-051",
+          "EX13-055",
+          "EX13-055",
+          "EX13-055",
+          "EX13-055",
+          "EX13-057",
+          "EX13-057",
+          "EX13-057",
+          "EX13-057",
+          "EX13-072",
+          "EX13-072",
+          "BT20-087",
+          "BT20-087",
+          "EX5-070",
+          "EX5-070",
+          "P-204",
+          "P-204",
+          "P-204",
+          "BT20-048_P1",
+          "BT20-048_P1",
+          "BT20-048_P1",
+          "EX13-060",
+          "EX13-060",
+          "EX13-060",
+          "BT27-015",
+          "BT27-015",
+          "BT27-015",
+          "BT27-015",
+          "BT27-013",
+          "BT27-013",
+          "BT27-013",
+          "BT27-008_P1",
+          "BT27-008_P1",
+          "BT27-008_P1",
+          "BT27-008_P1",
+          "BT27-009",
+          "BT27-009",
+          "BT27-009",
+          "BT27-103",
+          "BT27-103",
+          "BT27-103",
+          "BT20-053",
+          "LM-061",
+          "LM-054",
+          "BT19-089"
+        ]
+      }
+    },
+    {
+      "deck": {
+        "eggDeck": ["BT26-007", "BT26-007", "BT26-007", "BT26-007"],
+        "mainDeck": [
+          "BT26-010",
+          "BT26-010",
+          "BT26-010",
+          "BT26-010",
+          "BT26-019",
+          "BT26-019",
+          "BT26-019",
+          "BT26-019",
+          "BT26-028",
+          "BT26-028",
+          "BT26-028",
+          "BT26-028",
+          "BT26-037",
+          "BT26-037",
+          "BT26-037",
+          "BT26-037",
+          "BT26-084",
+          "BT26-084",
+          "BT26-084",
+          "BT26-084",
+          "BT26-063",
+          "BT26-063",
+          "BT26-063",
+          "BT26-063",
+          "BT26-051",
+          "BT26-051",
+          "BT26-051",
+          "BT26-051",
+          "BT26-086",
+          "BT26-086",
+          "BT26-086",
+          "BT26-086",
+          "BT26-102",
+          "BT26-102",
+          "BT26-102",
+          "BT26-102",
+          "BT25-098",
+          "BT25-098",
+          "BT25-098",
+          "BT25-098",
+          "EX10-070",
+          "EX10-070",
+          "EX10-070",
+          "EX10-070",
+          "BT24-099",
+          "BT24-099",
+          "BT24-099",
+          "BT21-097",
+          "BT21-073",
+          "BT21-073"
+        ],
+        "eggDeckArts": ["BT26-007", "BT26-007", "BT26-007", "BT26-007"],
+        "mainDeckArts": [
+          "BT26-010",
+          "BT26-010",
+          "BT26-010",
+          "BT26-010",
+          "BT26-019",
+          "BT26-019",
+          "BT26-019",
+          "BT26-019",
+          "BT26-028",
+          "BT26-028",
+          "BT26-028",
+          "BT26-028",
+          "BT26-037",
+          "BT26-037",
+          "BT26-037",
+          "BT26-037",
+          "BT26-084",
+          "BT26-084",
+          "BT26-084",
+          "BT26-084",
+          "BT26-063",
+          "BT26-063",
+          "BT26-063",
+          "BT26-063",
+          "BT26-051",
+          "BT26-051",
+          "BT26-051",
+          "BT26-051",
+          "BT26-086",
+          "BT26-086",
+          "BT26-086",
+          "BT26-086",
+          "BT26-102",
+          "BT26-102",
+          "BT26-102",
+          "BT26-102",
+          "BT25-098",
+          "BT25-098",
+          "BT25-098",
+          "BT25-098",
+          "EX10-070",
+          "EX10-070",
+          "EX10-070",
+          "EX10-070",
+          "BT24-099",
+          "BT24-099",
+          "BT24-099",
+          "BT21-097_P1",
+          "BT21-073",
+          "BT21-073"
+        ]
+      }
+    }
+  ],
+  "format": "aegis-replay-inputs/1",
+  "inputs": [
+    {
+      "deck": {
+        "eggDeck": ["P-176", "P-176", "P-176", "P-176"],
+        "mainDeck": [
+          "EX13-049",
+          "EX13-049",
+          "EX13-049",
+          "EX13-049",
+          "BT20-051",
+          "BT20-051",
+          "EX13-055",
+          "EX13-055",
+          "EX13-055",
+          "EX13-055",
+          "EX13-057",
+          "EX13-057",
+          "EX13-057",
+          "EX13-057",
+          "EX13-072",
+          "EX13-072",
+          "BT20-087",
+          "BT20-087",
+          "EX5-070",
+          "EX5-070",
+          "P-204",
+          "P-204",
+          "P-204",
+          "BT20-048",
+          "BT20-048",
+          "BT20-048",
+          "EX13-060",
+          "EX13-060",
+          "EX13-060",
+          "BT27-015",
+          "BT27-015",
+          "BT27-015",
+          "BT27-015",
+          "BT27-013",
+          "BT27-013",
+          "BT27-013",
+          "BT27-008",
+          "BT27-008",
+          "BT27-008",
+          "BT27-008",
+          "BT27-009",
+          "BT27-009",
+          "BT27-009",
+          "BT27-103",
+          "BT27-103",
+          "BT27-103",
+          "BT20-053",
+          "LM-061",
+          "LM-054",
+          "BT19-089"
+        ],
+        "eggDeckArts": ["P-176", "P-176", "P-176", "P-176"],
+        "mainDeckArts": [
+          "EX13-049_P1",
+          "EX13-049_P1",
+          "EX13-049_P1",
+          "EX13-049_P1",
+          "BT20-051",
+          "BT20-051",
+          "EX13-055",
+          "EX13-055",
+          "EX13-055",
+          "EX13-055",
+          "EX13-057",
+          "EX13-057",
+          "EX13-057",
+          "EX13-057",
+          "EX13-072",
+          "EX13-072",
+          "BT20-087",
+          "BT20-087",
+          "EX5-070",
+          "EX5-070",
+          "P-204",
+          "P-204",
+          "P-204",
+          "BT20-048_P1",
+          "BT20-048_P1",
+          "BT20-048_P1",
+          "EX13-060",
+          "EX13-060",
+          "EX13-060",
+          "BT27-015",
+          "BT27-015",
+          "BT27-015",
+          "BT27-015",
+          "BT27-013",
+          "BT27-013",
+          "BT27-013",
+          "BT27-008_P1",
+          "BT27-008_P1",
+          "BT27-008_P1",
+          "BT27-008_P1",
+          "BT27-009",
+          "BT27-009",
+          "BT27-009",
+          "BT27-103",
+          "BT27-103",
+          "BT27-103",
+          "BT20-053",
+          "LM-061",
+          "LM-054",
+          "BT19-089"
+        ]
+      },
+      "kind": "seat",
+      "seat": 0,
+      "deckRules": {
+        "format": "standard",
+        "unlimited": false,
+        "betaBattleMode": false
+      },
+      "engineEvents": 0,
+      "stateVersion": 0
+    },
+    {
+      "deck": {
+        "eggDeck": ["BT26-007", "BT26-007", "BT26-007", "BT26-007"],
+        "mainDeck": [
+          "BT26-010",
+          "BT26-010",
+          "BT26-010",
+          "BT26-010",
+          "BT26-019",
+          "BT26-019",
+          "BT26-019",
+          "BT26-019",
+          "BT26-028",
+          "BT26-028",
+          "BT26-028",
+          "BT26-028",
+          "BT26-037",
+          "BT26-037",
+          "BT26-037",
+          "BT26-037",
+          "BT26-084",
+          "BT26-084",
+          "BT26-084",
+          "BT26-084",
+          "BT26-063",
+          "BT26-063",
+          "BT26-063",
+          "BT26-063",
+          "BT26-051",
+          "BT26-051",
+          "BT26-051",
+          "BT26-051",
+          "BT26-086",
+          "BT26-086",
+          "BT26-086",
+          "BT26-086",
+          "BT26-102",
+          "BT26-102",
+          "BT26-102",
+          "BT26-102",
+          "BT25-098",
+          "BT25-098",
+          "BT25-098",
+          "BT25-098",
+          "EX10-070",
+          "EX10-070",
+          "EX10-070",
+          "EX10-070",
+          "BT24-099",
+          "BT24-099",
+          "BT24-099",
+          "BT21-097",
+          "BT21-073",
+          "BT21-073"
+        ],
+        "eggDeckArts": ["BT26-007", "BT26-007", "BT26-007", "BT26-007"],
+        "mainDeckArts": [
+          "BT26-010",
+          "BT26-010",
+          "BT26-010",
+          "BT26-010",
+          "BT26-019",
+          "BT26-019",
+          "BT26-019",
+          "BT26-019",
+          "BT26-028",
+          "BT26-028",
+          "BT26-028",
+          "BT26-028",
+          "BT26-037",
+          "BT26-037",
+          "BT26-037",
+          "BT26-037",
+          "BT26-084",
+          "BT26-084",
+          "BT26-084",
+          "BT26-084",
+          "BT26-063",
+          "BT26-063",
+          "BT26-063",
+          "BT26-063",
+          "BT26-051",
+          "BT26-051",
+          "BT26-051",
+          "BT26-051",
+          "BT26-086",
+          "BT26-086",
+          "BT26-086",
+          "BT26-086",
+          "BT26-102",
+          "BT26-102",
+          "BT26-102",
+          "BT26-102",
+          "BT25-098",
+          "BT25-098",
+          "BT25-098",
+          "BT25-098",
+          "EX10-070",
+          "EX10-070",
+          "EX10-070",
+          "EX10-070",
+          "BT24-099",
+          "BT24-099",
+          "BT24-099",
+          "BT21-097_P1",
+          "BT21-073",
+          "BT21-073"
+        ]
+      },
+      "kind": "seat",
+      "seat": 1,
+      "deckRules": {
+        "format": "standard",
+        "unlimited": false,
+        "betaBattleMode": false
+      },
+      "engineEvents": 0,
+      "stateVersion": 0
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "ready"
+      },
+      "engineEvents": 0,
+      "stateVersion": 0
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "show": false,
+        "type": "showNothingToDoPrompts"
+      },
+      "engineEvents": 0,
+      "stateVersion": 0
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "ready"
+      },
+      "engineEvents": 0,
+      "stateVersion": 0
+    },
+    {
+      "kind": "startMatch",
+      "site": "bothReady",
+      "engineEvents": 0,
+      "stateVersion": 0
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "show": false,
+        "type": "showNothingToDoPrompts"
+      },
+      "engineEvents": 5,
+      "stateVersion": 1
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "keep": true,
+        "type": "mulligan"
+      },
+      "engineEvents": 5,
+      "stateVersion": 1
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "keep": true,
+        "type": "mulligan"
+      },
+      "engineEvents": 5,
+      "stateVersion": 1
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "hatchEgg"
+      },
+      "engineEvents": 8,
+      "stateVersion": 4
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "digivolve",
+        "instanceId": "s1-04749948adf0be25d2fc19b0c9b1fa2781e1a997e60f3d19c877314dafe01d38",
+        "permanentId": "perm-1"
+      },
+      "engineEvents": 11,
+      "stateVersion": 6
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "playCard",
+        "instanceId": "s1-412ae6a7629eff38af547bb2598d72cec6789109b8a32032d6532e848b9495e0"
+      },
+      "engineEvents": 14,
+      "stateVersion": 8
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "hatchEgg"
+      },
+      "engineEvents": 26,
+      "stateVersion": 16
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "digivolve",
+        "instanceId": "s0-e3f629bee8612ad0549f208085eedb392a5d62b5622429509fb1c2f13db61128",
+        "permanentId": "perm-3",
+        "useAlternateCost": true,
+        "alternateRequirementIndex": 0
+      },
+      "engineEvents": 29,
+      "stateVersion": 18
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "playCard",
+        "instanceId": "s0-40be6c47c050bcb4f46ad4a24bc15f01a51465a26f8fd0b9a12b04cf62fcb77a"
+      },
+      "engineEvents": 32,
+      "stateVersion": 20
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "selectCards",
+          "instanceIds": ["s0-05f1af2fece227ffb7035e44065c08ce96180bed484c18686e0593fa72b627af"]
+        },
+        "decisionId": "dec-1"
+      },
+      "engineEvents": 38,
+      "stateVersion": 22
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "playCard",
+        "instanceId": "s0-05f1af2fece227ffb7035e44065c08ce96180bed484c18686e0593fa72b627af"
+      },
+      "engineEvents": 43,
+      "stateVersion": 26
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "moveFromBreeding",
+        "permanentId": "perm-1"
+      },
+      "engineEvents": 51,
+      "stateVersion": 31
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "attack",
+        "target": {
+          "kind": "player"
+        },
+        "vortex": false,
+        "attackerPermanentId": "perm-1"
+      },
+      "engineEvents": 54,
+      "stateVersion": 33
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "orderTriggers",
+          "order": [],
+          "orderIndexes": [0, 1]
+        },
+        "decisionId": "dec-2"
+      },
+      "engineEvents": 55,
+      "stateVersion": 34
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "optional",
+          "accept": true
+        },
+        "decisionId": "dec-3"
+      },
+      "engineEvents": 56,
+      "stateVersion": 35
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "selectCards",
+          "instanceIds": ["s1-d87ce043fe50a4d56332d4bb6b405e8396e83d33ff45ed78e9d6b47b56546c19"]
+        },
+        "decisionId": "dec-4"
+      },
+      "engineEvents": 57,
+      "stateVersion": 36
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "optional",
+          "accept": true
+        },
+        "decisionId": "dec-5"
+      },
+      "engineEvents": 60,
+      "stateVersion": 39
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "selectCards",
+          "instanceIds": ["s1-02255533b0c7b4d1f5c4036b2380b191829d0bfee07cfe965ef2f34fe5717c8c"]
+        },
+        "decisionId": "dec-6"
+      },
+      "engineEvents": 61,
+      "stateVersion": 40
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "optional",
+          "accept": true
+        },
+        "decisionId": "dec-7"
+      },
+      "engineEvents": 68,
+      "stateVersion": 47
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "optional",
+          "accept": false
+        },
+        "decisionId": "dec-8"
+      },
+      "engineEvents": 69,
+      "stateVersion": 48
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "playCard",
+        "instanceId": "s1-8c33e34352757d46b087da9e652563d39d40fa2ad48e0c293b2075c9dc1e964e"
+      },
+      "engineEvents": 71,
+      "stateVersion": 50
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "selectCards",
+          "instanceIds": ["s1-3a6acd333441793e96c33d05d3dacffec94be4f0a255f96c724a29deb0437451"]
+        },
+        "decisionId": "dec-9"
+      },
+      "engineEvents": 74,
+      "stateVersion": 51
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "digivolve",
+        "instanceId": "s1-eb3de2c2130d7e76bd1ea7b22a8c4ab283ebda6450dd600482638208d5926a7d",
+        "permanentId": "perm-1"
+      },
+      "engineEvents": 80,
+      "stateVersion": 56
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "optional",
+          "accept": true
+        },
+        "decisionId": "dec-10"
+      },
+      "engineEvents": 85,
+      "stateVersion": 58
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "moveFromBreeding",
+        "permanentId": "perm-3"
+      },
+      "engineEvents": 95,
+      "stateVersion": 67
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "playCard",
+        "instanceId": "s0-8a34ac6511405dd1edeaca453eda0418d2669ec2fe095128a3ce93b8840d5368"
+      },
+      "engineEvents": 98,
+      "stateVersion": 69
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "selectCards",
+          "instanceIds": ["s0-7468434df5ef4d274caa505951dd400bd7e437e031825463ba76b795647059f4"]
+        },
+        "decisionId": "dec-11"
+      },
+      "engineEvents": 106,
+      "stateVersion": 71
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "chooseOption",
+          "optionIndex": 1
+        },
+        "decisionId": "dec-12"
+      },
+      "engineEvents": 107,
+      "stateVersion": 72
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "orderCards",
+          "order": [
+            "s0-f9083d56a1cb54783267d2b1fde8f2ddf3d9452bd667fdde66a43e3fde12b458",
+            "s0-641356c185d2375cbfbe9a2fbeab604e1ec216bc6d115c6299c9bdeac4806b41"
+          ]
+        },
+        "decisionId": "dec-13"
+      },
+      "engineEvents": 107,
+      "stateVersion": 72
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "attack",
+        "target": {
+          "kind": "player"
+        },
+        "vortex": false,
+        "attackerPermanentId": "perm-3"
+      },
+      "engineEvents": 109,
+      "stateVersion": 74
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "orderTriggers",
+          "order": [],
+          "orderIndexes": [0, 1],
+          "optionalAnswersByIndex": [false, false]
+        },
+        "decisionId": "dec-14"
+      },
+      "engineEvents": 110,
+      "stateVersion": 75
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "playCard",
+        "instanceId": "s0-9a133b0727a8e45b483a129e9fd4fa442043c26a950217a40e6b2aa0846ffa33"
+      },
+      "engineEvents": 118,
+      "stateVersion": 80
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "hatchEgg"
+      },
+      "engineEvents": 127,
+      "stateVersion": 86
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "digivolve",
+        "instanceId": "s1-0ac5d8c3a624a0f0617f6b3bb5ce8ce8b8d25a5790a00d564cd39b75a45f6bea",
+        "permanentId": "perm-10"
+      },
+      "engineEvents": 130,
+      "stateVersion": 88
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "playCard",
+        "instanceId": "s1-334350d4501d461ee5fd52789ece64847665188ee1bb992876e1807907165222"
+      },
+      "engineEvents": 133,
+      "stateVersion": 90
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "attack",
+        "target": {
+          "kind": "player"
+        },
+        "vortex": false,
+        "attackerPermanentId": "perm-1"
+      },
+      "engineEvents": 137,
+      "stateVersion": 91
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "optional",
+          "accept": false
+        },
+        "decisionId": "dec-15"
+      },
+      "engineEvents": 138,
+      "stateVersion": 92
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "linkCard",
+        "instanceId": "s1-29bad9c37d623db2be442ec3bb7be470d76f7e20a0e2fc654e9eb5f919b5c1bf",
+        "targetPermanentId": "perm-11"
+      },
+      "engineEvents": 144,
+      "stateVersion": 97
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "orderTriggers",
+          "order": [],
+          "orderIndexes": [0, 1]
+        },
+        "decisionId": "dec-16"
+      },
+      "engineEvents": 146,
+      "stateVersion": 99
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "selectCards",
+          "instanceIds": ["s1-b4895d8e522f5051c502bdd01546f63b1d896d495ad43c43ec2fb6f85e93230a"]
+        },
+        "decisionId": "dec-17"
+      },
+      "engineEvents": 151,
+      "stateVersion": 101
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "chooseOption",
+          "optionIndex": 1
+        },
+        "decisionId": "dec-18"
+      },
+      "engineEvents": 155,
+      "stateVersion": 104
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "orderCards",
+          "order": [
+            "s1-a2d30570c8be5181b9ce5be2e3c342ea61c68b19de86e21d4631a571341cebaf",
+            "s1-70a2d225c19cc26ca1fa6dbe312022dff83530f18acfe4569e5bf27fb7d5346c"
+          ]
+        },
+        "decisionId": "dec-19"
+      },
+      "engineEvents": 155,
+      "stateVersion": 104
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "optional",
+          "accept": true
+        },
+        "decisionId": "dec-20"
+      },
+      "engineEvents": 157,
+      "stateVersion": 106
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "chooseTargets",
+          "instanceIds": ["perm-9"]
+        },
+        "decisionId": "dec-21"
+      },
+      "engineEvents": 158,
+      "stateVersion": 107
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "optional",
+          "accept": true
+        },
+        "decisionId": "dec-22"
+      },
+      "engineEvents": 159,
+      "stateVersion": 108
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "orderTriggers",
+          "order": [],
+          "orderIndexes": [0, 1]
+        },
+        "decisionId": "dec-23"
+      },
+      "engineEvents": 162,
+      "stateVersion": 111
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "optional",
+          "accept": true
+        },
+        "decisionId": "dec-24"
+      },
+      "engineEvents": 163,
+      "stateVersion": 112
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "optional",
+          "accept": true
+        },
+        "decisionId": "dec-25"
+      },
+      "engineEvents": 165,
+      "stateVersion": 114
+    },
+    {
+      "ok": true,
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "response": {
+          "kind": "selectCards",
+          "instanceIds": ["s1-29bad9c37d623db2be442ec3bb7be470d76f7e20a0e2fc654e9eb5f919b5c1bf"]
+        },
+        "decisionId": "dec-26"
+      },
+      "engineEvents": 165,
+      "stateVersion": 114
+    }
+  ],
+  "matchId": "25797d45-6e23-436f-aaee-4f65480534cb",
+  "firstSeat": 1,
+  "randomKey": "32cf546d9c4035601edb3e8e27a7330be14824584216a5c0465dbde505719e5d",
+  "serverRevision": "9781a10c0d31df73821f0f6943b08c8aa29dcf6a"
+}
