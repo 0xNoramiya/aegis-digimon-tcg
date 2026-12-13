@@ -52,6 +52,7 @@ export function createDigivolveVerbs(pc: PrimitivesContext) {
     const unsuspendedDigivolveProhibited =
       !permanent.isSuspended && continuous.isUnsuspendedDigivolveProhibited(permanent.controllerSeat);
     if (
+      !continuous.digivolveIntoAllowed(permanent.permanentId, evolving) ||
       continuous.hasRestriction(permanent.permanentId, "digivolve") ||
       (evolving.level === 7 && continuous.hasRestriction(permanent.permanentId, "digivolveToLevel7")) ||
       (baseIsDigimon && unsuspendedDigivolveProhibited)

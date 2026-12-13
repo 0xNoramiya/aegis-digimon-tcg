@@ -23,6 +23,7 @@ import {
   lookupDefinition,
   matchingAlternateDigivolutionRequirement,
   matchingEvoCost,
+  matchingEvoCostIgnoringLevel,
 } from "../cards/cardData.js";
 import { effectiveDigivolutionBase } from "../effects/continuous/effective.js";
 import { matchNameOrTrait } from "../effects/interpreter.js";
@@ -138,6 +139,28 @@ export class DigivolveSupport {
       if (this.deps.state.turnSeat !== seat && grant.allTurns !== true) continue;
       if (!baseGrantTargetMatches(grant.target, evolving)) continue;
       if (grant.condition !== undefined && !this.baseGrantConditionHolds(seat, grant.condition)) continue;
+      if (grant.cost === "ignoreLevel") {
+        const baseDef = effectiveDigivolutionBase(this.deps.continuous, base, definitionOf(base.topCard));
+        const printed = matchingEvoCostIgnoringLevel(evolving, baseDef);
+        const alternate = matchingAlternateDigivolutionRequirement(evolving, baseDef, {
+          ignoreLevel: true,
+          grantedBaseExactNames: this.deps.continuous.grantedExactNames(base.permanentId),
+          ...(sourceZone === undefined ? {} : { sourceZone }),
+        });
+        const costs = printed ? [printed.memoryCost] : [];
+        if (
+          alternate &&
+          !alternate.burstDigivolve &&
+          !alternate.placementCost &&
+          alternateRequirementAvailable(this.deps.state, seat, base, alternate)
+        ) {
+          costs.push(alternate.cost);
+        }
+        if (costs.length) {
+          return { cost: Math.min(...costs) };
+        }
+        continue;
+      }
       return { cost: grant.cost };
     }
     return undefined;
@@ -469,6 +492,9 @@ export class DigivolveSupport {
 /** Whether the evolving card satisfies a base-granted path's target predicate (exact name OR
  * name-substring OR trait). */
 function baseGrantTargetMatches(target: BaseGrantedDigivolve["target"], evolving: CardDefinition): boolean {
+  if (target.levelMin !== undefined && (!isDigimon(evolving) || (evolving.level ?? 0) < target.levelMin)) {
+    return false;
+  }
   if (target.namesExact && target.namesExact.some((n) => evolving.nameEn === n)) return true;
   if (target.names && target.names.some((n) => nameIncludesToken(evolving.nameEn, n))) return true;
   if (target.traits && target.traits.some((t) => cardHasTrait(evolving, t))) return true;
