@@ -717,16 +717,18 @@ export async function runRemovalAction(ctx: EffectContext, action: Action, scope
           if (hostPermanentId === undefined) continue;
           chosenByHost.set(hostPermanentId, [...(chosenByHost.get(hostPermanentId) ?? []), instanceId]);
         }
+        let trashedCount = 0;
         for (const [hostPermanentId, instanceIds] of chosenByHost) {
-          await ctx.fx.trashDigivolutionCards(hostPermanentId, instanceIds, {
+          const trashed = await ctx.fx.trashDigivolutionCards(hostPermanentId, instanceIds, {
             byEffectSeat: ctx.source.ownerSeat,
             byEffectCardId: ctx.source.cardId,
           });
+          trashedCount += trashed.length;
         }
-        ctx.lastEffectActed = chosen.length > 0;
+        ctx.lastEffectActed = trashedCount > 0;
         // A "by trashing N" condition trashes as many as it can but is met only by all N (Q2006).
         const required = action.target.upTo === true ? undefined : action.target.count;
-        return action.abortOnDecline === true && typeof required === "number" && chosen.length < required;
+        return action.abortOnDecline === true && typeof required === "number" && trashedCount < required;
       }
       const permanentIds = await resolvePermanentTargets(ctx, action.target);
       if (action.returnDigivolutionCardsFirst) {

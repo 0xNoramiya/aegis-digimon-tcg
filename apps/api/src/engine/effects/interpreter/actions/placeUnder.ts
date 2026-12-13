@@ -805,15 +805,16 @@ export async function runTrashDigivolution(
       bucket.push(id);
       byHost.set(entry.permanentId, bucket);
     }
+    let trashedCount = 0;
     for (const [pid, ids] of byHost) {
-      if (ids.length > 0) await ctx.fx.trashDigivolutionCards(pid, ids, trashOptions);
+      if (ids.length > 0) trashedCount += (await ctx.fx.trashDigivolutionCards(pid, ids, trashOptions)).length;
     }
-    ctx.lastEffectActed = chosen.length > 0;
+    ctx.lastEffectActed = trashedCount > 0;
     if (action.trackCount !== undefined) {
       if (ctx.namedCounts === undefined) ctx.namedCounts = new Map();
-      ctx.namedCounts.set(action.trackCount, chosen.length);
+      ctx.namedCounts.set(action.trackCount, trashedCount);
     }
-    return amount === "all" || action.upTo === true ? chosen.length > 0 : chosen.length === amount;
+    return amount === "all" || action.upTo === true ? trashedCount > 0 : trashedCount === amount;
   }
 
   // Default: single-target path — resolve 1 permanent, trash `amount` from its stack.
@@ -906,10 +907,7 @@ export async function runTrashDigivolution(
         if (instance !== undefined) ids.push(instance.instanceId);
       }
     }
-    if (ids.length > 0) {
-      await ctx.fx.trashDigivolutionCards(pid, ids, trashOptions);
-      totalTrashed += ids.length;
-    }
+    if (ids.length > 0) totalTrashed += (await ctx.fx.trashDigivolutionCards(pid, ids, trashOptions)).length;
   }
   ctx.lastEffectActed = totalTrashed > 0;
   if (action.trackCount !== undefined) {
