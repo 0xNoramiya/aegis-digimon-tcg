@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import "../cards/index.js";
+import { advance } from "./testkit/advance.js";
 import { setupEngine, settle } from "./testkit/harness.js";
 
 describe("DUAL Digimon have no play cost (Discord 1556424046827282472)", () => {
@@ -152,4 +153,61 @@ describe("DUAL Digimon have no play cost (Discord 1556424046827282472)", () => {
     expect(s.state.players[0]!.battleArea.map(({ permanentId }) => permanentId)).toEqual([attackerId]);
     expect(s.state.players[0]!.trash).toHaveLength(0);
   });
+  it.each([
+    ["BT23-058", ["ST1-12"]],
+    ["BT27-070", ["ST1-12", "BT3-060"]],
+  ])(
+    "Waltz's End compares against %s's own play cost when it suspends to save an ally",
+    async (craniamon, survivors) => {
+      const preferredTargets: string[] = [];
+      const s = setupEngine(
+        {
+          0: {
+            battleArea: [
+              { card: craniamon, as: "craniamon" },
+              { card: "BT1-027", as: "ally" },
+            ],
+            hand: [{ card: "BT13-108", as: "waltz" }],
+            deck: Array(10).fill("BT1-009"),
+            security: ["BT1-009"],
+          },
+          1: {
+            battleArea: [
+              { card: "ST1-12", as: "tamer" },
+              { card: "BT1-009", as: "cheap" },
+              { card: "BT3-060", as: "psychemon" },
+            ],
+            hand: [{ card: "BT2-091", as: "flare" }],
+            deck: Array(10).fill("BT1-009"),
+            security: ["BT1-009"],
+          },
+        },
+        { autoAcceptOptional: true, autoSelectCards: true, preferInstanceIds: preferredTargets },
+      );
+      await s.ready();
+      s.state.memory = 10;
+      const loop = s.engine.startTurnLoop();
+      await advance(s.engine).waitForMainPhase(0);
+      preferredTargets.push(s.perm("craniamon").permanentId);
+      expect(s.engine.applyIntent(0, { type: "playCard", instanceId: s.inst("waltz").instanceId })).toEqual({
+        ok: true,
+      });
+      await settle(() => s.state.players[0]!.trash.some(({ cardId }) => cardId === "BT13-108"));
+      preferredTargets.splice(0, preferredTargets.length, s.perm("ally").permanentId);
+      advance(s.engine).endMainPhaseIfOpen(0);
+      await advance(s.engine).waitForMainPhase(1);
+
+      expect(s.engine.applyIntent(1, { type: "playCard", instanceId: s.inst("flare").instanceId })).toEqual({
+        ok: true,
+      });
+      await settle(() => s.state.pendingDecision === undefined);
+      await settle();
+
+      expect(s.perm("craniamon").isSuspended).toBe(true);
+      expect(s.perm("ally").topCard.cardId).toBe("BT1-027");
+      expect(s.state.players[1]!.battleArea.map(({ topCard }) => topCard.cardId)).toEqual(survivors);
+      expect(s.engine.applyIntent(1, { type: "surrender" })).toEqual({ ok: true });
+      await loop;
+    },
+  );
 });
