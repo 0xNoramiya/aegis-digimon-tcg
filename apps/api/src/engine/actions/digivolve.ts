@@ -700,7 +700,7 @@ export function validateDigivolve(
   const baseIsTamer =
     isTamer(baseDef) && !(deps.effectiveBaseKinds?.(state, permanent) ?? baseDef.kinds).includes(CardKind.Digimon);
   if (usedAlternate && baseIsTamer) {
-    const treatment = tamerBaseTreatment(definition.cardId, altRequirement!);
+    const treatment = tamerBaseTreatment(definition.cardId, baseDef, altRequirement!);
     if (
       treatment.kind === "asDigimon" ||
       (treatment.kind === "asDigimonOrTamer" && intent.alternateRequirementIndex === undefined)
