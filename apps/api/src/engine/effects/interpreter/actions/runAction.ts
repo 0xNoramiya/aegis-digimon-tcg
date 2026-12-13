@@ -1250,8 +1250,7 @@ async function runActionInner(ctx: EffectContext, action: Action): Promise<boole
     // a decline skip the cost too. The pay-then-ask block further down raises the payload prompt
     // once the cost is spent.
     if (!costUnpayable && !costAsksThisAction && !costOptionsAskThisAction && !targetAsksThisAction && !paysCostFirst) {
-      const chooser =
-        action.kind === "Delete" && action.target.chooser === "opponent" ? requireOpponentAsk(ctx) : ctx.ask;
+      const chooser = getOptionalChooser({ ctx, action });
       const predecided = ctx.predecidedOptionalActions?.get(action);
       const modalChoices =
         predecided === undefined && action.kind === "Modal" ? declinableModalChoices(ctx, action) : undefined;
@@ -1471,7 +1470,7 @@ async function runActionInner(ctx: EffectContext, action: Action): Promise<boole
     }
     const yes =
       ctx.predecidedOptionalActions?.get(action) ??
-      (await ctx.ask.optional(
+      (await getOptionalChooser({ ctx, action }).optional(
         {
           ...ctx,
           activeEffectTextPart: ctx.activeEffectText,
@@ -1781,6 +1780,12 @@ function asksIndependentlyOfYesPreset(ctx: EffectContext, action: Action): boole
   return (
     action.kind === "CostGatedBlock" && ctx.presetOptionalAnswer === true && ctx.oncePerTurnActivationChosen === true
   );
+}
+
+type OptionalChooserParams = { ctx: EffectContext; action: Action };
+
+function getOptionalChooser({ ctx, action }: OptionalChooserParams) {
+  return action.kind === "Delete" && action.target.chooser === "opponent" ? requireOpponentAsk(ctx) : ctx.ask;
 }
 
 type AskOptionalWithPrintedCostParams = {

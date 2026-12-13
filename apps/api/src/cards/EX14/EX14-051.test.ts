@@ -114,6 +114,45 @@ describe("EX14-051 Lucemon: Chaos Mode", () => {
     expect(s.state.players[0]!.security.map((card) => card.instanceId)).toEqual([s.inst("recovery").instanceId]);
   });
 
+  it("asks the opponent to decide deletion after the controller pays", async () => {
+    const s = setupEngine(
+      {
+        0: {
+          battleArea: [{ card: lucemon, as: "base" }],
+          hand: [{ card: cardId, as: "chaos" }, filler],
+          deck: [filler, filler],
+        },
+        1: { battleArea: [{ card: level5, as: "theirs" }], security: [filler, filler] },
+      },
+      { autoSelectCards: true },
+    );
+    await s.ready();
+    s.state.memory = 5;
+
+    expect(
+      s.engine.applyIntent(0, {
+        type: "digivolve",
+        permanentId: s.perm("base").permanentId,
+        instanceId: s.inst("chaos").instanceId,
+        alternateRequirementIndex: 0,
+      }),
+    ).toEqual({ ok: true });
+    await settle(() => s.state.pendingDecision?.kind === "optional");
+    const cost = s.state.pendingDecision!;
+    expect(cost.seat).toBe(0);
+    expect(
+      s.engine.applyIntent(0, {
+        type: "respondDecision",
+        decisionId: cost.decisionId,
+        response: { kind: "optional", accept: true },
+      }),
+    ).toEqual({ ok: true });
+    await settle(
+      () => s.state.pendingDecision?.kind === "optional" && s.state.pendingDecision.decisionId !== cost.decisionId,
+    );
+    expect(s.state.pendingDecision?.seat).toBe(1);
+  });
+
   it("leaves security alone when the opponent deletes one of their Digimon", async () => {
     const s = setupEngine(
       {
