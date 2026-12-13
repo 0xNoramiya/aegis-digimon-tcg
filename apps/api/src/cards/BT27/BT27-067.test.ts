@@ -180,6 +180,32 @@ describe("Artiomon protection, Option activation and Doom Buster", () => {
     expect(s.perm("tamer").stack).toHaveLength(1);
   });
 
+  it("does not offer its leave protection when De-Digivolve trashes it from the top", async () => {
+    const s = setupEngine(
+      {
+        0: {
+          battleArea: [
+            { card: "BT27-067", as: "source", under: ["BT25-041"] },
+            {
+              card: "BT1-089",
+              as: "tamer",
+              under: [
+                { card: "BT1-009", faceUp: false },
+                { card: "BT1-009", faceUp: false },
+              ],
+            },
+          ],
+        },
+      },
+      { autoAcceptOptional: true, autoSelectCards: true },
+    );
+    await s.ready();
+    await advance(s.engine).verb.deDigivolve(s.perm("source").permanentId, 1);
+    await settle(() => !s.state.pendingDecision);
+    expect(s.perm("source").topCard.cardId).toBe("BT25-041");
+    expect(s.perm("tamer").stack).toHaveLength(2);
+  });
+
   it("prevents leaving only once per turn", async () => {
     const s = setupEngine(
       {
