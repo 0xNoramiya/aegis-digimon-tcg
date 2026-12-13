@@ -1,4 +1,3 @@
-import type { ChooseTamerAsDigimonParams } from "#api/engine/actions/digivolve";
 import {
   CardKind,
   effectiveExactNames,
@@ -270,15 +269,6 @@ export class DigivolveSupport {
     const opponentSeat = this.deps.access.opponentOf(seat);
     const opponent = this.deps.access.player(opponentSeat).battleArea.filter(canSuspend);
     return [...own, ...opponent];
-  }
-
-  async chooseTamerAsDigimon({ evolving, asDigimon }: ChooseTamerAsDigimonParams): Promise<boolean> {
-    const ctx = this.deps.buildEffectContext(this.deps.cardSourceOf(evolving), {});
-    ctx.activeTiming = "Static";
-    return this.deps.decisionApi.optional(
-      ctx,
-      `Digivolve [${asDigimon.nameEn}] as if it is a level ${asDigimon.level} Digimon? Decline to digivolve it as a Tamer.`,
-    );
   }
 
   /**

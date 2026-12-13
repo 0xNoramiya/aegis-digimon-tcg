@@ -571,11 +571,19 @@ export function matchingAlternateDigivolutionRequirement(
     // <color> Tamer as level N" effect. Honor a matching named/trait/text requirement first —
     // its specific (cheaper) cost and its named non-Tamer bases (e.g. slide-evolution onto
     // [Agunimon], a Digimon) must not be shadowed by the generic derived path below.
-    const named = matchGatedRequirement(requirements, baseDef, baseEffectiveNames, options, true);
-    if (named) return named;
-    // An indexed declaration must match that printed route. Only a matching generic
-    // Tamer entry may use the derived price; a failed named route must not fall back.
+    const selectsColorRoute = options?.requirementIndex === requirements.length;
+    const named = matchGatedRequirement(
+      requirements,
+      baseDef,
+      baseEffectiveNames,
+      selectsColorRoute ? { ...options, requirementIndex: undefined } : options,
+      true,
+    );
+    if (named && !selectsColorRoute) {
+      return named;
+    }
     if (
+      !named &&
       options?.requirementIndex !== undefined &&
       matchGatedRequirement(requirements, baseDef, baseEffectiveNames, options, false) === undefined
     ) {
