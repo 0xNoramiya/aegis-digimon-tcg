@@ -85,6 +85,40 @@ describe("ScourgeChiropmon removal and inherited revival", () => {
     },
   );
 
+  it("evolves the starter Chiropmon with a dual-named Makoto Tamer and the BT27 NightChiropmon", async () => {
+    const s = setupEngine(
+      {
+        0: {
+          battleArea: [
+            { card: "ST23-12", as: "base" },
+            { card: "ST23-14", as: "makoto" },
+          ],
+          hand: [{ card: "BT27-080", as: "card" }],
+          trash: ["BT27-077"],
+          deck: ["BT1-009", "BT1-009", "BT1-009"],
+        },
+      },
+      { autoSelectCards: true, autoDeclineOptional: true },
+    );
+    const turn = s.engine.runOneTurn();
+    await advance(s.engine).waitForMainPhase(0);
+    s.state.memory = 0;
+    const effects: { effectKey: string }[] = JSON.parse(s.inst("card").activatableEffectsJson || "[]");
+    expect(effects).toHaveLength(1);
+    expect(
+      s.engine.applyIntent(0, {
+        type: "activateEffect",
+        sourceInstanceId: s.inst("card").instanceId,
+        effectKey: effects[0]!.effectKey,
+      }),
+    ).toEqual({ ok: true });
+    await settle(() => s.perm("base").topCard.cardId === "BT27-080" && !s.state.pendingDecision);
+    expect(s.perm("base").stack.map((c) => c.cardId)).toEqual(["BT27-077", "ST23-12"]);
+    expect(s.state.memory).toBe(-3);
+    advance(s.engine).endMainPhaseIfOpen(0);
+    await turn;
+  });
+
   it.each([
     {
       label: "no NightChiropmon in the trash",
