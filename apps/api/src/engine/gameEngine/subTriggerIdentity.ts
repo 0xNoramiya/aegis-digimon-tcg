@@ -3,6 +3,7 @@ import { isTamer, lookupDefinition } from "../cards/cardData.js";
 import type { EffectContext, TriggerInfo } from "../effects/EffectContext.js";
 import type { SubTriggerSubscription } from "../effects/subtriggers.js";
 import { isDigivolutionTrashEvent } from "#api/engine/gameEngine/isDigivolutionTrashEvent";
+import { linkOccurrenceIdentity } from "#api/engine/gameEngine/linkOccurrenceIdentity";
 import type { SubTriggerEventName } from "../effects/EffectContext.js";
 
 const EVENTS_WITH_OCCURRENCE_IDENTITY: ReadonlySet<SubTriggerEventName> = new Set([
@@ -33,8 +34,7 @@ export function subTriggerIdentity(sub: SubTriggerSubscription, trigger?: Trigge
   ].join("|");
   if (trigger !== undefined && sub.event === "whenLinked") {
     const linked = trigger.linkedCardInstanceIds ?? trigger.linkedInstanceIds ?? [];
-    if (linked.length > 0)
-      return `${identity}|link:${trigger.subjectPermanentId ?? ""}:${[...linked].sort().join(",")}`;
+    if (linked.length > 0) return `${identity}|${linkOccurrenceIdentity(trigger.subjectPermanentId, linked)}`;
   }
   if (trigger !== undefined && (sub.event === "whenAnyDigivolves" || sub.event === "whenOneOfYoursDigivolves")) {
     if (trigger.digivolvedInstanceId !== undefined)
