@@ -181,4 +181,5 @@ export interface ArmedSubTrigger {
    * card left the trash while its trigger was pending (KB Q5160, Q6383, Q6396).
    */
   sourceTrashArrival?: number;
+  deletedHostInstanceId?: string;
 }
