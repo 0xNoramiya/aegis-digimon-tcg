@@ -253,7 +253,7 @@ export class ScenarioPage {
                 .first()
                 .click();
             }
-            await panel.getByRole("button", { name: /^Assembly \(\d+ cards\)$/ }).click();
+            await panel.getByRole("button", { name: /^Assembly \(\d+ cards?\)$/ }).click();
           }
         } else if (decision.kind === "selectCards" && decision.options.digiXrosCardId) {
           const noXros = this.page.getByRole("button", { name: "Play without DigiXros", exact: true });

@@ -1447,6 +1447,7 @@ const interfaceMessages = {
   "game.digimonEffectProtectionBadge": "디지몬 내성",
   "game.restriction.attacksAtStartOfMainPhase": "어택해야 함",
   "game.badge.attacksAtStartOfMainPhase": "어택 필수",
+  "game.restriction.attackTargetLocked": "어택 대상 변경 불가",
   "game.restriction.cannotBlock": "블록할 수 없음",
   "game.restriction.cannotSuspend": "레스트할 수 없음",
   "game.restriction.cannotUnsuspend": "액티브가 되지 않음",
@@ -1869,6 +1870,7 @@ const interfaceMessages = {
   "overlay.assemblyNoMaterials": "트래시에 조건을 만족하는 카드가 없습니다.",
   "overlay.assemblySelected": "소재 {needed}장 중 {count}장 선택됨.",
   "overlay.assemblyConfirm": "≪어셈블리≫ ({count}장)",
+  "overlay.assemblyConfirmOne": "≪어셈블리≫ ({count}장)",
   "overlay.assemblyPlayWithout": "≪어셈블리≫ 없이 등장",
   "log.digivolved": "{card}(으)로 진화",
   "log.memoryChanged": "메모리 변동: {from} → {to}",
@@ -2882,6 +2884,7 @@ const interfaceMessages = {
   "redesign.arena.restriction.cannotUnsuspendAtAll":
     "효과로 인해 이 디지몬은 액티브 페이즈에도, 효과로도 액티브가 될 수 없습니다.",
   "redesign.arena.restriction.cannotAttack": "효과로 인해 이 디지몬은 어택할 수 없습니다.",
+  "redesign.arena.restriction.attackTargetLocked": "이 디지몬의 어택 대상은 블록으로도 변경할 수 없습니다.",
   "redesign.arena.restriction.cannotBlock": "효과로 인해 이 디지몬은 블록할 수 없습니다.",
   "redesign.arena.restriction.cannotSuspend": "효과로 인해 이 디지몬은 레스트할 수 없습니다.",
   "redesign.arena.restriction.cannotUnsuspend": "효과로 인해 이 디지몬은 액티브 페이즈에 액티브가 되지 않습니다.",

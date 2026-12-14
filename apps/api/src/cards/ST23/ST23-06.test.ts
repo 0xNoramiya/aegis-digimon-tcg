@@ -30,6 +30,11 @@ describe("ST23-06 Gekkomon", () => {
         s.perm("tamer").stack.length === 1 &&
         s.state.players[0]!.hand.some((card) => card.cardId === "ST23-02" || card.cardId === "ST23-03"),
     );
+    expect(s.events.find((event) => event.kind === "cardsMoved" && event.placedUnder)).toMatchObject({
+      cardIds: [s.perm("tamer").stack[0]!.cardId],
+      seat: 0,
+      placedUnder: { permanentId: s.perm("tamer").permanentId, revealedUnderTamer: true },
+    });
     expect(s.perm("tamer").stack).toHaveLength(1);
     expect(s.perm("tamer").stack[0]!.faceUp).toBe(false);
     expect(s.state.players[0]!.hand.some((card) => card.cardId === "ST23-02" || card.cardId === "ST23-03")).toBe(true);

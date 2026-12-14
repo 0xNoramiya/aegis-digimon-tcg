@@ -1464,6 +1464,7 @@ const interfaceMessages = {
   "game.digimonEffectProtectionBadge": "Perlindungan Digimon",
   "game.restriction.attacksAtStartOfMainPhase": "Harus menyerang",
   "game.badge.attacksAtStartOfMainPhase": "Harus menyerang",
+  "game.restriction.attackTargetLocked": "Target serangan terkunci",
   "game.restriction.cannotBlock": "Tidak bisa block",
   "game.restriction.cannotSuspend": "Tidak bisa suspend",
   "game.restriction.cannotUnsuspend": "Tidak akan unsuspend",
@@ -1893,6 +1894,7 @@ const interfaceMessages = {
   "overlay.assemblyNoMaterials": "Tidak ada kartu yang memenuhi syarat di trash Anda.",
   "overlay.assemblySelected": "{count} dari {needed} material dipilih.",
   "overlay.assemblyConfirm": "Assembly ({count} kartu)",
+  "overlay.assemblyConfirmOne": "Assembly ({count} kartu)",
   "overlay.assemblyPlayWithout": "Mainkan tanpa Assembly",
   "log.digivolved": "Digivolve menjadi {card}",
   "log.memoryChanged": "Memory berubah: {from} → {to}",
@@ -2929,6 +2931,8 @@ const interfaceMessages = {
   "redesign.arena.restriction.cannotUnsuspendAtAll":
     "Sebuah efek mencegah Digimon ini unsuspend, baik saat unsuspend phase maupun oleh efek.",
   "redesign.arena.restriction.cannotAttack": "Sebuah efek mencegah Digimon ini menyerang.",
+  "redesign.arena.restriction.attackTargetLocked":
+    "Target serangan Digimon ini tidak dapat berubah, bahkan dengan memblokir.",
   "redesign.arena.restriction.cannotBlock": "Sebuah efek mencegah Digimon ini melakukan block.",
   "redesign.arena.restriction.cannotSuspend": "Sebuah efek mencegah Digimon ini di-suspend.",
   "redesign.arena.restriction.cannotUnsuspend": "Sebuah efek membuat Digimon ini tetap suspend saat unsuspend phase.",

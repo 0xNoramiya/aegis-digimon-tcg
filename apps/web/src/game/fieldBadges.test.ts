@@ -94,3 +94,14 @@ it("counts the face-down cards in a stack without identifying them", () => {
   );
   expect(sourceCountBadge(permanent)).toMatchObject({ count: 3, faceDown: 2 });
 });
+
+it("shows the attack target lock only while the server projects it", () => {
+  const permanent = new Permanent();
+  permanent.attackTargetLocked = true;
+  expect(restrictionBadges(permanent)).toEqual([
+    expect.objectContaining({ kind: "attackTargetLocked", icon: "targetLock" }),
+  ]);
+  expect(readStatusFlags(permanent).buffs).toBe(1);
+  permanent.attackTargetLocked = false;
+  expect(restrictionBadges(permanent)).toEqual([]);
+});

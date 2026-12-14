@@ -339,6 +339,7 @@ export class BoardProjection {
       byOpponentEffect: true,
     });
     perm.cannotAttack = this.deps.continuous.hasRestriction(perm.permanentId, "attack");
+    perm.attackTargetLocked = this.deps.continuous.hasRestriction(perm.permanentId, "attackTargetChange");
     perm.cannotBlock = this.deps.continuous.hasRestriction(perm.permanentId, "block");
     perm.cannotSuspend = this.deps.continuous.hasRestriction(perm.permanentId, "suspend");
     perm.cannotDigivolve = this.deps.continuous.hasRestriction(perm.permanentId, "digivolve");

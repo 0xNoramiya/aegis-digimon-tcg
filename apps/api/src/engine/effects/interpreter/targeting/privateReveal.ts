@@ -28,14 +28,21 @@ export function revealPrivateRequirementPicks(
   candidates: readonly LooseCandidate[],
   chosen: readonly string[],
   force = false,
-): void {
-  if (!force && !targetHasRequirement(target)) return;
+): string[] {
+  const revealedIds: string[] = [];
+  if (!force && !targetHasRequirement(target)) {
+    return revealedIds;
+  }
   for (const instanceId of chosen) {
     const card = candidates.find((candidate) => candidate.instanceId === instanceId);
     if (card === undefined) continue;
     const isPrivate = PRIVATE_ZONES.some((zone) =>
       looseCardsInZone(ctx, card.ownerSeat, zone).some((candidate) => candidate.instanceId === instanceId),
     );
-    if (force || isPrivate) ctx.fx.revealCard(card.ownerSeat, card.cardId, ctx.source.cardId);
+    if (force || isPrivate) {
+      ctx.fx.revealCard(card.ownerSeat, card.cardId, ctx.source.cardId);
+      revealedIds.push(instanceId);
+    }
   }
+  return revealedIds;
 }
