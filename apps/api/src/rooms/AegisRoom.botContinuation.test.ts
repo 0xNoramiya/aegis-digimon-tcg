@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { ClientState, CloseCode, type Client } from "colyseus";
 import { Phase, type Intent, type Seat } from "@aegis/shared";
 import { CONTINUE_VS_BOT_CHANNEL } from "@aegis/shared/protocol/continueVsBotChannel";
+import { PAGE_EXIT_CLOSE_CODE, PAGE_EXIT_GRACE_SECONDS } from "@aegis/shared/protocol/pageExitCloseCode";
 import { AegisRoom } from "#api/rooms/AegisRoom";
 import { RED_DECK, BLUE_DECK } from "#api/engine/testDecks";
 import fixture from "#api/engine/scenarios/matchRollback.fixture";
@@ -125,6 +126,25 @@ describe("continuing against a bot after the opponent leaves", () => {
     expect(room.state.gameOver).toBe(true);
     expect(recordedResults).toHaveBeenCalledTimes(1);
     expect(room.state.continueVsBotSeat).toBe(-1);
+  });
+
+  it("resumes against a bot after the shorter page exit grace period expires", async () => {
+    const { room, clients, receive } = await start();
+    await playOneCard(room);
+    const departed = clients[1]!;
+    Reflect.set(room, "holdSeatForReconnect", vi.fn().mockRejectedValue(new Error("grace expired")));
+    room.clients.splice(room.clients.indexOf(departed), 1);
+    await room.onLeave(departed, PAGE_EXIT_CLOSE_CODE);
+    await idle();
+
+    expect(room.state.players[1]!.reconnectGraceSeconds).toBe(PAGE_EXIT_GRACE_SECONDS);
+    expect(room.state.continueVsBotSeat).toBe(0);
+    await receive(clients[0]!, CONTINUE_VS_BOT_CHANNEL);
+
+    expect(room.state.gameOver).toBe(false);
+    expect(room.state.practiceContinuation).toBe(true);
+    expect(room.state.players[1]!.connected).toBe(true);
+    expect(bots(room)[1]).toBeDefined();
   });
 
   it("waits until a player who surrendered has left before offering the bot", async () => {

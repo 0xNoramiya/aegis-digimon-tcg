@@ -1,4 +1,16 @@
 {
+  "releases.1.89.6-beta.summary": {
+    "en": "Continue against a bot after your opponent leaves.",
+    "pt-BR": "Continue contra um bot após a saída do oponente.",
+    "es": "Continúa contra un bot cuando tu rival se vaya.",
+    "it": "Continua contro un bot quando il tuo avversario lascia la partita."
+  },
+  "releases.1.89.6-beta.fix.continuation": {
+    "en": "If your opponent closes the page and the reconnection window expires, you can now resume the same match as practice against a bot.",
+    "pt-BR": "Se o oponente fechar a página e o prazo de reconexão expirar, agora você pode retomar a mesma partida como treino contra um bot.",
+    "es": "Si tu rival cierra la página y se agota el plazo de reconexión, ahora puedes retomar la misma partida como práctica contra un bot.",
+    "it": "Se il tuo avversario chiude la pagina e scade il tempo per riconnettersi, ora puoi riprendere la stessa partita come allenamento contro un bot."
+  },
   "releases.1.89.5-beta.summary": {
     "en": "Side decks, quicker reconnect decisions and two new EX14 cards.",
     "pt-BR": "Side decks, menos espera na reconexão e duas novas cartas EX14.",
