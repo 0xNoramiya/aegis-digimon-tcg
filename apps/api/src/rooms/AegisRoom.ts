@@ -13,7 +13,7 @@ import { buildReplayDecks } from "#api/replays/buildReplayDecks";
 import { QuickMatchPreference } from "#api/rooms/QuickMatchPreference";
 import { buildDeckCompositionKey } from "#api/accounts/buildDeckCompositionKey";
 import { SPECTATOR_ACCESS_REVOKED_CLOSE_CODE } from "@aegis/shared/protocol/spectatorAccessRevokedCloseCode";
-import { PAGE_EXIT_CLOSE_CODE } from "@aegis/shared/protocol/pageExitCloseCode";
+import { PAGE_EXIT_CLOSE_CODE, PAGE_EXIT_GRACE_SECONDS } from "@aegis/shared/protocol/pageExitCloseCode";
 import { SEAT_TRANSFERRED_CLOSE_CODE } from "@aegis/shared/protocol/seatTransferredCloseCode";
 import type { ActiveMatch } from "@aegis/shared/protocol/ActiveMatch";
 import type { ActiveMatchClaim } from "@aegis/shared/protocol/ActiveMatchClaim";
@@ -388,7 +388,6 @@ type ConnectionDropParams = {
 
 type ReconnectDeadline = { expiresAt: number; timer: Delayed; expire: () => void };
 
-const PAGE_EXIT_GRACE_SECONDS = 15;
 type HoldSeatParams = { client: Client; graceSeconds: number };
 type HeldReconnection = { tokens: string[]; deadline: ReconnectDeadline };
 

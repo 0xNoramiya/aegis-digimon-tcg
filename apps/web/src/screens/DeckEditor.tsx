@@ -1,3 +1,4 @@
+import { HelpTip } from "@/design/HelpTip";
 import { useTranslatedCardName } from "@/i18n/useTranslatedCardName";
 import { useCardImageLanguage } from "@/screens/cardLanguage/useCardImageLanguage";
 import { findCardArtForLanguage } from "@aegis/shared/cards/findCardArtForLanguage";
@@ -363,13 +364,19 @@ export function DeckEditor({
                 </span>
               }
             />
-            <div className="deck-segmented" role="group" aria-label={t("deck.destination")}>
-              <button type="button" aria-pressed={!addingToSide} onClick={() => setAddingToSide(false)}>
-                {t("deck.main")} + {t("deck.egg")}
-              </button>
-              <button type="button" aria-pressed={addingToSide} onClick={() => setAddingToSide(true)}>
-                {t("deck.side")} · {total(side)}
-              </button>
+            <div className="deck-card-pool__destination">
+              <div className="deck-segmented" role="group" aria-label={t("deck.destination")}>
+                <button type="button" aria-pressed={!addingToSide} onClick={() => setAddingToSide(false)}>
+                  {t("deck.main")} + {t("deck.egg")}
+                </button>
+                <button type="button" aria-pressed={addingToSide} onClick={() => setAddingToSide(true)}>
+                  {t("deck.side")} · {total(side)}
+                </button>
+              </div>
+              <HelpTip label={t("deck.sideHelpTitle")}>
+                <strong>{t("deck.sideHelpTitle")}</strong>
+                <p>{t("deck.sideHelp")}</p>
+              </HelpTip>
             </div>
             <p className="deck-card-pool__hint">{addingToSide ? t("deck.sideHint") : t("deck.builderHint")}</p>
             <div className="deck-card-grid">

@@ -119,12 +119,19 @@
   margin-bottom: var(--ds-space-2);
 }
 
-.deck-card-pool > .deck-segmented {
+.deck-card-pool__destination {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
   margin-bottom: var(--ds-space-2);
-  max-width: 100%;
 }
 
-.deck-card-pool > .deck-segmented > button {
+.deck-card-pool__destination > .deck-segmented {
+  min-width: 0;
+}
+
+.deck-card-pool__destination > .deck-segmented > button {
+  overflow-wrap: anywhere;
   min-height: 36px;
   padding: var(--ds-space-2) var(--ds-space-3);
   line-height: 1.25;

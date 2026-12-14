@@ -1103,7 +1103,10 @@ const interfaceMessages = {
   "game.tooManyMessages": "Sono state inviate troppe azioni insieme. Attendi un momento, poi torna alla lobby.",
   "game.serverUnavailable": "Il server di gioco non è al momento disponibile. Riprova tra poco.",
   "game.opponentDisconnected": "Avversario disconnesso",
-  "game.opponentDisconnectedDetail": "In attesa che l'avversario si riconnetta. La partita riprenderà automaticamente.",
+  "game.opponentPageExitDetail":
+    "L’avversario potrebbe aver chiuso la scheda, ricaricato la pagina o cambiato pagina. La partita riprenderà automaticamente al suo ritorno.",
+  "game.opponentDisconnectedDetail":
+    "L’avversario potrebbe aver perso la connessione. La partita riprenderà automaticamente al suo ritorno.",
   "game.opponentDisconnectedCountdown": "Se non torna entro {time}, vinci la partita.",
   "game.opponentDisconnectedExpired":
     "Il tempo per riconnettersi è scaduto. In attesa che il server concluda la partita.",
@@ -2427,6 +2430,9 @@ const interfaceMessages = {
   "deck.copiesInDeck": "{count} nel mazzo",
   "deck.side": "Side deck",
   "deck.destination": "Aggiungi carte a",
+  "deck.sideHelpTitle": "A cosa serve il side deck?",
+  "deck.sideHelp":
+    "Metti da parte le carte che stai valutando mentre costruisci il mazzo. Non contano per il limite di 50 carte e non entrano in partita. Puoi includerle nell’immagine esportata.",
   "deck.sideHint": "Carte da valutare. Sono escluse dalle partite e dai limiti del mazzo.",
   "deck.moveToSide": "Sposta nel side deck",
   "deck.moveFromSide": "Sposta nel mazzo",

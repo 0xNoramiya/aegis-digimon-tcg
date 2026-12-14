@@ -1187,7 +1187,9 @@ const interfaceMessages = {
   "game.tooManyMessages": "한 번에 너무 많은 동작을 전송했습니다. 잠시 기다린 후 로비로 돌아가 주세요.",
   "game.serverUnavailable": "게임 서버를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도해 주세요.",
   "game.opponentDisconnected": "상대 연결 끊김",
-  "game.opponentDisconnectedDetail": "상대가 다시 연결되기를 기다리는 중입니다. 대전은 자동으로 재개됩니다.",
+  "game.opponentPageExitDetail":
+    "상대가 탭을 닫았거나 페이지를 새로 고치거나 다른 페이지로 이동했을 수 있습니다. 상대가 돌아오면 대전이 자동으로 재개됩니다.",
+  "game.opponentDisconnectedDetail": "상대의 연결이 끊겼을 수 있습니다. 상대가 돌아오면 대전이 자동으로 재개됩니다.",
   "game.opponentDisconnectedCountdown": "{time} 안에 상대가 돌아오지 않으면 내가 승리합니다.",
   "game.opponentDisconnectedExpired": "재접속 대기 시간이 끝났습니다. 서버가 대전을 처리하기를 기다리는 중입니다.",
   "game.leaveMatch": "대전 나가기",
@@ -2468,6 +2470,9 @@ const interfaceMessages = {
   "deck.copiesInDeck": "덱에 {count}장",
   "deck.side": "사이드 덱",
   "deck.destination": "카드 추가 위치",
+  "deck.sideHelpTitle": "사이드 덱이란?",
+  "deck.sideHelp":
+    "덱을 구성할 때 고려 중인 카드를 따로 보관하세요. 50장 제한에 포함되지 않으며 대전에서 사용되지 않습니다. 이미지를 내보낼 때 포함할 수 있습니다.",
   "deck.sideHint": "후보 카드입니다. 대전에 사용되지 않으며 덱 제한에 포함되지 않습니다.",
   "deck.moveToSide": "사이드 덱으로 이동",
   "deck.moveFromSide": "덱으로 이동",

@@ -1197,7 +1197,10 @@ const interfaceMessages = {
   "game.tooManyMessages": "Terlalu banyak aksi dikirim sekaligus. Tunggu sebentar, lalu kembali ke lobi.",
   "game.serverUnavailable": "Server game sedang tidak tersedia. Coba lagi sebentar lagi.",
   "game.opponentDisconnected": "Lawan terputus",
-  "game.opponentDisconnectedDetail": "Menunggu lawan terhubung kembali. Pertandingan akan dilanjutkan secara otomatis.",
+  "game.opponentPageExitDetail":
+    "Lawan mungkin menutup tab, memuat ulang halaman, atau berpindah halaman. Pertandingan akan dilanjutkan otomatis jika lawan kembali.",
+  "game.opponentDisconnectedDetail":
+    "Koneksi lawan mungkin terputus. Pertandingan akan dilanjutkan otomatis jika lawan kembali.",
   "game.opponentDisconnectedCountdown": "Jika mereka tidak kembali dalam waktu {time}, Anda memenangkan pertandingan.",
   "game.opponentDisconnectedExpired":
     "Batas waktu menyambung kembali telah habis. Menunggu server menentukan hasil pertandingan.",
@@ -2506,6 +2509,9 @@ const interfaceMessages = {
   "deck.copiesInDeck": "{count} di deck",
   "deck.side": "Deck cadangan",
   "deck.destination": "Tambahkan kartu ke",
+  "deck.sideHelpTitle": "Apa itu deck cadangan?",
+  "deck.sideHelp":
+    "Sisihkan kartu yang sedang kamu pertimbangkan saat menyusun deck. Kartu ini tidak dihitung dalam batas 50 kartu dan tidak ikut dalam pertandingan. Kamu bisa menyertakannya dalam gambar yang diekspor.",
   "deck.sideHint": "Kartu untuk dipertimbangkan. Tidak digunakan dalam pertandingan atau dihitung dalam batas deck.",
   "deck.moveToSide": "Pindahkan ke deck cadangan",
   "deck.moveFromSide": "Pindahkan ke deck",

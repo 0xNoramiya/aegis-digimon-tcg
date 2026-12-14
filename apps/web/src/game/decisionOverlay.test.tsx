@@ -1270,7 +1270,7 @@ it("shows the shorter reconnect countdown for a departing page", () => {
       <OpponentDroppedOverlay graceSeconds={15} onLeave={() => undefined} />
     </I18nProvider>,
   );
-  expect(screen.getByText(/0:15/)).toBeTruthy();
+  expect(screen.getByText(/closed the tab.*refreshed the page.*0:15/)).toBeTruthy();
 });
 
 it("Discord suggestion 1557418616729768076: counts down from the 60 second grace", () => {
@@ -1280,7 +1280,7 @@ it("Discord suggestion 1557418616729768076: counts down from the 60 second grace
     </I18nProvider>,
   );
 
-  expect(screen.getByText(/1:00/)).toBeTruthy();
+  expect(screen.getByText(/lost their connection.*1:00/)).toBeTruthy();
 });
 
 describe("generic engine selection prompts", () => {

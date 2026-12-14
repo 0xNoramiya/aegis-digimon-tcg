@@ -1197,7 +1197,10 @@ const interfaceMessages = {
   "game.tooManyMessages": "一度に送信された操作が多すぎます。少し待ってからロビーに戻ってください。",
   "game.serverUnavailable": "ゲームサーバーを一時的に利用できません。しばらくしてから再試行してください。",
   "game.opponentDisconnected": "対戦相手の接続が切れました",
-  "game.opponentDisconnectedDetail": "対戦相手の再接続を待っています。対戦は自動的に再開されます。",
+  "game.opponentPageExitDetail":
+    "対戦相手がタブを閉じたか、ページを再読み込みしたか、別のページに移動した可能性があります。戻ると対戦は自動的に再開されます。",
+  "game.opponentDisconnectedDetail":
+    "対戦相手の通信が途切れた可能性があります。再接続すると対戦は自動的に再開されます。",
   "game.opponentDisconnectedCountdown": "対戦相手が{time}以内に戻らない場合、あなたの勝利になります。",
   "game.opponentDisconnectedExpired":
     "再接続の待機時間が終了しました。サーバーが対戦の結果を確定するのを待っています。",
@@ -2490,6 +2493,9 @@ const interfaceMessages = {
   "deck.copiesInDeck": "デッキに{count}枚",
   "deck.side": "サイドデッキ",
   "deck.destination": "カードの追加先",
+  "deck.sideHelpTitle": "サイドデッキとは？",
+  "deck.sideHelp":
+    "デッキ構築中に採用を検討しているカードを置いておけます。50枚の制限には含まれず、対戦では使用されません。画像の書き出し時に含めることができます。",
   "deck.sideHint": "候補カードです。対戦では使用されず、デッキの枚数制限にも含まれません。",
   "deck.moveToSide": "サイドデッキに移動",
   "deck.moveFromSide": "デッキに移動",

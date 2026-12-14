@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { RECONNECT_GRACE_SECONDS } from "@aegis/shared";
+import { RECONNECT_GRACE_SECONDS } from "@aegis/shared/protocol/messages";
+import { PAGE_EXIT_GRACE_SECONDS } from "@aegis/shared/protocol/pageExitCloseCode";
 import { useTranslation } from "../../../i18n";
 import { WaitingOverlay } from "./WaitingOverlay";
 
@@ -24,9 +25,11 @@ export function OpponentDroppedOverlay({ onLeave, graceSeconds = RECONNECT_GRACE
     const interval = window.setInterval(tick, 1000);
     return () => window.clearInterval(interval);
   }, [deadline]);
+  const reason =
+    graceSeconds === PAGE_EXIT_GRACE_SECONDS ? t("game.opponentPageExitDetail") : t("game.opponentDisconnectedDetail");
   const detail =
     remainingSeconds > 0
-      ? `${t("game.opponentDisconnectedDetail")} ${t("game.opponentDisconnectedCountdown", { time: formatCountdown(remainingSeconds) })}`
+      ? `${reason} ${t("game.opponentDisconnectedCountdown", { time: formatCountdown(remainingSeconds) })}`
       : t("game.opponentDisconnectedExpired");
   return (
     <WaitingOverlay

@@ -1,1 +1,2 @@
 export const PAGE_EXIT_CLOSE_CODE = 4412;
+export const PAGE_EXIT_GRACE_SECONDS = 15;

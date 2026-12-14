@@ -163,6 +163,15 @@ for (const width of [390, 1440]) {
       const side = page.getByRole("button", { name: "Side deck · 0" });
       await side.scrollIntoViewIfNeeded();
       await builder.checkBounds(side);
+      const help = page.getByRole("button", { name: "O que é o side deck?" });
+      await builder.checkBounds(help);
+      await help.tap();
+      const explanation = page.getByRole("dialog", { name: "O que é o side deck?" });
+      await expect(explanation).toContainText("não contam para o limite de 50 cartas e ficam fora das partidas");
+      await builder.checkBounds(explanation);
+      await expect(side).toHaveAttribute("aria-pressed", "false");
+      await page.keyboard.press("Escape");
+      await expect(explanation).toBeHidden();
       await side.tap();
       await page
         .locator(".deck-pool-card-actions")
