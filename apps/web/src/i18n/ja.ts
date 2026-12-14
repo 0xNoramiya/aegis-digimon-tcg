@@ -1952,6 +1952,7 @@ const interfaceMessages = {
   "showcase.opponentTook": "相手が手札に加えた",
   "showcase.opponentTookWith": "相手が{source}で手札に加えた",
   "showcase.addedToHand": "手札へ",
+  "showcase.underTamer": "テイマーの下",
   "showcase.notTaken": "選ばれず",
   "field.newOption": "新規",
   "field.newOptionHint": "このターンに使用。",

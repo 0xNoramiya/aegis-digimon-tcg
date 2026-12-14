@@ -1961,6 +1961,7 @@ const interfaceMessages = {
   "showcase.opponentTook": "Lawan mengambil",
   "showcase.opponentTookWith": "Lawan menambahkan ke tangan dengan {source}",
   "showcase.addedToHand": "Ke tangan",
+  "showcase.underTamer": "Di bawah Tamer",
   "showcase.notTaken": "Tidak diambil",
   "field.newOption": "Baru",
   "field.newOptionHint": "Dipakai giliran ini.",

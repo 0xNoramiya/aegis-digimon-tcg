@@ -1867,6 +1867,7 @@ const interfaceMessages = {
   "showcase.opponentTook": "L'avversario ha preso",
   "showcase.opponentTookWith": "L'avversario ha aggiunto alla mano con {source}",
   "showcase.addedToHand": "In mano",
+  "showcase.underTamer": "Sotto un Tamer",
   "showcase.notTaken": "Non presa",
   "field.newOption": "Nuova",
   "field.newOptionHint": "Usata in questo turno.",
