@@ -453,8 +453,8 @@ for (const locale of ["en", "pt-BR"]) {
   test(`Counter actions fit their labels and stay reachable in ${locale}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     const panel = await new MobilePromptPreview(page).open("counter-sources", locale);
-    const actions = panel.locator(".counter-overlay__confirm button");
-    await expect(actions).toHaveCount(3);
+    await expect(page.getByRole("dialog", { name: /Counter/ })).toHaveCount(0);
+    await expect(panel).toContainText(locale === "en" ? "Tap a card in hand" : "Escolha na mão");
     for (const viewport of [
       { width: 390, height: 844 },
       { width: 320, height: 740 },
@@ -463,20 +463,12 @@ for (const locale of ["en", "pt-BR"]) {
       { width: 1440, height: 900 },
     ]) {
       await page.setViewportSize(viewport);
-      for (const card of await panel.locator(".counter-sources__card").all()) {
-        await expect(card).toBeInViewport({ ratio: 1 });
-      }
-      for (const action of await actions.all()) {
-        await expect(action).toBeInViewport({ ratio: 1 });
-        expect(await action.evaluate((button) => button.scrollWidth - button.clientWidth)).toBeLessThanOrEqual(1);
+      await expect(panel.locator(".board-prompt__text")).toBeInViewport({ ratio: 1 });
+      await expect(panel.locator(".board-prompt__decline")).toBeInViewport({ ratio: 1 });
+      if (viewport.width < 768 || viewport.height < 520) {
+        expect((await panel.boundingBox())!.height).toBeLessThanOrEqual(96);
+        expect(await panel.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1);
       }
     }
-    await page.setViewportSize({ width: 390, height: 844 });
-    const activate = panel.locator(".counter-overlay__activate");
-    await expect(activate).toBeDisabled();
-    const field = panel.locator(".counter-sources__card").first();
-    await field.click();
-    await expect(field).toHaveAttribute("aria-pressed", "true");
-    await expect(activate).toBeEnabled();
   });
 }

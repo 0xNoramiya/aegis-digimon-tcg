@@ -56,85 +56,6 @@ export function counterSources({
   return { sourceKeyOf, sourceKeys, fieldSourceByPermanent, mustPickSource: sourceKeys.length > 1 };
 }
 
-const SOURCE_ART_WIDTH = 64;
-
-type CounterSource = {
-  key: string;
-  instanceId: string;
-  zone: "field" | "hand";
-  cardId: string;
-  copies: number;
-  effects: string[];
-};
-
-type CounterAttack = { attackerCardId?: string; attackerDp?: number; targetCardId?: string };
-
-function CounterSourcePicker({
-  sources,
-  selectedKey,
-  onPick,
-}: {
-  sources: readonly CounterSource[];
-  selectedKey?: string;
-  onPick: (instanceId: string) => void;
-}) {
-  const getCardName = useTranslatedCardName();
-  const { t } = useTranslation();
-  const groups = (["field", "hand"] as const)
-    .map((zone) => ({
-      zone,
-      label: t(zone === "field" ? "overlay.counterZoneField" : "overlay.counterZoneHand"),
-      items: sources.filter((source) => source.zone === zone),
-    }))
-    .filter((group) => group.items.length > 0);
-  return (
-    <div className="counter-sources">
-      {groups.map((group) => (
-        <section className="counter-sources__group" key={group.zone} aria-label={group.label}>
-          <h3 className="counter-sources__zone">{group.label}</h3>
-          <div className="counter-sources__grid">
-            {group.items.map((source) => {
-              const name = getCardName(source.cardId);
-              return (
-                <button
-                  type="button"
-                  key={source.key}
-                  className="counter-sources__card"
-                  aria-pressed={source.key === selectedKey}
-                  aria-label={t(
-                    group.zone === "hand" ? "overlay.counterSourceInHand" : "overlay.counterSourceOnField",
-                    { card: name },
-                  )}
-                  onClick={() => onPick(source.instanceId)}
-                >
-                  <span className="counter-sources__art">
-                    <CardArt cardId={source.cardId} width={SOURCE_ART_WIDTH} />
-                    {source.copies > 1 ? <span className="counter-sources__copies">×{source.copies}</span> : null}
-                  </span>
-                  <span className="counter-sources__details">
-                    <strong className="counter-sources__name">{name}</strong>
-                    {source.effects.map((effect) => (
-                      <span className="counter-sources__effect" key={effect}>
-                        {effect}
-                      </span>
-                    ))}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </section>
-      ))}
-    </div>
-  );
-}
-
-/**
- * With one source the rail asks and confirms beside the board. With several, a centered
- * dialog lists every source with its effect, and Activate confirms the picked one. Blast
- * hosts are chosen in a card gallery, since same-name hosts differ only by their art.
- * Every submitted route is one the server offered.
- */
 export function CounterOverlay({
   eligibleCounters,
   getCardId,
@@ -144,7 +65,6 @@ export function CounterOverlay({
   handInstanceIds,
   onActivate,
   onPass,
-  attack,
 }: {
   eligibleCounters: CounterChoice[];
   getCardId: (instanceId: string) => string | undefined;
@@ -155,28 +75,17 @@ export function CounterOverlay({
   handInstanceIds: readonly string[];
   onActivate: (instanceId: string, effectKey: string) => void;
   onPass: () => void;
-  attack?: CounterAttack;
 }) {
   const getCardName = useTranslatedCardName();
   const translations = useCardTranslations({ includePrintedText: true });
   const { t } = useTranslation();
   const { isViewingBoard, openBoard, boardReturn } = useBoardPreview();
   if (isViewingBoard) return boardReturn;
-  const {
-    sourceKeyOf,
-    sourceKeys,
-    mustPickSource: hasMultipleSources,
-  } = counterSources({
+  const { sourceKeyOf, sourceKeys, mustPickSource } = counterSources({
     eligibleCounters,
     handInstanceIds,
     fieldPermanentOf,
   });
-  const pickerKeyOf = (instanceId: string) =>
-    sourceKeyOf(instanceId).startsWith("hand:")
-      ? `hand-card:${getCardId(instanceId) ?? instanceId}`
-      : sourceKeyOf(instanceId);
-  const mustPickSource =
-    hasMultipleSources && new Set(eligibleCounters.map((choice) => pickerKeyOf(choice.instanceId))).size > 1;
   const onlySource = sourceKeys.length === 1 && sourceKeys[0]!.startsWith("field:") ? sourceKeys[0] : undefined;
   const selectedSource = selectedInstanceId ? sourceKeyOf(selectedInstanceId) : onlySource;
   const choices = selectedSource
@@ -184,11 +93,10 @@ export function CounterOverlay({
     : [];
   const selectedBlast = choices.some((choice) => counterTargetIds(choice.effectKey));
 
-  const inlineChoices = choices;
   // Identical hand partners offer the same action. Keep one server-provided route
   // per card while preserving distinct hosts, field sources and DNA ingredient order.
   const uniqueChoices = new Map<string, CounterChoice>();
-  for (const choice of inlineChoices) {
+  for (const choice of choices) {
     const target = counterTargetIds(choice.effectKey);
     const partnerCardId = target?.handInstanceId ? getCardId(target.handInstanceId) : undefined;
     const route = partnerCardId
@@ -202,33 +110,25 @@ export function CounterOverlay({
   const blastLabel = choices.some((choice) => choice.effectKey.startsWith("blast-dna-digivolve:"))
     ? t("decision.choice.counterBlastDnaTitle")
     : t("decision.choice.counterBlastTitle");
-  const loneChoice = !selectedBlast && inlineChoices.length === 1 ? inlineChoices[0] : undefined;
+  const loneChoice = !selectedBlast && choices.length === 1 ? choices[0] : undefined;
   const sourceCardId = selectedInstanceId
     ? getCardId(selectedInstanceId)
     : choices[0]
       ? getCardId(choices[0].instanceId)
       : undefined;
   const loneCardId = loneChoice ? getCardId(loneChoice.instanceId) : undefined;
-  // With another source to pick, the confirm step backs out to that pick instead of passing.
-  const cancelsToPick = mustPickSource && selectedInstanceId !== undefined && !selectedBlast;
   const pickingInHand = !selectedSource && sourceKeys.some((key) => key.startsWith("hand:"));
   const pickingOnField = !selectedSource && sourceKeys.some((key) => key.startsWith("field:"));
-  const variant: BoardPromptVariant = pickingInHand
-    ? "selection"
-    : pickingOnField || selectedBlast
-      ? "field-selection"
-      : "prompt";
-  const prompt = selectedBlast
-    ? t("overlay.counterChooseField")
-    : loneCardId
-      ? t("overlay.counterActivatePrompt", { card: getCardName(loneCardId) })
-      : pickingInHand && pickingOnField
-        ? t("overlay.counterChooseSource")
-        : pickingInHand
-          ? t("overlay.counterChooseHand")
-          : pickingOnField
-            ? t("overlay.counterChooseFieldSource")
-            : t("overlay.counterPrompt");
+  const variant: BoardPromptVariant = mustPickSource || pickingInHand ? "selection" : "prompt";
+  const prompt = loneCardId
+    ? t("overlay.counterActivatePrompt", { card: getCardName(loneCardId) })
+    : pickingInHand && pickingOnField
+      ? t("overlay.counterChooseSource")
+      : pickingInHand
+        ? t("overlay.counterChooseHand")
+        : pickingOnField
+          ? t("overlay.counterChooseFieldSource")
+          : t("overlay.counterPrompt");
   const choiceLabel = (choice: CounterChoice) => {
     if (choice.effectKey.startsWith("blast-dna-digivolve:")) {
       return t("decision.choice.counterBlastDnaShort");
@@ -240,86 +140,6 @@ export function CounterOverlay({
     const description = getTranslatedCardText({ text: choice.description, translations, cardId });
     return `${getCardName(cardId ?? "")} · ${description}`;
   };
-  const effectLabel = (choice: CounterChoice) =>
-    counterTargetIds(choice.effectKey) ? t("overlay.counterKindBlastAce") : t("overlay.counterKindCounter");
-  if (mustPickSource && !selectedBlast) {
-    const sources = new Map<string, CounterSource>();
-    for (const key of sourceKeys) {
-      const sourceChoices = eligibleCounters.filter((choice) => sourceKeyOf(choice.instanceId) === key);
-      const instanceId = sourceChoices[0]!.instanceId;
-      const pickerKey = pickerKeyOf(instanceId);
-      const existing = sources.get(pickerKey);
-      if (existing) {
-        existing.copies += 1;
-        continue;
-      }
-      sources.set(pickerKey, {
-        key: pickerKey,
-        instanceId,
-        zone: key.startsWith("hand:") ? "hand" : "field",
-        cardId: getCardId(instanceId) ?? "",
-        copies: 1,
-        effects: [...new Set(sourceChoices.map(effectLabel))],
-      });
-    }
-    const attackerName = attack?.attackerCardId ? getCardName(attack.attackerCardId) : undefined;
-    const attackSummary = attackerName
-      ? attack?.targetCardId
-        ? t("overlay.counterAttackOnDigimon", {
-            attacker: attackerName,
-            dp: (attack.attackerDp ?? 0).toLocaleString(),
-            target: getCardName(attack.targetCardId),
-          })
-        : t("overlay.counterAttackOnYou", { attacker: attackerName, dp: (attack?.attackerDp ?? 0).toLocaleString() })
-      : t("overlay.counterPrompt");
-    return (
-      <CardPromptFrame
-        surface="center"
-        className="counter-overlay--sources"
-        cardId={attack?.attackerCardId}
-        label={t("overlay.counterTiming")}
-        eyebrow={t("decision.choice.counterMarker")}
-        title={t("overlay.counterChooseCard")}
-        description={attackSummary}
-        onBack={selectedInstanceId ? () => onSelectInstance(undefined) : undefined}
-        reserveHand={false}
-        boardAction={false}
-      >
-        <CounterSourcePicker
-          sources={[...sources.values()]}
-          selectedKey={selectedInstanceId ? pickerKeyOf(selectedInstanceId) : undefined}
-          onPick={onSelectInstance}
-        />
-        <div className="counter-overlay__confirm">
-          <DecisionViewBoardButton onOpenBoard={openBoard} />
-          <Button className="counter-overlay__pass" variant="secondary" onClick={onPass}>
-            {t("overlay.passCounterShort")}
-          </Button>
-          {uniqueChoices.size > 1 ? (
-            [...uniqueChoices.values()].map((choice) => (
-              <Button
-                key={`${choice.instanceId}-${choice.effectKey}`}
-                className="counter-overlay__activate"
-                icon={Icons.Sparkles}
-                onClick={() => onActivate(choice.instanceId, choice.effectKey)}
-              >
-                {choiceLabel(choice)}
-              </Button>
-            ))
-          ) : (
-            <Button
-              className="counter-overlay__activate"
-              icon={Icons.Sparkles}
-              disabled={!loneChoice}
-              onClick={() => loneChoice && onActivate(loneChoice.instanceId, loneChoice.effectKey)}
-            >
-              {t("overlay.activateCounter")}
-            </Button>
-          )}
-        </div>
-      </CardPromptFrame>
-    );
-  }
   if (selectedBlast) {
     const offered = [...uniqueChoices.values()];
     const changeCardLabel = mustPickSource ? t("overlay.counterBack") : t("common.cancel");
@@ -327,7 +147,7 @@ export function CounterOverlay({
       return (
         <BoardPromptRail
           variant="field-selection"
-          className="board-prompt--counter"
+          className="board-prompt--counter board-prompt--counter-compact"
           label={t("overlay.counterTiming")}
           eyebrow={blastLabel}
           art={sourceCardId}
@@ -391,11 +211,11 @@ export function CounterOverlay({
   return (
     <BoardPromptRail
       variant={variant}
-      className="board-prompt--counter"
+      className={choices.length > 1 ? "board-prompt--counter" : "board-prompt--counter board-prompt--counter-compact"}
       handSpace="keepVisible"
       label={t("overlay.counterTiming")}
-      eyebrow={selectedBlast ? blastLabel : t("decision.choice.counterMarker")}
-      art={sourceCardId}
+      eyebrow={t("decision.choice.counterMarker")}
+      art={mustPickSource ? undefined : sourceCardId}
       artWidth={COUNTER_ART_WIDTH}
       prompt={prompt}
       onOpenDialog={selectedInstanceId ? () => onSelectInstance(undefined) : undefined}
@@ -421,16 +241,10 @@ export function CounterOverlay({
           </Button>
         ))
       )}
-      {cancelsToPick ? (
-        <Button className="board-prompt__decline" full variant="secondary" onClick={() => onSelectInstance(undefined)}>
-          {t("common.cancel")}
-        </Button>
-      ) : (
-        <Button className="board-prompt__decline" full variant="secondary" onClick={onPass}>
-          {t("overlay.passCounterShort")}
-        </Button>
-      )}
-      <DecisionViewBoardButton onOpenBoard={openBoard} />
+      <Button className="board-prompt__decline" full variant="secondary" onClick={onPass}>
+        {t("overlay.passCounterShort")}
+      </Button>
+      {!loneChoice || !mustPickSource ? <DecisionViewBoardButton onOpenBoard={openBoard} /> : null}
     </BoardPromptRail>
   );
 }

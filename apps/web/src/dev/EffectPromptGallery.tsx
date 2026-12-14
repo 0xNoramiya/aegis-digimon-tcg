@@ -91,7 +91,7 @@ export const EFFECT_PROMPT_CASES = [
   ["collision-empty", "Collision · no remaining blocker", "left"],
   ["alliance", "Alliance · choose ally on field", "left"],
   ["alliance-empty", "Alliance · no ally (automatic pass)", "none"],
-  ["counter-sources", "Counter · choose source", "center"],
+  ["counter-sources", "Counter · choose on board", "left"],
   ["counter-blast", "Counter · multiple Blast routes", "center"],
   ["counter-field", "Counter · single field action", "left"],
   ["barrier", "Barrier · use / decline", "left"],
