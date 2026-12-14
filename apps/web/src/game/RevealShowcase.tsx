@@ -56,7 +56,7 @@ export function RevealShowcase({
       return undefined;
     }
     if (card.underTamer) {
-      return t("overlay.zone.underTamer");
+      return t("showcase.underTamer");
     }
     return t(card.taken ? "showcase.addedToHand" : "showcase.notTaken");
   }

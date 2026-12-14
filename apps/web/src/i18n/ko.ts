@@ -1937,6 +1937,7 @@ const interfaceMessages = {
   "showcase.opponentTook": "상대가 패에 추가",
   "showcase.opponentTookWith": "상대가 {source}의 효과로 패에 추가",
   "showcase.addedToHand": "패로",
+  "showcase.underTamer": "테이머 아래",
   "showcase.notTaken": "선택 안 됨",
   "field.newOption": "신규",
   "field.newOptionHint": "이번 턴에 사용.",
