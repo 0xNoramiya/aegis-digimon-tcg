@@ -74,7 +74,7 @@ for (const viewport of [
           pending: undefined,
         });
       await expect(rail).toBeVisible();
-      await rail.getByRole("button", { name: "Pass Counter" }).click();
+      await rail.getByRole("button", { name: "Pass", exact: true }).click();
       await expect(rail).toHaveCount(0);
 
       await expect

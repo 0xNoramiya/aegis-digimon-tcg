@@ -1289,7 +1289,6 @@ export const ptBR: Record<keyof typeof en, string> = {
   "overlay.counterChooseCard": "Escolha seu Counter",
   "overlay.counterChooseHand": "Toque em uma carta da mão para usar o [Counter] dela.",
   "overlay.counterChooseField": "Escolha um Digimon para o Blast.",
-  "overlay.passCounterShort": "Passar Counter",
   "overlay.counterActivatePrompt": "Ativar o [Counter] de {card}?",
   "overlay.activateCounter": "Ativar",
   "overlay.counterChooseFieldSource": "Toque em um Digimon no campo para usar o [Counter] dele.",

@@ -159,7 +159,7 @@ export function CounterOverlay({
             {changeCardLabel}
           </Button>
           <Button className="board-prompt__decline" full variant="secondary" onClick={onPass}>
-            {t("overlay.passCounterShort")}
+            {t("overlay.passNoSelection")}
           </Button>
         </BoardPromptRail>
       );
@@ -203,7 +203,7 @@ export function CounterOverlay({
           </Button>
         ) : null}
         <Button full variant="secondary" onClick={onPass}>
-          {t("overlay.passCounterShort")}
+          {t("overlay.passNoSelection")}
         </Button>
       </CardPromptFrame>
     );
@@ -242,7 +242,7 @@ export function CounterOverlay({
         ))
       )}
       <Button className="board-prompt__decline" full variant="secondary" onClick={onPass}>
-        {t("overlay.passCounterShort")}
+        {t("overlay.passNoSelection")}
       </Button>
       {!loneChoice || !mustPickSource ? <DecisionViewBoardButton onOpenBoard={openBoard} /> : null}
     </BoardPromptRail>

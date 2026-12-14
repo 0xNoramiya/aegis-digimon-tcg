@@ -1539,7 +1539,6 @@ const interfaceMessages = {
   "overlay.counterChooseCard": "Pilih Counter Anda",
   "overlay.counterChooseHand": "Ketuk kartu di tangan Anda untuk menggunakan [Counter]-nya.",
   "overlay.counterChooseField": "Pilih Digimon di bawah ini untuk Blast Digivolve.",
-  "overlay.passCounterShort": "Lewati Counter",
   "overlay.counterActivatePrompt": "Aktifkan [Counter] dari {card}?",
   "overlay.activateCounter": "Aktifkan",
   "overlay.counterChooseFieldSource": "Ketuk Digimon di field untuk menggunakan [Counter]-nya.",

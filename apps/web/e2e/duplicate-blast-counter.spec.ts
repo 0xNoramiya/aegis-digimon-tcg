@@ -57,7 +57,7 @@ test("tapping the second identical ACE in hand Blast Digivolves the selected cop
   const target = page.locator(`[data-drop="perm-you"][data-id="${host}"]`);
   await expect(target).toHaveAttribute("aria-pressed", "false");
   await expect(field).not.toHaveAttribute("aria-pressed");
-  await expect(rail.getByRole("button", { name: "Pass Counter" })).toBeInViewport({ ratio: 1 });
+  await expect(rail.getByRole("button", { name: "Pass", exact: true })).toBeInViewport({ ratio: 1 });
   await target.tap();
   await expect
     .poll(async () => {

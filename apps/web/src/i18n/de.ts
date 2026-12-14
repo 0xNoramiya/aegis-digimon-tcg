@@ -1574,7 +1574,6 @@ const interfaceMessages = {
   "overlay.counterChooseCard": "Wählen Sie Ihren [Counter]",
   "overlay.counterChooseHand": "Tippen Sie auf eine Karte auf Ihrer Hand, um ihren [Counter] zu verwenden.",
   "overlay.counterChooseField": "Wählen Sie unten ein Digimon für die Blast-Digitation.",
-  "overlay.passCounterShort": "[Counter] passen",
   "overlay.counterActivatePrompt": "[Counter] von {card} aktivieren?",
   "overlay.activateCounter": "Aktivieren",
   "overlay.counterChooseFieldSource": "Tippen Sie auf ein Digimon auf dem Feld, um seinen [Counter] zu verwenden.",

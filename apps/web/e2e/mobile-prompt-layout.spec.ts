@@ -455,6 +455,7 @@ for (const locale of ["en", "pt-BR"]) {
     const panel = await new MobilePromptPreview(page).open("counter-sources", locale);
     await expect(page.getByRole("dialog", { name: /Counter/ })).toHaveCount(0);
     await expect(panel).toContainText(locale === "en" ? "Tap a card in hand" : "Escolha na mão");
+    await expect(panel.locator(".board-prompt__decline")).toHaveText(locale === "en" ? "Pass" : "Passar");
     for (const viewport of [
       { width: 390, height: 844 },
       { width: 320, height: 740 },

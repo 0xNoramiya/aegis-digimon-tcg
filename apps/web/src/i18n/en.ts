@@ -1285,7 +1285,6 @@ export const en = {
   "overlay.counterChooseCard": "Choose your counter",
   "overlay.counterChooseHand": "Tap a card in your hand to use its [Counter].",
   "overlay.counterChooseField": "Choose a Digimon for Blast Digivolve.",
-  "overlay.passCounterShort": "Pass Counter",
   "overlay.counterActivatePrompt": "Activate the [Counter] of {card}?",
   "overlay.activateCounter": "Activate",
   "overlay.counterChooseFieldSource": "Tap a Digimon on the field to use its [Counter].",

@@ -194,6 +194,9 @@ body:has(.board-prompt--counter:not([data-variant="prompt"])) .game-permanent--c
       white-space: normal;
       overflow-wrap: normal;
     }
+    .board-prompt__actions > .board-prompt__decline {
+      padding-inline: var(--ds-space-2);
+    }
     .board-prompt__use svg {
       display: none;
     }

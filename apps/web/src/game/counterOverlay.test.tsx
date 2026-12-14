@@ -277,7 +277,7 @@ it("picks a hand Counter in the hand and returns from Blast host selection", () 
   expect(rail.getByText("Choose a Digimon for Blast Digivolve.")).toBeTruthy();
   fireEvent.click(rail.getByRole("button", { name: "Change card" }));
   expect(screen.getByText(/Tap a card in your hand/)).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: "Pass Counter" }));
+  fireEvent.click(screen.getByRole("button", { name: "Pass" }));
   expect(pass).toHaveBeenCalledOnce();
 });
 
@@ -375,7 +375,7 @@ it("asks a lone field counter as a left yes/no prompt", () => {
   expect(within(rail).queryByText(/Place 1 of each player's Digimon/)).toBeNull();
   fireEvent.click(within(rail).getByRole("button", { name: "Activate" }));
   expect(activate).toHaveBeenCalledWith("kentaurosmon", "EX13-036/counter");
-  fireEvent.click(within(rail).getByRole("button", { name: "Pass Counter" }));
+  fireEvent.click(within(rail).getByRole("button", { name: "Pass" }));
   expect(pass).toHaveBeenCalledOnce();
 });
 
@@ -475,7 +475,7 @@ it("keeps the lone Counter pass action on the left when no legal route remains",
   expect(screen.queryByRole("region", { name: "Counter timing" })).toBeNull();
   const rail = screen.getByRole("dialog", { name: "Counter timing" });
   expect(rail.getAttribute("data-prompt-surface")).toBe("left");
-  fireEvent.click(within(rail).getByRole("button", { name: "Pass Counter" }));
+  fireEvent.click(within(rail).getByRole("button", { name: "Pass" }));
   expect(pass).toHaveBeenCalledOnce();
   expect(activate).not.toHaveBeenCalled();
 });

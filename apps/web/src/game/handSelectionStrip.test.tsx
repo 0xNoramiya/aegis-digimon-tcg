@@ -200,7 +200,7 @@ describe("selection inspection gestures", () => {
           selection={{ selectableInstanceIds: ["a"], pickedInstanceIds: [], onToggle }}
         />
         <button type="button" onClick={onPass}>
-          Pass Counter
+          Pass
         </button>
       </I18nProvider>,
     );
@@ -208,7 +208,7 @@ describe("selection inspection gestures", () => {
     fireEvent.pointerDown(card, { pointerId: 1, pointerType: "touch", clientX: 50, clientY: 50 });
     fireEvent.pointerUp(card, { pointerId: 1, pointerType: "touch", clientX: 50, clientY: 50 });
     // Android Chrome hit-tests the tap's click after the pick moved the prompt under the finger.
-    fireEvent.click(getByRole("button", { name: "Pass Counter" }), { detail: 1 });
+    fireEvent.click(getByRole("button", { name: "Pass" }), { detail: 1 });
     expect(onToggle).toHaveBeenCalledExactlyOnceWith("a");
     expect(onPass).not.toHaveBeenCalled();
   });

@@ -1534,7 +1534,6 @@ const interfaceMessages = {
   "overlay.counterChooseCard": "カウンターを選んでください",
   "overlay.counterChooseHand": "手札のカードをタップして【カウンター】を使用します。",
   "overlay.counterChooseField": "ブラスト進化させるデジモンを下から選んでください。",
-  "overlay.passCounterShort": "カウンターをパス",
   "overlay.counterActivatePrompt": "{card}の【カウンター】を発動しますか？",
   "overlay.activateCounter": "発動",
   "overlay.counterChooseFieldSource": "場のデジモンをタップして【カウンター】を使用します。",
