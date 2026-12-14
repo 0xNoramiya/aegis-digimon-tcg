@@ -56,7 +56,7 @@ export function counterSources({
   return { sourceKeyOf, sourceKeys, fieldSourceByPermanent, mustPickSource: sourceKeys.length > 1 };
 }
 
-const SOURCE_ART_WIDTH = 96;
+const SOURCE_ART_WIDTH = 64;
 
 type CounterSource = {
   key: string;
@@ -111,12 +111,14 @@ function CounterSourcePicker({
                     <CardArt cardId={source.cardId} width={SOURCE_ART_WIDTH} />
                     {source.copies > 1 ? <span className="counter-sources__copies">×{source.copies}</span> : null}
                   </span>
-                  <strong className="counter-sources__name">{name}</strong>
-                  {source.effects.map((effect) => (
-                    <span className="counter-sources__effect" key={effect}>
-                      {effect}
-                    </span>
-                  ))}
+                  <span className="counter-sources__details">
+                    <strong className="counter-sources__name">{name}</strong>
+                    {source.effects.map((effect) => (
+                      <span className="counter-sources__effect" key={effect}>
+                        {effect}
+                      </span>
+                    ))}
+                  </span>
                 </button>
               );
             })}
