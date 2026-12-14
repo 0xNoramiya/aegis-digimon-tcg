@@ -319,6 +319,39 @@ describe("MirageGaogamon: Burst Mode complete effects", () => {
     }
   });
 
+  it.each([
+    ["BT27-030", true],
+    ["BT25-027", false],
+  ] as const)("offers Evade after %s prevents deletion and preserves the earlier protection", async (base, accept) => {
+    const s = setupEngine(
+      {
+        0: {
+          battleArea: [
+            { card: "BT27-035", as: "source", under: [base] },
+            { card: "BT1-085", as: "tamer", under: [{ card: "BT1-009", faceUp: false }] },
+          ],
+        },
+        1: { battleArea: ["BT1-010"], hand: [{ card: "ST1-16", as: "gaia" }] },
+      },
+      { autoAcceptOptional: true, autoSelectCards: true, preferTriggerKeys: [base] },
+    );
+    s.state.turnSeat = 1;
+    s.state.memory = 10;
+    await s.ready();
+    const permanentId = s.perm("source").permanentId;
+    const gaia = s.inst("gaia").instanceId;
+    expect(s.engine.applyIntent(1, { type: "playCard", instanceId: gaia })).toEqual({ ok: true });
+    const resolved = () => s.state.players[1]!.trash.some((card) => card.instanceId === gaia);
+    await settle(() => resolved() || s.events.some((event) => event.kind === "evadePrompt"));
+    expect(s.perm("tamer").stack).toHaveLength(0);
+    expect(s.events).toContainEqual(expect.objectContaining({ kind: "evadePrompt", permanentId }));
+    expect(s.engine.applyIntent(0, { type: "respondEvade", permanentId, accept })).toEqual({ ok: true });
+    await settle(resolved);
+    expect(s.state.players[0]!.battleArea.map((card) => card.permanentId)).toContain(permanentId);
+    expect(s.perm("source").isSuspended).toBe(accept);
+    expect(s.state.pendingDecision).toBeUndefined();
+  });
+
   it("uses Evade to prevent deletion by suspending", async () => {
     const s = setupEngine(
       {

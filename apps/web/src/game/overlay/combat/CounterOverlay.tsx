@@ -160,11 +160,21 @@ export function CounterOverlay({
   const { t } = useTranslation();
   const { isViewingBoard, openBoard, boardReturn } = useBoardPreview();
   if (isViewingBoard) return boardReturn;
-  const { sourceKeyOf, sourceKeys, mustPickSource } = counterSources({
+  const {
+    sourceKeyOf,
+    sourceKeys,
+    mustPickSource: hasMultipleSources,
+  } = counterSources({
     eligibleCounters,
     handInstanceIds,
     fieldPermanentOf,
   });
+  const pickerKeyOf = (instanceId: string) =>
+    sourceKeyOf(instanceId).startsWith("hand:")
+      ? `hand-card:${getCardId(instanceId) ?? instanceId}`
+      : sourceKeyOf(instanceId);
+  const mustPickSource =
+    hasMultipleSources && new Set(eligibleCounters.map((choice) => pickerKeyOf(choice.instanceId))).size > 1;
   const onlySource = sourceKeys.length === 1 && sourceKeys[0]!.startsWith("field:") ? sourceKeys[0] : undefined;
   const selectedSource = selectedInstanceId ? sourceKeyOf(selectedInstanceId) : onlySource;
   const choices = selectedSource
@@ -230,10 +240,6 @@ export function CounterOverlay({
   };
   const effectLabel = (choice: CounterChoice) =>
     counterTargetIds(choice.effectKey) ? t("overlay.counterKindBlastAce") : t("overlay.counterKindCounter");
-  const pickerKeyOf = (instanceId: string) =>
-    sourceKeyOf(instanceId).startsWith("hand:")
-      ? `hand-card:${getCardId(instanceId) ?? instanceId}`
-      : sourceKeyOf(instanceId);
   if (mustPickSource && !selectedBlast) {
     const sources = new Map<string, CounterSource>();
     for (const key of sourceKeys) {
