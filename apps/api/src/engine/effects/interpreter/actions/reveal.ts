@@ -771,6 +771,7 @@ export async function runRevealAdd(ctx: EffectContext, action: Extract<Action, {
       }
       // Move the revealed card from the revealed pool to the host's digivolution stack (bottom).
       const placed = await ctx.fx.placeUnder(hostPermanentId, [instanceId], {
+        revealedIds: [instanceId],
         faceUp: faceDown === true ? false : undefined,
       });
       if ((placed?.length ?? 0) > 0) placedAny = true;
@@ -802,7 +803,10 @@ export async function runRevealAdd(ctx: EffectContext, action: Extract<Action, {
         });
         if (chosen.length > 0) hostPermanentId = chosen[0]!;
       }
-      await ctx.fx.placeUnder(hostPermanentId, [instanceId], { faceUp: faceDown === true ? false : undefined });
+      await ctx.fx.placeUnder(hostPermanentId, [instanceId], {
+        revealedIds: [instanceId],
+        faceUp: faceDown === true ? false : undefined,
+      });
     }
   }
   // The rest: send to deck bottom/top (trash is rarer; treated as deckBottom). A

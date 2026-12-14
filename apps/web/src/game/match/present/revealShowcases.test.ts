@@ -505,3 +505,43 @@ it("assigns separate discarded-source ownership to effects sharing a server batc
   expect(result.panels).toHaveLength(2);
   expect(result.panels[0]?.resolutionId).not.toBe(result.panels[1]?.resolutionId);
 });
+
+it("marks a revealed Tamer material independently from a hand pick across batches", () => {
+  const recent = new Map<0 | 1, RevealShowcase>();
+  const next = keys();
+  revealShowcasesFromEvents(
+    [
+      ...opponentReveal,
+      { kind: "cardsMoved", seat: OPPONENT, from: "deck", to: "hand", cardIds: ["BT4-109"], instanceIds: ["hand"] },
+    ],
+    VIEWER,
+    next,
+    recent,
+  );
+  const move = {
+    kind: "cardsMoved",
+    from: "deck",
+    to: "battleArea",
+    seat: OPPONENT,
+    instanceIds: ["material"],
+    placedUnder: { permanentId: "tamer" },
+  } as const;
+  expect(revealShowcasesFromEvents([{ ...move, instanceIds: ["private"] }], VIEWER, next, recent)).toEqual([]);
+  const rows = revealShowcasesFromEvents(
+    [
+      {
+        ...move,
+        instanceIds: ["material"],
+        cardIds: ["BT17-077"],
+        placedUnder: { permanentId: "tamer", revealedUnderTamer: true },
+      },
+    ],
+    VIEWER,
+    next,
+    recent,
+  );
+  expect(rows[0]?.cards).toMatchObject([
+    { cardId: "BT4-109", taken: true },
+    { cardId: "BT17-077", taken: true, underTamer: true },
+  ]);
+});

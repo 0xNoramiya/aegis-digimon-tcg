@@ -9,7 +9,7 @@ import { runCardReveal } from "../cardReveal";
 export interface RevealShowcaseCard {
   cardId: string;
   artId?: string;
-  /** In an outcome row: whether this card went to the opponent's hand. */
+  underTamer?: true;
   taken?: boolean;
 }
 
@@ -22,14 +22,13 @@ export interface RevealShowcase {
   cards: readonly RevealShowcaseCard[];
   /** Positions of the physical reveal occurrences in this batch. */
   eventIndices: readonly number[];
-  /** The row replays after the pick, marking which cards went to the opponent's hand. */
   outcome?: true;
 }
 
 function takenCards(event: ServerEvent, viewerSeat: Seat): { seat: Seat; cards: RevealShowcaseCard[] } | undefined {
   if (
     event.kind !== "cardsMoved" ||
-    event.to !== "hand" ||
+    (event.to !== "hand" && !event.placedUnder?.revealedUnderTamer) ||
     event.handAddition === "staging" ||
     event.seat === undefined ||
     event.seat === viewerSeat ||
@@ -41,7 +40,12 @@ function takenCards(event: ServerEvent, viewerSeat: Seat): { seat: Seat; cards: 
     return undefined;
   const cards = event.cardIds.map((cardId, index) => {
     const artId = event.artIds?.[index];
-    return { cardId, ...(artId ? { artId } : {}), taken: true };
+    return {
+      cardId,
+      ...(artId ? { artId } : {}),
+      taken: true,
+      ...(event.placedUnder?.revealedUnderTamer ? { underTamer: true as const } : {}),
+    };
   });
   return { seat: event.seat, cards };
 }
@@ -70,9 +74,13 @@ function markTaken(
 ): RevealShowcaseCard[] | undefined {
   const marked = row.map((card) => ({ ...card, taken: card.taken === true }));
   for (const card of taken) {
-    const match = marked.find((candidate) => !candidate.taken && candidate.cardId === card.cardId);
+    const matching = marked.filter((candidate) => !candidate.taken && candidate.cardId === card.cardId);
+    const match = matching.find((candidate) => candidate.artId === card.artId) ?? matching[0];
     if (match === undefined) return undefined;
     match.taken = true;
+    if (card.underTamer) {
+      match.underTamer = true;
+    }
   }
   return marked;
 }

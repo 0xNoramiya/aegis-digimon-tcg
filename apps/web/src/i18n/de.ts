@@ -1499,6 +1499,7 @@ const interfaceMessages = {
   "game.digimonEffectProtectionBadge": "Digimon-Schutz",
   "game.restriction.attacksAtStartOfMainPhase": "Muss angreifen",
   "game.badge.attacksAtStartOfMainPhase": "Muss angreifen",
+  "game.restriction.attackTargetLocked": "Festes Angriffsziel",
   "game.restriction.cannotBlock": "Kann nicht blockieren",
   "game.restriction.cannotSuspend": "Kann nicht suspendiert werden",
   "game.restriction.cannotUnsuspend": "Wird nicht reaktiviert",
@@ -1932,6 +1933,7 @@ const interfaceMessages = {
   "overlay.assemblyNoMaterials": "Keine passenden Karten in Ihrer Ablage.",
   "overlay.assemblySelected": "{count} von {needed} Materialien ausgewählt.",
   "overlay.assemblyConfirm": "＜Assembly＞ ({count} Karten)",
+  "overlay.assemblyConfirmOne": "＜Assembly＞ ({count} Karte)",
   "overlay.assemblyPlayWithout": "Ohne ＜Assembly＞ ausspielen",
   "log.digivolved": "Zu {card} digitiert",
   "log.memoryChanged": "Memory geändert: {from} → {to}",
@@ -2990,6 +2992,8 @@ const interfaceMessages = {
   "redesign.arena.restriction.cannotUnsuspendAtAll":
     "Ein Effekt verhindert, dass dieses Digimon reaktiviert wird, sowohl in der Reaktivierungsphase als auch durch Effekte.",
   "redesign.arena.restriction.cannotAttack": "Ein Effekt verhindert, dass dieses Digimon angreift.",
+  "redesign.arena.restriction.attackTargetLocked":
+    "Das Angriffsziel dieses Digimon kann auch durch Blocken nicht geändert werden.",
   "redesign.arena.restriction.cannotBlock": "Ein Effekt verhindert, dass dieses Digimon blockt.",
   "redesign.arena.restriction.cannotSuspend": "Ein Effekt verhindert, dass dieses Digimon suspendiert wird.",
   "redesign.arena.restriction.cannotUnsuspend":

@@ -155,4 +155,5 @@ export class Permanent extends Schema {
   @type("int32") retainedDpDelta = 0;
   @type("boolean") cannotUnsuspendAtAll = false;
   @type("boolean") cannotAttackPlayers = false;
+  @type("boolean") attackTargetLocked = false;
 }

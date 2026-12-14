@@ -1472,7 +1472,7 @@ function LoadedAegisClient({
                       .then(({ getMatchExitScreen }) => navigateScreen(getMatchExitScreen({ storyBattleId, next })))
                       .catch(() => navigateScreen(next));
                   }}
-                  onRematch={(privateRoomCode, roomUnlimited, roomHost, roomFormat, roomGameMode, seatedBotDeckId) => {
+                  onRematch={(privateRoomCode, roomUnlimited, roomHost, roomFormat, roomGameMode) => {
                     if (tournamentGame) {
                       clearReconnectSession();
                       setTournamentGame(undefined);
@@ -1496,7 +1496,6 @@ function LoadedAegisClient({
                       navigateScreen("lobby");
                       return;
                     }
-                    if (seatedBotDeckId) setBotDeckId(seatedBotDeckId);
                     setMatchNumber((current) => current + 1);
                   }}
                 />

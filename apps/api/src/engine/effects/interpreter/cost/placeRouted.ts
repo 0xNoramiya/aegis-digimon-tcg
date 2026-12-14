@@ -357,13 +357,15 @@ export async function payRoutedPlaceCost(
   const host = ctx.game.permanentById(hostPermId);
   const hostIsTamer = host !== undefined && ctx.game.definitionOf(host.topCard).kinds.includes(CardKind.Tamer);
   const faceUp = cost.faceDown !== true && !(cost.faceDownUnderTamer === true && hostIsTamer);
-  if (!faceUp) {
-    revealPrivateRequirementPicks(ctx, cost.target, srcCandidates, picked);
-  }
+  const revealedIds = faceUp ? undefined : revealPrivateRequirementPicks(ctx, cost.target, srcCandidates, picked);
   const placedCards =
     cost.position === "choice"
-      ? await placeAtChosenStackEnd(ctx, hostPermId, picked, visibleCards, faceUp)
-      : await placeAtStackEnd(ctx, hostPermId, picked, visibleCards, { atTop: cost.position !== "bottom", faceUp });
+      ? await placeAtChosenStackEnd(ctx, hostPermId, picked, visibleCards, faceUp, revealedIds)
+      : await placeAtStackEnd(ctx, hostPermId, picked, visibleCards, {
+          atTop: cost.position !== "bottom",
+          faceUp,
+          revealedIds,
+        });
   const placedIds = new Set(placedCards.map((card) => card.instanceId));
   // A placement cost is paid only when every selected card actually entered the
   // requested digivolution stack.  The primitive is allowed to reject individual

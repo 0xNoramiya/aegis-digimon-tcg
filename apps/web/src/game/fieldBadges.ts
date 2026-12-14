@@ -72,6 +72,7 @@ export type RestrictionBadgeKind =
   | "immuneToOpponentEffects"
   | "cannotAttack"
   | "cannotAttackPlayers"
+  | "attackTargetLocked"
   | "cannotBlock"
   | "cannotSuspend"
   | "cannotUnsuspend"
@@ -105,6 +106,7 @@ export interface RestrictionBadge {
     | "digimon"
     | "option"
     | "tamer"
+    | "targetLock"
     | "attackOff"
     | "blockOff"
     | "suspendOff"
@@ -205,6 +207,7 @@ const RESTRICTION_BADGES: readonly RestrictionBadge[] = [
     protection: true,
     icon: "digimon",
   },
+  { kind: "attackTargetLocked", labelKey: "game.restriction.attackTargetLocked", icon: "targetLock", protection: true },
   { kind: "cannotAttack", labelKey: "game.restriction.cannotAttack", icon: "attackOff" },
   { kind: "cannotAttackPlayers", labelKey: "game.restriction.cannotAttackPlayers", icon: "attackOff" },
   { kind: "cannotBlock", labelKey: "game.restriction.cannotBlock", icon: "blockOff" },

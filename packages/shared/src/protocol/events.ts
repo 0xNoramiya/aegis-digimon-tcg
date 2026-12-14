@@ -404,7 +404,7 @@ export type ServerEvent =
       /** Identity-free movement of face-down deck cards under a field permanent. */
       deckToUnder?: { seat: Seat; permanentId: string; count: number };
       /** The field permanent whose digivolution cards received these cards. */
-      placedUnder?: { permanentId: string };
+      placedUnder?: { permanentId: string; revealedUnderTamer?: true };
       /** Actual deleted field cards, captured before removal; excludes their supporting cards. */
       deletedPermanents?: {
         permanentId: string;

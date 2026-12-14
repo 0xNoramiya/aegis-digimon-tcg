@@ -1459,6 +1459,7 @@ const interfaceMessages = {
   "game.digimonEffectProtectionBadge": "デジモン効果耐性",
   "game.restriction.attacksAtStartOfMainPhase": "アタックしなければならない",
   "game.badge.attacksAtStartOfMainPhase": "アタック強制",
+  "game.restriction.attackTargetLocked": "アタック対象変更不可",
   "game.restriction.cannotBlock": "ブロックできない",
   "game.restriction.cannotSuspend": "レストできない",
   "game.restriction.cannotUnsuspend": "アクティブにならない",
@@ -1884,6 +1885,7 @@ const interfaceMessages = {
   "overlay.assemblyNoMaterials": "トラッシュに条件を満たすカードがありません。",
   "overlay.assemblySelected": "素材{needed}枚中{count}枚を選択しました。",
   "overlay.assemblyConfirm": "アセンブリ（{count}枚）",
+  "overlay.assemblyConfirmOne": "アセンブリ（{count}枚）",
   "overlay.assemblyPlayWithout": "アセンブリせずに登場",
   "log.digivolved": "{card}に進化",
   "log.memoryChanged": "メモリーが変化しました: {from} → {to}",
@@ -2904,6 +2906,7 @@ const interfaceMessages = {
   "redesign.arena.restriction.cannotUnsuspendAtAll":
     "効果により、このデジモンはアクティブフェイズでも効果でもアクティブになりません。",
   "redesign.arena.restriction.cannotAttack": "効果により、このデジモンはアタックできません。",
+  "redesign.arena.restriction.attackTargetLocked": "このデジモンのアタック対象はブロックでも変更できない。",
   "redesign.arena.restriction.cannotBlock": "効果により、このデジモンはブロックできません。",
   "redesign.arena.restriction.cannotSuspend": "効果により、このデジモンはレストできません。",
   "redesign.arena.restriction.cannotUnsuspend":

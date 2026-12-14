@@ -43,13 +43,23 @@ export function RevealShowcase({
   useEffect(() => () => onHoldChange?.(false), [onHoldChange]);
 
   const source = showcase.sourceCardId === undefined ? undefined : getCardName(showcase.sourceCardId);
-  const caption = showcase.outcome
-    ? source === undefined
-      ? t("showcase.opponentTook")
-      : t("showcase.opponentTookWith", { source })
-    : source === undefined
-      ? t("showcase.opponentRevealed")
-      : t("showcase.opponentRevealedWith", { source });
+  const caption =
+    showcase.outcome && !showcase.cards.some((card) => card.underTamer)
+      ? source === undefined
+        ? t("showcase.opponentTook")
+        : t("showcase.opponentTookWith", { source })
+      : source === undefined
+        ? t("showcase.opponentRevealed")
+        : t("showcase.opponentRevealedWith", { source });
+  function getOutcomeLabel(card: RevealShowcaseCard) {
+    if (!showcase.outcome) {
+      return undefined;
+    }
+    if (card.underTamer) {
+      return t("overlay.zone.underTamer");
+    }
+    return t(card.taken ? "showcase.addedToHand" : "showcase.notTaken");
+  }
   const open = (card: RevealShowcaseCard) => {
     if (!openCard) return;
     setHoveredIndex(null);
@@ -68,9 +78,7 @@ export function RevealShowcase({
       <figure className="battle-showcase__frame">
         <ol className="battle-showcase__row">
           {showcase.cards.map((card, index) => {
-            const outcomeLabel = showcase.outcome
-              ? t(card.taken ? "showcase.addedToHand" : "showcase.notTaken")
-              : undefined;
+            const outcomeLabel = getOutcomeLabel(card);
             const name = getCardName(card.cardId);
             return (
               <li

@@ -13,6 +13,7 @@ const restrictionIcons = {
   digimon: Icons.DigimonEffect,
   option: Icons.OptionEffect,
   tamer: Icons.TamerEffect,
+  targetLock: Icons.Lock,
   attackOff: Icons.AttackOff,
   blockOff: Icons.BlockOff,
   suspendOff: Icons.SuspendOff,
