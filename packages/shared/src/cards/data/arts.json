@@ -563,7 +563,9 @@
     "BT-27: BOOSTER IGNITION OF X (Japanese)",
     "ST-25: STARTER DECK DIGIMON ALYSION RUBEUSDRAMON",
     "ST-26: STARTER DECK DIGIMON ALYSION YUKINAMON",
-    "Box Promotion Pack: IGNITION OF X"
+    "Box Promotion Pack: IGNITION OF X",
+    "EX-14: Alternate Art",
+    "EX-14: Alternate Art (Japanese)"
   ],
   "cards": {
     "AD1-001": [
@@ -12493,11 +12495,17 @@
     "EX14-001": [["-J", 1]],
     "EX14-009": [["-J", 1]],
     "EX14-010": [["-J", 1]],
+    "EX14-011": [["-J", 1]],
     "EX14-012": [["-J", 1]],
     "EX14-051": [["-J", 1]],
     "EX14-054": [["-J", 1]],
     "EX14-055": [["-J", 1]],
     "EX14-063": [["-J", 1]],
+    "EX14-066": [
+      ["_P1", 564],
+      ["-J", 1],
+      ["_P1-J", 565]
+    ],
     "EX2-001": [
       ["_P1", 441],
       ["_P2", 2],
