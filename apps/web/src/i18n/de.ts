@@ -1229,8 +1229,10 @@ const interfaceMessages = {
     "Es wurden zu viele Aktionen gleichzeitig gesendet. Warten Sie kurz und kehren Sie dann zur Lobby zurück.",
   "game.serverUnavailable": "Der Spielserver ist vorübergehend nicht verfügbar. Versuchen Sie es in Kürze erneut.",
   "game.opponentDisconnected": "Gegner getrennt",
+  "game.opponentPageExitDetail":
+    "Dein Gegner hat möglicherweise den Tab geschlossen, die Seite neu geladen oder verlassen. Bei seiner Rückkehr wird das Spiel automatisch fortgesetzt.",
   "game.opponentDisconnectedDetail":
-    "Warten, bis sich Ihr Gegner erneut verbindet. Das Match wird automatisch fortgesetzt.",
+    "Dein Gegner hat möglicherweise die Verbindung verloren. Bei seiner Rückkehr wird das Spiel automatisch fortgesetzt.",
   "game.opponentDisconnectedCountdown": "Kehrt er nicht innerhalb von {time} zurück, gewinnen Sie das Match.",
   "game.opponentDisconnectedExpired":
     "Die Frist zum erneuten Verbinden ist abgelaufen. Warten, bis der Server das Match abschließt.",
@@ -2556,6 +2558,15 @@ const interfaceMessages = {
   "deck.viewList": "Liste",
   "deck.openCard": "{name}, {count} im Deck",
   "deck.copiesInDeck": "{count} im Deck",
+  "deck.side": "Sideboard",
+  "deck.destination": "Karten hinzufügen zu",
+  "deck.sideHelpTitle": "Was ist das Sideboard?",
+  "deck.sideHelp":
+    "Merke dir beim Deckbau Karten vor. Sie zählen nicht zum Limit von 50 Karten und kommen im Spiel nicht zum Einsatz. Du kannst sie im exportierten Bild anzeigen.",
+  "deck.sideHint": "Karten zum Ausprobieren. Sie zählen weder für Partien noch für Decklimits.",
+  "deck.moveToSide": "Ins Sideboard verschieben",
+  "deck.moveFromSide": "Ins Deck verschieben",
+  "deck.includeSide": "Sideboard im Bild anzeigen",
   "deck.inDeck": "Im Deck",
   "deck.kindDigimon": "Digimon",
   "deck.kindTamer": "Tamer",

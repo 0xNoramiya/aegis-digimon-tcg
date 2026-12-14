@@ -944,7 +944,10 @@ export const en = {
   "game.tooManyMessages": "Too many actions were sent at once. Wait a moment, then return to the lobby.",
   "game.serverUnavailable": "The game server is temporarily unavailable. Please try again shortly.",
   "game.opponentDisconnected": "Opponent disconnected",
-  "game.opponentDisconnectedDetail": "Waiting for your opponent to reconnect. The match will resume automatically.",
+  "game.opponentPageExitDetail":
+    "Your opponent may have closed the tab, refreshed the page or navigated away. The match will resume automatically if they return.",
+  "game.opponentDisconnectedDetail":
+    "Your opponent may have lost their connection. The match will resume automatically if they return.",
   "game.opponentDisconnectedCountdown": "If they do not return within {time}, you win the match.",
   "game.opponentDisconnectedExpired": "The reconnect window is over. Waiting for the server to resolve the match.",
   "game.leaveMatch": "Leave match",
@@ -2279,6 +2282,15 @@ export const en = {
   "deck.viewList": "List",
   "deck.openCard": "{name}, {count} in deck",
   "deck.copiesInDeck": "{count} in deck",
+  "deck.side": "Side deck",
+  "deck.destination": "Add cards to",
+  "deck.sideHelpTitle": "What is the side deck?",
+  "deck.sideHelp":
+    "Set aside cards you’re considering while building your deck. They don’t count toward the 50-card limit or enter matches. You can include them in the exported image.",
+  "deck.sideHint": "Cards to consider. These stay out of matches and deck limits.",
+  "deck.moveToSide": "Move to side deck",
+  "deck.moveFromSide": "Move to deck",
+  "deck.includeSide": "Include side deck in image",
   "deck.inDeck": "In deck",
   "deck.kindDigimon": "Digimon",
   "deck.kindTamer": "Tamer",

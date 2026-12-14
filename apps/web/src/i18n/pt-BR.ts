@@ -947,7 +947,10 @@ export const ptBR: Record<keyof typeof en, string> = {
   "game.tooManyMessages": "Muitas ações foram enviadas ao mesmo tempo. Aguarde um pouco e volte ao lobby.",
   "game.serverUnavailable": "O servidor do jogo está temporariamente indisponível. Tente novamente em instantes.",
   "game.opponentDisconnected": "Oponente desconectado",
-  "game.opponentDisconnectedDetail": "Aguardando o oponente reconectar. A partida continuará automaticamente.",
+  "game.opponentPageExitDetail":
+    "O oponente pode ter fechado a aba, recarregado a página ou saído dela. A partida será retomada automaticamente se ele voltar.",
+  "game.opponentDisconnectedDetail":
+    "A conexão do oponente pode ter caído. A partida será retomada automaticamente se ele voltar.",
   "game.opponentDisconnectedCountdown": "Se o oponente não voltar em {time}, você vence a partida.",
   "game.opponentDisconnectedExpired": "O tempo de reconexão acabou. Aguardando o servidor encerrar a partida.",
   "game.leaveMatch": "Sair da partida",
@@ -2292,6 +2295,15 @@ export const ptBR: Record<keyof typeof en, string> = {
   "deck.viewList": "Lista",
   "deck.openCard": "{name}, {count} no deck",
   "deck.copiesInDeck": "{count} no deck",
+  "deck.side": "Side deck",
+  "deck.destination": "Adicionar cartas a",
+  "deck.sideHelpTitle": "O que é o side deck?",
+  "deck.sideHelp":
+    "Use o side deck para separar cartas que você está pensando em usar enquanto monta o deck. Elas não contam para o limite de 50 cartas e ficam fora das partidas. Você pode incluí-las na imagem exportada.",
+  "deck.sideHint": "Cartas para considerar. Elas ficam fora das partidas e dos limites do deck.",
+  "deck.moveToSide": "Mover para o side deck",
+  "deck.moveFromSide": "Mover para o deck",
+  "deck.includeSide": "Incluir side deck na imagem",
   "deck.inDeck": "No deck",
   "deck.kindDigimon": "Digimon",
   "deck.kindTamer": "Tamer",

@@ -109579,6 +109579,32 @@
     "imageId": "EX14-010"
   },
   {
+    "cardId": "EX14-011",
+    "set": "EX14",
+    "rarity": "U",
+    "maxCountInDeck": 4,
+    "nameEn": "RizeGreymon",
+    "nameJp": "ライズグレイモン",
+    "colors": ["Red"],
+    "kinds": ["Digimon"],
+    "playCost": 7,
+    "dp": 7000,
+    "evoCosts": [
+      {
+        "color": "Red",
+        "level": 4,
+        "memoryCost": 3
+      }
+    ],
+    "types": ["Cyborg", "TWIN", "TERMINAL"],
+    "level": 5,
+    "forms": ["Ultimate"],
+    "attributes": ["Vaccine"],
+    "effectText": "[Digivolve] Lv.4 w/[TERMINAL] trait: Cost 3\n\n[On Play] [When Digivolving] [When Attacking] 1 of your Digimon gets +3000 DP until your opponent's turn ends. Then, by trashing the bottom face-down card from under any of your Tamers, delete 1 of your opponent's Digimon with as much DP as this Digimon or less.\n[All Turns] [Once Per Turn] When this Digimon would leave the battle area, by trashing the bottom face-down card from under any of your Tamers, it doesn't leave.\n＜Assembly -2＞ Lv.4 or lower card w/[Agumon]/[Greymon] in name or w/[TERMINAL] trait",
+    "inheritedEffectText": "[All Turns] This [TERMINAL] trait Digimon gains ＜Guard＞. (When any of your other Digimon would leave the battle area by your opponent's effects, by deleting this Digimon, they don't leave.)",
+    "imageId": "EX14-011"
+  },
+  {
     "cardId": "EX14-012",
     "nameEn": "VictoryGreymon",
     "colors": ["Red"],
@@ -114064,6 +114090,23 @@
     "effectText": "[Digivolve] Lv.5 or lower w/[TERMINAL] trait: Cost 2\n[All Turns] This Digimon can digivolve into a level 3 or higher [TERMINAL] trait Digimon card, ignoring level.\n[End of All Turns] [Once Per Turn] By returning 10 cards from your trash to the bottom of the deck, this Digimon may digivolve into a [TERMINAL] trait Digimon card in the hand or trash without paying the cost.",
     "inheritedEffectText": "[All Turns] This Digimon can't digivolve into [Burpmon].",
     "imageId": "EX14-063"
+  },
+  {
+    "cardId": "EX14-066",
+    "set": "EX14",
+    "rarity": "R",
+    "maxCountInDeck": 4,
+    "nameEn": "Tsurugi Tatsuno",
+    "nameJp": "龍野ツルギ",
+    "colors": ["Red"],
+    "kinds": ["Tamer"],
+    "playCost": 4,
+    "dp": 0,
+    "evoCosts": [],
+    "types": ["TWIN", "TERMINAL", "NEXT"],
+    "effectText": "[Start of Your Main Phase] [On Play] You may place the top card of your deck face down under this Tamer. Then, if your opponent has a Digimon, gain 1 memory.\n[Your Turn] When effects trash cards from under this Tamer, by suspending it, 1 of your [TERMINAL] trait Digimon may digivolve into a [TERMINAL] trait Digimon card in the hand with the cost reduced by 2.",
+    "securityEffectText": "[Security] Play this card without paying the cost.",
+    "imageId": "EX14-066"
   },
   {
     "cardId": "BT28-039",

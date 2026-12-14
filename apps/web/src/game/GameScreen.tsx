@@ -1834,7 +1834,9 @@ function GameScreenSession({
           ? `${window.location.origin}/`
           : undefined
       }
-      opponentDropped={!spectating && !vsBot && !opp.connected && !state.gameOver}
+      opponentReconnectSeconds={
+        !spectating && !vsBot && !opp.connected && !state.gameOver ? opp.reconnectGraceSeconds : undefined
+      }
       gameOver={
         !replayMode && !tutorialLesson && (state.gameOver || series?.stage === "over") && !cues.resultPending
           ? {

@@ -30,6 +30,7 @@ export function DeckExportModal({
   const unsupportedCards = isTcgplayer ? (tcgplayer?.unsupportedCards ?? []) : [];
   const copied = copiedText === displayedText;
   const canCopy = Boolean(displayedText.trim()) && unsupportedCards.length === 0;
+  const [includeSideDeck, setIncludeSideDeck] = useState(false);
   const [tab, setTab] = useState<ExportTab>("text");
   const copy = async () => {
     if (!canCopy) {
@@ -78,7 +79,19 @@ export function DeckExportModal({
           </div>
         ) : null}
         {tab === "image" && deck ? (
-          <DeckImagePreview deck={deck} />
+          <>
+            {deck.sideDeck?.length ? (
+              <label className="deck-export-modal__format">
+                <input
+                  type="checkbox"
+                  checked={includeSideDeck}
+                  onChange={(event) => setIncludeSideDeck(event.target.checked)}
+                />
+                {t("deck.includeSide")}
+              </label>
+            ) : null}
+            <DeckImagePreview deck={deck} includeSideDeck={includeSideDeck} />
+          </>
         ) : (
           <>
             {deck ? (
@@ -124,7 +137,13 @@ export function DeckExportModal({
           </Button>
           <span className="deck-export-modal__spacer" />
           {tab === "image" && deck ? (
-            <DeckImageButton deck={deck} size="sm" variant="primary" label={t("deck.exportDownloadPng")} />
+            <DeckImageButton
+              deck={deck}
+              includeSideDeck={includeSideDeck}
+              size="sm"
+              variant="primary"
+              label={t("deck.exportDownloadPng")}
+            />
           ) : (
             <Button size="sm" icon={copied ? Icons.Check : Icons.Copy} disabled={!canCopy} onClick={copy}>
               {copied ? t("common.copied") : t("common.copy")}
@@ -136,9 +155,11 @@ export function DeckExportModal({
   );
 }
 
-function DeckImagePreview({ deck }: { deck: DeckListing }) {
+type PreviewProps = { deck: DeckListing; includeSideDeck: boolean };
+
+function DeckImagePreview({ deck, includeSideDeck }: PreviewProps) {
   const { t } = useTranslation();
-  const preview = useDeckImagePreview(deck);
+  const preview = useDeckImagePreview(deck, includeSideDeck);
   return (
     <div className="deck-export-modal__preview" aria-busy={preview.status === "loading"}>
       {preview.status === "ready" ? (

@@ -16,6 +16,20 @@ function statePlayer(state: MatchSnapshot, seat: number): PlayerLike {
   return player;
 }
 
+test("leaving the page shortens the wait and still allows a return", async ({ page, match }) => {
+  await match.start("reconnect");
+  await new GamePage(page).endBreeding();
+  const roomId = match.opponent.room.roomId;
+  await page.goto("about:blank");
+  await expect.poll(() => match.state().players[0]?.connected).toBe(false);
+  expect(match.state().players[0]?.reconnectGraceSeconds).toBe(15);
+  await page.goto("/e2e/harness.html");
+  await expect(page.getByTestId("hand")).toBeVisible();
+  await expect.poll(() => match.state().players[0]?.connected).toBe(true);
+  expect(match.state().players[0]?.reconnectGraceSeconds).toBe(60);
+  expect(await persistedRoomId(page)).toBe(roomId);
+});
+
 test("reload resumes the same room and pending decision", async ({ page, match }) => {
   const game = new GamePage(page);
   await match.start("reconnect");
