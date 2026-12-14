@@ -88,7 +88,7 @@ export function MatchOverlays({
   logViewerSeat,
   signedIn,
   handoffUrl,
-  opponentDropped,
+  opponentReconnectSeconds,
   gameOver,
   overlays,
   selection,
@@ -169,7 +169,7 @@ export function MatchOverlays({
   logViewerSeat?: Seat;
   signedIn: boolean;
   handoffUrl?: string;
-  opponentDropped: boolean;
+  opponentReconnectSeconds: number | undefined;
   gameOver:
     | (ReplaySaveProps & {
         spectatorResult?: string;
@@ -397,7 +397,7 @@ export function MatchOverlays({
         }
         matchLogId={state.matchLogId}
         signedIn={signedIn}
-        opponentDropped={opponentDropped}
+        opponentReconnectSeconds={opponentReconnectSeconds}
         gameOver={
           gameOver
             ? {

@@ -30,7 +30,7 @@ export function MatchStatusOverlays({
   arenaLook,
   matchLogId,
   signedIn,
-  opponentDropped,
+  opponentReconnectSeconds,
   gameOver,
   onCloseHistory,
   onOpenCard,
@@ -55,7 +55,7 @@ export function MatchStatusOverlays({
   /** Only shapes what the report dialog says about follow-up questions. */
   signedIn: boolean;
   /** The opponent's socket is gone and the match has not ended, so the board waits. */
-  opponentDropped: boolean;
+  opponentReconnectSeconds: number | undefined;
   /** The result and its stats, or nothing while the match is still running. */
   gameOver:
     | (ReplaySaveProps & {
@@ -116,7 +116,13 @@ export function MatchStatusOverlays({
         />
       ) : null}
 
-      {opponentDropped ? <OpponentDroppedOverlay onLeave={onLeaveDropped} /> : null}
+      {opponentReconnectSeconds !== undefined ? (
+        <OpponentDroppedOverlay
+          key={opponentReconnectSeconds}
+          graceSeconds={opponentReconnectSeconds}
+          onLeave={onLeaveDropped}
+        />
+      ) : null}
 
       {gameOver ? (
         <GameOverOverlay

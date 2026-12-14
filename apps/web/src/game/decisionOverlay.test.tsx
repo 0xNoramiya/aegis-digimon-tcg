@@ -1264,6 +1264,15 @@ it("lets the viewer leave while the opponent is disconnected", () => {
   expect(onLeave).toHaveBeenCalledOnce();
 });
 
+it("shows the shorter reconnect countdown for a departing page", () => {
+  render(
+    <I18nProvider>
+      <OpponentDroppedOverlay graceSeconds={15} onLeave={() => undefined} />
+    </I18nProvider>,
+  );
+  expect(screen.getByText(/0:15/)).toBeTruthy();
+});
+
 it("Discord suggestion 1557418616729768076: counts down from the 60 second grace", () => {
   render(
     <I18nProvider>

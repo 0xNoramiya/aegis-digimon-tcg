@@ -13,6 +13,7 @@ import { buildReplayDecks } from "#api/replays/buildReplayDecks";
 import { QuickMatchPreference } from "#api/rooms/QuickMatchPreference";
 import { buildDeckCompositionKey } from "#api/accounts/buildDeckCompositionKey";
 import { SPECTATOR_ACCESS_REVOKED_CLOSE_CODE } from "@aegis/shared/protocol/spectatorAccessRevokedCloseCode";
+import { PAGE_EXIT_CLOSE_CODE } from "@aegis/shared/protocol/pageExitCloseCode";
 import { SEAT_TRANSFERRED_CLOSE_CODE } from "@aegis/shared/protocol/seatTransferredCloseCode";
 import type { ActiveMatch } from "@aegis/shared/protocol/ActiveMatch";
 import type { ActiveMatchClaim } from "@aegis/shared/protocol/ActiveMatchClaim";
@@ -387,6 +388,8 @@ type ConnectionDropParams = {
 
 type ReconnectDeadline = { expiresAt: number; timer: Delayed; expire: () => void };
 
+const PAGE_EXIT_GRACE_SECONDS = 15;
+type HoldSeatParams = { client: Client; graceSeconds: number };
 type HeldReconnection = { tokens: string[]; deadline: ReconnectDeadline };
 
 type PendingSeatTransfer = { promise: Promise<string | undefined>; resolve: (token: string | undefined) => void };
@@ -2595,7 +2598,6 @@ export class AegisRoom extends Room<{
       return;
     }
 
-    // A consented leave (tab closed, surrender) is a real departure.
     if (consented) {
       if (!this.matchStartRequested) {
         this.readyTimeout?.clear();
@@ -2634,6 +2636,14 @@ export class AegisRoom extends Room<{
     this.readyTimeout = undefined;
     await this.lock();
     this.syncMatchClock();
+    const pageExit =
+      code === PAGE_EXIT_CLOSE_CODE &&
+      this.matchStartRequested &&
+      !this.state.gameOver &&
+      !this.isBotRoom &&
+      !this.state.practiceContinuation;
+    const graceSeconds = pageExit ? PAGE_EXIT_GRACE_SECONDS : this.RECONNECT_GRACE_SECONDS;
+    this.state.players[seat]!.reconnectGraceSeconds = graceSeconds;
     this.recordReplayInput({ kind: "disconnect", seat, final: false });
     this.withBatch(() => this.engine.handleDisconnect(seat, false));
     this.syncMatchClock();
@@ -2643,7 +2653,8 @@ export class AegisRoom extends Room<{
         ? Promise.resolve(undefined)
         : this.recordConnectionDrop({ seat, accountId, closeCode: code });
     try {
-      const reconnectedClient = await this.holdSeatForReconnect(client);
+      const reconnectedClient = await this.holdSeatForReconnect({ client, graceSeconds });
+      this.state.players[seat]!.reconnectGraceSeconds = this.RECONNECT_GRACE_SECONDS;
       this.resolveConnectionDrop(drop, ConnectionDropOutcome.RECONNECTED.value);
       this.reportableDropBySeat.set(seat, drop);
       this.debug(`[AegisRoom] reconnected sessionId=${client.sessionId} seat=${seat}`);
@@ -2700,7 +2711,7 @@ export class AegisRoom extends Room<{
     this.chainPacingClients.delete(client.sessionId);
   }
 
-  private async holdSeatForReconnect(client: Client): Promise<Client> {
+  private async holdSeatForReconnect({ client, graceSeconds }: HoldSeatParams): Promise<Client> {
     const token = client.reconnectionToken;
     const unacknowledged = client as Client & { _enqueuedMessages?: unknown[] };
     const tokenBeforeLastReconnect =
@@ -2709,7 +2720,7 @@ export class AegisRoom extends Room<{
     const reconnection = this.allowReconnection(client, "manual");
     const pending = this.getPendingReconnections();
     if (tokenBeforeLastReconnect) pending[tokenBeforeLastReconnect] = pending[token];
-    const graceMs = this.RECONNECT_GRACE_SECONDS * 1000;
+    const graceMs = graceSeconds * 1000;
     const hold: HeldReconnection = {
       tokens: tokenBeforeLastReconnect ? [token, tokenBeforeLastReconnect] : [token],
       deadline: {
