@@ -1464,7 +1464,6 @@ const interfaceMessages = {
   "overlay.counterChooseCard": "选择你的 Counter",
   "overlay.counterChooseHand": "点击手牌中的1张卡以使用其【反击】。",
   "overlay.counterChooseField": "选择下方一只数码宝贝进行 Blast 进化。",
-  "overlay.passCounterShort": "放弃 Counter",
   "overlay.counterActivatePrompt": "是否发动{card}的【反击】？",
   "overlay.activateCounter": "发动",
   "overlay.counterChooseFieldSource": "点击场上的1只数码宝贝以使用其【反击】。",

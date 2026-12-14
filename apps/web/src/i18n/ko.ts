@@ -1521,7 +1521,6 @@ const interfaceMessages = {
   "overlay.counterChooseCard": "【카운터】를 선택하세요",
   "overlay.counterChooseHand": "패의 카드를 탭해 【카운터】를 사용하세요.",
   "overlay.counterChooseField": "≪블라스트 진화≫할 디지몬을 아래에서 선택하세요.",
-  "overlay.passCounterShort": "【카운터】 패스",
   "overlay.counterActivatePrompt": "{card}의 【카운터】를 발동하시겠습니까?",
   "overlay.activateCounter": "발동",
   "overlay.counterChooseFieldSource": "필드의 디지몬을 탭해 【카운터】를 사용하세요.",

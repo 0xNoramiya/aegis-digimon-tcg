@@ -389,10 +389,6 @@ export interface ReplacementSubscriptionPrevent extends ReplacementSubscriptionB
   preventOneOf?: (ctx: EffectContext, candidatePermanentIds: readonly string[]) => Promise<string | undefined>;
   /** Prevents ALL matching permanents on one activation ("they don't leave"). */
   affectsAll?: boolean;
-  /**
-   * Not offered once an earlier reaction already prevented this leave: ＜Evade＞ asks only
-   * while the Digimon would still be deleted.
-   */
   yieldsToEarlierPrevention?: boolean;
   /**
    * A stable per-turn key gating a printed [Once Per Turn] prevention effect. The consult skips the reaction when this key has already

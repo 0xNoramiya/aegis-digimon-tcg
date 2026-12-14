@@ -1,5 +1,32 @@
 [
   {
+    "version": "1.89.2-beta",
+    "releasedAt": "2026-12-14",
+    "summaryKey": "releases.1.89.2-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.89.2-beta.feature.cards"
+      },
+      {
+        "textKey": "releases.1.89.2-beta.feature.counter"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.2-beta.fix.dna"
+      },
+      {
+        "textKey": "releases.1.89.2-beta.fix.lucemon"
+      },
+      {
+        "textKey": "releases.1.89.2-beta.fix.evade"
+      },
+      {
+        "textKey": "releases.1.89.2-beta.fix.board"
+      }
+    ]
+  },
+  {
     "version": "1.89.1-beta",
     "releasedAt": "2026-12-13",
     "summaryKey": "releases.1.89.1-beta.summary",

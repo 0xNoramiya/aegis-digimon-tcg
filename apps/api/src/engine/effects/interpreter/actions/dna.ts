@@ -1,3 +1,4 @@
+import { describeAction } from "#api/engine/effects/interpreter/describe";
 import { definitionMatches } from "#api/engine/effects/interpreter/matching/definition";
 import { Zone } from "@aegis/shared/schema/enums";
 // DNA digivolution, App Fusion, and per-level play.
@@ -103,7 +104,14 @@ export async function runDnaDigivolve(
           Object.keys(slot).every((key) => key === "filter" || key === "zone" || key === "count"),
       )
     ) {
-      materialIds = await chooseDnaMaterialPair({ ctx, slots: materialSlots, results: resultPool });
+      const canReturnToConfirmation =
+        action.optional === true && action.cost === undefined && intoTarget.filter.isSelfRef === true;
+      materialIds = await chooseDnaMaterialPair({
+        ctx,
+        slots: materialSlots,
+        results: resultPool,
+        confirmation: canReturnToConfirmation ? describeAction(action) : undefined,
+      });
     } else {
       for (let slotIndex = 0; slotIndex < materialSlots.length; slotIndex += 1) {
         const slot = action.materials[slotIndex]!;
@@ -291,11 +299,17 @@ type DnaMaterialSlot =
 
 type ChooseDnaMaterialPairParams = {
   ctx: EffectContext;
+  confirmation?: string;
   slots: readonly DnaMaterialSlot[];
   results: readonly { instanceId: string }[];
 };
 
-async function chooseDnaMaterialPair({ ctx, slots, results }: ChooseDnaMaterialPairParams): Promise<string[]> {
+async function chooseDnaMaterialPair({
+  ctx,
+  slots,
+  results,
+  confirmation,
+}: ChooseDnaMaterialPairParams): Promise<string[]> {
   const firstSlot = slots[0]!;
   const secondSlot = slots[1]!;
   const firstCandidates = candidatePermanents(ctx, { filter: firstSlot.filter, count: "all" });
@@ -319,12 +333,22 @@ async function chooseDnaMaterialPair({ ctx, slots, results }: ChooseDnaMaterialP
   if (allowedTargetCombinations.length === 0) {
     return [];
   }
-  const selected = await ctx.ask.chooseTargets(ctx, {
+  const selection = {
     candidates: [...new Set(allowedTargetCombinations.flat())],
     min: 2,
     max: 2,
     allowedTargetCombinations,
-  });
+    canReturnToConfirmation: confirmation !== undefined,
+  };
+  let selected = await ctx.ask.chooseTargets(ctx, selection);
+  while (selected.length === 0) {
+    if (confirmation === undefined) return [];
+    const accepted = await ctx.ask.optional({ ...ctx, presetOptionalAnswer: undefined }, confirmation);
+    if (!accepted) {
+      return [];
+    }
+    selected = await ctx.ask.chooseTargets(ctx, selection);
+  }
   return (
     allowedTargetCombinations.find(
       (combination) => combination.length === selected.length && combination.every((id) => selected.includes(id)),

@@ -154,8 +154,9 @@ export interface BaseGrantedDigivolve {
     /** SUBSTRING match ("[X] in its name"). */
     names?: string[];
     traits?: string[];
+    levelMin?: number;
   };
-  cost: number;
+  cost: number | "ignoreLevel";
   /** The granted path is its own gate, replacing the printed color+level requirement. */
   ignoreRequirements: boolean;
   /** All-turn grants also apply during Counter timing; omitted grants are own-turn only. */

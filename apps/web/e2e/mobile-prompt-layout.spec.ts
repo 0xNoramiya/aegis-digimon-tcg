@@ -448,3 +448,28 @@ for (const width of [390, 720, 1440]) {
     });
   }
 }
+
+for (const locale of ["en", "pt-BR"]) {
+  test(`Counter actions fit their labels and stay reachable in ${locale}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const panel = await new MobilePromptPreview(page).open("counter-sources", locale);
+    await expect(page.getByRole("dialog", { name: /Counter/ })).toHaveCount(0);
+    await expect(panel).toContainText(locale === "en" ? "Tap a card in hand" : "Escolha na mão");
+    await expect(panel.locator(".board-prompt__decline")).toHaveText(locale === "en" ? "Pass" : "Passar");
+    for (const viewport of [
+      { width: 390, height: 844 },
+      { width: 320, height: 740 },
+      { width: 568, height: 320 },
+      { width: 844, height: 390 },
+      { width: 1440, height: 900 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await expect(panel.locator(".board-prompt__text")).toBeInViewport({ ratio: 1 });
+      await expect(panel.locator(".board-prompt__decline")).toBeInViewport({ ratio: 1 });
+      if (viewport.width < 768 || viewport.height < 520) {
+        expect((await panel.boundingBox())!.height).toBeLessThanOrEqual(96);
+        expect(await panel.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+}

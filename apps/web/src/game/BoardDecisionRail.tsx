@@ -236,6 +236,7 @@ export function BoardSelectionRail({
   onConfirm,
   onNoSelection,
   onCancelActivation,
+  cancelLabel,
   onOpenDialog,
 }: {
   fieldSelection?: boolean;
@@ -257,6 +258,7 @@ export function BoardSelectionRail({
   onConfirm: () => void;
   onNoSelection: () => void;
   onCancelActivation?: () => void;
+  cancelLabel?: string;
   onOpenDialog?: () => void;
 }) {
   const { t } = useTranslation();
@@ -340,7 +342,7 @@ export function BoardSelectionRail({
       </Button>
       {onCancelActivation ? (
         <Button full variant="secondary" onClick={onCancelActivation}>
-          {t("overlay.cancelActivation")}
+          {cancelLabel ?? t("overlay.cancelActivation")}
         </Button>
       ) : null}
       {!onCancelActivation && min === 0 ? (

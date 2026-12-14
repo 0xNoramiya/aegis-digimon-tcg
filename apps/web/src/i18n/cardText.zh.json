@@ -5695,5 +5695,14 @@
   "Ifthiseffectdidn'tdelete,trashtheirtopsecuritycard": "若通过此效果没有消灭，则丢弃对方安防区最上方的1张卡牌",
   "and<Recovery+1(Deck)>.": "并《恢复+1〈卡组〉》。",
   "youmaydelete1ofyouropponent'slowestlevelDigimon.": "可以消灭对方1只Lv.数值最低的数码宝贝。",
-  "[Main]Foreachofyouropponent'sDigimon,activatetheeffectbelow:・Untilyouropponent'sturnends,1ofyourDigimongets+3000DP": "【主要】对方每有1只数码宝贝，发动1次以下效果：·直到对方回合结束为止，我方1只数码宝贝DP+3000"
+  "[Main]Foreachofyouropponent'sDigimon,activatetheeffectbelow:・Untilyouropponent'sturnends,1ofyourDigimongets+3000DP": "【主要】对方每有1只数码宝贝，发动1次以下效果：·直到对方回合结束为止，我方1只数码宝贝DP+3000",
+  "[WhenAttacking][OncePerTurn]Youmayplay1cardwiththe[TERMINAL]traitfromyourhandwiththecostreducedby2.": "【攻击时】【每回合1次】可以将我方手牌中1张拥有“TERMINAL”特征的卡牌登场，登场费用减少2。",
+  "[Digivolve]Lv.2w/[TERMINAL]trait:Cost0": "【进化】拥有“TERMINAL”特征的Lv.2：费用0",
+  "[WhenMoving][OnPlay]Revealthetop3cardsofyourdeck.Amongthem,add1[TERMINAL]or[NEXT]traitcardtothehandandplace1suchcardfacedownunderanyofyour[TERMINAL]traitTamers.Returntheresttothebottomofthedeck.": "【移动时】【登场时】翻开我方卡组最上方的3张卡牌。将其中1张拥有“TERMINAL”或“NEXT”特征的卡牌加入手牌，并将1张符合上述条件的卡牌以反面朝上置于我方任意1名拥有“TERMINAL”特征的驯兽师下方。剩余的卡牌放回到卡组最下方。",
+  "[Digivolve]Lv.3w/[TERMINAL]trait:Cost2": "【进化】拥有“TERMINAL”特征的Lv.3：费用2",
+  "[WhenDigivolving]Youmayplay1Tamercardwiththe[TERMINAL]traitfromyourhandwithoutpayingthecost.Thiseffectcan'tplaycardswiththesamenameasanyofyourTamers.": "【进化时】可以不支付费用将我方手牌中1张拥有“TERMINAL”特征的驯兽师卡牌登场。此效果无法将与我方驯兽师同名的卡牌登场。",
+  "[Digivolve]Lv.5orlowerw/[TERMINAL]trait:Cost2": "【进化】拥有“TERMINAL”特征的Lv.5以下：费用2",
+  "[AllTurns]ThisDigimoncandigivolveintoalevel3orhigher[TERMINAL]traitDigimoncard,ignoringlevel.": "【双方的回合】此数码宝贝可以无视等级进化为拥有“TERMINAL”特征的Lv.3以上的数码宝贝卡牌。",
+  "[EndofAllTurns][OncePerTurn]Byreturning10cardsfromyourtrashtothebottomofthedeck,thisDigimonmaydigivolveintoa[TERMINAL]traitDigimoncardinthehandortrashwithoutpayingthecost.": "【双方的回合结束时】【每回合1次】通过将我方废弃区的10张卡牌放回到卡组最下方，此数码宝贝可以不支付费用进化为我方手牌或废弃区中1张拥有“TERMINAL”特征的数码宝贝卡牌。",
+  "[AllTurns]ThisDigimoncan'tdigivolveinto[Burpmon].": "【双方的回合】此数码宝贝无法进化为“饱嗝兽”。"
 }

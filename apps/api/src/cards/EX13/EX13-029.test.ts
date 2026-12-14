@@ -809,6 +809,10 @@ describe("FlameWizardmon against inherited leave prevention", () => {
         target: { kind: "player" },
       }),
     ).toEqual({ ok: true });
+    const permanentId = s.perm("protected").permanentId;
+    await settle(() => s.events.some((event) => event.kind === "evadePrompt" && event.permanentId === permanentId));
+    expect(s.perm("tamer").stack).toHaveLength(0);
+    expect(s.engine.applyIntent(1, { type: "respondEvade", permanentId, accept: false })).toEqual({ ok: true });
     await settle(() => s.events.some((event) => event.kind === "effectResolved" && event.sourceCardId === CARD_ID));
     expect(s.state.players[0]!.security).toHaveLength(3);
     expect(s.state.players[1]!.battleArea.map((permanent) => permanent.permanentId)).toContain(

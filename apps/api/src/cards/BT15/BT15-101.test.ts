@@ -61,12 +61,30 @@ describe("BT15-101", () => {
     const permanentId = s.perm("metalGarurumon").permanentId;
     await s.ready();
 
-    expect(await advance(s.engine).verb.deletePermanent([permanentId], "byEffect")).toBe(0);
+    const deletion = advance(s.engine).verb.deletePermanent([permanentId], "byEffect");
+    await settle(() => s.events.some((event) => event.kind === "evadePrompt"));
+    expect(s.engine.applyIntent(0, { type: "respondEvade", permanentId, accept: true })).toEqual({ ok: true });
+    expect(await deletion).toBe(0);
+    expect(s.events.filter((event) => event.kind === "evadePrompt")).toHaveLength(1);
     await settle(() => s.state.players[0]!.battleArea.some(({ permanentId: id }) => id === permanentId));
 
     expect(s.state.players[0]!.battleArea.map(({ permanentId: id }) => id)).toEqual([permanentId]);
     expect(s.perm("metalGarurumon").isSuspended).toBe(false);
     expect(s.state.players[0]!.trash.some(({ cardId }) => cardId === "BT15-101")).toBe(false);
+  });
+
+  it("deletes MetalGarurumon when its only Evade is declined", async () => {
+    const s = setupEngine(
+      { 0: { battleArea: [{ card: "BT15-101", as: "metalGarurumon" }] } },
+      { autoAcceptOptional: true },
+    );
+    await s.ready();
+    const permanentId = s.perm("metalGarurumon").permanentId;
+    const deletion = advance(s.engine).verb.deletePermanent([permanentId], "byEffect");
+    await settle(() => s.events.some((event) => event.kind === "evadePrompt"));
+    expect(s.engine.applyIntent(0, { type: "respondEvade", permanentId, accept: false })).toEqual({ ok: true });
+    expect(await deletion).toBe(1);
+    expect(s.state.players[0]!.trash.map((card) => card.cardId)).toContain("BT15-101");
   });
 
   it("allows deletion when the suspension payment is unavailable", async () => {

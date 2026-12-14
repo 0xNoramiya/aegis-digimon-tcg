@@ -846,6 +846,16 @@ function permOf(cardId: string): Permanent {
   } as unknown as Permanent;
 }
 
+it("uses the server price for a TERMINAL digivolution ignoring level", () => {
+  const base = permOf("EX14-063");
+  expect(getDigivolveCostOptions("EX14-012", base, undefined, undefined, [])).toEqual([]);
+  expect(
+    getDigivolveCostOptions("EX14-012", base, undefined, undefined, [
+      { permanentId: base.permanentId, alternateRequirementIndex: -1, projectedCost: 3 },
+    ]),
+  ).toEqual([expect.objectContaining({ type: "alternate", cost: 3 })]);
+});
+
 it("GitHub #5385 keeps Neptunemon's TS route index onto Holy instead of an invalid Aqua route", () => {
   const base = permOf("BT26-029");
   const options = getDigivolveCostOptions("BT24-030", base, undefined, undefined, [

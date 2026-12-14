@@ -150,7 +150,7 @@ export function buildPermanentDetail(
       };
     }),
   ];
-  const keywords = [...permanent.keywords];
+  const keywords = [...permanent.keywords].filter((keyword) => keyword !== "DeDigivolve");
   const transformation = permanentTransformation(permanent);
   return {
     permanentId: permanent.permanentId,
