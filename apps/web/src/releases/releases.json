@@ -1,5 +1,23 @@
 [
   {
+    "version": "1.89.5-beta",
+    "releasedAt": "2026-12-14",
+    "summaryKey": "releases.1.89.5-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.89.5-beta.feature.deck"
+      },
+      {
+        "textKey": "releases.1.89.5-beta.feature.cards"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.5-beta.fix.reconnect"
+      }
+    ]
+  },
+  {
     "version": "1.89.4-beta",
     "releasedAt": "2026-12-14",
     "summaryKey": "releases.1.89.4-beta.summary",

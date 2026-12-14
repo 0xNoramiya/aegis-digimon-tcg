@@ -1,4 +1,28 @@
 {
+  "releases.1.89.5-beta.summary": {
+    "en": "Side decks, quicker reconnect decisions and two new EX14 cards.",
+    "pt-BR": "Side decks, menos espera na reconexão e duas novas cartas EX14.",
+    "es": "Side decks, menos espera al reconectar y dos nuevas cartas EX14.",
+    "it": "Side deck, attese più brevi per la riconnessione e due nuove carte EX14."
+  },
+  "releases.1.89.5-beta.feature.deck": {
+    "en": "Keep spare cards in a side deck while building, and import lists over 50 cards to trim later. Only the main deck and Digi-Egg deck enter matches.",
+    "pt-BR": "Guarde opções no side deck durante a montagem e importe listas com mais de 50 cartas para ajustar depois. Só o deck principal e o de Digi-Ovos entram nas partidas.",
+    "es": "Guarda alternativas en el side deck e importa listas de más de 50 cartas para ajustarlas después. Solo el mazo principal y el de Digi-Huevos entran en la partida.",
+    "it": "Conserva le alternative nel side deck e importa liste con più di 50 carte da rifinire in seguito. Solo il mazzo principale e quello delle Digi-Uova entrano in partita."
+  },
+  "releases.1.89.5-beta.feature.cards": {
+    "en": "Play RizeGreymon (EX14-011) and Tsurugi Tatsuno (EX14-066), including Tsurugi’s alternate art.",
+    "pt-BR": "Jogue com RizeGreymon (EX14-011) e Tsurugi Tatsuno (EX14-066), também disponível com arte alternativa.",
+    "es": "Juega con RizeGreymon (EX14-011) y Tsurugi Tatsuno (EX14-066), también disponible con arte alternativa.",
+    "it": "Gioca con RizeGreymon (EX14-011) e Tsurugi Tatsuno (EX14-066), disponibile anche con illustrazione alternativa."
+  },
+  "releases.1.89.5-beta.fix.reconnect": {
+    "en": "When the browser signals a page exit during a PvP match, the player has 15 seconds to return. Connection drops without that signal keep the usual time. The countdown explains the possible cause.",
+    "pt-BR": "Quando o navegador sinaliza a saída da página em uma partida PvP, o jogador tem 15 segundos para voltar. Quedas de conexão sem esse aviso mantêm o prazo normal. A contagem explica a possível causa.",
+    "es": "Si el navegador indica que se salió de la página en una partida PvP, hay 15 segundos para volver. Las desconexiones sin ese aviso conservan el plazo habitual. La cuenta atrás explica la posible causa.",
+    "it": "Se il browser segnala l’uscita dalla pagina durante una partita PvP, si hanno 15 secondi per tornare. Le disconnessioni senza questo segnale mantengono il tempo abituale. Il conto alla rovescia indica la possibile causa."
+  },
   "releases.1.89.4-beta.summary": {
     "en": "A clearer label for revealed cards.",
     "pt-BR": "Rótulo mais claro para cartas reveladas.",
