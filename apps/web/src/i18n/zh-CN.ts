@@ -1392,6 +1392,7 @@ const interfaceMessages = {
   "game.digimonEffectProtectionBadge": "数码宝贝防护",
   "game.restriction.attacksAtStartOfMainPhase": "必须攻击",
   "game.badge.attacksAtStartOfMainPhase": "必须攻击",
+  "game.restriction.attackTargetLocked": "攻击目标锁定",
   "game.restriction.cannotBlock": "无法格挡",
   "game.restriction.cannotSuspend": "不能休息",
   "game.restriction.cannotUnsuspend": "不能解除休息",
@@ -1812,6 +1813,7 @@ const interfaceMessages = {
   "overlay.assemblyNoMaterials": "你的废弃区中没有符合条件的卡牌。",
   "overlay.assemblySelected": "已选择 {count}/{needed} 个素材。",
   "overlay.assemblyConfirm": "Assembly（{count} 张）",
+  "overlay.assemblyConfirmOne": "Assembly（{count} 张）",
   "overlay.assemblyPlayWithout": "不使用组装直接登场",
   "log.digivolved": "进化为{card}",
   "log.memoryChanged": "内存值变化：{from} → {to}",
@@ -2799,6 +2801,7 @@ const interfaceMessages = {
   "redesign.arena.restriction.cannotUnsuspendAtAll":
     "某个效果使此数码宝贝无法解除休息，无论是在解除休息阶段还是通过效果。",
   "redesign.arena.restriction.cannotAttack": "某个效果使此数码宝贝无法攻击。",
+  "redesign.arena.restriction.attackTargetLocked": "此数码宝贝的攻击目标无法改变，即使阻挡也不行。",
   "redesign.arena.restriction.cannotBlock": "某个效果使此数码宝贝无法 Block。",
   "redesign.arena.restriction.cannotSuspend": "某个效果使此数码宝贝无法休息。",
   "redesign.arena.restriction.cannotUnsuspend": "某个效果使此数码宝贝在解除休息阶段保持休息。",

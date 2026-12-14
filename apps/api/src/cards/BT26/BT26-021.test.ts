@@ -148,6 +148,10 @@ describe("BT26-021 public engine behavior", () => {
     expect(new Set(targetRequest?.options?.candidateInstanceIds)).toEqual(
       new Set([s.perm("ownTs").permanentId, gekomon.permanentId]),
     );
+    await s.engine.recomputeContinuousEffects();
+    expect(s.perm("ownTs").attackTargetLocked).toBe(true);
+    expect(gekomon.attackTargetLocked).toBe(false);
+    expect(s.perm("opponentTs").attackTargetLocked).toBe(false);
     expect(observe(s.engine).isRestricted(s.perm("ownTs"), "attackTargetChange")).toBe(true);
     expect(observe(s.engine).isRestricted(s.perm("nonTs"), "attackTargetChange")).toBe(false);
     expect(observe(s.engine).isRestricted(s.perm("opponentTs"), "attackTargetChange")).toBe(false);
@@ -163,6 +167,8 @@ describe("BT26-021 public engine behavior", () => {
     expect(s.perm("blocker").isSuspended).toBe(false);
 
     advance(s.engine).ledgers.continuous.sweep(s.state, "eachTurnEnd", 0);
+    await s.engine.recomputeContinuousEffects();
+    expect(s.perm("ownTs").attackTargetLocked).toBe(false);
     expect(observe(s.engine).isRestricted(s.perm("ownTs"), "attackTargetChange")).toBe(false);
   });
 

@@ -31,6 +31,9 @@ function assemblySlotLabel(slot: AssemblyRequirement["materials"][number], t: Tr
   if (slot.level !== undefined) parts.push(`Lv.${slot.level}`);
   else if (slot.levelMin !== undefined || slot.levelMax !== undefined)
     parts.push(`Lv.${slot.levelMin ?? "?"}–${slot.levelMax ?? "?"}`);
+  if (slot.dpMax !== undefined) {
+    parts.push(`≤ ${slot.dpMax} DP`);
+  }
   if (slot.differentNames) parts.push(t("overlay.xrosDifferentNames"));
   if (slot.differentLevels) parts.push(t("overlay.assemblyDifferentLevels"));
   if (slot.differentColors) parts.push(t("overlay.assemblyDifferentColors"));
@@ -93,7 +96,7 @@ export function AssemblyMaterialOverlay({
     <Scrim className="game-modal effect-prompt-layer">
       <div
         {...focusProps}
-        className="game-modal__panel effect-prompt-family material-prompt"
+        className="game-modal__panel effect-prompt-family material-prompt assembly-prompt"
         data-prompt-surface="center"
         role="dialog"
         aria-modal="true"
@@ -125,6 +128,8 @@ export function AssemblyMaterialOverlay({
             </div>
             <div style={{ fontSize: 12.5, color: "var(--ds-text-3)", marginTop: 2 }}>
               {t("overlay.assemblyDetail", { reduction, cost: reducedCost })}
+            </div>
+            <div className="assembly-prompt__recipe">
               {recipeLabels.length > 0 ? t("overlay.xrosAccepted", { slots: recipeLabels.join(" / ") }) : null}
             </div>
           </div>
@@ -210,7 +215,7 @@ export function AssemblyMaterialOverlay({
               {t("overlay.assemblyPlayWithout")}
             </Button>
             <Button icon={Icons.Sparkles} disabled={completed === undefined} onClick={() => onConfirm(picks)}>
-              {t("overlay.assemblyConfirm", { count: needed })}
+              {t(needed === 1 ? "overlay.assemblyConfirmOne" : "overlay.assemblyConfirm", { count: needed })}
             </Button>
           </div>
         </div>

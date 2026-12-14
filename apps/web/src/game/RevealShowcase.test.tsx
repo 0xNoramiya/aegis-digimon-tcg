@@ -108,3 +108,24 @@ describe("RevealShowcase", () => {
     expect(css).toMatch(/\.battle-showcase__card \{[^}]*pointer-events: auto;/);
   });
 });
+
+it("labels a revealed card placed under a Tamer separately from cards added to hand", () => {
+  render(
+    <I18nProvider>
+      <RevealShowcase
+        showcase={{
+          ...showcase,
+          outcome: true,
+          cards: [
+            { cardId: "ST23-09", taken: true },
+            { cardId: "BT25-046", taken: true, underTamer: true },
+            { cardId: "ST23-06", taken: false },
+          ],
+        }}
+      />
+    </I18nProvider>,
+  );
+  expect(screen.getByRole("button", { name: /Atra.*: Added to hand/ })).toBeTruthy();
+  expect(screen.getByRole("button", { name: /Gekkomon: under Tamer/ }).closest("li")?.dataset.taken).toBe("true");
+  expect(screen.getByRole("button", { name: /Gekkomon: Not taken/ })).toBeTruthy();
+});

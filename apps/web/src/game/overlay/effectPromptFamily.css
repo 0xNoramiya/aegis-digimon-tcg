@@ -232,3 +232,46 @@
     margin-left: 0;
   }
 }
+
+.assembly-prompt__recipe {
+  margin-top: var(--ds-space-1);
+  font-size: var(--ds-text-sm);
+  font-weight: 600;
+  color: var(--ds-accent);
+}
+.assembly-prompt .material-prompt__grid {
+  padding: 5px;
+  flex-shrink: 0;
+}
+.assembly-prompt .material-prompt__grid > button:focus-visible {
+  outline-offset: 1px;
+}
+@media (height < 520px) and (orientation: landscape) {
+  .game-modal__panel.material-prompt.assembly-prompt.effect-prompt-family[data-prompt-surface] {
+    max-height: calc(100dvh - var(--mobile-prompt-hand-clearance, 0px) - 1rem) !important;
+    grid-template-areas: "header header" "body footer";
+    grid-template-columns: minmax(0, 1fr) minmax(11rem, 32%);
+  }
+  .game-modal__panel.material-prompt.assembly-prompt.effect-prompt-family[data-prompt-surface]
+    .material-prompt__header {
+    grid-template-columns: 4rem minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .game-modal__panel.material-prompt.assembly-prompt.effect-prompt-family[data-prompt-surface]
+    .material-prompt__header-actions {
+    grid-column: auto;
+  }
+  .game-modal__panel.material-prompt.assembly-prompt.effect-prompt-family[data-prompt-surface]
+    .material-prompt__footer.material-prompt__footer--status {
+    border: 0;
+    padding: 0;
+    align-self: center;
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .game-modal__panel.material-prompt.assembly-prompt.effect-prompt-family[data-prompt-surface]
+    .material-prompt__footer.material-prompt__footer--status
+    .game-actions-row {
+    flex-direction: column;
+  }
+}
