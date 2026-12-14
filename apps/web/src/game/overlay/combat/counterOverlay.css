@@ -125,6 +125,17 @@
   }
 }
 
+.board-prompt--counter .board-prompt__decline.aegis-button {
+  border: 1px solid color-mix(in srgb, var(--battle-cyan) 48%, transparent);
+  border-radius: var(--ds-radius-lg);
+  background: color-mix(in srgb, var(--battle-cyan) 8%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--battle-cyan) 12%, transparent);
+}
+.board-prompt--counter .board-prompt__decline.aegis-button:is(:hover, :focus-visible) {
+  border-color: var(--battle-cyan);
+  background: color-mix(in srgb, var(--battle-cyan) 16%, transparent);
+}
+
 body:has(.board-prompt--counter:not([data-variant="prompt"])) [data-drop="perm-you"]:not(.game-permanent--candidate) {
   opacity: 0.72;
 }

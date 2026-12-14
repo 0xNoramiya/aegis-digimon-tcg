@@ -255521,5 +255521,157 @@
     ],
     "coverage": "full",
     "residual": []
+  },
+  "EX14-001": {
+    "effects": [
+      {
+        "trigger": "WhenAttacking",
+        "isInherited": true,
+        "frequency": "OncePerTurn",
+        "actions": [
+          {
+            "kind": "PlayWithoutCost",
+            "target": {
+              "filter": {
+                "controller": "mine",
+                "kind": ["Digimon", "Tamer"],
+                "nameOrTrait": [{ "tokens": ["TERMINAL"], "match": "trait" }]
+              },
+              "count": 1,
+              "upTo": true
+            },
+            "from": ["hand"],
+            "payCost": true,
+            "reduceCostBy": 2,
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "coverage": "full",
+    "residual": []
+  },
+  "EX14-009": {
+    "effects": [
+      {
+        "trigger": "WhenMoving",
+        "actions": [
+          {
+            "kind": "RevealAdd",
+            "revealCount": 3,
+            "add": [
+              {
+                "filter": {
+                  "controllerDefault": "mine",
+                  "nameOrTrait": [{ "tokens": ["TERMINAL", "NEXT"], "match": "trait" }]
+                },
+                "count": 1,
+                "to": "hand",
+                "effectTextPart": "add 1 [TERMINAL] or [NEXT] trait card to the hand"
+              },
+              {
+                "filter": {
+                  "controllerDefault": "mine",
+                  "nameOrTrait": [{ "tokens": ["TERMINAL", "NEXT"], "match": "trait" }]
+                },
+                "count": 1,
+                "to": "underTamer",
+                "faceDown": true,
+                "requiresMinRevealed": 2,
+                "underFilter": {
+                  "controller": "mine",
+                  "kind": ["Tamer"],
+                  "nameOrTrait": [{ "tokens": ["TERMINAL"], "match": "trait" }]
+                },
+                "effectTextPart": "place 1 such card face down under any of your [TERMINAL] trait Tamers."
+              }
+            ],
+            "rest": "deckBottom"
+          }
+        ]
+      },
+      {
+        "trigger": "OnPlay",
+        "actions": [
+          {
+            "kind": "RevealAdd",
+            "revealCount": 3,
+            "add": [
+              {
+                "filter": {
+                  "controllerDefault": "mine",
+                  "nameOrTrait": [{ "tokens": ["TERMINAL", "NEXT"], "match": "trait" }]
+                },
+                "count": 1,
+                "to": "hand",
+                "effectTextPart": "add 1 [TERMINAL] or [NEXT] trait card to the hand"
+              },
+              {
+                "filter": {
+                  "controllerDefault": "mine",
+                  "nameOrTrait": [{ "tokens": ["TERMINAL", "NEXT"], "match": "trait" }]
+                },
+                "count": 1,
+                "to": "underTamer",
+                "faceDown": true,
+                "requiresMinRevealed": 2,
+                "underFilter": {
+                  "controller": "mine",
+                  "kind": ["Tamer"],
+                  "nameOrTrait": [{ "tokens": ["TERMINAL"], "match": "trait" }]
+                },
+                "effectTextPart": "place 1 such card face down under any of your [TERMINAL] trait Tamers."
+              }
+            ],
+            "rest": "deckBottom"
+          }
+        ]
+      },
+      {
+        "trigger": "YourTurn",
+        "isInherited": true,
+        "actions": [
+          {
+            "kind": "ModifyDP",
+            "amount": 2000,
+            "duration": "permanent",
+            "target": { "filter": { "isSelfRef": true }, "count": 1, "isSelf": true }
+          }
+        ]
+      }
+    ],
+    "coverage": "full",
+    "residual": [],
+    "digivolutionRequirement": [{ "level": 2, "traits": ["TERMINAL"], "cost": 0, "isAlternate": true }]
+  },
+  "EX14-010": {
+    "effects": [
+      { "trigger": "Static", "actions": [], "keywords": [{ "keyword": "Raid" }] },
+      {
+        "trigger": "WhenDigivolving",
+        "actions": [
+          {
+            "kind": "PlayWithoutCost",
+            "target": {
+              "filter": {
+                "controller": "mine",
+                "kind": ["Tamer"],
+                "nameOrTrait": [{ "tokens": ["TERMINAL"], "match": "trait" }],
+                "excludeSameNameAsOwnTamers": true
+              },
+              "count": 1,
+              "upTo": true
+            },
+            "from": ["hand"],
+            "payCost": false,
+            "optional": true
+          }
+        ]
+      },
+      { "trigger": "Static", "isInherited": true, "actions": [], "keywords": [{ "keyword": "Raid" }] }
+    ],
+    "coverage": "full",
+    "residual": [],
+    "digivolutionRequirement": [{ "level": 3, "traits": ["TERMINAL"], "cost": 2, "isAlternate": true }]
   }
 }
