@@ -42,6 +42,7 @@ export function rollbackStateFingerprint(engine: Pick<GameEngine, "state" | "ref
   for (const player of json.players as Record<string, unknown>[]) {
     for (const key of [
       "sessionId",
+      "reconnectGraceSeconds",
       "displayName",
       "avatarId",
       "avatarUrl",

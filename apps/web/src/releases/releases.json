@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.89.6-beta",
+    "releasedAt": "2026-12-14",
+    "summaryKey": "releases.1.89.6-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.6-beta.fix.continuation"
+      }
+    ]
+  },
+  {
     "version": "1.89.5-beta",
     "releasedAt": "2026-12-14",
     "summaryKey": "releases.1.89.5-beta.summary",
