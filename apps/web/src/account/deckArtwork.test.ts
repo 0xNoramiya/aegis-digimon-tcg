@@ -14,6 +14,7 @@ describe("account deck artwork", () => {
       blurb: "",
       mainDeck: ["BT1-010", "BT1-010"],
       eggDeck: ["BT1-001"],
+      sideDeck: ["BT1-011"],
       mainDeckArts: ["BT1-010", "BT1-010_P1"],
       eggDeckArts: ["BT1-001"],
     };
@@ -24,6 +25,7 @@ describe("account deck artwork", () => {
     vi.stubGlobal("fetch", fetchMock);
     await accountApi.saveDeck(deck);
     const body = JSON.parse(String(fetchMock.mock.calls[0]![1]?.body));
+    expect(body.sideDeck).toEqual(deck.sideDeck);
     expect(body.mainDeck).toEqual(deck.mainDeck);
     expect(body.mainDeckArts).toEqual(deck.mainDeckArts);
     expect(body.eggDeckArts).toEqual(deck.eggDeckArts);

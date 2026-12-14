@@ -38,6 +38,7 @@ it("paints the alternate art chosen for each card", async () => {
     mainDeck: ["BT1-003", "BT1-003"],
     mainDeckArts: ["BT1-003_P2", "BT1-003_P2"],
     eggDeck: ["BT1-001"],
+    sideDeck: ["BT1-010", "BT1-010"],
     eggDeckArts: ["BT1-001-J"],
   };
 
@@ -47,4 +48,7 @@ it("paints the alternate art chosen for each card", async () => {
     expect.arrayContaining([cardImageUrls("BT1-003", "BT1-003_P2")[0], cardImageUrls("BT1-001", "BT1-001-J")[0]]),
   );
   expect(requestedImages).not.toContain(cardImageUrls("BT1-003")[0]);
+  expect(requestedImages).not.toContain(cardImageUrls("BT1-010")[0]);
+  await renderDeckImage({ deck, t: (key) => key, includeSideDeck: true });
+  expect(requestedImages.filter((url) => url === cardImageUrls("BT1-010")[0])).toHaveLength(1);
 });

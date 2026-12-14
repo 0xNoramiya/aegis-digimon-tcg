@@ -9,10 +9,10 @@ export type DeckImagePreview =
   | { status: "ready"; url: string; width: number; height: number };
 
 function renderedContent(deck: DeckListing): string {
-  return JSON.stringify([deck.name, deck.mainDeck, deck.eggDeck, deck.mainDeckArts, deck.eggDeckArts]);
+  return JSON.stringify([deck.name, deck.mainDeck, deck.eggDeck, deck.mainDeckArts, deck.eggDeckArts, deck.sideDeck]);
 }
 
-export function useDeckImagePreview(deck: DeckListing): DeckImagePreview {
+export function useDeckImagePreview(deck: DeckListing, includeSideDeck = false): DeckImagePreview {
   const { t } = useTranslation();
   const [renderedDeck, setRenderedDeck] = useState(deck);
   const [preview, setPreview] = useState<DeckImagePreview>({
@@ -25,7 +25,7 @@ export function useDeckImagePreview(deck: DeckListing): DeckImagePreview {
     let cancelled = false;
     let objectUrl: string | undefined;
     setPreview({ status: "loading" });
-    renderDeckImage({ deck: renderedDeck, t })
+    renderDeckImage({ deck: renderedDeck, t, includeSideDeck })
       .then((blob) => {
         if (cancelled) return;
         objectUrl = URL.createObjectURL(blob);
@@ -46,7 +46,7 @@ export function useDeckImagePreview(deck: DeckListing): DeckImagePreview {
       cancelled = true;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [renderedDeck, t]);
+  }, [renderedDeck, t, includeSideDeck]);
 
   return preview;
 }

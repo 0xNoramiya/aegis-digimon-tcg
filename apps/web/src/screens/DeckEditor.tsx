@@ -103,6 +103,8 @@ export function DeckEditor({
   });
   const [main, setMain] = useState<CountMap>(() => toCountMap(deck.mainDeck));
   const [egg, setEgg] = useState<CountMap>(() => toCountMap(deck.eggDeck));
+  const [side, setSide] = useState<CountMap>(() => toCountMap(deck.sideDeck ?? []));
+  const [addingToSide, setAddingToSide] = useState(false);
   const [arts, setArts] = useState<Record<string, string[]>>(() => artsByCard(deck));
   const [chosenArt, setChosenArt] = useState<Record<string, string>>({});
   const [artPickerCard, setArtPickerCard] = useState<string | null>(null);
@@ -149,6 +151,32 @@ export function DeckEditor({
 
   const copyLimit = (id: string): number => formatCopyLimit(id, format);
   const outsideFormat = [...new Set(deckCardIds)].filter((id) => formatCardViolation(id, format));
+  function canAddSide(cardId: string) {
+    const def = getCardDefinition(cardId);
+    return (
+      !!def &&
+      !formatCardViolation(cardId, format) &&
+      (side[cardId] ?? 0) < Math.min(def.maxCountInDeck, copyLimit(cardId))
+    );
+  }
+
+  function addSide(cardId: string) {
+    if (canAddSide(cardId)) {
+      setSide({ ...side, [cardId]: (side[cardId] ?? 0) + 1 });
+    }
+  }
+
+  function removeSide(cardId: string) {
+    const next = { ...side };
+    const count = next[cardId] ?? 0;
+    if (count <= 1) {
+      delete next[cardId];
+    } else {
+      next[cardId] = count - 1;
+    }
+    setSide(next);
+  }
+
   const add = (cardId: string) => {
     const def = getCardDefinition(cardId);
     if (!def) return;
@@ -215,34 +243,36 @@ export function DeckEditor({
   );
   const pairedCardIds = useMemo(() => new Set(pairViolations.flat()), [pairViolations]);
 
-  const persist = (setActive: boolean) => {
+  function buildEditedDeck(): DeckListing {
     const mainDeck = expand(main);
     const eggDeck = expand(egg);
-    onSaveRef.current(
-      {
-        ...deck,
-        name: name.trim() || t("deck.untitled"),
-        color: dominantColor(mainDeck, deck.color),
-        mainDeck,
-        eggDeck,
-        coverCardId,
-        sleeveId,
-        eggSleeveId,
-        format,
-        mainDeckArts: Object.entries(main).flatMap(([id, count]) =>
-          Array.from({ length: count }, (_, i) => resolveCardArt(id, arts[id]?.[i]).artId),
-        ),
-        eggDeckArts: Object.entries(egg).flatMap(([id, count]) =>
-          Array.from({ length: count }, (_, i) => resolveCardArt(id, arts[id]?.[i]).artId),
-        ),
-      },
-      setActive,
-    );
-  };
+    return {
+      ...deck,
+      name: name.trim() || t("deck.untitled"),
+      color: dominantColor(mainDeck, deck.color),
+      mainDeck,
+      eggDeck,
+      sideDeck: expand(side),
+      coverCardId,
+      sleeveId,
+      eggSleeveId,
+      format,
+      mainDeckArts: Object.entries(main).flatMap(([id, count]) =>
+        Array.from({ length: count }, (_, i) => resolveCardArt(id, arts[id]?.[i]).artId),
+      ),
+      eggDeckArts: Object.entries(egg).flatMap(([id, count]) =>
+        Array.from({ length: count }, (_, i) => resolveCardArt(id, arts[id]?.[i]).artId),
+      ),
+    };
+  }
+
+  function persist(setActive: boolean) {
+    onSaveRef.current(buildEditedDeck(), setActive);
+  }
 
   useEffect(() => {
     persist(false);
-  }, [main, egg, name, coverCardId, sleeveId, eggSleeveId, arts, format]);
+  }, [main, egg, side, name, coverCardId, sleeveId, eggSleeveId, arts, format]);
 
   const play = () => {
     persist(true);
@@ -257,14 +287,15 @@ export function DeckEditor({
     setImporting(false);
   };
 
-  const exportDeck = { ...deck, name, mainDeck: expand(main), eggDeck: expand(egg) };
-  const exportText = serializeDeckList(exportDeck);
+  const exportDeck = exporting ? buildEditedDeck() : undefined;
 
   const selectedCount = sel ? (main[sel] ?? egg[sel] ?? 0) : 0;
   const selectedDefinition = sel ? getCardDefinition(sel) : undefined;
   const selectedAtMax =
     !sel ||
     !selectedDefinition ||
+    (isEggCard(selectedDefinition) && eggCount >= EGG_TARGET) ||
+    formatPairViolations([...deckCardIds, sel], format).length > 0 ||
     copyLimit(sel) === 0 ||
     !!formatCardViolation(sel, format) ||
     pairedCardIds.has(sel) ||
@@ -309,7 +340,9 @@ export function DeckEditor({
   return (
     <main className="deck-builder-page">
       {importing ? <DeckImportModal onImport={handleImport} onClose={() => setImporting(false)} /> : null}
-      {exporting ? <DeckExportModal text={exportText} deck={exportDeck} onClose={() => setExporting(false)} /> : null}
+      {exportDeck ? (
+        <DeckExportModal text={serializeDeckList(exportDeck)} deck={exportDeck} onClose={() => setExporting(false)} />
+      ) : null}
       <div className="deck-builder-top">
         <button type="button" className="deck-builder-crumb" onClick={onClose}>
           <Icons.ChevronLeft size={16} />
@@ -330,10 +363,19 @@ export function DeckEditor({
                 </span>
               }
             />
-            <p className="deck-card-pool__hint">{t("deck.builderHint")}</p>
+            <div className="deck-segmented" role="group" aria-label={t("deck.destination")}>
+              <button type="button" aria-pressed={!addingToSide} onClick={() => setAddingToSide(false)}>
+                {t("deck.main")} + {t("deck.egg")}
+              </button>
+              <button type="button" aria-pressed={addingToSide} onClick={() => setAddingToSide(true)}>
+                {t("deck.side")} · {total(side)}
+              </button>
+            </div>
+            <p className="deck-card-pool__hint">{addingToSide ? t("deck.sideHint") : t("deck.builderHint")}</p>
             <div className="deck-card-grid">
               {shownPool.map((card) => {
-                const inDeck = (isEggCard(card) ? egg : main)[card.cardId] ?? 0;
+                const playable = isEggCard(card) ? egg : main;
+                const inDeck = (addingToSide ? side : playable)[card.cardId] ?? 0;
                 const cap = Math.min(card.maxCountInDeck, copyLimit(card.cardId));
                 return (
                   <PoolCard
@@ -341,10 +383,12 @@ export function DeckEditor({
                     cardId={card.cardId}
                     format={format}
                     inDeck={inDeck}
-                    atMax={sharedCardNumberCount(deckCardIds, card.cardId) >= cap}
-                    pairConflict={pairedCardIds.has(card.cardId)}
-                    onAdd={() => add(card.cardId)}
-                    onRemove={() => remove(card.cardId)}
+                    atMax={
+                      addingToSide ? !canAddSide(card.cardId) : sharedCardNumberCount(deckCardIds, card.cardId) >= cap
+                    }
+                    pairConflict={!addingToSide && pairedCardIds.has(card.cardId)}
+                    onAdd={() => (addingToSide ? addSide(card.cardId) : add(card.cardId))}
+                    onRemove={() => (addingToSide ? removeSide(card.cardId) : remove(card.cardId))}
                     onOpen={() => {
                       setSel(card.cardId);
                     }}
@@ -469,6 +513,7 @@ export function DeckEditor({
                 format={format}
                 main={main}
                 egg={egg}
+                sideDeck={{ cards: side, onAdd: addSide, onRemove: removeSide }}
                 coverCardId={coverCardId}
                 pairConflictCardIds={pairedCardIds}
                 onOpen={setSel}
@@ -564,6 +609,32 @@ export function DeckEditor({
                     {copyLimit(sel) === 0 ? t("common.banned") : t("deck.addToDeck")}
                   </Button>
                 )}
+                {selectedCount > 0 ? (
+                  <Button
+                    full
+                    variant="secondary"
+                    disabled={!canAddSide(sel)}
+                    onClick={() => {
+                      addSide(sel);
+                      remove(sel);
+                    }}
+                  >
+                    {t("deck.moveToSide")}
+                  </Button>
+                ) : null}
+                {side[sel] ? (
+                  <Button
+                    full
+                    variant="secondary"
+                    disabled={selectedAtMax}
+                    onClick={() => {
+                      add(sel);
+                      removeSide(sel);
+                    }}
+                  >
+                    {t("deck.moveFromSide")}
+                  </Button>
+                ) : null}
                 {selectedCount > 0 && getCardArts(sel).length > 1 ? (
                   <Button
                     full

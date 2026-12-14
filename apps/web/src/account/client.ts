@@ -158,6 +158,7 @@ export const accountApi = {
           name: string;
           mainDeck: string[];
           eggDeck: string[];
+          sideDeck?: string[];
           mainDeckArts?: string[];
           eggDeckArts?: string[];
           coverCardId?: string;
@@ -178,6 +179,7 @@ export const accountApi = {
         name: deck.name,
         mainDeck: deck.mainDeck,
         eggDeck: deck.eggDeck,
+        sideDeck: deck.sideDeck,
         mainDeckArts: deck.mainDeckArts,
         eggDeckArts: deck.eggDeckArts,
         coverCardId: deck.coverCardId,

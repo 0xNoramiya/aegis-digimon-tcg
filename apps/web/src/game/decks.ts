@@ -75,6 +75,7 @@ export interface DeckListing {
   blurb: string;
   mainDeck: string[];
   eggDeck: string[];
+  sideDeck?: string[];
   mainDeckArts?: string[];
   eggDeckArts?: string[];
   coverCardId?: string;
@@ -103,6 +104,7 @@ export function copyDeckPreset(preset: DeckListing, personalDecks: readonly Deck
     name: `${preset.name} (copy)`,
     mainDeck: [...preset.mainDeck],
     eggDeck: [...preset.eggDeck],
+    sideDeck: preset.sideDeck?.slice(),
     mainDeckArts: preset.mainDeckArts?.slice(),
     eggDeckArts: preset.eggDeckArts?.slice(),
   };
@@ -130,7 +132,15 @@ export function filterDeckToKnownCards(deck: DeckListing): DeckListing {
   const eggDeckArts =
     deck.eggDeckArts && eggIndices.map((i) => resolveCardArt(deck.eggDeck[i]!, deck.eggDeckArts?.[i]).artId);
   const coverCardId = deck.coverCardId && isKnown(deck.coverCardId) ? deck.coverCardId : undefined;
-  return { ...deck, mainDeck, eggDeck, mainDeckArts, eggDeckArts, coverCardId };
+  return {
+    ...deck,
+    mainDeck,
+    eggDeck,
+    sideDeck: deck.sideDeck?.filter(isKnown),
+    mainDeckArts,
+    eggDeckArts,
+    coverCardId,
+  };
 }
 
 /** Picks a random unique card from the main deck to use as the deck cover. */
@@ -273,11 +283,9 @@ export interface DeckParseResult {
   /** Per-copy artwork, aligned with `eggDeck`. */
   eggDeckArts: string[];
   skipped: number;
-  /** Cards trimmed because the deck or egg deck was already full. */
   trimmed: number;
 }
 
-const IMPORT_MAIN_LIMIT = 50;
 const IMPORT_EGG_LIMIT = 5;
 
 interface ImportEntry {
@@ -348,8 +356,7 @@ function textEntries(text: string): ImportEntry[] {
  * Parses a pasted deck list: a text list or a Tabletop Simulator JSON code.
  * Digi-Eggs go to the egg deck by card type, since no common export marks them.
  * Unknown card numbers are counted in `skipped`; copies are capped to the
- * banlist-aware per-card limit across the whole list. Main deck is capped at 50,
- * egg deck at 5.
+ * banlist-aware per-card limit across the whole list.
  */
 export function parseDeckList(text: string, format: DeckFormat = "standard"): DeckParseResult {
   const trimmedText = text.trim();
@@ -372,12 +379,11 @@ export function parseDeckList(text: string, format: DeckFormat = "standard"): De
     const artId = resolveCardArt(cardId, artCode).artId;
     const cap = Math.min(def.maxCountInDeck, formatCopyLimit(cardId, format));
     const isEgg = kindOf(def) === "DigiEgg";
-    const [target, targetArts, targetLimit] = isEgg
-      ? [eggDeck, eggDeckArts, IMPORT_EGG_LIMIT]
-      : [mainDeck, mainDeckArts, IMPORT_MAIN_LIMIT];
+    const target = isEgg ? eggDeck : mainDeck;
+    const targetArts = isEgg ? eggDeckArts : mainDeckArts;
     const allowed = Math.min(count, Math.max(0, cap - (copies.get(cardId) ?? 0)));
     for (let i = 0; i < allowed; i += 1) {
-      if (target.length >= targetLimit) {
+      if (isEgg && eggDeck.length >= IMPORT_EGG_LIMIT) {
         trimmed += 1;
         break;
       }

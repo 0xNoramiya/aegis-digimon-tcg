@@ -149,3 +149,39 @@ for (const viewport of [
     expect(errors).toEqual([]);
   });
 }
+
+for (const width of [390, 1440]) {
+  for (const dark of [false, true]) {
+    test(`side deck suggestions and optional image export at ${width}px in ${dark ? "dark" : "light"} mode`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      const builder = new MobileDeckbuilderPage(page);
+      await builder.open();
+      await builder.edit();
+      await page.evaluate((enabled) => document.documentElement.classList.toggle("dark", enabled), dark);
+      const side = page.getByRole("button", { name: "Side deck · 0" });
+      await side.scrollIntoViewIfNeeded();
+      await builder.checkBounds(side);
+      await side.tap();
+      await page
+        .locator(".deck-pool-card-actions")
+        .getByRole("button", { name: "Adicionar", exact: true })
+        .first()
+        .tap();
+      await expect(page.getByRole("button", { name: "Side deck · 1" })).toBeVisible();
+      if (width < 960) {
+        await page.getByRole("button", { name: /^Ver deck/ }).tap();
+      }
+      const sheet = builder.sheet();
+      await expect(sheet.getByRole("region", { name: "Side deck · 1" })).toBeVisible();
+      await sheet.getByRole("button", { name: "Exportar", exact: true }).tap();
+      await page.getByRole("tab", { name: "Imagem (PNG)" }).tap();
+      const include = page.getByRole("checkbox", { name: "Incluir side deck na imagem" });
+      await expect(include).not.toBeChecked();
+      await include.check();
+      await builder.checkBounds(include);
+      await expect(include).toBeChecked();
+    });
+  }
+}

@@ -138,12 +138,14 @@ export async function renderDeckImage({
   deck,
   t,
   subtitle,
+  includeSideDeck,
 }: {
   deck: DeckListing;
   t: Translate;
   subtitle?: string;
+  includeSideDeck?: boolean;
 }): Promise<Blob> {
-  const sections = deckSections(deck, t);
+  const sections = deckSections(deck, t, includeSideDeck);
   const pageWidth = blockWidth(COLUMNS);
   const { blocks, height: bodyHeight } = layoutSections(sections, pageWidth);
   const width = PAGE_PADDING * 2 + pageWidth;
@@ -220,6 +222,7 @@ export async function downloadDeckImage(options: {
   deck: DeckListing;
   t: Translate;
   subtitle?: string;
+  includeSideDeck?: boolean;
 }): Promise<void> {
   const blob = await renderDeckImage(options);
   const url = URL.createObjectURL(blob);

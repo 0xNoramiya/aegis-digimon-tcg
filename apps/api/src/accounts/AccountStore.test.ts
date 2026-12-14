@@ -1,3 +1,5 @@
+import { RED_DECK } from "#api/engine/testDecks";
+import { deckLegality } from "@aegis/shared/decks/legality";
 import { createMemoryDatabase } from "#api/db/createMemoryDatabase";
 import { describe, expect, it, vi } from "vitest";
 import { AccountStore, DisplayNameTakenError, InvalidDisplayNameError } from "./AccountStore.js";
@@ -8,6 +10,27 @@ function createStore(): AccountStore {
 }
 
 describe("AccountStore", () => {
+  it("reloads an oversized draft and makes it playable after trimming it to 50", async () => {
+    const store = createStore();
+    try {
+      const account = await store.accountForIdentity("discord", "draft-owner", "Draft Owner");
+      const mainDeck = [...RED_DECK.mainDeck, "BT1-030"];
+      await store.saveDeck(account.id, { ...RED_DECK, name: "Draft", mainDeck });
+      const [draft] = await store.decks(account.id);
+      expect(draft!.mainDeck).toEqual(mainDeck);
+      expect(deckLegality(draft!).legal).toBe(false);
+      await store.saveDeck(account.id, {
+        ...draft!,
+        mainDeck: mainDeck.slice(0, 50),
+        mainDeckArts: draft!.mainDeckArts?.slice(0, 50),
+      });
+      const [trimmed] = await store.decks(account.id);
+      expect(deckLegality(trimmed!).legal).toBe(true);
+    } finally {
+      await store.close();
+    }
+  });
+
   it("persists each copy's art and normalizes foreign arts on save and update", async () => {
     const store = createStore();
     const account = await store.accountForIdentity("discord", "art-owner", "Art Owner");

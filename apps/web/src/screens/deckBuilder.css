@@ -119,6 +119,17 @@
   margin-bottom: var(--ds-space-2);
 }
 
+.deck-card-pool > .deck-segmented {
+  margin-bottom: var(--ds-space-2);
+  max-width: 100%;
+}
+
+.deck-card-pool > .deck-segmented > button {
+  min-height: 36px;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  line-height: 1.25;
+}
+
 .deck-card-pool__hint {
   margin: 0 0 var(--ds-space-4);
   color: var(--ds-text-3);
@@ -1470,6 +1481,14 @@
   .deck-card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--ds-space-3);
+  }
+
+  .deck-card-pool > .deck-format-selector {
+    padding-block: var(--ds-space-1);
+  }
+
+  .deck-card-pool .deck-format-selector__header {
+    display: none;
   }
 
   .deck-card-pool .aegis-section-heading__title {

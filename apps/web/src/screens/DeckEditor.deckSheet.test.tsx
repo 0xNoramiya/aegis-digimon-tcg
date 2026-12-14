@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import { createBlankDeck, type DeckListing } from "@/game/decks";
@@ -14,11 +14,13 @@ const deck: DeckListing = {
 };
 
 function renderEditor(editorDeck: DeckListing = deck) {
+  const onSave = vi.fn<(deck: DeckListing, active: boolean) => void>();
   render(
     <I18nProvider>
-      <DeckEditor deck={editorDeck} onSave={() => undefined} onClose={() => undefined} onNav={() => undefined} />
+      <DeckEditor deck={editorDeck} onSave={onSave} onClose={() => undefined} onNav={() => undefined} />
     </I18nProvider>,
   );
+  return onSave;
 }
 
 describe("deck sheet bar", () => {
@@ -56,6 +58,37 @@ describe("deck sheet bar", () => {
   });
 });
 
+describe("side deck", () => {
+  it("adds suggestions separately and removes them without changing the playable cards", async () => {
+    const onSave = renderEditor();
+    fireEvent.click(screen.getByRole("button", { name: "Side deck · 0" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Search name, number or text…" }), {
+      target: { value: "BT1-010" },
+    });
+    fireEvent.click(await screen.findByRole("button", { name: "Add" }));
+    expect(onSave.mock.lastCall?.[0]).toMatchObject({
+      mainDeck: deck.mainDeck,
+      eggDeck: deck.eggDeck,
+      sideDeck: ["BT1-010"],
+    });
+    fireEvent.click(screen.getByRole("button", { name: /^View deck/ }));
+    const side = screen.getByRole("region", { name: "Side deck · 1" });
+    fireEvent.click(within(side).getByRole("button", { name: /^Remove / }));
+    expect(onSave.mock.lastCall?.[0].sideDeck).toEqual([]);
+  });
+
+  it("moves a copy between the deck and its side deck", () => {
+    const onSave = renderEditor();
+    fireEvent.click(screen.getByRole("button", { name: /^View deck/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Tai Kamiya, 2 in deck/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Move to side deck" }));
+    expect(onSave.mock.lastCall?.[0].mainDeck).toHaveLength(7);
+    expect(onSave.mock.lastCall?.[0].sideDeck).toEqual(["BT1-085"]);
+    fireEvent.click(screen.getByRole("button", { name: "Move to deck" }));
+    expect(onSave.mock.lastCall?.[0]).toMatchObject({ mainDeck: deck.mainDeck, sideDeck: [] });
+  });
+});
+
 describe("main deck size while building", () => {
   it("adds a card past 50 and keeps Play disabled until the deck is trimmed", () => {
     const fillers = [
@@ -79,7 +112,7 @@ describe("main deck size while building", () => {
         "BT1-020",
       ],
     };
-    renderEditor(fullDeck);
+    const onSave = renderEditor(fullDeck);
     fireEvent.click(screen.getByRole("button", { name: /^View deck/ }));
     const sheet = screen.getByRole("complementary", { name: "Deck information" });
     expect(screen.getByRole("button", { name: /^View deck/ }).textContent).toContain("Main 50/50");
@@ -87,6 +120,8 @@ describe("main deck size while building", () => {
     fireEvent.click(within(sheet).getByRole("button", { name: "Add Tai Kamiya" }));
 
     expect(screen.getByRole("button", { name: /^View deck/ }).textContent).toContain("Main 51/50");
+    expect(onSave).toHaveBeenLastCalledWith(expect.objectContaining({ mainDeck: expect.any(Array) }), false);
+    expect(onSave.mock.lastCall?.[0].mainDeck).toHaveLength(51);
     expect(screen.getByRole("button", { name: "Play" }).hasAttribute("disabled")).toBe(true);
   });
 });
