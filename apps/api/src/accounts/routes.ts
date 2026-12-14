@@ -35,6 +35,7 @@ import { isCardImageLanguage } from "@aegis/shared/cards/isCardImageLanguage";
 import { GAME_MESSAGE_LIMITS } from "@aegis/shared/protocol/gameMessageLimits";
 import { installStoryRoutes } from "#api/story/installStoryRoutes";
 import { StoryProgressStore } from "#api/story/StoryProgressStore";
+import { getCardDefinition } from "@aegis/shared/cards/registry";
 import { isDeckFormat, type DeckFormat } from "@aegis/shared";
 import { randomBytes } from "node:crypto";
 import { ReplayLibrary } from "../replays/ReplayLibrary.js";
@@ -411,11 +412,12 @@ export function installAccountRoutes(
   put("/account/decks{/:id}", async (req, res) => {
     const session = await requireSession(req, res, store);
     if (!session) return;
-    const { name, mainDeck, eggDeck, mainDeckArts, eggDeckArts, coverCardId, sleeveId, eggSleeveId, format } =
+    const { name, mainDeck, eggDeck, sideDeck, mainDeckArts, eggDeckArts, coverCardId, sleeveId, eggSleeveId, format } =
       req.body as {
         name?: unknown;
         mainDeck?: unknown;
         eggDeck?: unknown;
+        sideDeck?: unknown;
         mainDeckArts?: unknown;
         eggDeckArts?: unknown;
         coverCardId?: unknown;
@@ -426,6 +428,12 @@ export function installAccountRoutes(
     if (
       (format !== undefined && !isDeckFormat(format)) ||
       typeof name !== "string" ||
+      (sideDeck !== undefined &&
+        (!Array.isArray(sideDeck) ||
+          !sideDeck.every((id) => {
+            const card = typeof id === "string" ? getCardDefinition(id) : undefined;
+            return card && !card.isToken && card.maxCountInDeck > 0;
+          }))) ||
       !Array.isArray(mainDeck) ||
       !Array.isArray(eggDeck) ||
       !mainDeck.every((v) => typeof v === "string") ||
@@ -452,6 +460,7 @@ export function installAccountRoutes(
           name,
           mainDeck,
           eggDeck,
+          sideDeck,
           mainDeckArts: mainDeckArts as string[] | undefined,
           eggDeckArts: eggDeckArts as string[] | undefined,
           coverCardId: (coverCardId as string | null | undefined) ?? undefined,

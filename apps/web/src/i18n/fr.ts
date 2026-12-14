@@ -1219,8 +1219,10 @@ const interfaceMessages = {
     "Trop d’actions ont été envoyées simultanément. Patientez un instant, puis retournez au lobby.",
   "game.serverUnavailable": "Le serveur de jeu est temporairement indisponible. Réessayez dans quelques instants.",
   "game.opponentDisconnected": "Adversaire déconnecté",
+  "game.opponentPageExitDetail":
+    "Votre adversaire a peut-être fermé l’onglet, actualisé la page ou quitté celle-ci. La partie reprendra automatiquement à son retour.",
   "game.opponentDisconnectedDetail":
-    "En attente de la reconnexion de votre adversaire. Le match reprendra automatiquement.",
+    "Votre adversaire a peut-être perdu sa connexion. La partie reprendra automatiquement à son retour.",
   "game.opponentDisconnectedCountdown": "S'il ne revient pas dans les {time}, vous gagnez le match.",
   "game.opponentDisconnectedExpired":
     "Le délai de reconnexion est écoulé. En attente de la décision du serveur sur le match.",
@@ -2545,6 +2547,15 @@ const interfaceMessages = {
   "deck.viewList": "Liste",
   "deck.openCard": "{name}, {count} dans le deck",
   "deck.copiesInDeck": "{count} dans le deck",
+  "deck.side": "Réserve",
+  "deck.destination": "Ajouter des cartes à",
+  "deck.sideHelpTitle": "À quoi sert la réserve ?",
+  "deck.sideHelp":
+    "Mettez de côté les cartes que vous envisagez pendant la construction du deck. Elles ne comptent pas dans la limite de 50 cartes et restent hors des parties. Vous pouvez les inclure dans l’image exportée.",
+  "deck.sideHint": "Cartes à envisager. Elles sont exclues des parties et des limites du deck.",
+  "deck.moveToSide": "Mettre en réserve",
+  "deck.moveFromSide": "Déplacer vers le deck",
+  "deck.includeSide": "Inclure la réserve dans l’image",
   "deck.inDeck": "Dans le deck",
   "deck.kindDigimon": "Digimon",
   "deck.kindTamer": "Tamer",

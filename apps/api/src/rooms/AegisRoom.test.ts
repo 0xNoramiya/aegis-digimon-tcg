@@ -912,7 +912,7 @@ describe("AegisRoom combat windows", () => {
       vi.useRealTimers();
     });
 
-    function droppedMatch() {
+    function droppedMatch(code: number = CloseCode.ABNORMAL_CLOSURE) {
       vi.useFakeTimers();
       const room = makeRoom();
       const [, dropped] = joinBothSeats(room);
@@ -936,9 +936,21 @@ describe("AegisRoom combat windows", () => {
         room.clock.tick();
         await vi.advanceTimersByTimeAsync(0);
       };
-      const departure = room.onLeave(dropped, CloseCode.ABNORMAL_CLOSURE);
+      const departure = room.onLeave(dropped, code);
       return { room, dropped, departure, elapse, reconnect: (client: Client) => resolve(client) };
     }
+
+    it("gives a departing page 15 seconds to return before awarding the opponent the win", async () => {
+      const { room, departure, elapse } = droppedMatch(4412);
+      await elapse(0);
+      expect(room.state.players[1]!.reconnectGraceSeconds).toBe(15);
+      await elapse(14_999);
+      expect(room.state.gameOver).toBe(false);
+      await elapse(1);
+      await departure;
+      expect(room.state.gameOver).toBe(true);
+      expect(room.state.winnerSeat).toBe(0);
+    });
 
     it("#5257 grants 60 seconds to reconnect and awards the connected opponent the win on expiry", async () => {
       const { room, dropped, departure, elapse } = droppedMatch();
@@ -946,6 +958,7 @@ describe("AegisRoom combat windows", () => {
       expect(room.allowReconnection).toHaveBeenCalledWith(dropped, "manual");
       expect(room.state.players[1]!.connected).toBe(false);
 
+      expect(room.state.players[1]!.reconnectGraceSeconds).toBe(60);
       await elapse(59_999);
       expect(room.state.gameOver).toBe(false);
       await elapse(1);

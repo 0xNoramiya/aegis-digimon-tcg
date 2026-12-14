@@ -933,8 +933,10 @@ export const es: Record<keyof typeof en, string> = {
   "game.tooManyMessages": "Se enviaron demasiadas acciones a la vez. Espera un momento y vuelve al lobby.",
   "game.serverUnavailable": "El servidor del juego no está disponible temporalmente. Inténtalo de nuevo en breve.",
   "game.opponentDisconnected": "Oponente desconectado",
+  "game.opponentPageExitDetail":
+    "Puede que tu oponente haya cerrado la pestaña, recargado la página o salido de ella. La partida se reanudará automáticamente si vuelve.",
   "game.opponentDisconnectedDetail":
-    "Esperando a que tu oponente se reconecte. La partida se reanudará automáticamente.",
+    "Puede que tu oponente haya perdido la conexión. La partida se reanudará automáticamente si vuelve.",
   "game.opponentDisconnectedCountdown": "Si no vuelve en {time}, ganas la partida.",
   "game.opponentDisconnectedExpired":
     "Terminó el tiempo de reconexión. Esperando a que el servidor resuelva la partida.",
@@ -2241,6 +2243,15 @@ export const es: Record<keyof typeof en, string> = {
   "deck.viewList": "Lista",
   "deck.openCard": "{name}, {count} en el deck",
   "deck.copiesInDeck": "{count} en el deck",
+  "deck.side": "Deck auxiliar",
+  "deck.destination": "Añadir cartas a",
+  "deck.sideHelpTitle": "¿Qué es el deck auxiliar?",
+  "deck.sideHelp":
+    "Aparta cartas que estés considerando mientras armas tu deck. No cuentan para el límite de 50 cartas ni se usan en partidas. Puedes incluirlas en la imagen exportada.",
+  "deck.sideHint": "Cartas para considerar. No se usan en partidas ni cuentan para los límites del deck.",
+  "deck.moveToSide": "Mover al deck auxiliar",
+  "deck.moveFromSide": "Mover al deck",
+  "deck.includeSide": "Incluir el deck auxiliar en la imagen",
   "deck.inDeck": "En el deck",
   "deck.kindDigimon": "Digimon",
   "deck.kindTamer": "Tamer",

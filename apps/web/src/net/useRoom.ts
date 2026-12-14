@@ -1,6 +1,7 @@
 import type { TournamentSpectateTarget } from "@/tournaments/TournamentSpectateTarget";
 import { SPECTATOR_ACCESS_REVOKED_CLOSE_CODE } from "@aegis/shared/protocol/spectatorAccessRevokedCloseCode";
 import { GUEST_DECLINED_CLOSE_CODE, HOST_LEFT_CLOSE_CODE } from "@aegis/shared/protocol/closeCodes";
+import { PAGE_EXIT_CLOSE_CODE } from "@aegis/shared/protocol/pageExitCloseCode";
 import { SEAT_TRANSFERRED_CLOSE_CODE } from "@aegis/shared/protocol/seatTransferredCloseCode";
 import { TOURNAMENT_CANCELLED_CLOSE_CODE } from "@aegis/shared/protocol/tournamentCancelledCloseCode";
 import { ClientErrorKind } from "@aegis/shared/clientErrors/ClientErrorKind";
@@ -290,6 +291,14 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
     setUsedDeck(undefined);
     setOpponentDeck(undefined);
 
+    function handlePageHide(event: PageTransitionEvent) {
+      const room = roomRef.current;
+      if (event.persisted || options.spectator || !room?.connection.isOpen || stateRef.current?.gameOver) {
+        return;
+      }
+      room.connection.close(PAGE_EXIT_CLOSE_CODE);
+    }
+    window.addEventListener("pagehide", handlePageHide);
     const queueAbort = new AbortController();
     let stopHeartbeat = () => {};
     let stopLiveness = () => {};
@@ -433,7 +442,9 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
       room.onLeave((code) => {
         stopHeartbeat();
         stopLiveness();
-        if (cancelled) return;
+        if (cancelled || code === PAGE_EXIT_CLOSE_CODE) {
+          return;
+        }
         const connectionError = getConnectionErrorCode({ code });
         if (connectionError === ConnectionErrorCode.MESSAGE_TOO_LARGE.value) {
           clearPendingIntents();
@@ -553,6 +564,7 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
 
     return () => {
       cancelled = true;
+      window.removeEventListener("pagehide", handlePageHide);
       queueAbort.abort();
       stopMessageRecovery();
       stopHeartbeat();

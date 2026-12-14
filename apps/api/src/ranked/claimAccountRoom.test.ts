@@ -41,6 +41,21 @@ async function queuePlayers() {
 }
 
 describe("claimAccountRoom", () => {
+  it("keeps private side deck suggestions out of the ranked queue", async () => {
+    const player = await accounts.accountForIdentity("discord", "Draft", "Draft");
+    const deck = await accounts.saveDeck(player.id, { name: "Ranked deck", ...RED_DECK, sideDeck: ["BT1-010"] });
+    await queue.joinQueue({
+      accountId: player.id,
+      deckId: deck.id,
+      format: "BT10",
+      region: RankedRegion.SOUTH_AMERICA.value,
+      slot: "legacy",
+    });
+    const result = await accounts.pool.query("SELECT deck FROM ranked_queue WHERE account_id=$1", [player.id]);
+    expect(result.rows[0].deck.mainDeck).toEqual(RED_DECK.mainDeck);
+    expect(result.rows[0].deck).not.toHaveProperty("sideDeck");
+  });
+
   it("reports an active ranked search while the account is still waiting", async () => {
     const player = await accounts.accountForIdentity("discord", "Waiting", "Waiting");
     const deck = await accounts.saveDeck(player.id, { name: "Ranked deck", ...RED_DECK });

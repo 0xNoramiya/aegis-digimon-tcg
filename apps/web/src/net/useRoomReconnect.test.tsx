@@ -122,6 +122,22 @@ describe("useRoom reconnection token persistence", () => {
     cleanup();
   });
 
+  it("signals page departure while preserving the session and ignoring cached pages", async () => {
+    const joined = fakeRoom("page-exit");
+    joinOrCreate.mockResolvedValue(joined.room);
+    const { result } = renderHook(() => useRoom(OPTIONS));
+    await waitFor(() => expect(result.current.status).toBe("connected"));
+    joined.emitState({ gameOver: false });
+    window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+    expect(joined.room.connection.close).not.toHaveBeenCalled();
+    act(() => {
+      window.dispatchEvent(new PageTransitionEvent("pagehide"));
+    });
+    expect(joined.room.connection.close).toHaveBeenCalledWith(4412);
+    expect(joined.room.leave).not.toHaveBeenCalled();
+    expect(loadReconnectSession()?.reconnectionToken).toBe(joined.room.reconnectionToken);
+  });
+
   it("explains an oversized message and clears its queued intent before recovering the seat", async () => {
     const joined = fakeRoom("large-message");
     const resumed = fakeRoom("large-message");
