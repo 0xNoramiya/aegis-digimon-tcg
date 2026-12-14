@@ -126,6 +126,7 @@ it("labels a revealed card placed under a Tamer separately from cards added to h
     </I18nProvider>,
   );
   expect(screen.getByRole("button", { name: /Atra.*: Added to hand/ })).toBeTruthy();
-  expect(screen.getByRole("button", { name: /Gekkomon: under Tamer/ }).closest("li")?.dataset.taken).toBe("true");
+  expect(screen.getByText("Under Tamer")).toBeTruthy();
+  expect(screen.getByRole("button", { name: /Gekkomon: Under Tamer/ }).closest("li")?.dataset.taken).toBe("true");
   expect(screen.getByRole("button", { name: /Gekkomon: Not taken/ })).toBeTruthy();
 });

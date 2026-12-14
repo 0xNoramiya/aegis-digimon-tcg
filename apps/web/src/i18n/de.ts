@@ -2000,6 +2000,7 @@ const interfaceMessages = {
   "showcase.opponentTook": "Der Gegner nahm",
   "showcase.opponentTookWith": "Der Gegner nahm mit {source} auf die Hand",
   "showcase.addedToHand": "Auf die Hand",
+  "showcase.underTamer": "Unter Tamer",
   "showcase.notTaken": "Nicht genommen",
   "field.newOption": "Neu",
   "field.newOptionHint": "In diesem Zug eingesetzt.",

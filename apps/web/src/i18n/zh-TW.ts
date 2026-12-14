@@ -1886,6 +1886,7 @@ const interfaceMessages = {
   "showcase.opponentTook": "對手加入手牌",
   "showcase.opponentTookWith": "對手透過{source}加入手牌",
   "showcase.addedToHand": "加入手牌",
+  "showcase.underTamer": "馴獸師下方",
   "showcase.notTaken": "未選",
   "field.newOption": "新",
   "field.newOptionHint": "本回合使用。",

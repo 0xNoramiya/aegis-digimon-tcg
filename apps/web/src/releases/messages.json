@@ -1,4 +1,16 @@
 {
+  "releases.1.89.4-beta.summary": {
+    "en": "A clearer label for revealed cards.",
+    "pt-BR": "Rótulo mais claro para cartas reveladas.",
+    "es": "Una etiqueta más clara para las cartas reveladas.",
+    "it": "Un’etichetta più chiara per le carte rivelate."
+  },
+  "releases.1.89.4-beta.fix.tamer": {
+    "en": "The “Under Tamer” label now starts with a capital letter, like the other reveal results.",
+    "pt-BR": "O rótulo “Sob Tamer” agora começa com maiúscula, como os demais resultados da revelação.",
+    "es": "La etiqueta “Debajo de Tamer” ahora empieza con mayúscula, como los demás resultados de la revelación.",
+    "it": "L’etichetta “Sotto un Tamer” ora inizia con la maiuscola, come gli altri risultati della rivelazione."
+  },
   "releases.1.89.3-beta.summary": {
     "en": "Random AI rematches, clearer Assembly choices and more visible card effects.",
     "pt-BR": "Revanche com IA aleatória, seleção mais clara no Assembly e efeitos mais visíveis.",
