@@ -227,6 +227,7 @@ export class DecisionManager {
         allowedTargetCombinations: spec.options?.allowedTargetCombinations,
         backsOutOnlyWhenEmpty:
           spec.options?.purpose === "acceptedOptional" ||
+          spec.options?.canReturnToConfirmation === true ||
           spec.options?.declinesCost === true ||
           spec.options?.canCancelActivation === true,
         distinctCardIds: spec.options?.distinctCardIds === true,

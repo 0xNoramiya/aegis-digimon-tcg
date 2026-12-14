@@ -1331,14 +1331,18 @@ function GameScreenSession({
     handInstanceIds: counterHandInstanceIds,
     fieldPermanentOf: (instanceId) => instancePermanentId(state, instanceId),
   });
-  const counterPickableFieldSourceOf = (permanentId: string) =>
-    counterMustPickSource ? counterFieldSources.get(permanentId) : undefined;
   const counterHostIds = new Set(
     counterSourceChoices.flatMap((choice) => {
       const target = counterTargetIds(choice.effectKey);
       return target ? [target.permanentId] : [];
     }),
   );
+
+  const counterPickableFieldSourceOf = (permanentId: string) =>
+    counterMustPickSource && counterHostIds.size === 0 ? counterFieldSources.get(permanentId) : undefined;
+  const pickedCounterPermanent = counterSourceInstanceId
+    ? instancePermanentId(state, counterSourceInstanceId)
+    : undefined;
 
   // ----- eligibility helpers -----
   // Every "can I do this?" answer below is the server's, read off the state it already
@@ -2038,7 +2042,13 @@ function GameScreenSession({
     effectSourcePermanentIds,
     effectLinkedPermanentIds,
     decisionHighlightPermanentId,
-    decisionPickedInstanceIds: dnaChoosing ? new Set(dnaPicks) : fieldDecision ? new Set(picks) : new Set<string>(),
+    decisionPickedInstanceIds: pickedCounterPermanent
+      ? new Set([pickedCounterPermanent])
+      : dnaChoosing
+        ? new Set(dnaPicks)
+        : fieldDecision
+          ? new Set(picks)
+          : new Set<string>(),
     materialSelectionOrder: dnaChoosing
       ? new Map(dnaChoice.orderedPicks.map((id, index) => [id, index + 1]))
       : getDecisionMaterialSelectionOrder({ allowedTargetCombinations: decisionAllowedTargetCombinations, picks }),

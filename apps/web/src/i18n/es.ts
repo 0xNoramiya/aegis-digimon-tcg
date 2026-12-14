@@ -1274,7 +1274,6 @@ export const es: Record<keyof typeof en, string> = {
   "overlay.counterChooseCard": "Elige tu Counter",
   "overlay.counterChooseHand": "Elige una carta de abajo para usar Counter.",
   "overlay.counterChooseField": "Elige un Digimon de abajo para hacer Blast Digivolve.",
-  "overlay.passCounterShort": "Pasar Counter",
   "overlay.counterActivatePrompt": "¿Activar el [Counter] de {card}?",
   "overlay.activateCounter": "Activar",
   "overlay.counterChooseFieldSource": "Elige un Digimon de abajo para usar su [Counter].",

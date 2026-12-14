@@ -1470,7 +1470,6 @@ const interfaceMessages = {
   "overlay.counterChooseCard": "選擇你的【反擊】",
   "overlay.counterChooseHand": "點擊手牌中的一張卡片以使用其【反擊】。",
   "overlay.counterChooseField": "選擇下方的一隻數碼寶貝進行＜爆裂進化＞。",
-  "overlay.passCounterShort": "放棄【反擊】",
   "overlay.counterActivatePrompt": "發動{card}的【反擊】？",
   "overlay.activateCounter": "發動",
   "overlay.counterChooseFieldSource": "點擊場上的數碼寶貝以使用其【反擊】。",

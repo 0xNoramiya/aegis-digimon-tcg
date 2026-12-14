@@ -130,6 +130,7 @@ export function DecisionOverlay({
 }) {
   const getCardName = useTranslatedCardName();
   const { t, locale } = useTranslation();
+  const sourceCancelLabel = sourcePicker ? t("common.cancel") : undefined;
   const translateCardText = useTranslatedCardText();
   const effectPromptPosition = useEffectPromptPosition();
   const openCard = useCardOpener();
@@ -612,9 +613,10 @@ export function DecisionOverlay({
               onNone={() =>
                 onRespond({ kind: request.kind === "selectCards" ? "selectCards" : "chooseTargets", instanceIds: [] })
               }
-              cancelLabel={sourcePicker ? t("common.cancel") : undefined}
+              cancelLabel={request.options?.canReturnToConfirmation ? t("mobile.back") : sourceCancelLabel}
               onCancelActivation={
-                (request.kind === "chooseTargets" && request.options?.canCancelActivation === true) ||
+                (request.kind === "chooseTargets" &&
+                  (request.options?.canReturnToConfirmation || request.options?.canCancelActivation === true)) ||
                 (sourcePicker && (request.options?.declinesCost === true || min === 0))
                   ? () =>
                       onRespond({

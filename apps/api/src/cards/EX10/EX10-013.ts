@@ -36,6 +36,7 @@ const compiled: CompiledCard = {
             kind: "return",
             target: { filter: { controller: "mine", zone: "trash", textContains: "Lucemon" }, count: 5 },
             to: "deckBottom",
+            orderReturnedCards: true,
             optional: true,
             raw: "By returning 5 cards with [Lucemon] in their texts from your trash to the bottom of the deck",
           },

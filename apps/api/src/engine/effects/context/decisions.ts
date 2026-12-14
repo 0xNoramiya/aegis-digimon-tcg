@@ -65,6 +65,7 @@ export interface SeatScopedDecisionApi {
       visible?: string[];
       maxTotalPlayCost?: number;
       allowedTargetCombinations?: string[][];
+      canReturnToConfirmation?: boolean;
       maxTotalDP?: number;
       promptKey?: "digivolveHost";
     },

@@ -4,6 +4,13 @@ import { setupEngine, settle } from "../../engine/testkit/harness.js";
 import "../index.js";
 import { digivolveTrashingUnderCards } from "./underCardTrash.testSupport.js";
 
+async function declineEvadeAfterProtection(s: ReturnType<typeof setupEngine>, permanentId: string) {
+  const deletion = advance(s.engine).verb.deletePermanent([permanentId], "byEffect");
+  await settle(() => s.events.some((event) => event.kind === "evadePrompt" && event.permanentId === permanentId));
+  expect(s.engine.applyIntent(0, { type: "respondEvade", permanentId, accept: false })).toEqual({ ok: true });
+  expect(await deletion).toBe(0);
+}
+
 describe("RB1-016 Amphimon", () => {
   it("prevents one blue Digimon deletion by returning three Jellymon-text cards", async () => {
     const s = setupEngine(
@@ -88,7 +95,7 @@ describe("RB1-016 Amphimon", () => {
     );
     const amphimonId = s.perm("amphimon").permanentId;
 
-    await advance(s.engine).verb.deletePermanent([s.perm("ally").permanentId], "byEffect");
+    await declineEvadeAfterProtection(s, s.perm("ally").permanentId);
     await settle(() => s.state.players[0]!.deck.length === 3);
     await advance(s.engine).verb.deletePermanent([amphimonId], "byEffect");
 
@@ -116,7 +123,7 @@ describe("RB1-016 Amphimon", () => {
     s.state.turnSeat = 0;
     await s.ready();
 
-    await advance(s.engine).verb.deletePermanent([s.perm("firstAlly").permanentId], "byEffect");
+    await declineEvadeAfterProtection(s, s.perm("firstAlly").permanentId);
     await settle(() => s.state.players[0]!.deck.length === 8);
     const secondReplacementIds = s.state.players[0]!.trash.filter((card) => card.cardId === "RB1-011").map(
       (card) => card.instanceId,
@@ -134,7 +141,7 @@ describe("RB1-016 Amphimon", () => {
     const ownerTurn = s.engine.runOneTurn();
     await advance(s.engine).waitForMainPhase(0);
     const beforeSecondReplacementDeck = s.state.players[0]!.deck.length;
-    await advance(s.engine).verb.deletePermanent([s.perm("secondAlly").permanentId], "byEffect");
+    await declineEvadeAfterProtection(s, s.perm("secondAlly").permanentId);
     await settle(() => s.state.players[0]!.deck.length === beforeSecondReplacementDeck + 3);
     expect(secondReplacementIds.every((id) => s.state.players[0]!.deck.some((card) => card.instanceId === id))).toBe(
       true,

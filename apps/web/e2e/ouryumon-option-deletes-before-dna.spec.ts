@@ -56,6 +56,13 @@ test("keeps a used Option's DNA choice independent of an accepted Ouryumon resol
   const afterDeletion = await scenario.snapshot();
   expect(afterDeletion.pendingDecision?.kind).toBe("optional");
   await expect(page.getByRole("button", { name: "No, decline", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Yes, activate", exact: true }).click();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await expect(page.getByRole("button", { name: "No, decline", exact: true })).toBeVisible();
+  const restored = await scenario.snapshot();
+  expect(restored.pendingDecision?.kind).toBe("optional");
+  expect(restored.pendingDecision?.decisionId).not.toBe(afterDeletion.pendingDecision?.decisionId);
+  expect(restored.players[1]!.battleArea).toHaveLength(1);
   await scenario.resolveUntil(
     (state) => !state.pendingDecision && !state.combatWindow,
     () => ({ accept: false }),

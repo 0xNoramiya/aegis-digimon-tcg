@@ -264,8 +264,11 @@ export function DecisionPrompts({
           confirmLabel={attackConfirmLabel}
           onConfirm={() => onRespond({ kind: boardSelectionKind, instanceIds: picks })}
           onNoSelection={() => onRespond({ kind: boardSelectionKind, instanceIds: [] })}
+          cancelLabel={decision.options?.canReturnToConfirmation ? t("mobile.back") : undefined}
           onCancelActivation={
-            decision.options?.canCancelActivation === true || decision.options?.declinesCost === true
+            decision.options?.canReturnToConfirmation ||
+            decision.options?.canCancelActivation === true ||
+            decision.options?.declinesCost === true
               ? () => onRespond({ kind: boardSelectionKind, instanceIds: [] })
               : undefined
           }

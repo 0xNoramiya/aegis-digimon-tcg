@@ -93,12 +93,6 @@ function counterDialog() {
   return within(dialog);
 }
 
-function counterSourceDialog() {
-  const dialog = screen.getByRole("dialog", { name: "Counter timing" });
-  expect(dialog.getAttribute("data-prompt-surface")).toBe("center");
-  return within(dialog);
-}
-
 /** Stands in for tapping the card in the hand or on the board, where sources are picked. */
 function pickSource(instanceId: string) {
   fireEvent.click(screen.getByRole("button", { name: `pick ${instanceId}` }));
@@ -257,7 +251,7 @@ it("shows blocker artwork and statistics, and preserves mandatory blocking", () 
   expect(block).not.toHaveBeenCalled();
   expect(decline).not.toHaveBeenCalled();
 });
-it("picks a hand Counter in the hand and then its exact Blast target in the central dialog", () => {
+it("picks a hand Counter in the hand and returns from Blast host selection", () => {
   const activate = vi.fn<(instanceId: string, effectKey: string) => void>();
   const pass = vi.fn<() => void>();
   render(
@@ -275,16 +269,15 @@ it("picks a hand Counter in the hand and then its exact Blast target in the cent
       />
     </I18nProvider>,
   );
-  const picker = counterSourceDialog();
-  expect(within(picker.getByRole("region", { name: "Hand" })).getAllByRole("button")).toHaveLength(2);
-  expect(picker.queryByRole("region", { name: "Field" })).toBeNull();
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(screen.getByText(/Tap a card in your hand/)).toBeTruthy();
   chooseHandAce();
   expect(activate).not.toHaveBeenCalled();
   const rail = within(screen.getByRole("region", { name: "Counter timing" }));
-  expect(rail.getByText("Choose a Digimon below to Blast Digivolve.")).toBeTruthy();
+  expect(rail.getByText("Choose a Digimon for Blast Digivolve.")).toBeTruthy();
   fireEvent.click(rail.getByRole("button", { name: "Change card" }));
-  expect(counterSourceDialog().getByRole("region", { name: "Hand" })).toBeTruthy();
-  fireEvent.click(counterSourceDialog().getByRole("button", { name: "Pass Counter" }));
+  expect(screen.getByText(/Tap a card in your hand/)).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "Pass" }));
   expect(pass).toHaveBeenCalledOnce();
 });
 
@@ -302,7 +295,7 @@ it("asks for a lone Blast host on the board and cancels back to the hand", () =>
   );
   chooseHandAce();
   const rail = within(screen.getByRole("region", { name: "Counter timing" }));
-  expect(rail.getByText("Choose a Digimon below to Blast Digivolve.")).toBeTruthy();
+  expect(rail.getByText("Choose a Digimon for Blast Digivolve.")).toBeTruthy();
   fireEvent.click(rail.getByRole("button", { name: "Cancel" }));
   expect(screen.getByText("Tap a card in your hand to use its [Counter].")).toBeTruthy();
   expect(activate).not.toHaveBeenCalled();
@@ -382,11 +375,11 @@ it("asks a lone field counter as a left yes/no prompt", () => {
   expect(within(rail).queryByText(/Place 1 of each player's Digimon/)).toBeNull();
   fireEvent.click(within(rail).getByRole("button", { name: "Activate" }));
   expect(activate).toHaveBeenCalledWith("kentaurosmon", "EX13-036/counter");
-  fireEvent.click(within(rail).getByRole("button", { name: "Pass Counter" }));
+  fireEvent.click(within(rail).getByRole("button", { name: "Pass" }));
   expect(pass).toHaveBeenCalledOnce();
 });
 
-it("picks between identical field counters on the board and cancels back without passing", () => {
+it("picks between identical field counters on the board and switches without passing", () => {
   const activate = vi.fn<(instanceId: string, effectKey: string) => void>();
   const pass = vi.fn<() => void>();
   render(
@@ -404,74 +397,16 @@ it("picks between identical field counters on the board and cancels back without
       />
     </I18nProvider>,
   );
-  const fieldSources = () =>
-    within(counterSourceDialog().getByRole("region", { name: "Field" })).getAllByRole("button");
-  const activateButton = () => counterSourceDialog().getByRole("button", { name: "Activate" }) as HTMLButtonElement;
-  expect(fieldSources()).toHaveLength(2);
-  expect(activateButton().disabled).toBe(true);
-  fireEvent.click(fieldSources()[1]!);
-  expect(fieldSources()[1]!.getAttribute("aria-pressed")).toBe("true");
+  expect(screen.getByText(/Tap a Digimon on the field/)).toBeTruthy();
+  expect(screen.queryByRole("button", { name: "Activate" })).toBeNull();
+  pickSource("second-top");
   expect(activate).not.toHaveBeenCalled();
-  fireEvent.keyDown(screen.getByRole("dialog", { name: "Counter timing" }), { key: "Escape" });
-  expect(fieldSources()[1]!.getAttribute("aria-pressed")).toBe("false");
-  expect(pass).not.toHaveBeenCalled();
+  expect(screen.queryByRole("dialog")).toBeNull();
   pickSource("first-top");
-  fireEvent.click(activateButton());
+  fireEvent.click(screen.getByRole("button", { name: "Activate" }));
   expect(activate).toHaveBeenCalledWith("first-top", "EX13-036/counter");
-});
-
-it("opens a centered dialog that lists every Counter source with its effect and confirms the picked one", () => {
-  const activate = vi.fn<(instanceId: string, effectKey: string) => void>();
-  const pass = vi.fn<() => void>();
-  render(
-    <I18nProvider>
-      <CounterOverlayWithSelection
-        handInstanceIds={["ace-one", "ace-two"]}
-        eligibleCounters={[
-          { instanceId: "ace-one", effectKey: "blast-digivolve:andromon", description: "Blast Digivolve" },
-          { instanceId: "ace-two", effectKey: "blast-digivolve:andromon", description: "Blast Digivolve" },
-          { instanceId: "andromon-top", effectKey: "EX12-055/counter", description: "Andromon counter" },
-        ]}
-        getCardId={(id) => (id.startsWith("ace") ? "EX10-023" : id === "andromon-top" ? "EX12-055" : "ST1-07")}
-        fieldPermanentOf={(id) => (id === "andromon-top" ? "andromon" : undefined)}
-        attack={{ attackerCardId: "ST1-07", attackerDp: 12000 }}
-        onActivate={activate}
-        onPass={pass}
-      />
-    </I18nProvider>,
-  );
-  const picker = counterSourceDialog();
-  expect(picker.getByText("Greymon (12,000 DP) is attacking you.")).toBeTruthy();
-  const hand = within(picker.getByRole("region", { name: "Hand" }));
-  expect(hand.getAllByRole("button")).toHaveLength(1);
-  expect(hand.getByText("×2")).toBeTruthy();
-  const field = within(picker.getByRole("region", { name: "Field" }));
-  expect(field.getByText("Counter")).toBeTruthy();
-  expect(hand.getByText("Blast Ace")).toBeTruthy();
-  expect((picker.getByRole("button", { name: "Activate" }) as HTMLButtonElement).disabled).toBe(true);
-  const footer = picker.getByRole("button", { name: "Activate" }).parentElement!;
-  expect([...footer.querySelectorAll("button")].map((button) => button.textContent?.trim())).toEqual([
-    "View board",
-    "Pass Counter",
-    "Activate",
-  ]);
-  fireEvent.click(field.getByRole("button", { name: "Andromon · on field" }));
-  expect(activate).not.toHaveBeenCalled();
-  fireEvent.click(counterSourceDialog().getByRole("button", { name: "Activate" }));
-  expect(activate).toHaveBeenCalledWith("andromon-top", "EX12-055/counter");
-  fireEvent.click(
-    within(counterSourceDialog().getByRole("region", { name: "Hand" })).getByRole("button", { name: /in hand/ }),
-  );
-  expect(screen.getByRole("region", { name: "Counter timing" })).toBeTruthy();
   expect(pass).not.toHaveBeenCalled();
 });
-
-function CounterOverlayWithSelection(
-  props: Omit<ComponentProps<typeof CounterOverlay>, "selectedInstanceId" | "onSelectInstance">,
-) {
-  const [selectedInstanceId, onSelectInstance] = useState<string>();
-  return <CounterOverlay {...props} selectedInstanceId={selectedInstanceId} onSelectInstance={onSelectInstance} />;
-}
 
 it.each([false, true])("uses server-authorized blockers on the field and preserves Collision (%s)", (mustBlock) => {
   const { send, permanent } = renderCombatGame("block", mustBlock);
@@ -485,12 +420,12 @@ it.each([false, true])("uses server-authorized blockers on the field and preserv
   expect(send).toHaveBeenCalledWith("declareBlock", { blockerPermanentId: "ally", rollbackRevision: 0 });
 });
 
-it("routes a field Counter picked in the source dialog to the exact GameScreen intent", () => {
-  const { send } = renderCombatGame("counter");
-  const picker = counterSourceDialog();
-  fireEvent.click(picker.getByRole("button", { name: /MetalTyrannomon · on field/ }));
+it("routes a field Counter picked on the board to the exact GameScreen intent", () => {
+  const { send, permanent } = renderCombatGame("counter");
+  expect(screen.queryByRole("dialog")).toBeNull();
+  fireEvent.click(permanent("ineligible"));
   expect(send).not.toHaveBeenCalled();
-  fireEvent.click(counterSourceDialog().getByRole("button", { name: "Activate" }));
+  fireEvent.click(screen.getByRole("button", { name: "Activate" }));
   expect(send).toHaveBeenCalledWith("respondCounter", {
     sourceInstanceId: "ineligible-top",
     effectKey: "second",
@@ -540,7 +475,7 @@ it("keeps the lone Counter pass action on the left when no legal route remains",
   expect(screen.queryByRole("region", { name: "Counter timing" })).toBeNull();
   const rail = screen.getByRole("dialog", { name: "Counter timing" });
   expect(rail.getAttribute("data-prompt-surface")).toBe("left");
-  fireEvent.click(within(rail).getByRole("button", { name: "Pass Counter" }));
+  fireEvent.click(within(rail).getByRole("button", { name: "Pass" }));
   expect(pass).toHaveBeenCalledOnce();
   expect(activate).not.toHaveBeenCalled();
 });
