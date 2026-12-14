@@ -1,4 +1,46 @@
 {
+  "releases.1.89.2-beta.summary": {
+    "en": "Four EX14 cards, direct Counter selection and more control over card effects.",
+    "pt-BR": "Quatro cartas EX14, seleção direta de Counter e mais controle sobre os efeitos das cartas.",
+    "es": "Cuatro cartas EX14, selección directa de Counter y más control sobre los efectos de las cartas.",
+    "it": "Quattro carte EX14, selezione diretta di Counter e più controllo sugli effetti delle carte."
+  },
+  "releases.1.89.2-beta.feature.cards": {
+    "en": "Play Nyaromon, Agumon, GeoGreymon and Burpmon from EX14. We also trimmed white margins from EX14 artwork.",
+    "pt-BR": "Jogue com Nyaromon, Agumon, GeoGreymon e Burpmon de EX14. Também removemos as margens brancas das artes de EX14.",
+    "es": "Juega con Nyaromon, Agumon, GeoGreymon y Burpmon de EX14. También recortamos los márgenes blancos de las ilustraciones de EX14.",
+    "it": "Gioca con Nyaromon, Agumon, GeoGreymon e Burpmon di EX14. Abbiamo anche rimosso i margini bianchi dalle illustrazioni di EX14."
+  },
+  "releases.1.89.2-beta.feature.counter": {
+    "en": "Select a highlighted Counter directly on the field or in your hand, even with two identical ACE cards. Drag the compact prompt out of the way or tap Pass.",
+    "pt-BR": "Escolha o Counter destacado no campo ou na mão, mesmo com duas ACE iguais. Arraste o aviso compacto para liberar a visão ou toque em Passar.",
+    "es": "Elige el Counter resaltado en el campo o en tu mano, incluso con dos ACE idénticas. Mueve el aviso compacto o pulsa Pasar.",
+    "it": "Scegli il Counter evidenziato sul campo o nella mano, anche con due ACE identiche. Sposta il riquadro compatto o tocca Passa."
+  },
+  "releases.1.89.2-beta.fix.dna": {
+    "en": "When choosing materials for Alphamon: Ouryuken, go back to decline DNA Digivolution without undoing the deletion.",
+    "pt-BR": "Ao escolher os materiais de Alphamon: Ouryuken, volte para recusar a digievolução DNA sem desfazer a exclusão.",
+    "es": "Al elegir materiales para Alphamon: Ouryuken, vuelve atrás para rechazar la digievolución DNA sin deshacer la eliminación.",
+    "it": "Quando scegli i materiali per Alphamon: Ouryuken, torna indietro per rifiutare la digievoluzione DNA senza annullare l’eliminazione."
+  },
+  "releases.1.89.2-beta.fix.lucemon": {
+    "en": "Choose the order of the five cards Lucemon (EX10-013) returns to the bottom of the deck.",
+    "pt-BR": "Escolha a ordem das cinco cartas que Lucemon (EX10-013) devolve ao fundo do deck.",
+    "es": "Elige el orden de las cinco cartas que Lucemon (EX10-013) devuelve al fondo del mazo.",
+    "it": "Scegli l’ordine delle cinque carte che Lucemon (EX10-013) rimette in fondo al mazzo."
+  },
+  "releases.1.89.2-beta.fix.evade": {
+    "en": "You can still choose Evade after MachGaogamon protects your Digimon. MetalGarurumon (BT15-101) offers Evade only once per deletion.",
+    "pt-BR": "Você ainda pode usar Evade após a proteção de MachGaogamon. MetalGarurumon (BT15-101) oferece Evade uma vez por tentativa de exclusão.",
+    "es": "Puedes usar Evade tras la protección de MachGaogamon. MetalGarurumon (BT15-101) ofrece Evade una sola vez por intento de eliminación.",
+    "it": "Puoi usare Evade dopo la protezione di MachGaogamon. MetalGarurumon (BT15-101) propone Evade una sola volta per tentativo di eliminazione."
+  },
+  "releases.1.89.2-beta.fix.board": {
+    "en": "Zone counters no longer overlap the timer in landscape mode. De-Digivolve appears in effect text without an extra active badge.",
+    "pt-BR": "Os contadores de zona não se sobrepõem mais ao relógio no modo paisagem. De-Digivolve aparece no texto do efeito sem um indicador extra de efeito ativo.",
+    "es": "Los contadores de zona ya no se superponen al reloj en horizontal. De-Digivolve aparece en el texto del efecto sin un indicador adicional de efecto activo.",
+    "it": "I contatori delle zone non si sovrappongono più al timer in orizzontale. De-Digivolve appare nel testo dell’effetto senza un indicatore aggiuntivo di effetto attivo."
+  },
   "releases.1.89.1-beta.summary": {
     "en": "Hybrid digivolution choices and card effect fixes.",
     "pt-BR": "Escolhas de digievolução dos Híbridos e correções de efeitos de cartas.",
