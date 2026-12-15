@@ -3,6 +3,8 @@ import type { StatefulRng } from "#api/engine/random/StatefulRng";
 import { createHash, createHmac } from "node:crypto";
 import { CardInstance, PlayerState, Zone, type GameState, type Seat } from "@aegis/shared";
 import { resolveCardArt } from "@aegis/shared";
+import { getCardDefinition } from "@aegis/shared/cards/registry";
+import { CardKind } from "@aegis/shared/schema/enums";
 import { OPENING_HAND_SIZE } from "@aegis/shared/rules/OPENING_HAND_SIZE";
 import { SECURITY_STACK_SIZE } from "@aegis/shared/rules/SECURITY_STACK_SIZE";
 import { clearBattleArea, clearZone, fillZone, insertCard, setBreeding, takeTop } from "./state/access.js";
@@ -169,6 +171,41 @@ export function shuffleDecks(player: PlayerState, rng: Rng, onShuffled?: (deck: 
   onShuffled?.("eggDeck");
 }
 
+function countLevel3(cards: readonly CardInstance[]): number {
+  return cards.filter((card) => {
+    const definition = getCardDefinition(card.cardId);
+    return definition?.level === 3 && definition.kinds.includes(CardKind.Digimon);
+  }).length;
+}
+
+type SmoothOpeningParams = { deck: PlayerState["deck"]; rng: Rng };
+
+function smoothLevel3Opening({ deck, rng }: SmoothOpeningParams): void {
+  const total = countLevel3(deck);
+  if (total === 0 || total === deck.length || deck.length <= OPENING_HAND_SIZE) {
+    return;
+  }
+
+  const expected = (total * OPENING_HAND_SIZE) / deck.length;
+  function getOpeningDistance(cards: readonly CardInstance[]): number {
+    const count = countLevel3(cards.slice(0, OPENING_HAND_SIZE));
+    return count === 0 ? Infinity : Math.abs(count - expected);
+  }
+
+  const alternative = shuffleInPlace([...deck], rng);
+  if (getOpeningDistance(alternative) >= getOpeningDistance(deck)) {
+    return;
+  }
+
+  deck.move((cards) => {
+    for (const [index, card] of alternative.entries()) {
+      if (cards[index] !== card) {
+        cards[index] = card;
+      }
+    }
+  });
+}
+
 /**
  * Draw the opening hand: move the top {@link OPENING_HAND_SIZE} cards from the deck to
  * the hand (Comprehensive Rules §5-2-1-4). The hand is private; cards stay face-down
@@ -252,6 +289,7 @@ export function setSecurityStack(player: PlayerState): void {
 
 /** Inputs the full setup needs once both seats are seated. */
 export interface SetupInput {
+  smoothLevel3Opening?: boolean;
   /** Per-seat session id, display name, and decklist (index === seat). */
   seats: readonly { sessionId: string; displayName: string; deck: Decklist }[];
   /** The first player (Comprehensive Rules §5-2-1-3; here chosen by the engine). */
@@ -295,6 +333,9 @@ export function runSetup(state: GameState, input: SetupInput): SetupResult {
     const rng = makeRng(seatSeed(input.seed, seat), input.randomKey);
     rngs[seat] = rng;
     shuffleDecks(player, rng, (deck) => input.onShuffled?.(seat, deck));
+    if (input.smoothLevel3Opening) {
+      smoothLevel3Opening({ deck: player.deck, rng });
+    }
     dealOpeningHand(player);
   }
 

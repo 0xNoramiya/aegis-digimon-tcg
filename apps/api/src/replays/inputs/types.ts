@@ -39,6 +39,7 @@ export interface ReplayRules {
   betaBattle: boolean;
   devScenario?: string;
   keepTurnOpenWithoutActions?: true;
+  smoothLevel3Opening?: true;
 }
 
 export interface ReplayDeck {
@@ -144,18 +145,12 @@ export interface ReplayDivergence {
  */
 
 /** `replay.header`, written once when the room builds its engine. */
-export interface ReplayHeaderLine {
-  gameMode?: GameMode;
+export interface ReplayHeaderLine extends ReplayRules {
   replaySeq: number;
   seed: number;
   randomKey?: string;
   firstSeat?: Seat;
   serverRevision?: string;
-  deckFormat: DeckFormat;
-  unlimited: boolean;
-  betaBattle: boolean;
-  devScenario?: string;
-  keepTurnOpenWithoutActions?: true;
 }
 
 /** `replay.seat`, written after a seat is given a deck. */
