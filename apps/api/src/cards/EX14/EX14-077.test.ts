@@ -238,6 +238,36 @@ describe("Ogudomon", () => {
     expect(s.state.players[0]!.battleArea).toHaveLength(1);
   });
 
+  it.each([true, false])("offers one direct hand selection on deletion (play=%s)", async (play) => {
+    const s = setupEngine(
+      {
+        0: {
+          battleArea: [source],
+          hand: ["EX14-040", { card: "BT3-091", as: "lilithmon" }],
+          trash: ["EX6-058"],
+        },
+      },
+      play ? accept : decline,
+    );
+    await s.ready();
+    const lilithmon = s.inst("lilithmon").instanceId;
+    const memory = s.state.memory;
+    await advance(s.engine).verb.deletePermanent([s.perm("source").permanentId]);
+    await settle();
+    expect(s.decisions.map(({ req }) => req.kind)).toEqual(["selectCards"]);
+    expect(s.decisions[0]?.req.options).toMatchObject({
+      candidateInstanceIds: [lilithmon],
+      min: 0,
+      max: 1,
+      purpose: "optionalTarget",
+    });
+    const player = s.state.players[0]!;
+    expect(player.hand.map(({ cardId }) => cardId)).toEqual(play ? ["EX14-040"] : ["EX14-040", "BT3-091"]);
+    expect(player.battleArea.map(({ topCard }) => topCard.instanceId)).toEqual(play ? [lilithmon] : []);
+    expect(s.state.memory).toBe(memory);
+    expect(s.state.pendingDecision).toBeUndefined();
+  });
+
   it("can delete itself without a matching color and play just one Demon Lord from hand for free", async () => {
     const s = setupEngine(
       {

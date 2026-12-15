@@ -2,7 +2,7 @@ import { test, expect } from "@e2e/scenario-page";
 import { stubCardArtwork } from "@e2e/card-artwork";
 import fixture from "@api-fixtures/assembly-with-different-demon-names.fixture";
 
-test("Assembly distinguishes duplicate names and uses colors from the seven selected cards", async ({
+test("Ogudomon assembles different names, uses their colors and selects directly from hand on deletion", async ({
   scenario,
   page,
 }) => {
@@ -26,12 +26,11 @@ test("Assembly distinguishes duplicate names and uses colors from the seven sele
   );
   await page.getByRole("button", { name: "4 cards", exact: true }).click();
   await expect(highlight).toHaveText("If green, this Digimon may battle 1 of their Digimon.");
-  await scenario.resolveUntil(
-    (state) =>
-      !state.pendingDecision && state.players[1]!.securityCount === 2 && state.players[0]!.battleArea.length === 1,
-    () => ({ accept: false }),
-  );
+  await page.getByRole("button", { name: "No, decline", exact: true }).click();
+  await scenario.resolveUntil((state) => state.pendingDecision?.kind === "chooseTargets");
   const state = await scenario.snapshot();
+  expect(state.players[1]!.securityCount).toBe(2);
+  expect(state.players[0]!.battleArea).toHaveLength(1);
   const ogudomon = state.players[0]!.battleArea[0]!;
   expect(ogudomon.topCard.instanceId).toBe(refs.instanceId("ogudomon"));
   expect(ogudomon.stack).toHaveLength(7);
@@ -39,5 +38,18 @@ test("Assembly distinguishes duplicate names and uses colors from the seven sele
     expect.arrayContaining([refs.instanceId("option"), refs.instanceId("tamer")]),
   );
   expect(state.memory).toBe(0);
+  await page.getByRole("button", { name: /^Ogudomon, / }).click();
+  await page.getByRole("button", { name: "Confirm targets", exact: true }).click();
+  const hand = page.getByRole("region", { name: "Hand selection", exact: true });
+  await expect(hand.getByRole("button", { name: "No Selection", exact: true })).toBeVisible();
+  await expect(hand).toContainText("[On Deletion]");
+  await page.getByTestId("hand").getByRole("img", { name: "Lilithmon", exact: true }).click();
+  await hand.getByRole("button", { name: "End Selection", exact: true }).click();
+  await scenario.resolveUntil(
+    (current) =>
+      !current.pendingDecision &&
+      current.players[0]!.battleArea[0]?.topCard.instanceId === refs.instanceId("handLilithmon"),
+  );
+  expect((await scenario.snapshot()).memory).toBe(0);
   await scenario.healthy();
 });

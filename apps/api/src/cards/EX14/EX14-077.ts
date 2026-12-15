@@ -90,6 +90,7 @@ export const compiled: CompiledCard = {
               nameOrTrait: [{ tokens: ["Seven Great Demon Lords"], match: "trait" }],
             },
             count: 1,
+            upTo: true,
           },
           from: ["hand"],
           chooseDualMode: true,

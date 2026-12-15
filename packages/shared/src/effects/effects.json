@@ -257273,7 +257273,8 @@
                 "kind": ["Digimon", "Tamer", "Option"],
                 "nameOrTrait": [{ "tokens": ["Seven Great Demon Lords"], "match": "trait" }]
               },
-              "count": 1
+              "count": 1,
+              "upTo": true
             },
             "from": ["hand"],
             "chooseDualMode": true,

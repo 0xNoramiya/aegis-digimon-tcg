@@ -7,7 +7,10 @@ const fixture: ScenarioFixture = {
   isFirstPlayersFirstTurn: false,
   board: {
     0: {
-      hand: [{ card: "EX14-077", as: "ogudomon" }],
+      hand: [
+        { card: "EX14-077", as: "ogudomon" },
+        { card: "BT3-091", as: "handLilithmon" },
+      ],
       trash: [
         { card: "EX6-058", as: "creepymon" },
         { card: "EX14-040", as: "demidevimon" },
