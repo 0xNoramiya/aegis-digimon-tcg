@@ -66,6 +66,7 @@
     "@colyseus/redis-presence": "^0.18.5",
     "@colyseus/schema": "^5.0.34",
     "@colyseus/ws-transport": "^0.18.3",
+    "@sentry/node": "11.27.0",
     "colyseus": "^0.18.8",
     "express": "^5.2.1",
     "jpeg-js": "^0.4.4",
