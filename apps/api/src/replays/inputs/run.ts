@@ -141,6 +141,7 @@ export async function runReplay(record: ReplayRecord, options: RunReplayOptions 
   const replayHooks: GameEngineHooks = {
     deferHandAffordances: true,
     ...(record.rules.keepTurnOpenWithoutActions === true ? { keepTurnOpenWithoutActions: true } : {}),
+    smoothLevel3Opening: record.rules.smoothLevel3Opening === true,
     seed: record.seed,
     randomKey: record.randomKey,
     ...(record.firstSeat !== undefined ? { firstSeat: record.firstSeat } : {}),

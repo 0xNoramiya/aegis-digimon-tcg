@@ -7,11 +7,14 @@ import { buildStateView } from "#api/engine/state/visibility";
 
 const RANDOM_KEY = "37".repeat(32);
 
-function prepareMatch(randomKey = RANDOM_KEY) {
+type PrepareMatchParams = { seed?: number; randomKey?: string; smoothLevel3Opening?: boolean };
+
+function prepareMatch({ seed = 123, randomKey = RANDOM_KEY, smoothLevel3Opening }: PrepareMatchParams = {}) {
   const state = new GameState();
   const setup = runSetup(state, {
-    seed: 123,
+    seed,
     randomKey,
+    smoothLevel3Opening,
     firstSeat: 0,
     seats: [RED_DECK, BLUE_DECK].map((deck, seat) => ({ sessionId: `p${seat}`, displayName: `P${seat}`, deck })),
   });
@@ -52,6 +55,17 @@ describe("hidden setup identities", () => {
     expect(JSON.stringify(decoded.toJSON())).not.toContain(RANDOM_KEY);
   });
 
+  it("shows only the selected opening to its owner", () => {
+    const original = prepareMatch({ seed: 0 }).state;
+    const { state } = prepareMatch({ seed: 0, smoothLevel3Opening: true });
+    const chosen = state.players[0]!.hand.map((card) => card.instanceId);
+    expect(chosen).not.toEqual(original.players[0]!.hand.map((card) => card.instanceId));
+    const decoded = decodeOwnerState(state);
+    expect(decoded.players[0]!.hand.map((card) => card.instanceId)).toEqual(chosen);
+    expect(decoded.players[0]!.deck).toHaveLength(0);
+    expect(decoded.players[1]!.hand).toHaveLength(0);
+  });
+
   it("reconstructs keyed setup and mulligans with exactly the same identities", () => {
     const first = prepareMatch();
     const second = prepareMatch();
@@ -68,7 +82,7 @@ describe("hidden setup identities", () => {
 
   it("does not reproduce a live shuffle or its identities from the numeric seed alone", () => {
     const first = prepareMatch();
-    const second = prepareMatch("84".repeat(32));
+    const second = prepareMatch({ randomKey: "84".repeat(32) });
     expect(first.state.players[0]!.deck.map((card) => card.cardId)).not.toEqual(
       second.state.players[0]!.deck.map((card) => card.cardId),
     );

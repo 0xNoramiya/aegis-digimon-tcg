@@ -1172,6 +1172,15 @@ export class AegisRoom extends Room<{
     });
     this.turnOrder = turnOrder.value;
     const fixedFirstSeat = this.casualSeries?.fixedFirstSeat ?? turnOrder.firstSeat;
+    const smoothLevel3Opening =
+      this.state.gameMode === GameMode.AUTOMATIC.value &&
+      !this.isRankedRoom &&
+      !this.isTournamentRoom &&
+      this.scenarioFixture === undefined;
+    const matchRules = {
+      keepTurnOpenWithoutActions: true,
+      ...(smoothLevel3Opening ? { smoothLevel3Opening: true as const } : {}),
+    } as const;
     this.state.allowRollback = options.allowRollback === true && !this.isRankedRoom && !this.isTournamentRoom;
     const offersBotContinuation =
       !this.isTournamentRoom &&
@@ -1190,11 +1199,11 @@ export class AegisRoom extends Room<{
           deckFormat: this.state.format as DeckFormat,
           unlimited: this.state.unlimited,
           betaBattle: this.isBetaBattleRoom,
-          keepTurnOpenWithoutActions: true,
+          ...matchRules,
         },
       });
     this.engineHooks = {
-      keepTurnOpenWithoutActions: true,
+      ...matchRules,
       beforeTurn: (turn) => {
         if (this.rankedRoundClock?.shouldDrawBeforeTurn({ now: Date.now(), turn })) {
           this.atReplaySite("beforeTurn", () => {
@@ -1355,7 +1364,7 @@ export class AegisRoom extends Room<{
       unlimited: this.isUnlimitedRoom,
       betaBattle: this.isBetaBattleRoom,
       ...(this.devScenario !== undefined ? { devScenario: this.devScenario } : {}),
-      keepTurnOpenWithoutActions: true,
+      ...matchRules,
     } satisfies ReplayHeaderLine);
     // Route zone arrivals to the per-client StateViews (see exposeCardToClients). Installed
     // before any seat is filled so `seatPlayer` picks it up for both PlayerStates. Not a replay

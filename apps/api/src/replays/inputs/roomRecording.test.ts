@@ -117,9 +117,58 @@ describe("AegisRoom replay recording", () => {
         unlimited: false,
         betaBattle: false,
         keepTurnOpenWithoutActions: true,
+        smoothLevel3Opening: true,
       },
     ]);
     vi.unstubAllEnvs();
+  });
+
+  it.each([
+    { options: { private: true }, enabled: true },
+    { options: { botRoom: true }, enabled: true },
+    { options: { rankedRoom: true }, enabled: false },
+    { options: { tournamentRoom: true }, enabled: false },
+    { options: { manualRoom: true }, enabled: false },
+    { options: { botRoom: true, storyBattleId: "arisa-rematch" }, enabled: false },
+  ])("records and applies the same level 3 opening rule for $options", ({ options, enabled }) => {
+    const room = makeRoom(options);
+    expect(replayLines(room, "replay.header")[0]?.smoothLevel3Opening === true).toBe(enabled);
+    expect(internals(room).engine.hooks.smoothLevel3Opening === true).toBe(enabled);
+  });
+
+  it("replays the chosen opening and preserves the original shuffle for older recordings", async () => {
+    const room = makeRoom({ seed: 6 });
+    const [client] = await startedMatch(room);
+    internals(room).handleIntent(client, { type: "surrender" });
+    await macrotask();
+    const record = extractReplay(lines, room.state.matchLogId);
+    expect(record.rules.smoothLevel3Opening).toBe(true);
+    const replay = await runReplay(record);
+    expect(replay.divergences).toEqual([]);
+    for (const player of room.state.players) {
+      const restored = replay.state.players[player.seat]!;
+      for (const zone of ["hand", "security", "deck"] as const) {
+        expect(restored[zone].map((card) => card.instanceId)).toEqual(player[zone].map((card) => card.instanceId));
+      }
+    }
+    expect(replay.state.players[0]!.hand.map((card) => card.cardId)).toEqual([
+      "BT1-021",
+      "BT1-011",
+      "BT1-013",
+      "BT1-020",
+      "BT1-014",
+    ]);
+
+    delete record.rules.smoothLevel3Opening;
+    const legacy = await runReplay(record);
+    expect(legacy.divergences).toEqual([]);
+    expect(legacy.state.players[0]!.hand.map((card) => card.cardId)).toEqual([
+      "BT1-025",
+      "BT1-085",
+      "BT1-021",
+      "BT1-020",
+      "BT1-017",
+    ]);
   });
 
   it("records the first seat a casual series imposes on its next game", () => {
