@@ -46,6 +46,12 @@ describe("Ogudomon", () => {
     expect(player.battleArea[0]!.stack.map(({ instanceId }) => instanceId)).toEqual(materialInstanceIds.toReversed());
     expect(player.trash.map(({ cardId }) => cardId)).toEqual(["EX14-053", "EX6-073"]);
     expect(s.state.players[1]!.security).toHaveLength(2);
+    expect(s.decisions.find(({ req }) => req.kind === "chooseOption")?.req.options?.effectTextEmphasis).toBe(
+      "If there's black in your opponent's trash or this Digimon's digivolution cards, ＜De-Digivolve 4＞ 1 of their Digimon. If blue, trash all cards under 1 of their Digimon or Tamers. If yellow, 1 of their Digimon gets -12000 DP until their turn ends. If red, trash their top security card.",
+    );
+    expect(s.decisions.find(({ req }) => req.kind === "optional")?.req.options?.effectTextEmphasis).toBe(
+      "If green, this Digimon may battle 1 of their Digimon.",
+    );
     expect(s.state.pendingDecision).toBeUndefined();
   });
 

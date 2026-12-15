@@ -20,6 +20,12 @@ test("Assembly distinguishes duplicate names and uses colors from the seven sele
     await panel.getByRole("button", { name: `${name} (trash)`, exact: true }).click();
   }
   await confirm.click();
+  const highlight = page.getByRole("dialog", { name: "Ogudomon · effect" }).locator(".decision-overlay__effect-step");
+  await expect(highlight).toHaveText(
+    /^If there's black .*If blue, .*If yellow, .*If red, trash their top security card\.$/,
+  );
+  await page.getByRole("button", { name: "4 cards", exact: true }).click();
+  await expect(highlight).toHaveText("If green, this Digimon may battle 1 of their Digimon.");
   await scenario.resolveUntil(
     (state) =>
       !state.pendingDecision && state.players[1]!.securityCount === 2 && state.players[0]!.battleArea.length === 1,

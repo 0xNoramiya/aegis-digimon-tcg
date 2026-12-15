@@ -22,7 +22,12 @@ const fixture: ScenarioFixture = {
       deck: Array<string>(8).fill("BT1-009"),
       security: 3,
     },
-    1: { deck: Array<string>(8).fill("BT1-009"), security: 3 },
+    1: {
+      battleArea: [{ card: "BT1-071", under: ["BT1-064"] }],
+      trash: ["BT2-055"],
+      deck: Array<string>(8).fill("BT1-009"),
+      security: 3,
+    },
   },
   presentation: { holdBotAfterTurn: 1 },
 };
