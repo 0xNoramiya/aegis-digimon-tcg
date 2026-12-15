@@ -1,3 +1,4 @@
+import { voidOutageResults } from "#api/db/migrations/069-void-outage-results";
 import { tournamentDiscordGuild } from "#api/db/migrations/048-tournament-discord-guild";
 import { slimDeckMatchLedger } from "#api/db/migrations/049-slim-deck-match-ledger";
 import { accountRoles } from "#api/db/migrations/050-account-roles";
@@ -141,4 +142,5 @@ export const migrations: readonly Migration[] = [
   feedbackWithdrawnStatus,
   deckSideDeck,
   incidentEligibleDrops,
+  voidOutageResults,
 ];

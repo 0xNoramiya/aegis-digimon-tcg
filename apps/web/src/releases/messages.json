@@ -1,4 +1,34 @@
 {
+  "releases.1.89.7-beta.summary": {
+    "en": "Protection during widespread connection failures and four card fixes.",
+    "pt-BR": "Proteção contra quedas coletivas e correções de quatro efeitos de cartas.",
+    "es": "Protección ante desconexiones masivas y cuatro correcciones de cartas.",
+    "it": "Protezione dalle disconnessioni di massa e quattro correzioni alle carte."
+  },
+  "releases.1.89.7-beta.feature.connection": {
+    "en": "When a widespread outage is detected, affected matches pause their clocks and allow up to three minutes to reconnect. We also improved error reporting.",
+    "pt-BR": "Ao detectar uma queda coletiva, as partidas afetadas pausam os relógios e permitem até três minutos para reconectar. Também melhoramos o diagnóstico de erros.",
+    "es": "Al detectar una caída generalizada, las partidas afectadas pausan los relojes y permiten hasta tres minutos para reconectarse. También mejoramos el diagnóstico de errores.",
+    "it": "Quando rileviamo una disconnessione di massa, i timer delle partite coinvolte si fermano e hai fino a tre minuti per riconnetterti. Abbiamo anche migliorato la diagnostica degli errori."
+  },
+  "releases.1.89.7-beta.fix.results": {
+    "en": "We removed 32 results affected by the December 14 outage and reversed the rating changes for six ranked matches.",
+    "pt-BR": "Removemos 32 resultados afetados pela queda de 14 de dezembro e revertemos os pontos de seis partidas ranqueadas.",
+    "es": "Eliminamos 32 resultados afectados por la caída del 14 de diciembre y revertimos los cambios de puntuación de seis partidas clasificatorias.",
+    "it": "Abbiamo annullato 32 risultati dovuti alla disconnessione del 14 dicembre e ripristinato i punti di sei partite classificate."
+  },
+  "releases.1.89.7-beta.fix.triggers": {
+    "en": "Monarchlizamon can pay for De-Digivolve after Arts Digivolution. Ascension can trigger again if the same card is deleted a second time.",
+    "pt-BR": "Monarchlizamon pode pagar por De-Digivolve após Arts Digivolution. Ascension pode ativar novamente se a mesma carta for deletada pela segunda vez.",
+    "es": "Monarchlizamon puede pagar por De-Digivolve tras Arts Digivolution. Ascension puede volver a activarse si la misma carta se elimina por segunda vez.",
+    "it": "Monarchlizamon può pagare per De-Digivolve dopo Arts Digivolution. Ascension può riattivarsi se la stessa carta viene eliminata una seconda volta."
+  },
+  "releases.1.89.7-beta.fix.conditions": {
+    "en": "P-205 requires a valid deletion to play Millenniummon at a discount. Witchmon no longer deletes on a later attack because of an earlier play.",
+    "pt-BR": "P-205 exige uma deleção válida para jogar Millenniummon com desconto. Witchmon não deleta mais em um ataque posterior por causa de uma jogada anterior.",
+    "es": "P-205 requiere una eliminación válida para jugar a Millenniummon con descuento. Witchmon ya no elimina en un ataque posterior por una jugada anterior.",
+    "it": "P-205 richiede un’eliminazione valida per giocare Millenniummon a costo ridotto. Witchmon non elimina più durante un attacco successivo a causa di una giocata precedente."
+  },
   "releases.1.89.6-beta.summary": {
     "en": "Continue against a bot after your opponent leaves.",
     "pt-BR": "Continue contra um bot após a saída do oponente.",
