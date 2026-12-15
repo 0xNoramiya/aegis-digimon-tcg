@@ -192,6 +192,7 @@ export function collectDeletionPending(engine: GameEngine, pool: readonly Pooled
         source: cardSourceOf(engine, card),
         timing: EffectTiming.OnDestroyedAnyone,
         timingLabel: "Ascension",
+        triggerOccurrence: merged.trigger.deletedPermanentIds?.join("/"),
         effect: {
           effectKey: `ascension/${instanceId}`,
           description: "＜Ascension＞: you may place this card at the top of your security stack.",

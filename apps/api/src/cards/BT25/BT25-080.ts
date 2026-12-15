@@ -118,7 +118,7 @@ export const compiled: CompiledCard = {
             },
             count: 1,
           },
-          condition: { kind: "selfEnteredByEffect", raw: "if played by an effect" },
+          condition: { kind: "triggerEnteredByEffect", raw: "if played by an effect" },
         },
       ],
       frequency: "OncePerTurn",

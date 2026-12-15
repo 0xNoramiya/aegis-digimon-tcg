@@ -1,3 +1,5 @@
+import { RECONNECT_GRACE_SECONDS } from "@aegis/shared/protocol/messages";
+import { webSentry } from "@/diagnostics/webSentry";
 import type { TournamentSpectateTarget } from "@/tournaments/TournamentSpectateTarget";
 import { SPECTATOR_ACCESS_REVOKED_CLOSE_CODE } from "@aegis/shared/protocol/spectatorAccessRevokedCloseCode";
 import { GUEST_DECLINED_CLOSE_CODE, HOST_LEFT_CLOSE_CODE } from "@aegis/shared/protocol/closeCodes";
@@ -285,6 +287,7 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
 
   useEffect(() => {
     if (disabled) return;
+    const reconnectBudgetMs = options.spectator ? RECONNECT_GRACE_SECONDS * 1000 : RECONNECT_GRACE_MS;
     let cancelled = false;
     answeredDecisionsRef.current.clear();
     setDecisionSync(emptyDecisionSync);
@@ -324,7 +327,7 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
       let replayRequested = false;
       const stampSession = () => {
         if (cancelled || gameOver || roomRef.current !== room || !room.connection.isOpen) return;
-        saveReconnectSession({ ...session, savedAt: Date.now() });
+        saveReconnectSession({ ...session, matchId: room.state?.matchLogId, savedAt: Date.now() });
       };
       stampSession();
       stopHeartbeat();
@@ -461,13 +464,19 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
           hiddenAtDrop: typeof document !== "undefined" && document.hidden,
           onlineAtDrop: typeof navigator === "undefined" || navigator.onLine,
         };
-        void attemptReconnect(drop.droppedAt + RECONNECT_GRACE_MS, drop);
+        void attemptReconnect(drop.droppedAt + reconnectBudgetMs, drop);
       });
     };
 
     const attemptReconnect = async (deadline: number, drop: ConnectionDrop) => {
       const token = roomRef.current?.reconnectionToken;
       if (!token) {
+        webSentry.reconnectFailed({
+          ...drop,
+          roomId: roomRef.current?.roomId,
+          matchId: stateRef.current?.matchLogId,
+          attempts: 0,
+        });
         clearReconnectSession();
         setStatus("closed");
         return;
@@ -496,6 +505,13 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
         clearPendingIntents();
         clearReconnectSession();
         setStatus("closed");
+        webSentry.reconnectFailed({
+          ...drop,
+          roomId: saved.roomId,
+          matchId: stateRef.current?.matchLogId ?? saved.matchId,
+          attempts,
+          offlineMs: Math.max(0, Date.now() - drop.droppedAt),
+        });
         setError(ConnectionErrorCode.RECONNECT_FAILED.value);
         return;
       }
@@ -527,12 +543,15 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
         try {
           return await resumeSeat({
             resume: () => resumeReconnectSession(saved),
-            deadline: Date.now() + RECONNECT_GRACE_MS,
+            deadline: Date.now() + reconnectBudgetMs,
             isCancelled: () => cancelled,
             waitUntilVisible,
           });
         } catch (error) {
-          if (!(error instanceof ResumeCancelledError)) clearReconnectSession();
+          if (!cancelled && !(error instanceof ResumeCancelledError)) {
+            webSentry.reconnectFailed({ roomId: saved.roomId, matchId: saved.matchId });
+            clearReconnectSession();
+          }
           throw error;
         }
       }
