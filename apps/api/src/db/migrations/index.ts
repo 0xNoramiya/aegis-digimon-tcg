@@ -22,6 +22,7 @@ import { feedbackForum } from "#api/db/migrations/062-feedback-forum";
 import { replayFrameLimit } from "#api/db/migrations/063-replay-frame-limit";
 import { feedbackReportReplayFiles } from "#api/db/migrations/064-feedback-report-replay-files";
 import { tournamentGameReplays } from "#api/db/migrations/065-tournament-game-replays";
+import { incidentEligibleDrops } from "#api/db/migrations/068-incident-eligible-drops";
 import { deckSideDeck } from "#api/db/migrations/067-deck-side-deck";
 import { feedbackWithdrawnStatus } from "#api/db/migrations/066-feedback-withdrawn-status";
 import type { Migration } from "../migrator.js";
@@ -139,4 +140,5 @@ export const migrations: readonly Migration[] = [
   tournamentGameReplays,
   feedbackWithdrawnStatus,
   deckSideDeck,
+  incidentEligibleDrops,
 ];

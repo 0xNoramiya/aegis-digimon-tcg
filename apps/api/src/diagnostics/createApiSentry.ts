@@ -2,7 +2,6 @@ import { buildSentryException } from "@aegis/shared/diagnostics/buildSentryExcep
 
 const WINDOW_MS = 60_000;
 const MAX_ERRORS_PER_WINDOW = 30;
-const DROP_THRESHOLD = 15;
 
 type CaptureFailureParams = {
   args: unknown[];
@@ -62,39 +61,18 @@ export function createApiSentry(dsn?: string) {
     sdk.client.captureEvent(event);
   }
 
-  const droppedRooms = new Map<string, number>();
-  let lastAlert = Number.NEGATIVE_INFINITY;
-  function recordDrop(roomId: string) {
-    if (!dsn) {
-      return;
-    }
-    const now = Date.now();
-    if (now - lastAlert < WINDOW_MS) {
-      return;
-    }
-    for (const [id, at] of droppedRooms) {
-      if (now - at >= WINDOW_MS) {
-        droppedRooms.delete(id);
-      }
-    }
-    droppedRooms.set(roomId, now);
-    if (droppedRooms.size >= DROP_THRESHOLD) {
-      droppedRooms.clear();
-      lastAlert = now;
+  return {
+    reportIncident() {
       void ready
         .then((sdk) =>
           sdk?.client.captureEvent({
-            message: `Connection drops in ${DROP_THRESHOLD} distinct rooms within one minute`,
+            message: "Collective disconnection protection activated",
             level: "warning",
             tags: { category: "connection_drop_burst" },
           }),
         )
         .catch(() => undefined);
-    }
-  }
-
-  return {
-    recordDrop,
+    },
     capture(params: CaptureFailureParams) {
       if (dsn) {
         void captureFailure(params).catch(() => undefined);

@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 import { once } from "node:events";
 import { expect, it, vi } from "vitest";
 
-it("sends sanitized errors and groups disconnects by distinct active room", async () => {
+it("sends sanitized errors and reports confirmed connection incidents", async () => {
   const bodies: string[] = [];
   const server = createServer((req, res) => {
     let body = "";
@@ -33,18 +33,13 @@ it("sends sanitized errors and groups disconnects by distinct active room", asyn
       matchId: "00000001-0000-4000-8000-000000000000",
     });
     apiSentry.capture({ args: ["[engine] private-player", error] });
-    for (let i = 0; i < 25; i++) {
-      apiSentry.recordDrop("room-1");
-    }
     await apiSentry.flush();
     expect(bodies).toHaveLength(1);
     expect(bodies[0]).toContain("game.js");
     expect(bodies[0]).toContain("room-1");
     expect(bodies[0]).toContain("test-release");
     expect(bodies[0]).not.toContain("private-player");
-    for (let i = 2; i <= 35; i++) {
-      apiSentry.recordDrop("room-" + i);
-    }
+    apiSentry.reportIncident();
     await apiSentry.flush();
     expect(bodies).toHaveLength(2);
     expect(bodies[1]).toContain("connection_drop_burst");
