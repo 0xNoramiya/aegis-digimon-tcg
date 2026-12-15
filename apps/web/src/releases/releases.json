@@ -1,5 +1,23 @@
 [
   {
+    "version": "1.89.9-beta",
+    "releasedAt": "2026-12-15",
+    "summaryKey": "releases.1.89.9-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.89.9-beta.feature.ogudomon"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.9-beta.fix.opening"
+      },
+      {
+        "textKey": "releases.1.89.9-beta.fix.colors"
+      }
+    ]
+  },
+  {
     "version": "1.89.8-beta",
     "releasedAt": "2026-12-15",
     "summaryKey": "releases.1.89.8-beta.summary",
