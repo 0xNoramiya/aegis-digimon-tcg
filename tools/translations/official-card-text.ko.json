@@ -1,7 +1,7 @@
 {
   "fetchedAt": "2026-10-16T13:45:11.694Z",
   "language": "ko",
-  "catalogCards": 4706,
+  "catalogCards": 4707,
   "sourceCards": 3814,
   "translatedCards": 3595,
   "translatedFields": 5487,
@@ -8509,6 +8509,11 @@
     {
       "cardId": "EX14-066",
       "field": "securityEffectText",
+      "reason": "unavailable-source-field"
+    },
+    {
+      "cardId": "EX14-077",
+      "field": "effectText",
       "reason": "unavailable-source-field"
     },
     {
