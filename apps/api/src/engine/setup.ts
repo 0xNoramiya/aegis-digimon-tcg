@@ -3,8 +3,7 @@ import type { StatefulRng } from "#api/engine/random/StatefulRng";
 import { createHash, createHmac } from "node:crypto";
 import { CardInstance, PlayerState, Zone, type GameState, type Seat } from "@aegis/shared";
 import { resolveCardArt } from "@aegis/shared";
-import { getCardDefinition } from "@aegis/shared/cards/registry";
-import { CardKind } from "@aegis/shared/schema/enums";
+import { chooseLevel3Opening } from "#api/engine/random/chooseLevel3Opening";
 import { OPENING_HAND_SIZE } from "@aegis/shared/rules/OPENING_HAND_SIZE";
 import { SECURITY_STACK_SIZE } from "@aegis/shared/rules/SECURITY_STACK_SIZE";
 import { clearBattleArea, clearZone, fillZone, insertCard, setBreeding, takeTop } from "./state/access.js";
@@ -171,34 +170,21 @@ export function shuffleDecks(player: PlayerState, rng: Rng, onShuffled?: (deck: 
   onShuffled?.("eggDeck");
 }
 
-function countLevel3(cards: readonly CardInstance[]): number {
-  return cards.filter((card) => {
-    const definition = getCardDefinition(card.cardId);
-    return definition?.level === 3 && definition.kinds.includes(CardKind.Digimon);
-  }).length;
-}
-
 type SmoothOpeningParams = { deck: PlayerState["deck"]; rng: Rng };
 
 function smoothLevel3Opening({ deck, rng }: SmoothOpeningParams): void {
-  const total = countLevel3(deck);
-  if (total === 0 || total === deck.length || deck.length <= OPENING_HAND_SIZE) {
-    return;
-  }
-
-  const expected = (total * OPENING_HAND_SIZE) / deck.length;
-  function getOpeningDistance(cards: readonly CardInstance[]): number {
-    const count = countLevel3(cards.slice(0, OPENING_HAND_SIZE));
-    return count === 0 ? Infinity : Math.abs(count - expected);
-  }
-
-  const alternative = shuffleInPlace([...deck], rng);
-  if (getOpeningDistance(alternative) >= getOpeningDistance(deck)) {
+  const opening = chooseLevel3Opening({
+    deck,
+    handSize: OPENING_HAND_SIZE,
+    getCardId: (card) => card.cardId,
+    shuffle: (cards) => shuffleInPlace(cards, rng),
+  });
+  if (opening === deck) {
     return;
   }
 
   deck.move((cards) => {
-    for (const [index, card] of alternative.entries()) {
+    for (const [index, card] of opening.entries()) {
       if (cards[index] !== card) {
         cards[index] = card;
       }

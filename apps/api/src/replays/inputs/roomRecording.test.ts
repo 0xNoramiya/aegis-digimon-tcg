@@ -124,20 +124,21 @@ describe("AegisRoom replay recording", () => {
   });
 
   it.each([
-    { options: { private: true }, enabled: true },
-    { options: { botRoom: true }, enabled: true },
-    { options: { rankedRoom: true }, enabled: false },
-    { options: { tournamentRoom: true }, enabled: false },
-    { options: { manualRoom: true }, enabled: false },
-    { options: { botRoom: true, storyBattleId: "arisa-rematch" }, enabled: false },
-  ])("records and applies the same level 3 opening rule for $options", ({ options, enabled }) => {
+    { private: true },
+    { botRoom: true },
+    { manualRoom: true },
+    { unlimitedRoom: true },
+    { betaBattleRoom: true },
+    { botRoom: true, storyBattleId: "dw1-001" },
+  ])("enables and records level 3 opening smoothing for %o", (options) => {
     const room = makeRoom(options);
-    expect(replayLines(room, "replay.header")[0]?.smoothLevel3Opening === true).toBe(enabled);
-    expect(internals(room).engine.hooks.smoothLevel3Opening === true).toBe(enabled);
+    expect(replayLines(room, "replay.header")[0]?.smoothLevel3Opening).toBe(true);
+    expect(internals(room).engine.hooks.smoothLevel3Opening).toBe(true);
   });
 
-  it("replays the chosen opening and preserves the original shuffle for older recordings", async () => {
-    const room = makeRoom({ seed: 6 });
+  const replayRoomModes = [{}, { rankedRoom: true }, { tournamentRoom: true }];
+  it.each(replayRoomModes)("replays smoothed and legacy openings in %o", async (options) => {
+    const room = makeRoom({ seed: 6, ...options });
     const [client] = await startedMatch(room);
     internals(room).handleIntent(client, { type: "surrender" });
     await macrotask();
@@ -178,7 +179,7 @@ describe("AegisRoom replay recording", () => {
     } as unknown as CasualSeries);
     const room = makeRoom({ bestOf: 3 });
 
-    expect(replayLines(room, "replay.header")[0]).toMatchObject({ seed: 5, firstSeat: 1 });
+    expect(replayLines(room, "replay.header")[0]).toMatchObject({ seed: 5, firstSeat: 1, smoothLevel3Opening: true });
     expect(internals(room).engine.hooks.firstSeat).toBe(1);
   });
 
