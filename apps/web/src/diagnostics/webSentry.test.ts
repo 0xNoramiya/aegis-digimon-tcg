@@ -1,0 +1,56 @@
+import { afterEach, expect, it, vi } from "vitest";
+import { ClientErrorKind } from "@aegis/shared/clientErrors/ClientErrorKind";
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+  vi.resetModules();
+});
+
+it("only sends code locations, match context and typed connectivity details", async () => {
+  const send = vi.fn<typeof fetch>(async () => new Response("{}"));
+  vi.stubGlobal("fetch", send);
+  vi.stubEnv("VITE_SENTRY_DSN", "https://example@127.0.0.1/1");
+  const { webSentry } = await import("@/diagnostics/webSentry");
+  webSentry.capture({
+    kind: ClientErrorKind.RENDER.value,
+    stack:
+      "TypeError: private-data\n    at privateFn (https://example.org/private-data/main.js?access_token=private-data:21:4)",
+    message: "private-data",
+    signature: "private-data",
+    userAgent: "private-data",
+    route: "/private-data",
+    occurredAt: "",
+    release: "",
+    roomId: "room-5",
+  });
+  webSentry.reconnectFailed({
+    roomId: "room-5",
+    matchId: "00000001-0000-4000-8000-000000000000",
+    attempts: 4,
+    closeCode: 1006,
+    offlineMs: 2100,
+    hiddenAtDrop: false,
+    onlineAtDrop: true,
+  });
+  await vi.waitFor(() => expect(send).toHaveBeenCalledTimes(2), { timeout: 5000 });
+  const bodies = send.mock.calls.map(([, options]) => String(options?.body)).join("\n");
+  expect(bodies).toContain("room-5");
+  expect(bodies).toContain("main.js");
+  expect(bodies).toContain("00000001-0000-4000-8000-000000000000");
+  expect(bodies).toContain("reconnect_failed");
+  expect(bodies).toContain('"attempts":4');
+  expect(bodies).not.toContain("private-data");
+  expect(bodies).not.toContain("privateFn");
+  expect(send.mock.calls[0]?.[1]).toMatchObject({ credentials: "omit", referrerPolicy: "no-referrer" });
+});
+
+it("makes no request without a DSN", async () => {
+  vi.stubEnv("VITE_SENTRY_DSN", "");
+  const send = vi.fn<typeof fetch>();
+  vi.stubGlobal("fetch", send);
+  const { webSentry } = await import("@/diagnostics/webSentry");
+  webSentry.reconnectFailed({ roomId: "room-5" });
+  await vi.dynamicImportSettled();
+  expect(send).not.toHaveBeenCalled();
+});

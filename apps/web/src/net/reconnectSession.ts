@@ -18,6 +18,7 @@ export const RECONNECT_GRACE_MS = RECONNECT_GRACE_SECONDS * 1000;
 export interface ReconnectSession {
   reconnectionToken: string;
   roomId: string;
+  matchId?: string;
   slot: RoomSlot;
   savedAt: number;
   spectator?: boolean;
@@ -74,6 +75,7 @@ export function loadReconnectSession(now: number = Date.now()): ReconnectSession
   const session: ReconnectSession = {
     reconnectionToken: parsed.reconnectionToken,
     roomId: parsed.roomId,
+    ...(typeof parsed.matchId === "string" ? { matchId: parsed.matchId } : {}),
     slot: parsed.slot as RoomSlot,
     savedAt: parsed.savedAt,
     ...(parsed.spectator === true ? { spectator: true } : {}),

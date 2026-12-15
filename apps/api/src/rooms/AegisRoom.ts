@@ -1,3 +1,4 @@
+import { apiSentry } from "#api/diagnostics/apiSentry";
 import { liveContinuousRecomputeReuse } from "#api/rooms/liveContinuousRecomputeReuse";
 import { getLiveMatchPlayerPreview } from "#api/rooms/getLiveMatchPlayerPreview";
 import { RankedRewardStore } from "#api/ranked/RankedRewardStore";
@@ -2635,6 +2636,14 @@ export class AegisRoom extends Room<{
     this.readyTimeout = undefined;
     await this.lock();
     this.syncMatchClock();
+    if (
+      !this.state.gameOver &&
+      this.matchStartRequested &&
+      code !== PAGE_EXIT_CLOSE_CODE &&
+      code !== SEAT_TRANSFERRED_CLOSE_CODE
+    ) {
+      apiSentry.recordDrop(this.roomId);
+    }
     const pageExit =
       code === PAGE_EXIT_CLOSE_CODE &&
       this.matchStartRequested &&
