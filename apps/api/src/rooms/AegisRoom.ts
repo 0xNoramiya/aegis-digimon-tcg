@@ -67,6 +67,7 @@ import { CloseCode, Room, Client, ServerError, matchMaker, type Delayed } from "
 import { canCreateRoom, deploymentDrainStartedAt } from "../deployment/admission.js";
 import { tokenBucketLimiter, type TokenBucketOptions } from "../http/rateLimit.js";
 import { getRoomRandomness } from "#api/rooms/getRoomRandomness";
+import { OPENING_HAND_RULES } from "#api/engine/random/OPENING_HAND_RULES";
 import { randomBytes, randomUUID } from "node:crypto";
 import { ReplayRecording } from "../replays/recording.js";
 import { replayDownload } from "../replays/download.js";
@@ -1172,14 +1173,9 @@ export class AegisRoom extends Room<{
     });
     this.turnOrder = turnOrder.value;
     const fixedFirstSeat = this.casualSeries?.fixedFirstSeat ?? turnOrder.firstSeat;
-    const smoothLevel3Opening =
-      this.state.gameMode === GameMode.AUTOMATIC.value &&
-      !this.isRankedRoom &&
-      !this.isTournamentRoom &&
-      this.scenarioFixture === undefined;
     const matchRules = {
       keepTurnOpenWithoutActions: true,
-      ...(smoothLevel3Opening ? { smoothLevel3Opening: true as const } : {}),
+      ...OPENING_HAND_RULES,
     } as const;
     this.state.allowRollback = options.allowRollback === true && !this.isRankedRoom && !this.isTournamentRoom;
     const offersBotContinuation =

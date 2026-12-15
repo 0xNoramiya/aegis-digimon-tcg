@@ -1,4 +1,28 @@
 {
+  "releases.1.89.9-beta.summary": {
+    "en": "More consistent opening hands in every match mode and a new card, Ogudomon (EX14-077).",
+    "pt-BR": "Mãos iniciais mais consistentes em todos os modos e uma nova carta, Ogudomon (EX14-077).",
+    "es": "Manos iniciales más consistentes en todos los modos y una nueva carta, Ogudomon (EX14-077).",
+    "it": "Mani iniziali più equilibrate in tutte le modalità e una nuova carta, Ogudomon (EX14-077)."
+  },
+  "releases.1.89.9-beta.feature.ogudomon": {
+    "en": "You can now play Ogudomon for 9 memory using Assembly with seven eligible cards with different names. When Ogudomon is deleted, you can play or use a Seven Great Demon Lords card from your hand for free.",
+    "pt-BR": "Agora dá para jogar Ogudomon por 9 de memória usando Assembly com sete cartas válidas de nomes diferentes. Quando Ogudomon é deletado, você pode jogar ou usar uma carta de Seven Great Demon Lords da mão sem pagar o custo.",
+    "es": "Ahora puedes jugar a Ogudomon por 9 de memoria con Assembly usando siete cartas válidas de nombres distintos. Cuando se elimina a Ogudomon, puedes jugar o usar gratis una carta de Seven Great Demon Lords de tu mano.",
+    "it": "Ora puoi giocare Ogudomon per 9 punti memoria con Assembly usando sette carte valide con nomi diversi. Quando Ogudomon viene eliminato, puoi giocare o usare gratis una carta Seven Great Demon Lords dalla mano."
+  },
+  "releases.1.89.9-beta.fix.opening": {
+    "en": "All modes now favor an opening hand with a Lv.3 Digimon, including ranked matches, tournaments and manual games. You can still start without one. Mulligans and scripted hands are unchanged.",
+    "pt-BR": "Agora todos os modos dão preferência a uma mão inicial com Digimon de Nv.3, inclusive ranqueadas, torneios e partidas manuais. Ainda dá para começar sem nenhum. O mulligan e as mãos predefinidas continuam iguais.",
+    "es": "Ahora todos los modos favorecen una mano inicial con un Digimon de Nv.3, incluidas las clasificatorias, los torneos y las partidas manuales. Aún puedes empezar sin ninguno. El mulligan y las manos predefinidas siguen igual.",
+    "it": "Ora tutte le modalità favoriscono una mano iniziale con un Digimon di Lv.3, comprese le partite classificate, i tornei e le partite manuali. Puoi comunque iniziare senza. Il mulligan e le mani predefinite restano invariati."
+  },
+  "releases.1.89.9-beta.fix.colors": {
+    "en": "Face-down digivolution cards no longer count toward effects that check their colors.",
+    "pt-BR": "Cartas de digievolução viradas para baixo deixaram de contar para efeitos que verificam suas cores.",
+    "es": "Las cartas de digievolución boca abajo ya no cuentan para los efectos que comprueban sus colores.",
+    "it": "Le carte digievoluzione a faccia in giù non contano più per gli effetti che ne verificano i colori."
+  },
   "releases.1.89.8-beta.summary": {
     "en": "More consistent opening hands in casual games and 15 new EX14 cards.",
     "pt-BR": "Mãos iniciais mais consistentes em partidas casuais e 15 novas cartas de EX14.",
