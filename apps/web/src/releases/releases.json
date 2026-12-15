@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.89.8-beta",
+    "releasedAt": "2026-12-15",
+    "summaryKey": "releases.1.89.8-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.89.8-beta.feature.opening"
+      },
+      {
+        "textKey": "releases.1.89.8-beta.feature.ex14"
+      }
+    ],
+    "fixes": []
+  },
+  {
     "version": "1.89.7-beta",
     "releasedAt": "2026-12-14",
     "summaryKey": "releases.1.89.7-beta.summary",
