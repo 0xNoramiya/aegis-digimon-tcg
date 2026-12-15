@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import { configDefaults } from "vitest/config";
@@ -25,11 +26,45 @@ function strategyGuideDirectories(): Plugin {
   };
 }
 
+function serveLocalCardImages(): Plugin {
+  return {
+    name: "local-card-images",
+    apply: "serve",
+    configureServer(server) {
+      if (process.env.AEGIS_CARD_IMAGE_ORIGIN) {
+        return;
+      }
+      server.middlewares.use("/assets/card-images", async (request, response, next) => {
+        const match = /^\/([\w-]+?)(-Sample)?\.webp(?:\?.*)?$/.exec(request.url ?? "");
+        if (!match || (request.method !== "GET" && request.method !== "HEAD")) {
+          next();
+          return;
+        }
+        const folder = match[2] ? "" : "clean/";
+        const file = new URL(`../../data/card-images/${folder}${match[1]}.webp`, import.meta.url);
+        try {
+          const image = await readFile(file);
+          response.setHeader("Content-Type", "image/webp");
+          response.setHeader("Content-Length", image.length);
+          response.end(request.method === "HEAD" ? undefined : image);
+        } catch (error) {
+          if (error instanceof Error && "code" in error && error.code === "ENOENT") {
+            next();
+            return;
+          }
+          next(error);
+        }
+      });
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
     strategyGuideDirectories(),
+    serveLocalCardImages(),
     motionReferenceAssets(fileURLToPath(new URL("./.motion-reference", import.meta.url)), ["MuhkUzGAeHA"]),
   ],
   resolve: {
