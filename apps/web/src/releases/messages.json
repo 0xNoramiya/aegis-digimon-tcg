@@ -1,4 +1,22 @@
 {
+  "releases.1.89.8-beta.summary": {
+    "en": "More consistent opening hands in casual games and 15 new EX14 cards.",
+    "pt-BR": "Mãos iniciais mais consistentes em partidas casuais e 15 novas cartas de EX14.",
+    "es": "Manos iniciales más consistentes en partidas casuales y 15 cartas nuevas de EX14.",
+    "it": "Mani iniziali più equilibrate nelle partite amichevoli e 15 nuove carte di EX14."
+  },
+  "releases.1.89.8-beta.feature.opening": {
+    "en": "In automatic casual games and matches against bots, Aegis compares two shuffles for each player and favors an opening hand with a Lv.3 Digimon. You can still miss. Mulligans, ranked games and tournaments keep the usual shuffle.",
+    "pt-BR": "Nas partidas casuais automáticas e contra bots, o Aegis compara dois embaralhamentos por jogador e dá preferência a uma mão inicial com Digimon de Nv.3. Ainda é possível começar sem nenhum. O embaralhamento continua igual no mulligan, nas ranqueadas e nos torneios.",
+    "es": "En partidas casuales automáticas y contra bots, Aegis compara dos barajados por jugador y da preferencia a una mano inicial con un Digimon de Nv.3. Aún puedes empezar sin ninguno. El mulligan, las clasificatorias y los torneos mantienen el barajado habitual.",
+    "it": "Nelle partite amichevoli automatiche e contro i bot, Aegis mescola il mazzo due volte per ogni giocatore e preferisce la mano iniziale con un Digimon di Lv.3. Puoi comunque iniziare senza. Il mulligan, le partite classificate e i tornei mantengono il mescolamento abituale."
+  },
+  "releases.1.89.8-beta.feature.ex14": {
+    "en": "Build decks with 15 new EX14 cards for Wrath, Envy and Gluttony, including Creepymon, Leviamon and Baalmon.",
+    "pt-BR": "Monte decks com 15 novas cartas de EX14 para Wrath, Envy e Gluttony, incluindo Creepymon, Leviamon e Baalmon.",
+    "es": "Crea mazos con 15 nuevas cartas de EX14 para Wrath, Envy y Gluttony, entre ellas Creepymon, Leviamon y Baalmon.",
+    "it": "Crea mazzi con 15 nuove carte di EX14 per Wrath, Envy e Gluttony, tra cui Creepymon, Leviamon e Baalmon."
+  },
   "releases.1.89.7-beta.summary": {
     "en": "Protection during widespread connection failures and four card fixes.",
     "pt-BR": "Proteção contra quedas coletivas e correções de quatro efeitos de cartas.",
