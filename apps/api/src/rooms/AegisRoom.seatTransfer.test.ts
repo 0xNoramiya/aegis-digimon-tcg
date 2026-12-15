@@ -186,6 +186,31 @@ describe("continuing a live match on another device", () => {
     expect(room.findAccountSeat("account-a")).toEqual({ roomId: room.roomId, seat: 0 });
   });
 
+  it("caps a protected seat at three minutes from the drop even after a late claim", async () => {
+    const { room, owner } = createStartedMatch();
+    const stop = vi.fn<() => void>();
+    let confirm!: () => void;
+    Reflect.set(room, "incidentMonitor", () => ({
+      watch: ({ protect }: { protect: () => void }) => {
+        confirm = protect;
+        return stop;
+      },
+    }));
+    room.clients.splice(room.clients.indexOf(owner), 1);
+    const departure = room.onLeave(owner, CloseCode.ABNORMAL_CLOSURE);
+    await flushPromises();
+    room.clock.currentTime += 6000;
+    confirm();
+    room.clock.currentTime += 173000;
+    expect(room.checkReconnectionToken(owner.reconnectionToken)).toBe(owner.sessionId);
+    expect(room.findAccountSeat("account-b")?.reconnectGraceMs).toBe(1000);
+    const deadline = Reflect.get(room, "reconnectDeadlines").get(owner.reconnectionToken);
+    deadline.timer.tick(174000);
+    await departure;
+    expect(stop).toHaveBeenCalledOnce();
+    expect(room.findAccountSeat("account-b")).toBeNull();
+  });
+
   it("never gives the opponent's account the other seat", async () => {
     const { room, owner, opponent } = createStartedMatch();
 

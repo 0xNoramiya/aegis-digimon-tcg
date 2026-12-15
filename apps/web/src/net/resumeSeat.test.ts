@@ -1,3 +1,4 @@
+import { RECONNECT_GRACE_MS } from "@/net/reconnectSession";
 import { describe, expect, it, vi } from "vitest";
 import { ResumeCancelledError, SeatLostError, isSeatGone, resumeSeat } from "./resumeSeat";
 
@@ -17,13 +18,15 @@ const seatGone = Object.assign(new Error("room not found"), { code: 522 });
 describe("resumeSeat", () => {
   it("keeps retrying through an outage longer than the old fixed budget", async () => {
     const { now, delay } = clock();
-    const outageEndsAt = 60_000;
+    const outageEndsAt = 120_000;
     const resume = vi.fn(async () => {
       if (now() < outageEndsAt) throw unreachable;
       return "room";
     });
 
-    await expect(resumeSeat({ resume, deadline: 180_000, isCancelled: () => false, now, delay })).resolves.toBe("room");
+    await expect(
+      resumeSeat({ resume, deadline: RECONNECT_GRACE_MS, isCancelled: () => false, now, delay }),
+    ).resolves.toBe("room");
     expect(resume.mock.calls.length).toBeGreaterThan(8);
     expect(Math.max(...delay.mock.calls.map(([ms]) => ms))).toBe(5_000);
   });
@@ -35,7 +38,7 @@ describe("resumeSeat", () => {
     });
 
     await expect(
-      resumeSeat({ resume, deadline: 180_000, isCancelled: () => false, now, delay }),
+      resumeSeat({ resume, deadline: RECONNECT_GRACE_MS, isCancelled: () => false, now, delay }),
     ).rejects.toBeInstanceOf(SeatLostError);
     expect(now()).toBe(180_000);
   });
@@ -47,7 +50,7 @@ describe("resumeSeat", () => {
     });
 
     await expect(
-      resumeSeat({ resume, deadline: 180_000, isCancelled: () => false, now, delay }),
+      resumeSeat({ resume, deadline: RECONNECT_GRACE_MS, isCancelled: () => false, now, delay }),
     ).rejects.toBeInstanceOf(SeatLostError);
     expect(resume).toHaveBeenCalledOnce();
     expect(delay).not.toHaveBeenCalled();
@@ -65,7 +68,7 @@ describe("resumeSeat", () => {
     await expect(
       resumeSeat({
         resume,
-        deadline: 180_000,
+        deadline: RECONNECT_GRACE_MS,
         isCancelled: () => false,
         now,
         delay,
@@ -84,7 +87,7 @@ describe("resumeSeat", () => {
     });
 
     await expect(
-      resumeSeat({ resume, deadline: 180_000, isCancelled: () => cancelled, delay: async () => {} }),
+      resumeSeat({ resume, deadline: RECONNECT_GRACE_MS, isCancelled: () => cancelled, delay: async () => {} }),
     ).rejects.toBeInstanceOf(ResumeCancelledError);
   });
 

@@ -1,3 +1,4 @@
+import { webSentry } from "@/diagnostics/webSentry";
 import { Room, CloseCode, Protocol } from "@colyseus/sdk";
 import { OPPONENT_DECK_CHANNEL } from "@aegis/shared/decks/OPPONENT_DECK_CHANNEL";
 import { USED_DECK_CHANNEL, type UsedDeck } from "@aegis/shared/decks/UsedDeck";
@@ -120,6 +121,7 @@ describe("useRoom reconnection token persistence", () => {
 
   afterEach(() => {
     cleanup();
+    vi.restoreAllMocks();
   });
 
   it("signals page departure while preserving the session and ignoring cached pages", async () => {
@@ -369,6 +371,7 @@ describe("useRoom reconnection token persistence", () => {
   });
 
   it("gives up the seat without reconnecting when the match continues on another device", async () => {
+    const report = vi.spyOn(webSentry, "reconnectFailed");
     const joined = fakeRoom("moved-match");
     joinOrCreate.mockResolvedValue(joined.room);
     const { result } = renderHook(() => useRoom(OPTIONS));
@@ -379,21 +382,32 @@ describe("useRoom reconnection token persistence", () => {
 
     expect(result.current.status).toBe("closed");
     expect(result.current.error).toBe("AEGIS_SEAT_TRANSFERRED");
+    expect(report).not.toHaveBeenCalled();
     expect(reconnect).not.toHaveBeenCalled();
     expect(loadReconnectSession()).toBeUndefined();
   });
 
   it("stops retrying at once when the server says the room is gone", async () => {
+    const report = vi.spyOn(webSentry, "reconnectFailed");
     const joined = fakeRoom("gone");
     joinOrCreate.mockResolvedValue(joined.room);
     reconnect.mockRejectedValue(Object.assign(new Error("room not found"), { code: 522 }));
     const { result } = renderHook(() => useRoom(OPTIONS));
     await waitFor(() => expect(result.current.status).toBe("connected"));
 
+    joined.emitState({ gameOver: false, matchLogId: "00000001-0000-4000-8000-000000000000" });
     joined.emitLeave(1006);
 
     await waitFor(() => expect(result.current.status).toBe("closed"));
     expect(reconnect).toHaveBeenCalledOnce();
+    expect(report).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        roomId: "gone",
+        matchId: "00000001-0000-4000-8000-000000000000",
+        closeCode: 1006,
+        attempts: 1,
+      }),
+    );
     expect(loadReconnectSession()).toBeUndefined();
   });
 

@@ -300,7 +300,7 @@ describe("BT25-080 Witchmon", () => {
     expect(alive(opponent, s.perm("second").permanentId)).toBe(true);
   });
 
-  it("lets a previously effect-entered Witchmon resolve its When Attacking After clause", async () => {
+  it("does not carry an earlier effect play into the When Attacking deletion", async () => {
     const s = setupEngine(
       {
         0: {
@@ -315,8 +315,8 @@ describe("BT25-080 Witchmon", () => {
     const targetId = s.perm("target").permanentId;
     s.perm("witchmon").enteredByEffect = true;
     await fireTiming(s, EffectTiming.OnUseAttack, { subjectPermanentId: s.perm("witchmon").permanentId });
-    await settle(() => !alive(s.state.players[1] as PlayerState, targetId));
-    expect(alive(s.state.players[1] as PlayerState, targetId)).toBe(false);
+    expect(s.state.players[0]!.trash.some((card) => card.cardId === "BT1-013")).toBe(true);
+    expect(alive(s.state.players[1] as PlayerState, targetId)).toBe(true);
   });
 
   it("resolves the On Attacking cost/return clause from a real attack", async () => {

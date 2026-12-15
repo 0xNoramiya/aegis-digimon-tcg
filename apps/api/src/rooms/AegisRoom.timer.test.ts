@@ -1,3 +1,4 @@
+import type { ConnectionIncidentMonitor } from "#api/connections/ConnectionIncidentMonitor";
 import { CardInstance } from "@aegis/shared/schema/CardInstance";
 import { configureLocalScenario, clearLocalScenario } from "../engine/scenario/local.js";
 import fixtureMatchTimer from "../engine/scenarios/match-timer.fixture.js";
@@ -512,6 +513,53 @@ describe("timer improvements from the Discord suggestion", () => {
     advance(4000);
     expect(game.state.timerActiveSeat).toBe(turnSeat);
     expect(remaining(game, turnSeat)).toBe(waiting - 4);
+  });
+
+  it("freezes both clocks until the last protected player returns", async () => {
+    const { game, clients, advance, finishPresentation, turnSeat } = await inMainPhase({ matchTimer: true });
+    const protections: Array<() => void> = [];
+    const monitor: Pick<ConnectionIncidentMonitor, "watch"> = {
+      watch: ({ protect }) => {
+        protections.push(protect);
+        return vi.fn<() => void>();
+      },
+    };
+    Reflect.set(game, "incidentMonitor", () => monitor);
+    const resolvers = new Map<string, (client: Client) => void>();
+    game.allowReconnection = vi.fn<(client: Client) => Promise<Client>>(
+      (client: Client) => new Promise<Client>((resolve) => resolvers.set(client.sessionId, resolve)),
+    ) as unknown as AegisRoom["allowReconnection"];
+    const leave = (seat: Seat) =>
+      game.onLeave(Object.assign(clients[seat], { reconnectionToken: clients[seat].sessionId }), 1006);
+    const first = leave(turnSeat);
+    await settleRounds(() => protections.length === 1);
+    game.clock.currentTime += 6000;
+    advance(6000);
+    protections[0]!();
+    expect(game.state.players[turnSeat]!.reconnectGraceSeconds).toBe(174);
+    const budget = remaining(game, turnSeat);
+    const inactivity = game.state.inactivityRemainingSeconds;
+    const other = (1 - turnSeat) as Seat;
+    const second = leave(other);
+    await settleRounds(() => protections.length === 2);
+    protections[1]!();
+    const reconnect = (seat: Seat) => {
+      const back = player(clients[seat].sessionId + "-back");
+      game.clients.push(back);
+      resolvers.get(clients[seat].sessionId)!(back);
+    };
+    reconnect(other);
+    await second;
+    advance(110_000);
+    expect(game.state.gameOver).toBe(false);
+    expect(remaining(game, turnSeat)).toBe(budget);
+    expect(game.state.inactivityRemainingSeconds).toBe(inactivity);
+    reconnect(turnSeat);
+    await first;
+    finishPresentation();
+    advance(2000);
+    expect(remaining(game, turnSeat)).toBe(budget - 2);
+    expect(game.state.inactivityRemainingSeconds).toBe(inactivity - 2);
   });
 
   it("C: keeps charging a disconnected player who holds the decision", async () => {

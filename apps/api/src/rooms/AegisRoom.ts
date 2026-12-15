@@ -1,3 +1,6 @@
+import { connectionIncidentMonitor } from "#api/connections/incidentMonitor";
+import type { ConnectionIncidentMonitor } from "#api/connections/ConnectionIncidentMonitor";
+import { INCIDENT_RECONNECT_SECONDS } from "@aegis/shared/protocol/incidentReconnectSeconds";
 import { liveContinuousRecomputeReuse } from "#api/rooms/liveContinuousRecomputeReuse";
 import { getLiveMatchPlayerPreview } from "#api/rooms/getLiveMatchPlayerPreview";
 import { RankedRewardStore } from "#api/ranked/RankedRewardStore";
@@ -381,15 +384,17 @@ interface OpenBatch {
 }
 
 type ConnectionDropParams = {
+  incidentEligible: boolean;
+  droppedAt: number;
   seat: Seat;
   accountId: string | undefined;
   closeCode: number | undefined;
 };
 
-type ReconnectDeadline = { expiresAt: number; timer: Delayed; expire: () => void };
+type ReconnectDeadline = { protectedByIncident?: boolean; expiresAt: number; timer: Delayed; expire: () => void };
 
-type HoldSeatParams = { client: Client; graceSeconds: number };
-type HeldReconnection = { tokens: string[]; deadline: ReconnectDeadline };
+type HoldSeatParams = { client: Client; graceSeconds: number; seat: Seat; eligibleDropAt?: number };
+type HeldReconnection = { tokens: string[]; deadline: ReconnectDeadline; stopWatching?: () => void };
 
 type PendingSeatTransfer = { promise: Promise<string | undefined>; resolve: (token: string | undefined) => void };
 
@@ -517,6 +522,8 @@ export class AegisRoom extends Room<{
   private rankedHeartbeatAt = 0;
   private rankedStartPending = false;
   private liveListingStartedAt: number | undefined;
+  private readonly protectedHolds = new Set<HeldReconnection>();
+  private incidentPausedAt?: number;
   private matchClock: MatchClock | undefined;
   private matchClockInterval: Delayed | undefined;
   private matchLimitInterval: Delayed | undefined;
@@ -578,6 +585,10 @@ export class AegisRoom extends Room<{
     | Pick<ConnectionDropStore, "recordDrop" | "resolveDrop" | "recordClientReport">
     | undefined {
     return connectionDropStore;
+  }
+
+  protected incidentMonitor(): Pick<ConnectionIncidentMonitor, "watch"> | undefined {
+    return connectionIncidentMonitor;
   }
 
   protected activeMatches(): ActiveMatchDirectory {
@@ -1999,6 +2010,9 @@ export class AegisRoom extends Room<{
   }
 
   override onDispose(): void {
+    for (const hold of this.heldReconnections.values()) {
+      hold.stopWatching?.();
+    }
     this.chatReports.clear();
     this.releaseActiveMatches();
     for (const [accountId, receive] of this.spectatorPrivacySubscriptions) {
@@ -2635,6 +2649,11 @@ export class AegisRoom extends Room<{
     this.readyTimeout = undefined;
     await this.lock();
     this.syncMatchClock();
+    const droppedAt = Date.now();
+    const incidentEligible =
+      this.matchStartRequested &&
+      !this.state.gameOver &&
+      (code === CloseCode.ABNORMAL_CLOSURE || code === CloseCode.WITH_ERROR || code === CloseCode.MAY_TRY_RECONNECT);
     const pageExit =
       code === PAGE_EXIT_CLOSE_CODE &&
       this.matchStartRequested &&
@@ -2650,9 +2669,14 @@ export class AegisRoom extends Room<{
     const drop =
       code === SEAT_TRANSFERRED_CLOSE_CODE
         ? Promise.resolve(undefined)
-        : this.recordConnectionDrop({ seat, accountId, closeCode: code });
+        : this.recordConnectionDrop({ seat, accountId, closeCode: code, incidentEligible, droppedAt });
     try {
-      const reconnectedClient = await this.holdSeatForReconnect({ client, graceSeconds });
+      const reconnectedClient = await this.holdSeatForReconnect({
+        client,
+        graceSeconds,
+        seat,
+        eligibleDropAt: incidentEligible ? droppedAt : undefined,
+      });
       this.state.players[seat]!.reconnectGraceSeconds = this.RECONNECT_GRACE_SECONDS;
       this.resolveConnectionDrop(drop, ConnectionDropOutcome.RECONNECTED.value);
       this.reportableDropBySeat.set(seat, drop);
@@ -2710,7 +2734,7 @@ export class AegisRoom extends Room<{
     this.chainPacingClients.delete(client.sessionId);
   }
 
-  private async holdSeatForReconnect({ client, graceSeconds }: HoldSeatParams): Promise<Client> {
+  private async holdSeatForReconnect({ client, graceSeconds, seat, eligibleDropAt }: HoldSeatParams): Promise<Client> {
     const token = client.reconnectionToken;
     const unacknowledged = client as Client & { _enqueuedMessages?: unknown[] };
     const tokenBeforeLastReconnect =
@@ -2733,6 +2757,29 @@ export class AegisRoom extends Room<{
     };
     for (const held of hold.tokens) this.reconnectDeadlines.set(held, hold.deadline);
     this.heldReconnections.set(client.sessionId, hold);
+    if (eligibleDropAt !== undefined) {
+      const started = this.clock.currentTime;
+      hold.stopWatching = this.incidentMonitor()?.watch({
+        roomId: this.roomId,
+        droppedAt: eligibleDropAt,
+        protect: () => {
+          if (this.state.gameOver || this.heldReconnections.get(client.sessionId) !== hold) {
+            return;
+          }
+          const expiresAt = started + INCIDENT_RECONNECT_SECONDS * 1000;
+          if (hold.deadline.expiresAt <= this.clock.currentTime || expiresAt <= hold.deadline.expiresAt) {
+            return;
+          }
+          const remaining = expiresAt - this.clock.currentTime;
+          hold.deadline.timer.clear();
+          hold.deadline.expiresAt = expiresAt;
+          hold.deadline.protectedByIncident = true;
+          hold.deadline.timer = this.clock.setTimeout(hold.deadline.expire, remaining);
+          this.state.players[seat]!.reconnectGraceSeconds = Math.ceil(remaining / 1000);
+          this.pauseForIncident(hold);
+        },
+      });
+    }
     const transfer = this.pendingSeatTransfers.get(client.sessionId);
     if (transfer) {
       this.pendingSeatTransfers.delete(client.sessionId);
@@ -2743,6 +2790,8 @@ export class AegisRoom extends Room<{
       this.tokenBeforeLastReconnect.set(client.sessionId, hold.tokens[0]!);
       return reconnected;
     } finally {
+      hold.stopWatching?.();
+      this.resumeAfterIncident(hold);
       this.heldReconnections.delete(client.sessionId);
       hold.deadline.timer.clear();
       for (const held of hold.tokens) {
@@ -2750,6 +2799,30 @@ export class AegisRoom extends Room<{
         if (held !== token) delete pending[held];
       }
     }
+  }
+
+  private pauseForIncident(hold: HeldReconnection): void {
+    this.protectedHolds.add(hold);
+    if (this.incidentPausedAt !== undefined) {
+      return;
+    }
+    this.incidentPausedAt = Date.now();
+    this.rankedRoundClock?.pause(this.incidentPausedAt);
+    this.combatWindowTimeout?.pause();
+    this.syncMatchClock();
+  }
+
+  private resumeAfterIncident(hold: HeldReconnection): void {
+    if (!this.protectedHolds.delete(hold) || this.protectedHolds.size || this.incidentPausedAt === undefined) {
+      return;
+    }
+    const now = Date.now();
+    if (this.lastPlayerActionAt !== undefined) {
+      this.lastPlayerActionAt += Math.max(0, now - Math.max(this.lastPlayerActionAt, this.incidentPausedAt));
+    }
+    this.incidentPausedAt = undefined;
+    this.rankedRoundClock?.resume(now);
+    this.combatWindowTimeout?.resume();
   }
 
   private getPendingReconnections(): Record<string, unknown> {
@@ -2899,7 +2972,12 @@ export class AegisRoom extends Room<{
     const sessionId = super.checkReconnectionToken(reconnectionToken);
     const deadline = this.reconnectDeadlines.get(reconnectionToken);
     const claimMs = this.RECONNECT_CLAIM_SECONDS * 1000;
-    if (sessionId && deadline && deadline.expiresAt - this.clock.currentTime < claimMs) {
+    if (
+      sessionId &&
+      deadline &&
+      !deadline.protectedByIncident &&
+      deadline.expiresAt - this.clock.currentTime < claimMs
+    ) {
       deadline.timer.clear();
       deadline.expiresAt = this.clock.currentTime + claimMs;
       deadline.timer = this.clock.setTimeout(deadline.expire, claimMs);
@@ -3666,6 +3744,9 @@ export class AegisRoom extends Room<{
           this.engine.expireCombatWindow();
         });
     }, this.COMBAT_WINDOW_TIMEOUT_SECONDS * 1000);
+    if (this.incidentPausedAt !== undefined) {
+      this.combatWindowTimeout.pause();
+    }
   }
 
   /**
@@ -3857,6 +3938,9 @@ export class AegisRoom extends Room<{
       if (now - this.gameOverAt >= FINISHED_MATCH_LIMIT_MS) this.expireMatch("finished");
       return;
     }
+    if (this.incidentPausedAt !== undefined) {
+      return;
+    }
     this.lastPlayerActionAt ??= now;
     if (now - this.lastPlayerActionAt < MATCH_INACTIVITY_LIMIT_MS) return;
     const awaitedSeat = this.state.pendingDecision?.seat ?? this.state.turnSeat;
@@ -4029,7 +4113,13 @@ export class AegisRoom extends Room<{
     return name;
   }
 
-  private recordConnectionDrop({ seat, accountId, closeCode }: ConnectionDropParams): Promise<number | undefined> {
+  private recordConnectionDrop({
+    seat,
+    accountId,
+    closeCode,
+    incidentEligible,
+    droppedAt,
+  }: ConnectionDropParams): Promise<number | undefined> {
     const store = this.connectionDrops();
     if (!store) {
       return Promise.resolve(undefined);
@@ -4042,7 +4132,8 @@ export class AegisRoom extends Room<{
         displayName: this.state.players[seat]?.displayName ?? "",
         seat,
         closeCode,
-        droppedAt: Date.now(),
+        incidentEligible,
+        droppedAt,
       })
       .catch((error: unknown) => {
         this.debugError("[AegisRoom] failed to record connection drop", error);
@@ -4105,8 +4196,11 @@ export class AegisRoom extends Room<{
         this.withBatch(() => this.engine.win.declareDraw("timeout"));
       }
       this.state.rankedOvertimeTurn = this.rankedRoundClock.getOvertimeTurn() ?? -1;
-      const deadline = this.state.rankedDeadlineAt + (this.state.rankedOvertimeTurn >= 0 ? 6 * 60_000 : 0);
-      this.state.rankedRemainingSeconds = Math.max(0, Math.ceil((deadline - now) / 1000));
+      if (this.incidentPausedAt === undefined) {
+        this.state.rankedDeadlineAt = this.rankedRoundClock.getDeadline(now);
+        const deadline = this.state.rankedDeadlineAt + (this.state.rankedOvertimeTurn >= 0 ? 6 * 60_000 : 0);
+        this.state.rankedRemainingSeconds = Math.max(0, Math.ceil((deadline - now) / 1000));
+      }
     }
     const seat = this.matchStartRequested ? this.engine.inputSeat : undefined;
     const inputKey = this.getInactivityInputKey(seat);
@@ -4135,6 +4229,9 @@ export class AegisRoom extends Room<{
    * clock keeps running, so leaving costs the leaver, not the player left behind.
    */
   private clockMode(seat: Seat | undefined): ClockMode {
+    if (this.incidentPausedAt !== undefined) {
+      return "frozen";
+    }
     if (seat === undefined) return "match";
     if (this.state.players[1 - seat]?.connected === false) return "frozen";
     return this.state.pendingDecision?.kind === "mulligan" ? "mulligan" : "match";

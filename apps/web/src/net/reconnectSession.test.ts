@@ -35,6 +35,9 @@ describe("reconnect session storage", () => {
   it("round-trips a saved session within the server grace window", () => {
     saveReconnectSession(session);
     expect(loadReconnectSession(session.savedAt + 1_000)).toEqual(session);
+    const withMatch = { ...session, matchId: "00000001-0000-4000-8000-000000000000" };
+    saveReconnectSession(withMatch);
+    expect(loadReconnectSession(session.savedAt + 1_000)).toEqual(withMatch);
   });
 
   it("strips obsolete handoff identity and credentials while preserving the persisted seat", () => {

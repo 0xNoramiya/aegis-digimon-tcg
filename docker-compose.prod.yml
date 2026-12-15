@@ -59,6 +59,8 @@ x-api: &api
   mem_limit: 1500m
   environment: &api-env
     NODE_ENV: production
+    SENTRY_DSN: ${SENTRY_DSN:-}
+    SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-production}
     PORT: "2567"
     DATABASE_URL: postgresql://${POSTGRES_USER:-aegis}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}@postgres:5432/${POSTGRES_DB:-aegis}
     AEGIS_WEB_URL: ${AEGIS_PUBLIC_URL:?AEGIS_PUBLIC_URL must be set}
@@ -207,6 +209,8 @@ services:
       dockerfile: apps/web/Dockerfile
       args:
         VITE_AEGIS_API_URL: ${AEGIS_PUBLIC_WS_URL:?AEGIS_PUBLIC_WS_URL must be set}
+        VITE_SENTRY_DSN: ${VITE_SENTRY_DSN:-}
+        VITE_SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-production}
         VITE_AEGIS_REVISION: ${AEGIS_REVISION:-production}
         VITE_AEGIS_PUBLIC_VERSION: ${AEGIS_PUBLIC_VERSION:-1.0.0-beta}
         VITE_AEGIS_DEPLOYMENT_MODE: ${AEGIS_DEPLOYMENT_MODE:-direct}
