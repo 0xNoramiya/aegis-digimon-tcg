@@ -109539,6 +109539,387 @@
     "imageId": "EX14-001"
   },
   {
+    "cardId": "EX14-005",
+    "set": "EX14",
+    "rarity": "C",
+    "maxCountInDeck": 4,
+    "nameEn": "Pagumon",
+    "nameJp": "パグモン",
+    "colors": ["Purple"],
+    "kinds": ["DigiEgg"],
+    "level": 2,
+    "playCost": -1,
+    "dp": 0,
+    "evoCosts": [],
+    "forms": ["In-Training"],
+    "types": ["Lesser", "Wrath"],
+    "inheritedEffectText": "[On Deletion] If your opponent has 10 or more cards in their trash, you may play 1 play cost 4 or lower [Evil] or [Wrath] trait card from your trash without paying the cost.",
+    "imageId": "EX14-005"
+  },
+  {
+    "cardId": "EX14-007",
+    "set": "EX14",
+    "rarity": "C",
+    "maxCountInDeck": 4,
+    "nameEn": "Bukamon",
+    "nameJp": "プカモン",
+    "colors": ["Purple"],
+    "kinds": ["DigiEgg"],
+    "level": 2,
+    "playCost": -1,
+    "dp": 0,
+    "evoCosts": [],
+    "forms": ["In-Training"],
+    "types": ["Lesser", "Envy"],
+    "inheritedEffectText": "[All Turns] [Once Per Turn] When effects play any of your opponent's Digimon, ＜Draw 1＞ and trash 1 card in your hand.",
+    "imageId": "EX14-007"
+  },
+  {
+    "cardId": "EX14-008",
+    "set": "EX14",
+    "rarity": "C",
+    "maxCountInDeck": 4,
+    "nameEn": "Yaamon",
+    "nameJp": "ヤーモン",
+    "colors": ["Purple"],
+    "kinds": ["DigiEgg"],
+    "level": 2,
+    "playCost": -1,
+    "dp": 0,
+    "evoCosts": [],
+    "forms": ["In-Training"],
+    "types": ["Lesser", "Gluttony"],
+    "inheritedEffectText": "[When Attacking] [Once Per Turn] Trash the top card of your deck. Then, this Digimon gets +1000 DP for the turn for every 5 cards in your trash.",
+    "imageId": "EX14-008"
+  },
+  {
+    "cardId": "EX14-014",
+    "set": "EX14",
+    "rarity": "C",
+    "maxCountInDeck": 4,
+    "nameEn": "Gizamon",
+    "nameJp": "ギザモン",
+    "colors": ["Blue", "Purple"],
+    "kinds": ["Digimon"],
+    "level": 3,
+    "playCost": 3,
+    "dp": 1000,
+    "evoCosts": [
+      {
+        "color": "Blue",
+        "level": 2,
+        "memoryCost": 1
+      },
+      {
+        "color": "Purple",
+        "level": 2,
+        "memoryCost": 1
+      }
+    ],
+    "forms": ["Rookie"],
+    "attributes": ["Virus"],
+    "types": ["Sea Animal", "Envy"],
+    "effectText": "[Digivolve] [Bukamon]: Cost 0\n[When Moving] [On Play] Reveal the top 3 cards of your deck. Add 1 card with [Leviamon] in its text or the [Mollusk], [Crustacean], [Aquabeast] or [Envy] trait among them to the hand. Return the rest to the bottom of the deck. Then, trash 1 card in your hand.",
+    "inheritedEffectText": "[All Turns] [Once Per Turn] When effects play any of your opponent's Digimon, gain 1 memory.",
+    "imageId": "EX14-014"
+  },
+  {
+    "cardId": "EX14-016",
+    "set": "EX14",
+    "rarity": "U",
+    "maxCountInDeck": 4,
+    "nameEn": "Gesomon",
+    "nameJp": "ゲソモン",
+    "colors": ["Blue", "Purple"],
+    "kinds": ["Digimon"],
+    "level": 4,
+    "playCost": 4,
+    "dp": 4000,
+    "evoCosts": [
+      {
+        "color": "Blue",
+        "level": 3,
+        "memoryCost": 3
+      },
+      {
+        "color": "Purple",
+        "level": 3,
+        "memoryCost": 3
+      }
+    ],
+    "forms": ["Champion"],
+    "attributes": ["Virus"],
+    "types": ["Mollusk", "Envy"],
+    "effectText": "[Digivolve] Lv.3 w/[Sea Animal]/[Crustacean] trait: Cost 2\n[On Play] [When Digivolving] For each of your opponent's Digimon, trash any 1 digivolution card from their Digimon. Then, 1 of their Digimon with no digivolution cards can't suspend until their turn ends.",
+    "inheritedEffectText": "[All Turns] [Once Per Turn] When effects play any of your opponent's Digimon, gain 1 memory.",
+    "securityEffectText": "[Security] At the end of the battle, play this card without paying the cost.",
+    "imageId": "EX14-016"
+  },
+  {
+    "cardId": "EX14-018",
+    "set": "EX14",
+    "rarity": "R",
+    "maxCountInDeck": 4,
+    "nameEn": "WaruSeadramon",
+    "nameJp": "ワルシードラモン",
+    "colors": ["Blue", "Purple"],
+    "kinds": ["Digimon"],
+    "level": 5,
+    "playCost": 7,
+    "dp": 7000,
+    "evoCosts": [
+      {
+        "color": "Blue",
+        "level": 4,
+        "memoryCost": 4
+      },
+      {
+        "color": "Purple",
+        "level": 4,
+        "memoryCost": 4
+      }
+    ],
+    "forms": ["Ultimate"],
+    "attributes": ["Virus"],
+    "types": ["Aquatic", "Envy"],
+    "effectText": "[Digivolve] Lv.4 w/[Mollusk]/[Envy] trait: Cost 3\n[When Digivolving] [When Attacking] [Once Per Turn] You may play 1 level 4 or lower Digimon card from your opponent's Digimon's digivolution cards or trash without paying the cost. This play doesn't activate [On Play] effects.\n[All Turns] [Once Per Turn] When effects play any of your opponent's Digimon, if they have as many total Digimon and Tamers as you or more, this Digimon may digivolve into a Digimon card with [Leviamon] in its name in the trash without paying the cost.",
+    "inheritedEffectText": "[Your Turn] This Digimon with [Leviamon] in its name or the [Envy] trait gains ＜Execute＞.",
+    "imageId": "EX14-018"
+  },
+  {
+    "cardId": "EX14-037",
+    "set": "EX14",
+    "rarity": "R",
+    "maxCountInDeck": 4,
+    "nameEn": "Impmon",
+    "nameJp": "インプモン",
+    "colors": ["Purple"],
+    "kinds": ["Digimon"],
+    "level": 3,
+    "playCost": 3,
+    "dp": 1000,
+    "evoCosts": [
+      {
+        "color": "Purple",
+        "level": 2,
+        "memoryCost": 0
+      }
+    ],
+    "forms": ["Rookie"],
+    "attributes": ["Virus"],
+    "types": ["Evil", "Gluttony"],
+    "effectText": "[When Moving] [On Play] Reveal the top 3 cards of your deck. Add 1 card with [Beelzemon] in its text or the [Evil], [Wizard] or [Gluttony] trait among them to the hand. Return the rest to the bottom of the deck. Then, trash 1 card in your hand.",
+    "inheritedEffectText": "[When Attacking] [Once Per Turn] Trash the top 2 cards of your deck.",
+    "imageId": "EX14-037"
+  },
+  {
+    "cardId": "EX14-040",
+    "set": "EX14",
+    "rarity": "C",
+    "maxCountInDeck": 4,
+    "nameEn": "DemiDevimon",
+    "nameJp": "ピコデビモン",
+    "colors": ["Purple"],
+    "kinds": ["Digimon"],
+    "level": 3,
+    "playCost": 3,
+    "dp": 1000,
+    "evoCosts": [
+      {
+        "color": "Purple",
+        "level": 2,
+        "memoryCost": 0
+      }
+    ],
+    "forms": ["Rookie"],
+    "attributes": ["Virus"],
+    "types": ["Evil", "Wrath"],
+    "effectText": "[When Moving] [On Play] Reveal the top 3 cards of your deck. Add 1 card with [Creepymon] in its text or the [Evil], [Fallen Angel] or [Wrath] trait among them to the hand. Return the rest to the bottom of the deck. Then, trash 1 card in your hand.",
+    "inheritedEffectText": "[When Attacking] [Once Per Turn] Trash the top card of both players' decks.",
+    "imageId": "EX14-040"
+  },
+  {
+    "cardId": "EX14-042",
+    "set": "EX14",
+    "rarity": "C",
+    "maxCountInDeck": 4,
+    "nameEn": "Vilemon",
+    "nameJp": "イビルモン",
+    "colors": ["Purple"],
+    "kinds": ["Digimon"],
+    "level": 4,
+    "playCost": 4,
+    "dp": 4000,
+    "evoCosts": [
+      {
+        "color": "Purple",
+        "level": 3,
+        "memoryCost": 2
+      }
+    ],
+    "forms": ["Champion"],
+    "attributes": ["Virus"],
+    "types": ["Evil", "Wrath"],
+    "effectText": "[When Moving] [On Play] [When Digivolving] If your opponent's trash has 10 or fewer cards, trash the top 2 cards of both players' decks.\n[All Turns] While your opponent's trash has 10 or more cards, this Digimon gains ＜Guard＞.",
+    "inheritedEffectText": "[When Attacking] [Once Per Turn] Trash the top card of both players' decks.",
+    "imageId": "EX14-042"
+  },
+  {
+    "cardId": "EX14-043",
+    "set": "EX14",
+    "rarity": "U",
+    "maxCountInDeck": 4,
+    "nameEn": "Wizardmon",
+    "nameJp": "ウィザーモン",
+    "colors": ["Purple"],
+    "kinds": ["Digimon"],
+    "level": 4,
+    "playCost": 5,
+    "dp": 5000,
+    "evoCosts": [
+      {
+        "color": "Purple",
+        "level": 3,
+        "memoryCost": 2
+      }
+    ],
+    "forms": ["Champion"],
+    "attributes": ["Data"],
+    "types": ["Wizard", "Gluttony"],
+    "effectText": "＜Blocker＞\n[When Moving] [When Digivolving] Trash the top 2 cards of your deck. Then, you may return 1 purple card with [Beelzemon] in its text or the [Evil], [Wizard] or [Gluttony] trait from your trash to the hand.",
+    "inheritedEffectText": "[When Attacking] [Once Per Turn] Trash the top 2 cards of your deck.",
+    "imageId": "EX14-043"
+  },
+  {
+    "cardId": "EX14-047",
+    "set": "EX14",
+    "rarity": "U",
+    "maxCountInDeck": 4,
+    "nameEn": "SkullSatamon",
+    "nameJp": "スカルサタモン",
+    "colors": ["Purple"],
+    "kinds": ["Digimon"],
+    "level": 5,
+    "playCost": 7,
+    "dp": 7000,
+    "evoCosts": [
+      {
+        "color": "Purple",
+        "level": 4,
+        "memoryCost": 3
+      }
+    ],
+    "forms": ["Ultimate"],
+    "attributes": ["Virus"],
+    "types": ["Undead", "Wrath"],
+    "effectText": "[When Digivolving] [When Attacking] [Once Per Turn] Delete 1 of your opponent's level 4 or lower Digimon. If this effect didn't delete, trash the top 2 cards of both players' decks.\n[All Turns] [Once Per Turn] When your opponent's deck is trashed from, you may play 1 play cost 4 or lower [Evil] or [Wrath] trait Digimon card from your trash without paying the cost.\n[Rule] Trait: Has [Fallen Angel] Type.",
+    "inheritedEffectText": "[All Turns] [Once Per Turn] When your opponent's deck is trashed from, this Digimon with [Creepymon] in its name may unsuspend.",
+    "imageId": "EX14-047"
+  },
+  {
+    "cardId": "EX14-048",
+    "set": "EX14",
+    "rarity": "U",
+    "maxCountInDeck": 4,
+    "nameEn": "Baalmon",
+    "nameJp": "バアルモン",
+    "colors": ["Purple"],
+    "kinds": ["Digimon"],
+    "level": 5,
+    "playCost": 7,
+    "dp": 7000,
+    "evoCosts": [
+      {
+        "color": "Purple",
+        "level": 4,
+        "memoryCost": 3
+      }
+    ],
+    "forms": ["Ultimate"],
+    "attributes": ["Free"],
+    "types": ["Wizard", "Gluttony"],
+    "effectText": "[On Play] [When Digivolving] Trash the top 3 cards of your deck. Then, delete 1 of your opponent's level 4 or lower Digimon. For every 10 cards in your trash, add 1 to this effect's level maximum.\n[Your Turn] When your deck is trashed from, this Digimon may digivolve into a Digimon card with [Baalmon] or [Beelzemon] in its name in the trash with the cost reduced by 1.",
+    "inheritedEffectText": "[All Turns] [Once Per Turn] When this Digimon with [Beelzemon] in its name would leave the battle area, by returning 3 cards from your trash to the bottom of the deck, it doesn't leave.",
+    "imageId": "EX14-048"
+  },
+  {
+    "cardId": "EX14-053",
+    "set": "EX14",
+    "rarity": "SR",
+    "maxCountInDeck": 4,
+    "nameEn": "Creepymon",
+    "nameJp": "デーモン",
+    "colors": ["Purple", "Red"],
+    "kinds": ["Digimon"],
+    "level": 6,
+    "playCost": 12,
+    "dp": 12000,
+    "evoCosts": [
+      {
+        "color": "Purple",
+        "level": 5,
+        "memoryCost": 4
+      },
+      {
+        "color": "Red",
+        "level": 5,
+        "memoryCost": 4
+      }
+    ],
+    "forms": ["Mega"],
+    "attributes": ["Virus"],
+    "types": ["Demon Lord", "Wrath", "Seven Great Demon Lords"],
+    "effectText": "[Digivolve] Lv.5 w/[Fallen Angel]/[Wrath] trait: Cost 3\n＜Raid＞ ＜Piercing＞ ＜Engage＞ (At the end of your turn, this Digimon may attack.)\n[On Play] [When Digivolving] [When Attacking] Delete all of your opponent's lowest DP Digimon. If this effect didn't delete, trash their deck's top 2 cards.\n[Your Turn] While your opponent's trash has 10 or more cards, this Digimon gains ＜Security A. +1＞ and +5000 DP.\n[Rule] Trait: Has [Fallen Angel] Type.\n＜Assembly -5＞ 3 [Wrath] trait cards w/different levels.",
+    "imageId": "EX14-053"
+  },
+  {
+    "cardId": "EX14-058",
+    "set": "EX14",
+    "rarity": "SR",
+    "maxCountInDeck": 4,
+    "nameEn": "Leviamon",
+    "nameJp": "リヴァイアモン",
+    "colors": ["Purple", "Blue"],
+    "kinds": ["Digimon"],
+    "level": 6,
+    "playCost": 13,
+    "dp": 13000,
+    "evoCosts": [
+      {
+        "color": "Purple",
+        "level": 5,
+        "memoryCost": 5
+      },
+      {
+        "color": "Blue",
+        "level": 5,
+        "memoryCost": 5
+      }
+    ],
+    "forms": ["Mega"],
+    "attributes": ["Virus"],
+    "types": ["Demon Lord", "Envy", "Seven Great Demon Lords"],
+    "effectText": "[Digivolve] Lv.5 w/[Aquabeast]/[Aquatic]/[Envy] trait: Cost 4\n＜Security A. +1＞ ＜Decode (Lv.5 or lower w/[Envy] trait)＞\n[On Play] [When Digivolving] If your opponent has as many total Digimon and Tamers as you or more, delete all of their Digimon with the fewest digivolution cards. Then, delete 1 of their Digimon with the most digivolution cards.\n[All Turns] [Once Per Turn] When any of your opponent's Digimon are deleted, this Digimon gains ＜Rush＞, ＜Piercing＞ and +3000 DP until your turn ends.\n＜Assembly -5＞ 3 [Envy] trait cards w/different levels.",
+    "imageId": "EX14-058"
+  },
+  {
+    "cardId": "EX14-070",
+    "set": "EX14",
+    "rarity": "R",
+    "maxCountInDeck": 4,
+    "nameEn": "Ai & Mako",
+    "nameJp": "アイ＆マコト",
+    "colors": ["Purple"],
+    "kinds": ["Tamer"],
+    "playCost": 4,
+    "dp": 0,
+    "evoCosts": [],
+    "types": ["Gluttony"],
+    "effectText": "When this card is trashed from the deck, you may play it from your trash without paying the cost.\n[Start of Your Turn] If you have 2 or less memory, set it to 3.\n[End of Opponent's Turn] If your trash has 10 or more cards and you don't have a Digimon, by returning this Tamer to the bottom of the deck, you may play 1 [Impmon] from your trash without paying the cost.",
+    "securityEffectText": "[Security] Play this card without paying the cost.",
+    "imageId": "EX14-070"
+  },
+  {
     "cardId": "EX14-009",
     "set": "EX14",
     "rarity": "R",
