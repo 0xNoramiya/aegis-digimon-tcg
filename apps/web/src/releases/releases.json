@@ -1,5 +1,26 @@
 [
   {
+    "version": "1.89.7-beta",
+    "releasedAt": "2026-12-14",
+    "summaryKey": "releases.1.89.7-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.89.7-beta.feature.connection"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.7-beta.fix.results"
+      },
+      {
+        "textKey": "releases.1.89.7-beta.fix.triggers"
+      },
+      {
+        "textKey": "releases.1.89.7-beta.fix.conditions"
+      }
+    ]
+  },
+  {
     "version": "1.89.6-beta",
     "releasedAt": "2026-12-14",
     "summaryKey": "releases.1.89.6-beta.summary",
