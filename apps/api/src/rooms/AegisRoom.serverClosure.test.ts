@@ -102,6 +102,37 @@ describe("a live match the server closes", () => {
     expect(room.drops.recordDrop).not.toHaveBeenCalled();
   });
 
+  it("records no connection drop when it closes a finished match", async () => {
+    const { room, first } = await createStartedMatch();
+    (room as unknown as RoomInternals).handleIntent(first, { type: "surrender" });
+    await flushPromises();
+    expect(room.state.gameOver).toBe(true);
+    room.recordRecentMatch.mockClear();
+
+    await room.disconnect(MATCH_EXPIRED_CLOSE_CODE);
+    await flushPromises();
+
+    expect(room.drops.recordDrop).not.toHaveBeenCalled();
+    expect(room.recordRecentMatch).not.toHaveBeenCalled();
+  });
+
+  it("records no connection drop when it closes a room before the match starts", async () => {
+    const listing = await matchMaker.createRoom(ROOM_NAME, { seed: 2 });
+    const room = matchMaker.getLocalRoomById(listing.roomId) as RecordingRoom;
+    room.broadcast = vi.fn<AegisRoom["broadcast"]>(() => true);
+    room.broadcastPatch = vi.fn<AegisRoom["broadcastPatch"]>(() => false);
+    const waiting = createSocketClient("session-waiting");
+    room.clients.push(waiting);
+    room.onJoin(waiting, { displayName: "Agumon", deck: EMPTY_DECK });
+    (room as unknown as RoomInternals).resetAutoDisposeTimeout(0);
+    await flushPromises();
+
+    await room.disconnect(MATCH_EXPIRED_CLOSE_CODE);
+    await flushPromises();
+
+    expect(room.drops.recordDrop).not.toHaveBeenCalled();
+  });
+
   it("still gives the opponent the win when a dropped player's reconnect window expires", async () => {
     const { room, second } = await createStartedMatch();
     room.allowReconnection = vi.fn<() => Promise<Client>>(async () => {

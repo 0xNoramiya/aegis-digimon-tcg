@@ -497,6 +497,7 @@ export type ServerEvent =
        */
       cardIds?: string[];
       artIds?: string[];
+      ownerOnlyCardIds?: string[];
       /**
        * The seat whose zone the movement is about, when the event names one: the stack
        * the cards left (with `cardIds`, an effect trashing security cards) or the stack

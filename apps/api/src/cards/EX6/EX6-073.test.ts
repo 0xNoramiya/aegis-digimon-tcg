@@ -369,6 +369,8 @@ describe("EX6-073 activation-local distinct-name contracts", () => {
           breeding: undefined,
         }),
         opponentOf: () => 1,
+        permanentById: (permanentId: string) =>
+          [self, unrelated].find((permanent) => permanent.permanentId === permanentId),
         definitionOf: ({ cardId }: { cardId: string }) => ({
           cardId,
           nameEn: names[cardId] ?? cardId,

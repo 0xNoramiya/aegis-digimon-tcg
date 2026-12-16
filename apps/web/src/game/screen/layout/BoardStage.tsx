@@ -177,6 +177,8 @@ export interface BoardChrome {
   baseDropIntentAttrs: (permanentId: string) => DropAttrs;
   /** The class an effect resolving from a seat's trash marks the pile with. */
   trashEffectSource: (seat: Seat) => string | undefined;
+  chooseTrashSource?: (seat: Seat) => (() => void) | undefined;
+  pickingSource?: boolean;
 }
 
 /** The hand strip's own inputs, which the field does not share. */
@@ -379,7 +381,10 @@ export function BoardStage({
       viewerDeckRiffling={cues.deckRiffles.get(`${viewerSeat}:deck`) ?? false}
       viewerTrashClassName={chrome.trashEffectSource(viewerSeat) ?? ""}
       viewerTrashEffectCard={trashEffectCardFromSources(cues.effectSources, viewerSeat, shownViewer.trash)}
-      onOpenViewerTrash={shownViewer.trash.length ? () => overlays.setTrashView(Side.Viewer) : undefined}
+      onOpenViewerTrash={
+        chrome.chooseTrashSource?.(viewerSeat) ??
+        (shownViewer.trash.length ? () => overlays.setTrashView(Side.Viewer) : undefined)
+      }
       onOpenViewerDeck={
         seats.revealed ? () => overlays.setRevealedZoneView({ side: Side.Viewer, zone: "deck" }) : undefined
       }
@@ -426,7 +431,10 @@ export function BoardStage({
       securityBreakMine={cues.securityBreak?.seat === viewerSeat}
       securityHit={cues.securityHitSeat === viewerSeat}
       securityLanding={cues.securityFlights.get(viewerSeat)}
-      onOpenOpponentTrash={shownOpponent.trash.length ? () => overlays.setTrashView(Side.Opponent) : undefined}
+      onOpenOpponentTrash={
+        chrome.chooseTrashSource?.(other) ??
+        (shownOpponent.trash.length ? () => overlays.setTrashView(Side.Opponent) : undefined)
+      }
       onOpenOpponentDeck={
         seats.revealed ? () => overlays.setRevealedZoneView({ side: Side.Opponent, zone: "deck" }) : undefined
       }
@@ -663,6 +671,7 @@ export function BoardStage({
           data-board-style={boardStyle}
           data-organized-field={organizedField || undefined}
           data-breeding-mode={guards.breedingActionsOpen || undefined}
+          data-source-pick={chrome.pickingSource || undefined}
           data-battle-lanes={battleLanes}
           data-timer-decision={viewerDecisionTimed(state, viewerSeat) || undefined}
           style={{
@@ -679,6 +688,7 @@ export function BoardStage({
             flexDirection: "column",
           }}
         >
+          {chrome.pickingSource ? <div className="game-source-pick-shade" aria-hidden="true" /> : null}
           {arena3d ? null : <Arena3dUnavailableNotice />}
           {arena3d ? (
             <Arena3dLayer

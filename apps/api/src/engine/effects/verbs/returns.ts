@@ -432,6 +432,7 @@ export function createReturnsVerbs(pc: PrimitivesContext) {
           deckReturnOrder: true,
           seat,
           ...(named ? { cardIds: joined.map((card) => card.cardId) } : {}),
+          ...(!named && origin.from === Zone.Hand ? { ownerOnlyCardIds: joined.map((card) => card.cardId) } : {}),
           ...(named && joined.every((card) => card.artId !== "") ? { artIds: joined.map((card) => card.artId) } : {}),
           ...(joinedFromField.length > 0 ? { returnedPermanents: joinedFromField } : {}),
         });

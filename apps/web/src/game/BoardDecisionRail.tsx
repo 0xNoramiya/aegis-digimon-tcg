@@ -480,12 +480,14 @@ export function ViewBoardButton({ onClick }: { onClick: () => void }) {
  */
 export function BoardSourceHostPrompt({
   sourceCardId,
+  includesTrash = false,
   clause,
   clauseEmphasis,
   onNoSelection,
   onCancel,
 }: {
   sourceCardId?: string;
+  includesTrash?: boolean;
   clause?: string;
   clauseEmphasis?: string;
   /** Set when the pick may be declined. */
@@ -499,10 +501,10 @@ export function BoardSourceHostPrompt({
     <BoardPromptRail
       variant="field-selection"
       className="board-prompt--target-selection"
-      label={t("overlay.chooseSourceHost")}
-      eyebrow={t("overlay.chooseSourceHost")}
+      label={t(includesTrash ? "overlay.chooseSource" : "overlay.chooseSourceHost")}
+      eyebrow={t(includesTrash ? "overlay.chooseSource" : "overlay.chooseSourceHost")}
       art={sourceCardId}
-      prompt={t("overlay.chooseSourceHostPrompt")}
+      prompt={t(includesTrash ? "overlay.chooseSourcePrompt" : "overlay.chooseSourceHostPrompt")}
       clause={clause}
       clauseEmphasis={clauseEmphasis}
     >

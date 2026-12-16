@@ -71,7 +71,30 @@ it("only sends code locations, match context and typed connectivity details", as
     maxMs: 9_000,
     slowReplyCount: 2,
   });
-  await vi.waitFor(() => expect(send).toHaveBeenCalledTimes(5), { timeout: 5000 });
+  webSentry.reconnectSucceeded({
+    source: "socket",
+    roomId: "room-5",
+    closeCode: 1006,
+    attempts: 3,
+    offlineMs: 7_000,
+    hiddenAtDrop: true,
+    onlineAtDrop: true,
+  });
+  webSentry.roomError({ code: 4002, roomId: "room-5" });
+  webSentry.stateDecodeFailed({
+    error: new Error("a 'Permanent' was expected, but 'ArraySchema' was provided in PlayerState#breeding"),
+    messageKind: "patch",
+    msSinceStateReset: 40,
+    stateResets: 1,
+    roomId: "room-5",
+  });
+  webSentry.stateDecodeFailed({
+    error: new Error("private-data"),
+    messageKind: "message",
+    stateResets: 0,
+    roomId: "room-5",
+  });
+  await vi.waitFor(() => expect(send).toHaveBeenCalledTimes(9), { timeout: 5000 });
   const bodies = send.mock.calls.map(([, options]) => String(options?.body)).join("\n");
   expect(bodies).toContain("room-5");
   expect(bodies).toContain("main.js");
@@ -88,6 +111,13 @@ it("only sends code locations, match context and typed connectivity details", as
   expect(bodies).toContain('"ping_p95":"<12000"');
   expect(bodies).toContain('"routine_sample":"false"');
   expect(bodies).toContain('"slowReplyCount":2');
+  expect(bodies).toContain("reconnect_succeeded");
+  expect(bodies).toContain('"offline":"<15000"');
+  expect(bodies).toContain('"error_code":"4002"');
+  expect(bodies).toContain("state_decode_failed");
+  expect(bodies).toContain('"schema_field":"PlayerState#breeding"');
+  expect(bodies).toContain('"since_state_reset":"<1000"');
+  expect(bodies).toContain('"since_state_reset":"never"');
   expect(bodies).not.toContain("private-data");
   expect(bodies).not.toContain("privateFn");
   expect(send.mock.calls[0]?.[1]).toMatchObject({ credentials: "omit", referrerPolicy: "no-referrer" });

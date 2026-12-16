@@ -147463,7 +147463,8 @@
                     "zone": "digivolutionCards",
                     "hostFilter": {
                       "controller": "mine",
-                      "nameOrTrait": [{ "tokens": ["King Drasil_7D6"], "match": "nameExact" }]
+                      "nameOrTrait": [{ "tokens": ["King Drasil_7D6"], "match": "nameExact" }],
+                      "zone": ["battleArea", "breeding"]
                     }
                   }
                 ]
@@ -257295,6 +257296,375 @@
             "traits": ["Pride", "Envy", "Wrath", "Sloth", "Greed", "Gluttony", "Lust", "Seven Great Demon Lords"],
             "count": 7,
             "differentNames": true
+          }
+        ]
+      }
+    ],
+    "coverage": "full",
+    "residual": []
+  },
+  "EX14-041": {
+    "effects": [
+      {
+        "trigger": "YourTurn",
+        "actions": [
+          {
+            "kind": "Replacement",
+            "event": "wouldDigivolve",
+            "sourceFilter": { "isSelfRef": true },
+            "into": {
+              "controller": "mine",
+              "kind": ["Digimon"],
+              "nameOrTrait": [
+                { "tokens": ["Peckmon"], "match": "nameExact" },
+                { "tokens": ["TERMINAL"], "match": "trait" }
+              ]
+            },
+            "actions": [
+              {
+                "kind": "Replacement",
+                "event": "wouldDigivolve",
+                "mode": "reduceCost",
+                "amount": 1,
+                "raw": "reduce the cost by 1"
+              }
+            ]
+          }
+        ]
+      },
+      { "trigger": "Static", "isInherited": true, "actions": [], "keywords": [{ "keyword": "Retaliation" }] }
+    ],
+    "coverage": "full",
+    "residual": [],
+    "digivolutionRequirement": [{ "level": 2, "traits": ["TERMINAL"], "cost": 0, "isAlternate": true }]
+  },
+  "EX14-046": {
+    "effects": [
+      {
+        "trigger": "WhenDigivolving",
+        "frequency": "OncePerTurn",
+        "sharedUseKey": "delete-level-3",
+        "actions": [
+          {
+            "kind": "Delete",
+            "target": { "filter": { "controller": "opponent", "kind": ["Digimon"], "levels": [3] }, "count": 1 }
+          }
+        ]
+      },
+      {
+        "trigger": "WhenAttacking",
+        "frequency": "OncePerTurn",
+        "sharedUseKey": "delete-level-3",
+        "actions": [
+          {
+            "kind": "Delete",
+            "target": { "filter": { "controller": "opponent", "kind": ["Digimon"], "levels": [3] }, "count": 1 }
+          }
+        ]
+      },
+      {
+        "trigger": "Main",
+        "frequency": "OncePerTurn",
+        "actions": [
+          {
+            "kind": "CostGatedBlock",
+            "optional": true,
+            "abortOnDecline": true,
+            "cost": {
+              "kind": "trashBottomFaceDownUnderTamer",
+              "controller": "mine",
+              "count": 2,
+              "raw": "By trashing 2 bottom face-down cards from under any of your Tamers"
+            },
+            "actions": [
+              {
+                "kind": "Digivolve",
+                "target": { "filter": { "isSelfRef": true }, "count": 1, "isSelf": true },
+                "into": {
+                  "filter": {
+                    "controller": "mine",
+                    "zone": "trash",
+                    "kind": ["Digimon"],
+                    "nameOrTrait": [{ "tokens": ["Mysterious Bird", "TERMINAL"], "match": "trait" }]
+                  },
+                  "count": 1
+                },
+                "from": ["trash"],
+                "payCost": true,
+                "costDelta": -2,
+                "optional": true
+              }
+            ]
+          }
+        ]
+      },
+      { "trigger": "Static", "isInherited": true, "actions": [], "keywords": [{ "keyword": "Retaliation" }] }
+    ],
+    "coverage": "full",
+    "residual": [],
+    "digivolutionRequirement": [{ "level": 3, "traits": ["TERMINAL"], "cost": 2, "isAlternate": true }]
+  },
+  "EX14-050": {
+    "effects": [
+      { "trigger": "Static", "actions": [], "keywords": [{ "keyword": "Blocker" }, { "keyword": "Retaliation" }] },
+      {
+        "trigger": "OnDeletion",
+        "actions": [
+          {
+            "kind": "PlayWithoutCost",
+            "target": {
+              "filter": {
+                "controller": "mine",
+                "zone": "trash",
+                "kind": ["Digimon", "Tamer"],
+                "playCostLte": 5,
+                "nameOrTrait": [
+                  { "tokens": ["Avian", "Bird"], "match": "traitContains" },
+                  { "tokens": ["TERMINAL"], "match": "trait" }
+                ]
+              },
+              "count": 1
+            },
+            "from": ["trash"],
+            "payCost": false,
+            "optional": true
+          }
+        ]
+      },
+      {
+        "trigger": "OnDeletion",
+        "isInherited": true,
+        "actions": [
+          {
+            "kind": "PlayWithoutCost",
+            "target": {
+              "filter": {
+                "controller": "mine",
+                "zone": "trash",
+                "kind": ["Digimon", "Tamer"],
+                "playCostLte": 5,
+                "nameOrTrait": [
+                  { "tokens": ["Avian", "Bird"], "match": "traitContains" },
+                  { "tokens": ["TERMINAL"], "match": "trait" }
+                ]
+              },
+              "count": 1
+            },
+            "from": ["trash"],
+            "payCost": false,
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "coverage": "full",
+    "residual": [],
+    "digivolutionRequirement": [{ "level": 4, "traits": ["TERMINAL"], "cost": 3, "isAlternate": true }]
+  },
+  "EX14-060": {
+    "effects": [
+      {
+        "trigger": "Static",
+        "actions": [],
+        "keywords": [{ "keyword": "Execute" }, { "keyword": "Blocker" }, { "keyword": "Retaliation" }]
+      },
+      {
+        "trigger": "OnPlay",
+        "actions": [
+          {
+            "kind": "Delete",
+            "target": {
+              "filter": { "controller": "opponent", "kind": ["Digimon"], "superlative": "lowestLevel" },
+              "count": 1
+            }
+          },
+          {
+            "kind": "CostGatedBlock",
+            "effectTextPart": "Then, by trashing the bottom face-down card from under any of your Tamers, your opponent trashes 1 card in their hand or security stack.",
+            "optional": true,
+            "abortOnDecline": true,
+            "cost": { "kind": "trashBottomFaceDownUnderTamer", "controller": "mine", "count": 1 },
+            "actions": [
+              {
+                "kind": "Trash",
+                "chooser": "opponent",
+                "target": { "filter": { "controller": "opponent", "zone": ["hand", "security"] }, "count": 1 }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trigger": "WhenDigivolving",
+        "actions": [
+          {
+            "kind": "Delete",
+            "target": {
+              "filter": { "controller": "opponent", "kind": ["Digimon"], "superlative": "lowestLevel" },
+              "count": 1
+            }
+          },
+          {
+            "kind": "CostGatedBlock",
+            "effectTextPart": "Then, by trashing the bottom face-down card from under any of your Tamers, your opponent trashes 1 card in their hand or security stack.",
+            "optional": true,
+            "abortOnDecline": true,
+            "cost": { "kind": "trashBottomFaceDownUnderTamer", "controller": "mine", "count": 1 },
+            "actions": [
+              {
+                "kind": "Trash",
+                "chooser": "opponent",
+                "target": { "filter": { "controller": "opponent", "zone": ["hand", "security"] }, "count": 1 }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trigger": "OnDeletion",
+        "actions": [
+          {
+            "kind": "Delete",
+            "target": {
+              "filter": { "controller": "opponent", "kind": ["Digimon"], "superlative": "lowestLevel" },
+              "count": 1
+            }
+          },
+          {
+            "kind": "CostGatedBlock",
+            "effectTextPart": "Then, by trashing the bottom face-down card from under any of your Tamers, your opponent trashes 1 card in their hand or security stack.",
+            "optional": true,
+            "abortOnDecline": true,
+            "cost": { "kind": "trashBottomFaceDownUnderTamer", "controller": "mine", "count": 1 },
+            "actions": [
+              {
+                "kind": "Trash",
+                "chooser": "opponent",
+                "target": { "filter": { "controller": "opponent", "zone": ["hand", "security"] }, "count": 1 }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "coverage": "full",
+    "residual": [],
+    "digivolutionRequirement": [
+      { "level": 5, "traits": ["TERMINAL"], "cost": 3, "isAlternate": true },
+      {
+        "namesExact": ["Peckmon"],
+        "controllerControls": { "kind": ["Tamer"], "traits": ["TERMINAL"], "min": 1 },
+        "cost": 4,
+        "isAlternate": true
+      }
+    ]
+  },
+  "EX14-072": {
+    "effects": [
+      {
+        "trigger": "StartOfYourMainPhase",
+        "actions": [
+          {
+            "kind": "PlaceUnder",
+            "effectTextPart": "You may place the top card of your deck face down under any of your [TERMINAL] trait Tamers.",
+            "target": { "filter": { "controller": "mine" }, "count": 1 },
+            "underFilter": {
+              "controller": "mine",
+              "kind": ["Tamer"],
+              "nameOrTrait": [{ "tokens": ["TERMINAL"], "match": "trait" }]
+            },
+            "fromDeckTop": true,
+            "optional": true,
+            "faceDown": true,
+            "position": "bottom"
+          },
+          {
+            "kind": "GainMemory",
+            "amount": 1,
+            "condition": { "kind": "opponentHas", "filter": { "controller": "opponent", "kind": ["Digimon"] } }
+          }
+        ]
+      },
+      {
+        "trigger": "AllTurns",
+        "actions": [
+          {
+            "kind": "SubTrigger",
+            "event": "whenHandTrashed",
+            "fireCondition": { "kind": "triggerHandTrashedSeat", "seat": "opponent" },
+            "actions": [
+              {
+                "kind": "CostGatedBlock",
+                "optional": true,
+                "abortOnDecline": true,
+                "cost": {
+                  "kind": "suspend",
+                  "target": { "filter": { "isSelfRef": true }, "count": 1, "isSelf": true }
+                },
+                "actions": [
+                  {
+                    "kind": "Return",
+                    "to": "hand",
+                    "target": {
+                      "filter": {
+                        "controller": "mine",
+                        "zone": "trash",
+                        "nameOrTrait": [
+                          { "tokens": ["Ravemon"], "match": "text" },
+                          { "tokens": ["Mysterious Bird", "TERMINAL"], "match": "trait" }
+                        ]
+                      },
+                      "count": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "SubTrigger",
+            "event": "whenDigivolutionTrashed",
+            "sourceFilter": { "controller": "mine", "kind": ["Tamer"], "isSelfRef": true, "byEffect": true },
+            "hostFilter": { "isSelfRef": true },
+            "actions": [
+              {
+                "kind": "CostGatedBlock",
+                "optional": true,
+                "abortOnDecline": true,
+                "cost": {
+                  "kind": "suspend",
+                  "target": { "filter": { "isSelfRef": true }, "count": 1, "isSelf": true }
+                },
+                "actions": [
+                  {
+                    "kind": "Return",
+                    "to": "hand",
+                    "target": {
+                      "filter": {
+                        "controller": "mine",
+                        "zone": "trash",
+                        "nameOrTrait": [
+                          { "tokens": ["Ravemon"], "match": "text" },
+                          { "tokens": ["Mysterious Bird", "TERMINAL"], "match": "trait" }
+                        ]
+                      },
+                      "count": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trigger": "Security",
+        "isSecurity": true,
+        "actions": [
+          {
+            "kind": "PlayWithoutCost",
+            "target": { "filter": { "isSelfRef": true }, "count": 1, "isSelf": true },
+            "payCost": false
           }
         ]
       }
