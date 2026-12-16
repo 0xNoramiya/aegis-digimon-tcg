@@ -35,3 +35,28 @@ export function relocateSourceMaps({ webDirectory, destination }) {
   }
   return maps.length;
 }
+
+export function sentrySourceMapUpload({ settings, assetsDirectory, release }) {
+  const { auth_token: authToken, org, project } = settings ?? {};
+  if (!authToken || !org || !project) {
+    return undefined;
+  }
+  return {
+    args: [
+      "sourcemaps",
+      "upload",
+      assetsDirectory,
+      "--org",
+      org,
+      "--project",
+      project,
+      "--release",
+      release,
+      "--url-prefix",
+      "~/assets/",
+      "--no-rewrite",
+      "--no-wait",
+    ],
+    environment: { SENTRY_AUTH_TOKEN: authToken },
+  };
+}

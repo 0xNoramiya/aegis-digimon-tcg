@@ -15,11 +15,13 @@ type BuildSentryExceptionParams = {
 };
 
 function getCodeLocation(frame: Frame) {
-  const file = frame.filename?.split(/[?#]/, 1)[0]?.match(/(?:^|\/)([\w.-]+\.[cm]?[jt]sx?)$/i)?.[1];
-  if (!file || !frame.lineno) {
+  const path = frame.filename?.split(/[?#]/, 1)[0];
+  const file = path?.match(/(?:^|\/)([\w.-]+\.[cm]?[jt]sx?)$/i)?.[1];
+  if (!path || !file || !frame.lineno) {
     return [];
   }
-  return [{ filename: file, lineno: frame.lineno, colno: frame.colno }];
+  const servedAsset = path.match(/^https?:\/\/[\w.-]+(?::\d+)?\/assets\/[\w.-]+$/i)?.[0];
+  return [{ filename: servedAsset ?? file, lineno: frame.lineno, colno: frame.colno }];
 }
 
 export function buildSentryException({ stack, parseStack, category, matchId, roomId }: BuildSentryExceptionParams) {

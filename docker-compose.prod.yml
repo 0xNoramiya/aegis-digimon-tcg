@@ -42,6 +42,11 @@
 #
 # For local development use docker-compose.yml instead.
 
+x-sentry-source-maps:
+  auth_token: ${SENTRY_AUTH_TOKEN:-}
+  org: ${SENTRY_ORG:-}
+  project: ${SENTRY_WEB_PROJECT:-}
+
 # One definition, three processes. Only AEGIS_PROCESS_PATH differs, and it has to: two
 # processes advertising the same public address would hand clients seat reservations that
 # live on the other one.
