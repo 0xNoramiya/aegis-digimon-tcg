@@ -1,4 +1,46 @@
 {
+  "releases.1.89.11-beta.summary": {
+    "en": "Five new EX14 TERMINAL cards, a board picker for trash and digivolution card choices, and several rules and reconnection fixes.",
+    "pt-BR": "Cinco novas cartas TERMINAL de EX14, escolha de lixo e cartas de digievolução direto no campo, e várias correções de regras e reconexão.",
+    "es": "Cinco nuevas cartas TERMINAL de EX14, elección de papelera y cartas de digievolución desde el tablero, y varias correcciones de reglas y reconexión.",
+    "it": "Cinque nuove carte TERMINAL di EX14, scelta tra scarti e carte digievoluzione direttamente sul campo, e varie correzioni di regole e riconnessione."
+  },
+  "releases.1.89.11-beta.feature.terminal": {
+    "en": "New cards: Falcomon (EX14-041), Peckmon (EX14-046), Crowmon (EX14-050), Ravemon (EX14-060) and Sho Kahara (EX14-072), with English and Japanese artwork.",
+    "pt-BR": "Novas cartas: Falcomon (EX14-041), Peckmon (EX14-046), Crowmon (EX14-050), Ravemon (EX14-060) e Sho Kahara (EX14-072), com artes em inglês e japonês.",
+    "es": "Nuevas cartas: Falcomon (EX14-041), Peckmon (EX14-046), Crowmon (EX14-050), Ravemon (EX14-060) y Sho Kahara (EX14-072), con ilustraciones en inglés y japonés.",
+    "it": "Nuove carte: Falcomon (EX14-041), Peckmon (EX14-046), Crowmon (EX14-050), Ravemon (EX14-060) e Sho Kahara (EX14-072), con illustrazioni in inglese e giapponese."
+  },
+  "releases.1.89.11-beta.feature.sourcePicker": {
+    "en": "When an effect picks from the trash and digivolution cards, you now choose the trash or a Digimon on the board, then pick its cards.",
+    "pt-BR": "Quando um efeito escolhe do lixo e de cartas de digievolução, agora você escolhe o lixo ou um Digimon no campo e depois as cartas dele.",
+    "es": "Cuando un efecto elige de la papelera y de cartas de digievolución, ahora eliges la papelera o un Digimon en el tablero y luego sus cartas.",
+    "it": "Quando un effetto sceglie dagli scarti e dalle carte digievoluzione, ora scegli gli scarti o un Digimon sul campo e poi le sue carte."
+  },
+  "releases.1.89.11-beta.fix.breeding": {
+    "en": "Effects that use digivolution cards, like WaruSeadramon (EX14-018), no longer take cards from under a Digimon in the breeding area unless the card says so.",
+    "pt-BR": "Efeitos que usam cartas de digievolução, como WaruSeadramon (EX14-018), não pegam mais cartas de baixo de um Digimon na área de criação, a menos que a carta diga isso.",
+    "es": "Los efectos que usan cartas de digievolución, como WaruSeadramon (EX14-018), ya no toman cartas de debajo de un Digimon en la zona de crianza, salvo que la carta lo indique.",
+    "it": "Gli effetti che usano carte digievoluzione, come WaruSeadramon (EX14-018), non prendono più carte da sotto un Digimon nell'area di allevamento, a meno che la carta lo dica."
+  },
+  "releases.1.89.11-beta.fix.returnLog": {
+    "en": "The match log now shows you which of your hand cards an effect returned to your deck.",
+    "pt-BR": "O registro da partida agora mostra quais cartas da sua mão um efeito devolveu ao seu deck.",
+    "es": "El registro de la partida ahora te muestra qué cartas de tu mano devolvió un efecto a tu mazo.",
+    "it": "Il registro della partita ora ti mostra quali carte della tua mano un effetto ha rimesso nel mazzo."
+  },
+  "releases.1.89.11-beta.fix.endOfTurn": {
+    "en": "An end-of-turn trigger with no target no longer comes back later and deletes a Digimon the opponent just played.",
+    "pt-BR": "Um efeito de fim de turno sem alvo não volta mais depois para deletar um Digimon que o oponente acabou de jogar.",
+    "es": "Un efecto de fin de turno sin objetivo ya no vuelve más tarde para eliminar un Digimon que el rival acaba de jugar.",
+    "it": "Un effetto di fine turno senza bersaglio non torna più dopo a eliminare un Digimon appena giocato dall'avversario."
+  },
+  "releases.1.89.11-beta.fix.reconnect": {
+    "en": "Fewer false disconnects: rejoining after a bot takeover no longer shows an old result or a sync error, and matches that already ended no longer record a drop.",
+    "pt-BR": "Menos quedas falsas: voltar após o bot assumir não mostra mais um resultado antigo nem erro de sincronização, e partidas já encerradas não registram mais queda.",
+    "es": "Menos desconexiones falsas: volver tras el control del bot ya no muestra un resultado antiguo ni un error de sincronización, y las partidas terminadas ya no registran caídas.",
+    "it": "Meno disconnessioni false: rientrare dopo che il bot ha preso il posto non mostra più un vecchio risultato né un errore di sincronizzazione, e le partite già finite non registrano più cadute."
+  },
   "releases.1.89.10-beta.summary": {
     "en": "More reliable connections and match loading, and Ogudomon now plays its card from the trash.",
     "pt-BR": "Conexões e carregamento de partidas mais confiáveis, e Ogudomon agora joga a carta do lixo.",
