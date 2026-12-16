@@ -64,7 +64,7 @@ interface RouterDependencies {
 
 const roomSlots = new WeakMap<AegisRoom, RoomSlot>();
 
-const BOT_JOIN_TIMEOUT_MS = 8_000;
+const BOT_JOIN_TIMEOUT_MS = 12_000;
 
 class RoomJoinTimeoutError extends Error {}
 

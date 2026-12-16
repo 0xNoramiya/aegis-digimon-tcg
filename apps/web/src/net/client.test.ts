@@ -230,7 +230,7 @@ describe("room-scoped deployment affinity", () => {
       green: clientPort({ create }),
     });
     const created = client.createBot(OPTIONS);
-    await vi.advanceTimersByTimeAsync(8_000);
+    await vi.advanceTimersByTimeAsync(12_000);
     await expect(created).resolves.toBe(botRoom);
     expect(create).toHaveBeenCalledTimes(2);
     finishLateJoin(lateRoom);

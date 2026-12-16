@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-const BOT_MATCH_START_DEADLINE_MS = 20_000;
+const BOT_MATCH_START_DEADLINE_MS = 30_000;
 
 export function useBotMatchStartDeadline({ waiting, onExpired }: { waiting: boolean; onExpired: () => void }): void {
   const onExpiredRef = useRef(onExpired);

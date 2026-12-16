@@ -416,6 +416,7 @@ export class AegisRoom extends Room<{
   metadata: { unlimited: boolean; format: DeckFormat; gameMode?: GameMode; live?: LiveMatch };
 }> {
   override maxClients = 2;
+  override seatReservationTimeout = 20;
   private engine!: GameEngine;
   private spectatorClients = new Set<string>();
   private spectatorIdentities = new Map<string, { id: string; displayName: string }>();
