@@ -573,6 +573,25 @@ export async function resolveTiming(
             env.onLapsed?.(timing, c);
           }
         }
+        if (frontSeat !== env.turnSeat) {
+          const overtaken = pending.filter(
+            (c) =>
+              activationTiers.get(declineKey(c))! > activeTier &&
+              orderingSeatOf(c) === env.turnSeat &&
+              !active.includes(c) &&
+              c.effect.lacksLegalOutcome?.() === true,
+          );
+          for (const c of overtaken) {
+            const key = declineKey(c);
+            if (!reportedWithoutLegalOutcome.has(key)) {
+              reportedWithoutLegalOutcome.add(key);
+              env.onWithoutLegalOutcome?.(timing, c);
+            }
+            departed.add(key);
+            c.effect.retirePending?.();
+            env.onLapsed?.(timing, c);
+          }
+        }
         const group = ordered.filter((c) => orderingSeatOf(c) === frontSeat);
         const waiting = active.filter((c) => !group.includes(c) && orderingSeatOf(c) === frontSeat);
 
