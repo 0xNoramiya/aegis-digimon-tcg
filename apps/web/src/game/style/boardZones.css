@@ -37,6 +37,10 @@
   animation: battle-breeding-dim var(--t-dialog-in, 180ms) ease-out both;
 }
 
+.game-board[data-source-pick] .game-battle-zones > .game-battle-row {
+  z-index: auto;
+}
+
 .game-board[data-source-pick] .game-permanent--candidate {
   z-index: 21;
 }
