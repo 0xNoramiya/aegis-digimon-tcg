@@ -2950,7 +2950,8 @@ const interfaceMessages = {
     "Sebuah efek mencegah Digimon ini unsuspend, baik saat unsuspend phase maupun oleh efek.",
   "redesign.arena.restriction.cannotAttack": "Sebuah efek mencegah Digimon ini menyerang.",
   "redesign.arena.restriction.deletedAtEndOfTurn": "Sebuah efek men-delete Digimon ini di akhir giliran ini.",
-  "redesign.arena.restriction.deletedAtEndOfNextTurn": "Sebuah efek men-delete Digimon ini di akhir giliran berikutnya.",
+  "redesign.arena.restriction.deletedAtEndOfNextTurn":
+    "Sebuah efek men-delete Digimon ini di akhir giliran berikutnya.",
   "redesign.arena.restriction.attackTargetLocked":
     "Target serangan Digimon ini tidak dapat berubah, bahkan dengan memblokir.",
   "redesign.arena.restriction.cannotBlock": "Sebuah efek mencegah Digimon ini melakukan block.",
