@@ -1,5 +1,32 @@
 [
   {
+    "version": "1.89.11-beta",
+    "releasedAt": "2026-12-16",
+    "summaryKey": "releases.1.89.11-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.89.11-beta.feature.terminal"
+      },
+      {
+        "textKey": "releases.1.89.11-beta.feature.sourcePicker"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.11-beta.fix.breeding"
+      },
+      {
+        "textKey": "releases.1.89.11-beta.fix.returnLog"
+      },
+      {
+        "textKey": "releases.1.89.11-beta.fix.endOfTurn"
+      },
+      {
+        "textKey": "releases.1.89.11-beta.fix.reconnect"
+      }
+    ]
+  },
+  {
     "version": "1.89.10-beta",
     "releasedAt": "2026-12-16",
     "summaryKey": "releases.1.89.10-beta.summary",
