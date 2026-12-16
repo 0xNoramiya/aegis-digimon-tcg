@@ -1,5 +1,29 @@
 [
   {
+    "version": "1.89.13-beta",
+    "releasedAt": "2026-12-16",
+    "summaryKey": "releases.1.89.13-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.89.13-beta.feature.turnEndDeletion"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.13-beta.fix.ascension"
+      },
+      {
+        "textKey": "releases.1.89.13-beta.fix.stackPicks"
+      },
+      {
+        "textKey": "releases.1.89.13-beta.fix.invitation"
+      },
+      {
+        "textKey": "releases.1.89.13-beta.fix.examonChinese"
+      }
+    ]
+  },
+  {
     "version": "1.89.12-beta",
     "releasedAt": "2026-12-16",
     "summaryKey": "releases.1.89.12-beta.summary",
