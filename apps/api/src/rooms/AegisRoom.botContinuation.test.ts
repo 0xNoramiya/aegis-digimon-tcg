@@ -128,6 +128,22 @@ describe("continuing against a bot after the opponent leaves", () => {
     expect(room.state.continueVsBotSeat).toBe(-1);
   });
 
+  it("stops resending the finished match's end to a reconnecting player once the bot takes over", async () => {
+    const { room, clients, receive } = await start();
+    await playOneCard(room);
+    await leave(room, clients[1]!);
+    await receive(clients[0]!, CONTINUE_VS_BOT_CHANNEL);
+    expect(room.state.gameOver).toBe(false);
+    const sent = vi.mocked(clients[0]!.send);
+    sent.mockClear();
+
+    Reflect.get(room, "resendOpenPrompts").call(room, clients[0], 0);
+
+    const resentKinds = sent.mock.calls.map(([, message]) => (message as { kind?: string } | undefined)?.kind);
+    expect(resentKinds).not.toContain("gameOver");
+    expect(resentKinds).not.toContain("finalReveal");
+  });
+
   it("resumes against a bot after the shorter page exit grace period expires", async () => {
     const { room, clients, receive } = await start();
     await playOneCard(room);

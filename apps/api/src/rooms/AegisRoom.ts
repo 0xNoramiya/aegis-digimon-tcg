@@ -4557,6 +4557,7 @@ export class AegisRoom extends Room<{
       this.combatWindowTimeout = undefined;
       this.combatWindowTimeoutKey = undefined;
       this.openSecurityReveal = undefined;
+      this.matchEndEvents = [];
       const restored = rebuilt.state;
       restored.matchId = previous.matchId;
       restored.matchLogId = previous.matchLogId;
