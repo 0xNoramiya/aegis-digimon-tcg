@@ -49,6 +49,24 @@ describe("room message decoding recovery", () => {
     expect(receiveData).not.toHaveBeenCalled();
   });
 
+  it("requests a fresh state once when a patch references an incompatible schema", () => {
+    const room = new ReceivingRoom();
+    const error = new Error("a 'Y' was expected, but 'oe' was provided in pe#breeding");
+    const decode = vi.fn<(event: MessageEvent) => void>(() => {
+      throw error;
+    });
+    room.connection.events.onmessage = decode;
+    const close = vi.spyOn(room.connection, "close").mockImplementation(() => {});
+    const report = vi.fn<(error: Error) => void>();
+    watchRoomMessageErrors({ room, report });
+    const patch = new MessageEvent("message", { data: new Uint8Array([Protocol.ROOM_STATE_PATCH]).buffer });
+    room.connection.events.onmessage?.(patch);
+    room.connection.events.onmessage?.(patch);
+    expect(decode).toHaveBeenCalledOnce();
+    expect(report).toHaveBeenCalledExactlyOnceWith(error);
+    expect(close).toHaveBeenCalledExactlyOnceWith(CloseCode.MAY_TRY_RECONNECT);
+  });
+
   it("does not hide application errors or reconnect for them", () => {
     const s = setup();
     const error = new RangeError("Maximum call stack size exceeded");

@@ -1,7 +1,7 @@
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import type { Room } from "@colyseus/sdk";
 import type { GameState } from "@aegis/shared";
-import { AegisConnectionRouter, connectionSlot, type ColyseusClientPort } from "./client";
+import { AegisConnectionRouter, connectionSlot, reconnect, type ColyseusClientPort } from "./client";
 import { setRoomTicketAccount } from "./roomAccount";
 import type { DeploymentManifest } from "./deployment";
 
@@ -176,6 +176,39 @@ describe("room-scoped deployment affinity", () => {
         body: JSON.stringify({ roomId: "bot-room", reconnectionToken: "bot-room:rotated-token" }),
       }),
     );
+  });
+
+  it("bounds a stalled seat lookup so that another attempt can reach the server", async () => {
+    const request = vi.fn<typeof fetch>().mockRejectedValue(new TypeError("network unavailable"));
+    vi.stubGlobal("fetch", request);
+    vi.stubEnv("VITE_AEGIS_API_URL", "ws://localhost:2567");
+    onTestFinished(() => {
+      vi.unstubAllGlobals();
+      vi.unstubAllEnvs();
+    });
+    await expect(reconnect("held-room:seat", "legacy")).rejects.toThrow("network unavailable");
+    expect(request).toHaveBeenCalledWith(
+      expect.stringContaining("/matchmake/reconnect/held-room"),
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
+    );
+  });
+
+  it("recovers a timed-out route lookup before creating a single bot room", async () => {
+    const botRoom = room("bot-room");
+    const create = vi.fn<ColyseusClientPort["create"]>(async () => botRoom);
+    const loadManifest = vi
+      .fn<() => Promise<DeploymentManifest>>()
+      .mockRejectedValueOnce(new DOMException("signal timed out", "TimeoutError"))
+      .mockResolvedValue({ version: 1, active: { slot: "green", revision: "new" }, draining: [] });
+    const client = new AegisConnectionRouter({
+      loadManifest,
+      endpointForSlot: () => ({ http: "https://example.test", websocket: "wss://example.test" }),
+      createClient: () => clientPort({ create }),
+      fetcher: vi.fn<typeof fetch>(),
+    });
+    await expect(client.createBot(OPTIONS)).resolves.toBe(botRoom);
+    expect(loadManifest).toHaveBeenCalledTimes(2);
+    expect(create).toHaveBeenCalledOnce();
   });
 
   it("creates bot matches in an isolated room instead of entering casual matchmaking", async () => {

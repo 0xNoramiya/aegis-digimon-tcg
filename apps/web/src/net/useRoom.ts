@@ -85,18 +85,6 @@ const SESSION_HEARTBEAT_MS = 5_000;
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const waitUntilVisible = (): Promise<void> => {
-  if (typeof document === "undefined" || !document.hidden) return Promise.resolve();
-  return new Promise((resolve) => {
-    const onVisible = () => {
-      if (document.hidden) return;
-      document.removeEventListener("visibilitychange", onVisible);
-      resolve();
-    };
-    document.addEventListener("visibilitychange", onVisible);
-  });
-};
-
 export interface DecisionSyncState {
   decision: DecisionRequest | undefined;
   confirmedDecisionId: string | undefined;
@@ -308,6 +296,7 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
     let stopMessageRecovery = () => {};
 
     const bindRoom = (room: AegisRoom) => {
+      let disconnected = false;
       setError(undefined);
       // attemptReconnect owns recovery; the SDK's own reconnection would race it for the seat.
       room.reconnection.enabled = false;
@@ -334,7 +323,11 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
       const heartbeat = setInterval(stampSession, SESSION_HEARTBEAT_MS);
       stopHeartbeat = () => clearInterval(heartbeat);
       stopLiveness();
-      stopLiveness = watchRoomLiveness({ room });
+      stopLiveness = watchRoomLiveness({
+        room,
+        report: (summary) =>
+          webSentry.connectionLatency({ ...summary, roomId: room.roomId, matchId: room.state?.matchLogId }),
+      });
       stopMessageRecovery();
       stopMessageRecovery = watchRoomMessageErrors({
         room,
@@ -443,9 +436,13 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
         setError(getConnectionErrorCode({ code }) ?? ConnectionErrorCode.SERVER_UNAVAILABLE.value);
       });
       room.onLeave((code) => {
+        if (cancelled || disconnected || roomRef.current !== room) {
+          return;
+        }
+        disconnected = true;
         stopHeartbeat();
         stopLiveness();
-        if (cancelled || code === PAGE_EXIT_CLOSE_CODE) {
+        if (code === PAGE_EXIT_CLOSE_CODE) {
           return;
         }
         const connectionError = getConnectionErrorCode({ code });
@@ -473,6 +470,7 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
       if (!token) {
         webSentry.reconnectFailed({
           ...drop,
+          gameOver: stateRef.current?.gameOver,
           roomId: roomRef.current?.roomId,
           matchId: stateRef.current?.matchLogId,
           attempts: 0,
@@ -498,7 +496,6 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
           },
           deadline,
           isCancelled: () => cancelled,
-          waitUntilVisible,
         });
       } catch (error) {
         if (cancelled || error instanceof ResumeCancelledError) return;
@@ -507,6 +504,7 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
         setStatus("closed");
         webSentry.reconnectFailed({
           ...drop,
+          gameOver: stateRef.current?.gameOver,
           roomId: saved.roomId,
           matchId: stateRef.current?.matchLogId ?? saved.matchId,
           attempts,
@@ -540,16 +538,25 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
       const saved = loadReconnectSession();
       if (saved) {
         setStatus("reconnecting");
+        const startedAt = Date.now();
+        let attempts = 0;
         try {
           return await resumeSeat({
-            resume: () => resumeReconnectSession(saved),
-            deadline: Date.now() + reconnectBudgetMs,
+            resume: () => {
+              attempts += 1;
+              return resumeReconnectSession(saved);
+            },
+            deadline: startedAt + reconnectBudgetMs,
             isCancelled: () => cancelled,
-            waitUntilVisible,
           });
         } catch (error) {
           if (!cancelled && !(error instanceof ResumeCancelledError)) {
-            webSentry.reconnectFailed({ roomId: saved.roomId, matchId: saved.matchId });
+            webSentry.reconnectFailed({
+              roomId: saved.roomId,
+              matchId: saved.matchId,
+              attempts,
+              offlineMs: Math.max(0, Date.now() - startedAt),
+            });
             clearReconnectSession();
           }
           throw error;

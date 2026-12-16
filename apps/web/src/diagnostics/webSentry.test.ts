@@ -24,6 +24,16 @@ it("only sends code locations, match context and typed connectivity details", as
     release: "",
     roomId: "room-5",
   });
+  webSentry.capture({
+    kind: ClientErrorKind.ERROR.value,
+    message: "Error: Tolerated removeChild of a node moved by foreign code",
+    stack: "private-data",
+    signature: "private-data",
+    userAgent: "",
+    route: "",
+    occurredAt: "",
+    release: "",
+  });
   webSentry.reconnectFailed({
     roomId: "room-5",
     matchId: "00000001-0000-4000-8000-000000000000",
@@ -33,13 +43,28 @@ it("only sends code locations, match context and typed connectivity details", as
     hiddenAtDrop: false,
     onlineAtDrop: true,
   });
-  await vi.waitFor(() => expect(send).toHaveBeenCalledTimes(2), { timeout: 5000 });
+  webSentry.connectionLatency({
+    roomId: "room-5",
+    pingCount: 12,
+    medianMs: 180,
+    p95Ms: 7_200,
+    maxMs: 9_000,
+    slowReplyCount: 2,
+  });
+  await vi.waitFor(() => expect(send).toHaveBeenCalledTimes(4), { timeout: 5000 });
   const bodies = send.mock.calls.map(([, options]) => String(options?.body)).join("\n");
   expect(bodies).toContain("room-5");
   expect(bodies).toContain("main.js");
   expect(bodies).toContain("00000001-0000-4000-8000-000000000000");
   expect(bodies).toContain("reconnect_failed");
+  const recovered = send.mock.calls.find(([, options]) => String(options?.body).includes("dom_mutation_recovered"));
+  expect(String(recovered?.[1]?.body)).toContain('"level":"warning"');
   expect(bodies).toContain('"attempts":4');
+  expect(bodies).toContain('"close_code":"1006"');
+  expect(bodies).toContain('"hidden_at_drop":"false"');
+  expect(bodies).toContain('"ping_p95":"<12000"');
+  expect(bodies).toContain('"routine_sample":"false"');
+  expect(bodies).toContain('"slowReplyCount":2');
   expect(bodies).not.toContain("private-data");
   expect(bodies).not.toContain("privateFn");
   expect(send.mock.calls[0]?.[1]).toMatchObject({ credentials: "omit", referrerPolicy: "no-referrer" });
@@ -50,6 +75,16 @@ it("makes no request without a DSN", async () => {
   const send = vi.fn<typeof fetch>();
   vi.stubGlobal("fetch", send);
   const { webSentry } = await import("@/diagnostics/webSentry");
+  webSentry.capture({
+    kind: ClientErrorKind.ERROR.value,
+    message: "Error: Tolerated removeChild of a node moved by foreign code",
+    stack: "private-data",
+    signature: "private-data",
+    userAgent: "",
+    route: "",
+    occurredAt: "",
+    release: "",
+  });
   webSentry.reconnectFailed({ roomId: "room-5" });
   await vi.dynamicImportSettled();
   expect(send).not.toHaveBeenCalled();

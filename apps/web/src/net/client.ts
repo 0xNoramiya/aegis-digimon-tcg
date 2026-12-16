@@ -180,7 +180,12 @@ export class AegisConnectionRouter {
   }
 
   private async createBotWithFreshManifest(options: AegisJoinOptions, retriedAfterDrain: boolean): Promise<AegisRoom> {
-    const manifest = await this.dependencies.loadManifest();
+    const manifest = await this.dependencies.loadManifest().catch((error: unknown) => {
+      if (error instanceof DOMException && error.name === "TimeoutError" && !retriedAfterDrain) {
+        return this.dependencies.loadManifest();
+      }
+      throw error;
+    });
     try {
       const created = await this.client(manifest.active.slot).create(
         ROOM_TYPE_BOT,
@@ -385,6 +390,19 @@ function useProductionRouter(): boolean {
   });
 }
 
+const SEAT_REQUEST_TIMEOUT_MS = 8_000;
+
+function fetchRoomRequest(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  const url = new URL(input instanceof Request ? input.url : input);
+  if (
+    !init?.signal &&
+    (url.pathname.includes("/matchmake/reconnect/") || url.pathname.endsWith(`/matchmake/create/${ROOM_TYPE_BOT}`))
+  ) {
+    return fetch(input, { ...init, signal: AbortSignal.timeout(SEAT_REQUEST_TIMEOUT_MS) });
+  }
+  return fetch(input, init);
+}
+
 function getProductionRouter(): AegisConnectionRouter {
   productionRouter ??= new AegisConnectionRouter({
     loadManifest: () =>
@@ -394,7 +412,7 @@ function getProductionRouter(): AegisConnectionRouter {
       }),
     endpointForSlot: (slot) => deploymentEndpoint(window.location, slot),
     createClient: (endpoint) => {
-      const client = new Client(endpoint);
+      const client = new Client(endpoint, { fetchFn: fetchRoomRequest });
       return {
         join: (name, options) => client.join<GameState>(name, options, GameState),
         joinOrCreate: (name, options) => client.joinOrCreate<GameState>(name, options, GameState),
@@ -414,7 +432,7 @@ function legacyEndpoint(): string {
 }
 
 function getLegacyClient(): Client {
-  legacyClient ??= new Client(legacyEndpoint());
+  legacyClient ??= new Client(legacyEndpoint(), { fetchFn: fetchRoomRequest });
   return legacyClient;
 }
 
