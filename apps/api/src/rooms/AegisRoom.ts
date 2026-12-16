@@ -565,6 +565,7 @@ export class AegisRoom extends Room<{
    * opened, on a board that stood still for the seconds the check was asking its questions.
    */
   private openSecurityReveal: ServerEvent | undefined;
+  private matchEndEvents: ServerEvent[] = [];
   /** Ordinal of the last replay-relevant log line (see `replays/inputs/types.ts`). */
   private replaySeq = 0;
   /** How many events the engine has emitted; places each replay input in the match. */
@@ -1282,6 +1283,7 @@ export class AegisRoom extends Room<{
           }
         }
         if (event.kind === "matchStarted") {
+          this.matchEndEvents = [];
           void this.publishSocialPresence().catch(() => undefined);
           this.casualSeries?.noteFirstSeat(event.firstSeat);
           this.rematchOffer?.noteFirstSeat(event.firstSeat);
@@ -1299,10 +1301,13 @@ export class AegisRoom extends Room<{
         } else {
           this.broadcast(EVENT_CHANNEL, this.stamp(event));
         }
+        if (event.kind === "gameOver") this.matchEndEvents.push(event);
         // A tournament set or a casual series plays on with the same decks, so its hidden cards
         // stay hidden until the last game.
         if (event.kind === "gameOver" && !this.isTournamentRoom && (this.casualSeries?.over ?? true)) {
-          this.broadcast(EVENT_CHANNEL, this.stamp({ kind: "finalReveal", players: finalRevealOf(this.state) }));
+          const reveal: ServerEvent = { kind: "finalReveal", players: finalRevealOf(this.state) };
+          this.matchEndEvents.push(reveal);
+          this.broadcast(EVENT_CHANNEL, this.stamp(reveal));
         }
         // Rebuild each client's StateView after any event that can move a CardInstance
         // into a public zone (battleArea/breeding topCard) from a private one
@@ -3718,6 +3723,10 @@ export class AegisRoom extends Room<{
     // holds its own view of it open just as the defender's does.
     const reveal = this.openSecurityReveal;
     if (reveal) this.withBatch(() => client.send(EVENT_CHANNEL, this.stamp(reveal)), client);
+    if (this.matchEndEvents.length > 0)
+      this.withBatch(() => {
+        for (const ended of this.matchEndEvents) client.send(EVENT_CHANNEL, this.stamp(ended));
+      }, client);
     const window = this.state.combatWindow;
     if (!window || window.seat !== seat) return;
     const event = combatWindowEvent(window);
