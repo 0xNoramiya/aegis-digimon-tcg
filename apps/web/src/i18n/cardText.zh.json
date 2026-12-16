@@ -5746,6 +5746,6 @@
   "[EndofOpponent'sTurn]Ifyourtrashhas10ormorecardsandyoudon'thaveaDigimon,byreturningthisTamertothebottomofthedeck,youmayplay1[Impmon]fromyourtrashwithoutpayingthecost.": "【对方的回合结束时】若我方的废弃区中有10张或更多卡牌，且我方场上没有数码宝贝，则可将此驯兽师放回到卡组最下方，并可以从我方的废弃区中，不支付费用登场1张“小妖兽”。",
   "[Digivolve]Lv.5orhigherw/[SevenGreatDemonLords]trait:Cost5": "【进化】拥有“七大魔王”特征且等级不低于Lv.5：费用5",
   "[OnPlay][WhenDigivolving][WhenAttacking][OncePerTurn]Ifthere'sblackinyouropponent'strashorthisDigimon'sdigivolutioncards,<De-Digivolve4>1oftheirDigimon.Ifblue,trashallcardsunder1oftheirDigimonorTamers.Ifyellow,1oftheirDigimongets-12000DPuntiltheirturnends.Ifred,trashtheirtopsecuritycard.Ifgreen,thisDigimonmaybattle1oftheirDigimon.Then,youmaydelete1Digimon.": "【登场时】【进化时】【攻击时】［每回合1次］若对方的废弃区或此数码宝贝的进化源中有黑色卡牌，则将对方的1只数码宝贝《退化4》。若有蓝色卡牌，则丢弃对方的1只数码宝贝或1名驯兽师下方的所有卡牌。若有黄色卡牌，则直到对方的回合结束为止，对方的1只数码宝贝DP-12000。若有红色卡牌，则丢弃对方安防区最上方的1张卡牌。若有绿色卡牌，则此数码宝贝可以与对方的1只数码宝贝进行战斗。此后，可以消灭1只数码宝贝。",
-  "[OnDeletion]Youmayplayoruse1[SevenGreatDemonLords]traitcardfromyourhandwithoutpayingthecost.": "【消灭时】可以从我方的手牌中，不支付费用登场或使用1张拥有“七大魔王”特征的卡牌。",
+  "[OnDeletion]Youmayplayoruse1[SevenGreatDemonLords]traitcardfromyourtrashwithoutpayingthecost.": "【消灭时】可以从我方的废弃区中，不支付费用登场或使用1张拥有“七大魔王”特征的卡牌。",
   "<Assembly-7>7[Pride]/[Envy]/[Wrath]/[Sloth]/[Greed]/[Gluttony]/[Lust]/[SevenGreatDemonLords]traitcardsw/differentnames": "【组装-7：7张名称各不相同且拥有“傲慢”/“嫉妒”/“愤怒”/“懒惰”/“贪欲”/“暴食”/“色欲”/“七大魔王”特征的卡牌】"
 }

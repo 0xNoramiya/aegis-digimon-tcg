@@ -387,6 +387,25 @@ describe("useRoom reconnection token persistence", () => {
     expect(loadReconnectSession()).toBeUndefined();
   });
 
+  it("resumes an active seat before a background tab becomes visible", async () => {
+    const hidden = vi.spyOn(document, "hidden", "get").mockReturnValue(true);
+    try {
+      const joined = fakeRoom("background");
+      const resumed = fakeRoom("background");
+      joinOrCreate.mockResolvedValue(joined.room);
+      reconnect.mockResolvedValue(resumed.room);
+      const { result } = renderHook(() => useRoom(OPTIONS));
+      await waitFor(() => expect(result.current.room).toBe(joined.room));
+      joined.emitLeave(1006);
+      await waitFor(() => expect(result.current.room).toBe(resumed.room));
+      expect(reconnect).toHaveBeenCalledOnce();
+      joined.emitLeave(1006);
+      expect(reconnect).toHaveBeenCalledOnce();
+    } finally {
+      hidden.mockRestore();
+    }
+  });
+
   it("stops retrying at once when the server says the room is gone", async () => {
     const report = vi.spyOn(webSentry, "reconnectFailed");
     const joined = fakeRoom("gone");

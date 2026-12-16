@@ -40,6 +40,7 @@ export interface AegisJoinOptions {
   authTicket?: string;
   /** How this client paces a chain of triggered effects; a bot opponent follows `sequential` pacing. */
   presentationPacing?: "current" | "sequential";
+  clientRevision?: string;
   /** Dev-only: ask a bot room for a hand-laid board instead of the pre-game procedure. */
   devScenario?: "local-fixture";
 }

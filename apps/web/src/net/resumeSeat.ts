@@ -30,30 +30,17 @@ export interface ResumeSeatOptions<T> {
   isCancelled: () => boolean;
   now?: () => number;
   delay?: (ms: number) => Promise<void>;
-  isHidden?: () => boolean;
-  waitUntilVisible?: () => Promise<void>;
 }
 
-/**
- * A hidden tab waits until visible, then gets one attempt even past the deadline: the
- * server decides whether the seat survived.
- */
 export async function resumeSeat<T>({
   resume,
   deadline,
   isCancelled,
   now = Date.now,
   delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
-  isHidden = () => typeof document !== "undefined" && document.hidden,
-  waitUntilVisible = () => Promise.resolve(),
 }: ResumeSeatOptions<T>): Promise<T> {
   for (let attempt = 0; ; attempt++) {
     if (isCancelled()) throw new ResumeCancelledError();
-    if (isHidden()) {
-      await waitUntilVisible();
-      attempt = 0;
-      if (isCancelled()) throw new ResumeCancelledError();
-    }
     try {
       return await resume();
     } catch (error) {

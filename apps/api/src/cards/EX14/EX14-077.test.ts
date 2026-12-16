@@ -44,7 +44,7 @@ describe("Ogudomon", () => {
     expect(s.state.memory).toBe(0);
     expect(player.battleArea[0]!.topCard.cardId).toBe(card);
     expect(player.battleArea[0]!.stack.map(({ instanceId }) => instanceId)).toEqual(materialInstanceIds.toReversed());
-    expect(player.trash.map(({ cardId }) => cardId)).toEqual(["EX14-053", "EX6-073"]);
+    expect(player.trash.map(({ cardId }) => cardId)).toEqual(["EX14-053", "EX6-073", "BT3-091"]);
     expect(s.state.players[1]!.security).toHaveLength(2);
     expect(s.decisions.find(({ req }) => req.kind === "chooseOption")?.req.options?.effectTextEmphasis).toBe(
       "If there's black in your opponent's trash or this Digimon's digivolution cards, ＜De-Digivolve 4＞ 1 of their Digimon. If blue, trash all cards under 1 of their Digimon or Tamers. If yellow, 1 of their Digimon gets -12000 DP until their turn ends. If red, trash their top security card.",
@@ -73,7 +73,7 @@ describe("Ogudomon", () => {
         }),
       ).toEqual({ ok: false, reason: "invalid-material" });
       expect(s.state.memory).toBe(9);
-      expect(s.state.players[0]!.trash).toHaveLength(9);
+      expect(s.state.players[0]!.trash).toHaveLength(10);
     },
   );
 
@@ -238,13 +238,13 @@ describe("Ogudomon", () => {
     expect(s.state.players[0]!.battleArea).toHaveLength(1);
   });
 
-  it.each([true, false])("offers one direct hand selection on deletion (play=%s)", async (play) => {
+  it.each([true, false])("offers one trash selection on deletion and ignores the hand (play=%s)", async (play) => {
     const s = setupEngine(
       {
         0: {
           battleArea: [source],
-          hand: ["EX14-040", { card: "BT3-091", as: "lilithmon" }],
-          trash: ["EX6-058"],
+          hand: ["EX6-058"],
+          trash: ["EX14-040", { card: "BT3-091", as: "lilithmon" }],
         },
       },
       play ? accept : decline,
@@ -262,16 +262,17 @@ describe("Ogudomon", () => {
       purpose: "optionalTarget",
     });
     const player = s.state.players[0]!;
-    expect(player.hand.map(({ cardId }) => cardId)).toEqual(play ? ["EX14-040"] : ["EX14-040", "BT3-091"]);
+    expect(player.hand.map(({ cardId }) => cardId)).toEqual(["EX6-058"]);
+    expect(player.trash.map(({ cardId }) => cardId)).toEqual(play ? ["EX14-040", card] : ["EX14-040", "BT3-091", card]);
     expect(player.battleArea.map(({ topCard }) => topCard.instanceId)).toEqual(play ? [lilithmon] : []);
     expect(s.state.memory).toBe(memory);
     expect(s.state.pendingDecision).toBeUndefined();
   });
 
-  it("can delete itself without a matching color and play just one Demon Lord from hand for free", async () => {
+  it("can delete itself without a matching color and play just one Demon Lord from trash for free", async () => {
     const s = setupEngine(
       {
-        0: { battleArea: [source], hand: ["EX14-040", "EX6-073", "BT3-091", "BT2-111"], trash: ["EX6-058"] },
+        0: { battleArea: [source], hand: ["EX6-058"], trash: ["EX14-040", "EX6-073", "BT3-091", "BT2-111"] },
       },
       accept,
     );
@@ -280,8 +281,8 @@ describe("Ogudomon", () => {
     await advance(s.engine).fire(EffectTiming.OnPlay, s.perm("source"));
     await settle();
     expect(s.state.players[0]!.battleArea.map(({ topCard }) => topCard.cardId)).toEqual(["BT3-091"]);
-    expect(s.state.players[0]!.hand.map(({ cardId }) => cardId)).toEqual(["EX14-040", "EX6-073", "BT2-111"]);
-    expect(s.state.players[0]!.trash.map(({ cardId }) => cardId)).toEqual(["EX6-058", card]);
+    expect(s.state.players[0]!.hand.map(({ cardId }) => cardId)).toEqual(["EX6-058"]);
+    expect(s.state.players[0]!.trash.map(({ cardId }) => cardId)).toEqual(["EX14-040", "EX6-073", "BT2-111", card]);
     expect(s.state.memory).toBe(memory);
   });
 
@@ -292,7 +293,7 @@ describe("Ogudomon", () => {
   ])("uses a free Option only when its color is available and accepted ($purple, $use)", async ({ purple, use }) => {
     const s = setupEngine(
       {
-        0: { battleArea: [source, purple ? "BT3-089" : "BT1-009"], hand: ["BT12-110"] },
+        0: { battleArea: [source, purple ? "BT3-089" : "BT1-009"], trash: ["BT12-110"] },
         1: { battleArea: ["BT1-009"] },
       },
       use ? accept : decline,
@@ -301,9 +302,10 @@ describe("Ogudomon", () => {
     const memory = s.state.memory;
     await advance(s.engine).verb.deletePermanent([s.perm("source").permanentId]);
     await settle();
-    expect(s.state.players[0]!.hand).toHaveLength(purple && use ? 0 : 1);
     expect(s.state.players[1]!.battleArea).toHaveLength(purple && use ? 0 : 1);
-    expect(s.state.players[0]!.trash.map(({ cardId }) => cardId)).toEqual(purple && use ? [card, "BT12-110"] : [card]);
+    expect(s.state.players[0]!.trash.map(({ cardId }) => cardId)).toEqual(
+      purple && use ? [card, "BT12-110"] : ["BT12-110", card],
+    );
     expect(s.state.memory).toBe(memory);
   });
 });

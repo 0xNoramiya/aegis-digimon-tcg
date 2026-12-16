@@ -1070,6 +1070,25 @@ describe("AegisRoom combat windows", () => {
     (room as unknown as { engine: { hooks: { emit: (e: ServerEvent) => void } } }).engine.hooks.emit(event);
   }
 
+  it("re-sends how the match ended to a seat that reconnects after it ended", () => {
+    const room = makeRoom();
+    const [a] = joinBothSeats(room);
+    emitToRoom(room, { kind: "gameOver", result: { outcome: "win", winnerSeat: 1 }, reason: "timeout" });
+    vi.mocked(a.send).mockClear();
+
+    (room as unknown as { resendOpenPrompts: (c: Client, s: number) => void }).resendOpenPrompts.call(room, a, 0);
+
+    const sent = (a.send as unknown as { mock: { calls: [string, ServerEvent][] } }).mock.calls
+      .filter(([channel, event]) => channel === EVENT_CHANNEL && event.kind !== "batchClosed")
+      .map(([, event]) => event.kind);
+    expect(sent).toEqual(["gameOver", "finalReveal"]);
+    expect(
+      (a.send as unknown as { mock: { calls: [string, ServerEvent][] } }).mock.calls.find(
+        ([, event]) => event.kind === "gameOver",
+      )?.[1],
+    ).toMatchObject({ reason: "timeout", result: { outcome: "win", winnerSeat: 1 } });
+  });
+
   const REVEAL: ServerEvent = {
     kind: "securityRevealed",
     seat: 0,
