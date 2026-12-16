@@ -100,3 +100,24 @@ it("shrinks to the answer when minimized", () => {
   expect(screen.queryByText("Use the effect?")).toBeNull();
   expect(screen.getByRole("button", { name: "Expand" })).toBeTruthy();
 });
+
+it("shows the chosen trigger order with each preset answer", () => {
+  show({
+    request: {
+      decisionId: "d4",
+      seat: 0,
+      kind: "orderTriggers",
+      promptText: "Choose the next effect",
+      options: { triggerKeys: ["k0", "k1", "k2"], triggerDescriptions: ["First", "Second", "Third"] },
+    },
+    response: {
+      kind: "orderTriggers",
+      order: [],
+      orderIndexes: [2, 0, 1],
+      optionalAnswersByIndex: [false, null, true],
+    },
+  });
+
+  const rows = screen.getAllByRole("listitem").map((row) => row.textContent);
+  expect(rows).toEqual(["1ThirdYes", "2FirstNo", "3Second"]);
+});

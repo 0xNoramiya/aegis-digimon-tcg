@@ -202,16 +202,24 @@ function DecisionAnswer({
     case "orderTriggers": {
       const options = request.options;
       const keys = options?.triggerKeys ?? [];
-      const order = response.orderIndexes ?? response.order.map((key) => keys.indexOf(key));
+      const order = (response.orderIndexes ?? response.order.map((key) => keys.indexOf(key))).filter(
+        (index) => index >= 0,
+      );
       return (
         <ol className="replay-decision__triggers">
           {order.map((index, position) => {
             const cardId = options?.triggerCardIds?.[index];
+            const preset = response.optionalAnswersByIndex?.[index] ?? response.optionalAnswers?.[keys[index] ?? ""];
             return (
               <li key={`${index}-${position}`}>
                 <span className="replay-decision__rank">{position + 1}</span>
                 {cardId ? <CardArt cardId={cardId} width={30} /> : null}
                 <span>{options?.triggerDescriptions?.[index] || options?.triggerTimings?.[index] || cardId}</span>
+                {typeof preset === "boolean" ? (
+                  <span className="replay-decision__preset" data-tone={preset ? "accept" : "decline"}>
+                    {t(preset ? "replay.decision.yes" : "replay.decision.no")}
+                  </span>
+                ) : null}
               </li>
             );
           })}
