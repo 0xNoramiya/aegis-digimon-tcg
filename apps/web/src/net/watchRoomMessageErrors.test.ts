@@ -49,9 +49,11 @@ describe("room message decoding recovery", () => {
     expect(receiveData).not.toHaveBeenCalled();
   });
 
-  it("requests a fresh state once when a patch references an incompatible schema", () => {
+  it.each([
+    new Error("a 'Y' was expected, but 'oe' was provided in pe#breeding"),
+    new TypeError("undefined is not an object (evaluating 'r[_]')"),
+  ])("requests a fresh state once when a patch fails to decode: $message", (error) => {
     const room = new ReceivingRoom();
-    const error = new Error("a 'Y' was expected, but 'oe' was provided in pe#breeding");
     const decode = vi.fn<(event: MessageEvent) => void>(() => {
       throw error;
     });

@@ -6,16 +6,10 @@ type WatchRoomMessageErrorsParams = {
   report: (error: Error) => void;
 };
 
-type StatePatchParams = { event: MessageEvent; error: Error };
-
-function isInvalidStatePatch({ event, error }: StatePatchParams): boolean {
+function isStatePatch(event: MessageEvent): boolean {
   const data: unknown = event.data;
   const bytes = data instanceof ArrayBuffer ? new Uint8Array(data) : data;
-  return (
-    bytes instanceof Uint8Array &&
-    bytes[0] === Protocol.ROOM_STATE_PATCH &&
-    /^a '[^']+' was expected, but '[^']+' was provided in [^#]+#.+$/.test(error.message)
-  );
+  return bytes instanceof Uint8Array && bytes[0] === Protocol.ROOM_STATE_PATCH;
 }
 
 export function watchRoomMessageErrors({ room, report }: WatchRoomMessageErrorsParams): () => void {
@@ -32,7 +26,7 @@ export function watchRoomMessageErrors({ room, report }: WatchRoomMessageErrorsP
     } catch (error) {
       if (
         !(error instanceof Error) ||
-        (error.message !== "Unexpected end of MessagePack data" && !isInvalidStatePatch({ event, error }))
+        (error.message !== "Unexpected end of MessagePack data" && !isStatePatch(event))
       ) {
         throw error;
       }
