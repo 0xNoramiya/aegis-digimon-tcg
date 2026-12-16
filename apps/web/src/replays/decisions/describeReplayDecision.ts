@@ -1,4 +1,5 @@
 import type { GameState } from "@aegis/shared";
+import { getCardDefinition } from "@aegis/shared/cards/registry";
 import type { ReplayActionDecision, ReplayDecision, ReplayPromptDecision } from "@aegis/shared/replays/ReplayDecision";
 import type { Translate, TranslationKey } from "@/i18n/translationTypes";
 import { knownReplayCards, type KnownReplayCard } from "@/replays/decisions/knownReplayCards";
@@ -25,7 +26,7 @@ type Helpers = {
 };
 
 const ACTION_QUESTION: Record<ReplayActionDecision["answer"]["type"], TranslationKey> = {
-  mulligan: "overlay.mulligan",
+  mulligan: "overlay.openingHand",
   declareBlock: "overlay.blockWindow",
   declineBlock: "overlay.blockWindow",
   respondCounter: "overlay.counterTiming",
@@ -54,7 +55,7 @@ export function describeReplayDecision({ decision, states, getCardName, t }: Par
 }
 
 function described(question: string, answer: string, found: readonly KnownReplayCard[] = []) {
-  return { question, answer, cardIds: found.map((card) => card.cardId) };
+  return { question: question.trim().replace(/[.。．]$/u, ""), answer, cardIds: found.map((card) => card.cardId) };
 }
 
 function describePrompt(
@@ -62,8 +63,12 @@ function describePrompt(
   { named, listed, yesNo, getCardName, t }: Helpers,
 ): ReplayDecisionDescription {
   const source = request.sourceCardId ? [{ cardId: request.sourceCardId }] : [];
-  const question = request.promptText || (request.sourceCardId ? getCardName(request.sourceCardId) : "");
   const options = request.options;
+  const sourceName = request.sourceCardId ? getCardName(request.sourceCardId) : "";
+  const passage = options?.effectTextEmphasis || options?.effectTextPart;
+  const englishName = request.sourceCardId ? getCardDefinition(request.sourceCardId)?.nameEn : undefined;
+  const asksOnlyByName = !request.promptText || request.promptText === englishName || request.promptText === sourceName;
+  const question = asksOnlyByName && passage ? `${sourceName} — ${passage}` : request.promptText || sourceName;
   switch (response.kind) {
     case "optional":
       return described(question, yesNo(response.accept), source);

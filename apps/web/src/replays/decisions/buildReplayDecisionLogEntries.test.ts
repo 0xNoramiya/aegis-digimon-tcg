@@ -53,7 +53,7 @@ it("turns each decision up to the cursor into a log entry before the events it c
     actorSeat: 0,
     kind: "you",
     cardIds: ["BT1-010", "BT1-011"],
-    text: 'replay.decision.logLine {"name":"Ana","question":"overlay.mulligan","answer":"overlay.keep"}',
+    text: 'replay.decision.logLine {"name":"Ana","question":"overlay.openingHand","answer":"overlay.keep"}',
   });
   expect(entries[1]).toMatchObject({
     seq: 3.02,
