@@ -2532,7 +2532,7 @@ const interfaceMessages = {
   "deck.destination": "Tambahkan kartu ke",
   "deck.sideHelpTitle": "Apa itu deck cadangan?",
   "deck.sideHelp":
-    "Sisihkan kartu yang sedang kamu pertimbangkan saat menyusun deck. Kartu ini tidak dihitung dalam batas 50 kartu dan tidak ikut dalam pertandingan. Kamu bisa menyertakannya dalam gambar yang diekspor.",
+    "Sisihkan kartu yang sedang Anda pertimbangkan saat menyusun deck. Kartu ini tidak dihitung dalam batas 50 kartu dan tidak ikut dalam pertandingan. Anda bisa menyertakannya dalam gambar yang diekspor.",
   "deck.sideHint": "Kartu untuk dipertimbangkan. Tidak digunakan dalam pertandingan atau dihitung dalam batas deck.",
   "deck.moveToSide": "Pindahkan ke deck cadangan",
   "deck.moveFromSide": "Pindahkan ke deck",

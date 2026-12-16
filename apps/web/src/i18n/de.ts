@@ -1246,9 +1246,9 @@ const interfaceMessages = {
   "game.serverUnavailable": "Der Spielserver ist vorübergehend nicht verfügbar. Versuchen Sie es in Kürze erneut.",
   "game.opponentDisconnected": "Gegner getrennt",
   "game.opponentPageExitDetail":
-    "Dein Gegner hat möglicherweise den Tab geschlossen, die Seite neu geladen oder verlassen. Bei seiner Rückkehr wird das Spiel automatisch fortgesetzt.",
+    "Ihr Gegner hat möglicherweise den Tab geschlossen, die Seite neu geladen oder verlassen. Bei seiner Rückkehr wird das Spiel automatisch fortgesetzt.",
   "game.opponentDisconnectedDetail":
-    "Dein Gegner hat möglicherweise die Verbindung verloren. Bei seiner Rückkehr wird das Spiel automatisch fortgesetzt.",
+    "Ihr Gegner hat möglicherweise die Verbindung verloren. Bei seiner Rückkehr wird das Spiel automatisch fortgesetzt.",
   "game.opponentDisconnectedCountdown": "Kehrt er nicht innerhalb von {time} zurück, gewinnen Sie das Match.",
   "game.opponentDisconnectedExpired":
     "Die Frist zum erneuten Verbinden ist abgelaufen. Warten, bis der Server das Match abschließt.",
@@ -2583,7 +2583,7 @@ const interfaceMessages = {
   "deck.destination": "Karten hinzufügen zu",
   "deck.sideHelpTitle": "Was ist das Sideboard?",
   "deck.sideHelp":
-    "Merke dir beim Deckbau Karten vor. Sie zählen nicht zum Limit von 50 Karten und kommen im Spiel nicht zum Einsatz. Du kannst sie im exportierten Bild anzeigen.",
+    "Merken Sie sich beim Deckbau Karten vor. Sie zählen nicht zum Limit von 50 Karten und kommen im Spiel nicht zum Einsatz. Sie können sie im exportierten Bild anzeigen.",
   "deck.sideHint": "Karten zum Ausprobieren. Sie zählen weder für Partien noch für Decklimits.",
   "deck.moveToSide": "Ins Sideboard verschieben",
   "deck.moveFromSide": "Ins Deck verschieben",
