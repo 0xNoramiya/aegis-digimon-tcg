@@ -16,6 +16,9 @@ function replaceIdentities(value: unknown, names: readonly string[]): void {
     if ("avatarId" in record) record.avatarId = "";
     if ("sessionId" in record) record.sessionId = "";
   }
+  if (typeof record.deckName === "string" && names.some((name) => (record.deckName as string).includes(name))) {
+    record.deckName = "";
+  }
   Object.values(record).forEach((entry) => replaceIdentities(entry, names));
 }
 

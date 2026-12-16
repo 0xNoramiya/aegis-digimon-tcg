@@ -82,7 +82,7 @@ export const compiled: CompiledCard = {
         {
           kind: "PlayWithoutCost",
           effectTextPart:
-            "You may play or use 1 [Seven Great Demon Lords] trait card from your hand without paying the cost.",
+            "You may play or use 1 [Seven Great Demon Lords] trait card from your trash without paying the cost.",
           target: {
             filter: {
               controller: "mine",
@@ -92,7 +92,7 @@ export const compiled: CompiledCard = {
             count: 1,
             upTo: true,
           },
-          from: ["hand"],
+          from: ["trash"],
           chooseDualMode: true,
           payCost: false,
           optional: true,

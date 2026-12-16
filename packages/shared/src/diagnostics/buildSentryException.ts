@@ -1,4 +1,5 @@
 import { buildSentryTags } from "#shared/diagnostics/buildSentryTags";
+import { redactErrorMessage } from "#shared/diagnostics/redactErrorMessage";
 
 type Frame = {
   filename?: string;
@@ -8,6 +9,7 @@ type Frame = {
 
 type BuildSentryExceptionParams = {
   stack?: string;
+  message?: string;
   parseStack: (stack: string) => Frame[];
   category: string;
   matchId?: string;
@@ -15,21 +17,29 @@ type BuildSentryExceptionParams = {
 };
 
 function getCodeLocation(frame: Frame) {
-  const file = frame.filename?.split(/[?#]/, 1)[0]?.match(/(?:^|\/)([\w.-]+\.[cm]?[jt]sx?)$/i)?.[1];
-  if (!file || !frame.lineno) {
+  const path = frame.filename?.split(/[?#]/, 1)[0];
+  const file = path?.match(/(?:^|\/)([\w.-]+\.[cm]?[jt]sx?)$/i)?.[1];
+  if (!path || !file || !frame.lineno) {
     return [];
   }
-  return [{ filename: file, lineno: frame.lineno, colno: frame.colno }];
+  const servedAsset = path.match(/^https?:\/\/[\w.-]+(?::\d+)?\/assets\/[\w.-]+$/i)?.[0];
+  return [{ filename: servedAsset ?? file, lineno: frame.lineno, colno: frame.colno }];
 }
 
-export function buildSentryException({ stack, parseStack, category, matchId, roomId }: BuildSentryExceptionParams) {
+export function buildSentryException({
+  stack,
+  message,
+  parseStack,
+  category,
+  matchId,
+  roomId,
+}: BuildSentryExceptionParams) {
   const frames = stack ? parseStack(stack.slice(0, 8192)).flatMap(getCodeLocation).slice(-30) : [];
-  const type =
-    stack?.match(/^(TypeError|ReferenceError|SyntaxError|RangeError|URIError|AggregateError|DOMException):/)?.[1] ??
-    "Error";
+  const type = (stack || message)?.match(/^([A-Z][A-Za-z]{0,40}(?:Error|Exception)):/)?.[1] ?? "Error";
+  const value = !frames.length && message ? `${category}: ${redactErrorMessage(message)}` : category;
   return {
     level: "error" as const,
-    exception: { values: [{ type, value: category, ...(frames.length ? { stacktrace: { frames } } : {}) }] },
+    exception: { values: [{ type, value, ...(frames.length ? { stacktrace: { frames } } : {}) }] },
     tags: buildSentryTags({ category, matchId, roomId }),
   };
 }

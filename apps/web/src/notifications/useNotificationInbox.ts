@@ -39,11 +39,11 @@ export function useNotificationInbox(accountId: string | undefined): Notificatio
     if (!accountId) return;
 
     let stopped = false;
-    let controller: AbortController | undefined;
+    const controller = new AbortController();
+    let polling = false;
     const poll = () => {
-      if (stopped || document.visibilityState !== "visible") return;
-      controller?.abort();
-      controller = new AbortController();
+      if (stopped || polling || document.visibilityState !== "visible") return;
+      polling = true;
       notificationApi
         .unreadCount(controller.signal)
         .then((count) => {
@@ -52,6 +52,9 @@ export function useNotificationInbox(accountId: string | undefined): Notificatio
         .catch((failure: unknown) => {
           // A lost session stops polling until the account changes; anything else retries next tick.
           if (failure instanceof NotificationApiError && failure.status === 401) stopped = true;
+        })
+        .finally(() => {
+          polling = false;
         });
     };
     poll();
@@ -69,7 +72,7 @@ export function useNotificationInbox(accountId: string | undefined): Notificatio
     }
     return () => {
       stopped = true;
-      controller?.abort();
+      controller.abort();
       window.clearInterval(timer);
       document.removeEventListener("visibilitychange", poll);
       window.removeEventListener("focus", poll);

@@ -56,27 +56,26 @@ describe("resumeSeat", () => {
     expect(delay).not.toHaveBeenCalled();
   });
 
-  it("waits for a hidden tab and still asks the server once after the deadline", async () => {
+  it("retries in the background while the server still holds the seat", async () => {
     const { now, delay } = clock();
-    let hidden = true;
-    const resume = vi.fn(async () => "room");
-    const waitUntilVisible = vi.fn(async () => {
-      await delay(300_000);
-      hidden = false;
+    const resume = vi.fn<() => Promise<string>>(async () => {
+      if (now() >= 60_000) {
+        throw seatGone;
+      }
+      if (now() < 2_000) {
+        throw unreachable;
+      }
+      return "room";
     });
-
-    await expect(
-      resumeSeat({
-        resume,
-        deadline: RECONNECT_GRACE_MS,
-        isCancelled: () => false,
-        now,
-        delay,
-        isHidden: () => hidden,
-        waitUntilVisible,
-      }),
-    ).resolves.toBe("room");
-    expect(resume).toHaveBeenCalledOnce();
+    vi.stubGlobal("document", { hidden: true });
+    try {
+      await expect(
+        resumeSeat({ resume, deadline: RECONNECT_GRACE_MS, isCancelled: () => false, now, delay }),
+      ).resolves.toBe("room");
+      expect(resume).toHaveBeenCalledTimes(3);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it("stops without an error state when the caller cancels", async () => {

@@ -15,7 +15,7 @@ import {
   waitForHostCapacity,
 } from "./resources.mjs";
 import { retainArtifacts } from "./retention.mjs";
-import { relocateSourceMaps } from "./sourcemaps.mjs";
+import { relocateSourceMaps, sentrySourceMapUpload } from "./sourcemaps.mjs";
 
 // Reserve the new services' full limits plus headroom for builds and host services.
 const OVERFLOW_REQUIRED_KIB = (3 * API_MEMORY_MIB + REDIS_MEMORY_MIB + 2048) * 1024;
@@ -33,9 +33,12 @@ export function assertOverflowCapacity(meminfo, requiredKiB = OVERFLOW_REQUIRED_
   }
 }
 
-function run(program, args, { capture = false } = {}) {
+function run(program, args, { capture = false, environment } = {}) {
   return new Promise((resolveResult, reject) => {
-    const process = spawn(program, args, { stdio: capture ? ["ignore", "pipe", "pipe"] : "inherit" });
+    const process = spawn(program, args, {
+      stdio: capture ? ["ignore", "pipe", "pipe"] : "inherit",
+      ...(environment ? { env: { ...globalThis.process.env, ...environment } } : {}),
+    });
     let output = "";
     if (capture) process.stdout.on("data", (bytes) => (output += bytes));
     // Captured Compose config and Docker arguments can contain secrets; never print them on failure.
@@ -311,6 +314,20 @@ export async function controller({
         mkdirSync(`${release}/web`, { recursive: true, mode: 0o755 });
         await run("docker", ["cp", `${extractor}:/usr/share/caddy/.`, `${release}/web`]);
         if (!existsSync(`${release}/web/index.html`)) throw new Error("Static web extraction failed");
+        const upload = sentrySourceMapUpload({
+          settings: config["x-sentry-source-maps"],
+          assetsDirectory: `${release}/web/assets`,
+          release: webRevision,
+        });
+        if (upload) {
+          try {
+            await run("sentry-cli", upload.args, { environment: upload.environment });
+          } catch (error) {
+            console.warn(`[aegis/deploy] Sentry source map upload failed: ${error.message}`);
+          }
+        } else {
+          console.log("Sentry source map upload skipped: SENTRY_AUTH_TOKEN, SENTRY_ORG or SENTRY_WEB_PROJECT is unset");
+        }
         const sourceMaps = relocateSourceMaps({
           webDirectory: `${release}/web`,
           destination: `${state}/sourcemaps/${webRevision}`,

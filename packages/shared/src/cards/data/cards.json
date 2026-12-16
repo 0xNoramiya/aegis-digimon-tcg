@@ -114510,7 +114510,7 @@
     "forms": ["Mega"],
     "attributes": ["Virus"],
     "types": ["Avatar", "Pride", "Envy", "Wrath", "Sloth", "Greed", "Gluttony", "Lust"],
-    "effectText": "[Digivolve] Lv.5 or higher w/[Seven Great Demon Lords] trait: Cost 5\n[On Play] [When Digivolving] [When Attacking] [Once Per Turn] If there's black in your opponent's trash or this Digimon's digivolution cards, ＜De-Digivolve 4＞ 1 of their Digimon. If blue, trash all cards under 1 of their Digimon or Tamers. If yellow, 1 of their Digimon gets -12000 DP until their turn ends. If red, trash their top security card. If green, this Digimon may battle 1 of their Digimon. Then, you may delete 1 Digimon.\n[On Deletion] You may play or use 1 [Seven Great Demon Lords] trait card from your hand without paying the cost.\n＜Assembly -7＞ 7 [Pride]/[Envy]/[Wrath]/[Sloth]/[Greed]/[Gluttony]/[Lust]/[Seven Great Demon Lords] trait cards w/different names",
+    "effectText": "[Digivolve] Lv.5 or higher w/[Seven Great Demon Lords] trait: Cost 5\n[On Play] [When Digivolving] [When Attacking] [Once Per Turn] If there's black in your opponent's trash or this Digimon's digivolution cards, ＜De-Digivolve 4＞ 1 of their Digimon. If blue, trash all cards under 1 of their Digimon or Tamers. If yellow, 1 of their Digimon gets -12000 DP until their turn ends. If red, trash their top security card. If green, this Digimon may battle 1 of their Digimon. Then, you may delete 1 Digimon.\n[On Deletion] You may play or use 1 [Seven Great Demon Lords] trait card from your trash without paying the cost.\n＜Assembly -7＞ 7 [Pride]/[Envy]/[Wrath]/[Sloth]/[Greed]/[Gluttony]/[Lust]/[Seven Great Demon Lords] trait cards w/different names",
     "imageId": "EX14-077"
   },
   {

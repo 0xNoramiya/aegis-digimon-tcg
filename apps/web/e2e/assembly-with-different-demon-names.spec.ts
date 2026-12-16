@@ -2,7 +2,7 @@ import { test, expect } from "@e2e/scenario-page";
 import { stubCardArtwork } from "@e2e/card-artwork";
 import fixture from "@api-fixtures/assembly-with-different-demon-names.fixture";
 
-test("Ogudomon assembles different names, uses their colors and selects directly from hand on deletion", async ({
+test("Ogudomon assembles different names, uses their colors and plays a Demon Lord from trash on deletion", async ({
   scenario,
   page,
 }) => {
@@ -17,7 +17,10 @@ test("Ogudomon assembles different names, uses their colors and selects directly
   const confirm = panel.getByRole("button", { name: "Assembly (7 cards)", exact: true });
   for (const name of ["DemiDevimon", "Vilemon", "Impmon", "Ai & Mako", "Seventh Full Cluster", "Lilithmon"]) {
     await expect(confirm).toBeDisabled();
-    await panel.getByRole("button", { name: `${name} (trash)`, exact: true }).click();
+    await panel
+      .getByRole("button", { name: `${name} (trash)`, exact: true })
+      .first()
+      .click();
   }
   await confirm.click();
   const highlight = page.getByRole("dialog", { name: "Ogudomon · effect" }).locator(".decision-overlay__effect-step");
@@ -40,15 +43,17 @@ test("Ogudomon assembles different names, uses their colors and selects directly
   expect(state.memory).toBe(0);
   await page.getByRole("button", { name: /^Ogudomon, / }).click();
   await page.getByRole("button", { name: "Confirm targets", exact: true }).click();
-  const hand = page.getByRole("region", { name: "Hand selection", exact: true });
-  await expect(hand.getByRole("button", { name: "No Selection", exact: true })).toBeVisible();
-  await expect(hand).toContainText("[On Deletion]");
-  await page.getByTestId("hand").getByRole("img", { name: "Lilithmon", exact: true }).click();
-  await hand.getByRole("button", { name: "End Selection", exact: true }).click();
+  const selection = page.getByRole("dialog", { name: /Ogudomon/ });
+  await expect(selection).toContainText(
+    "[On Deletion] You may play or use 1 [Seven Great Demon Lords] trait card from your trash without paying the cost.",
+  );
+  await selection
+    .getByRole("button", { name: /^Lilithmon\b/ })
+    .first()
+    .click();
+  await selection.getByRole("button", { name: "Confirm targets", exact: true }).click();
   await scenario.resolveUntil(
-    (current) =>
-      !current.pendingDecision &&
-      current.players[0]!.battleArea[0]?.topCard.instanceId === refs.instanceId("handLilithmon"),
+    (current) => !current.pendingDecision && current.players[0]!.battleArea[0]?.topCard.cardId === "BT3-091",
   );
   expect((await scenario.snapshot()).memory).toBe(0);
   await scenario.healthy();

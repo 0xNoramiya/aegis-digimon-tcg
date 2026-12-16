@@ -1,4 +1,34 @@
 {
+  "releases.1.89.10-beta.summary": {
+    "en": "More reliable connections and match loading, and Ogudomon now plays its card from the trash.",
+    "pt-BR": "Conexões e carregamento de partidas mais confiáveis, e Ogudomon agora joga a carta do lixo.",
+    "es": "Conexiones y carga de partidas más fiables, y Ogudomon ahora juega su carta desde la papelera.",
+    "it": "Connessioni e caricamento delle partite più affidabili, e ora Ogudomon gioca la sua carta dagli scarti."
+  },
+  "releases.1.89.10-beta.fix.connection": {
+    "en": "Matches survive slow networks better. The game waits longer before dropping a slow connection or a slow join, resyncs the match after a bad update, sends the match result again when you reconnect, and retries a bot match that does not start.",
+    "pt-BR": "As partidas aguentam melhor redes lentas. O jogo espera mais antes de derrubar uma conexão ou entrada lenta, ressincroniza a partida após uma atualização com erro, reenvia o resultado ao reconectar e tenta de novo uma partida contra o bot que não começa.",
+    "es": "Las partidas resisten mejor las redes lentas. El juego espera más antes de cortar una conexión o una entrada lenta, resincroniza la partida tras una actualización con error, reenvía el resultado al reconectarte y reintenta una partida contra el bot que no empieza.",
+    "it": "Le partite reggono meglio le reti lente. Il gioco aspetta di più prima di chiudere una connessione o un ingresso lento, risincronizza la partita dopo un aggiornamento errato, invia di nuovo il risultato quando ti riconnetti e riprova una partita contro il bot che non parte."
+  },
+  "releases.1.89.10-beta.fix.loading": {
+    "en": "Screens that fail to download now retry on their own, and the menu background no longer redraws when nothing changed.",
+    "pt-BR": "Telas que falham ao baixar agora tentam de novo sozinhas, e o fundo do menu não é mais redesenhado quando nada mudou.",
+    "es": "Las pantallas que no se descargan ahora se reintentan solas, y el fondo del menú ya no se redibuja cuando nada cambió.",
+    "it": "Le schermate che non si scaricano ora riprovano da sole, e lo sfondo del menu non viene più ridisegnato quando non cambia nulla."
+  },
+  "releases.1.89.10-beta.fix.ogudomon": {
+    "en": "When Ogudomon (EX14-077) is deleted, it now plays or uses a Seven Great Demon Lords card from your trash, as printed, instead of your hand.",
+    "pt-BR": "Quando Ogudomon (EX14-077) é deletado, ele agora joga ou usa uma carta de Seven Great Demon Lords do seu lixo, como está na carta, e não da mão.",
+    "es": "Cuando se elimina a Ogudomon (EX14-077), ahora juega o usa una carta de Seven Great Demon Lords de tu papelera, como dice la carta, y no de tu mano.",
+    "it": "Quando Ogudomon (EX14-077) viene eliminato, ora gioca o usa una carta Seven Great Demon Lords dai tuoi scarti, come stampato, invece che dalla mano."
+  },
+  "releases.1.89.10-beta.fix.replays": {
+    "en": "Replays shared in the forum no longer show a deck name that contains a player's name.",
+    "pt-BR": "Replays compartilhados no fórum não mostram mais um nome de deck que contenha o nome de um jogador.",
+    "es": "Las repeticiones compartidas en el foro ya no muestran un nombre de mazo que contenga el nombre de un jugador.",
+    "it": "I replay condivisi nel forum non mostrano più un nome di mazzo che contiene il nome di un giocatore."
+  },
   "releases.1.89.9-beta.summary": {
     "en": "More consistent opening hands in every match mode and a new card, Ogudomon (EX14-077).",
     "pt-BR": "Mãos iniciais mais consistentes em todos os modos e uma nova carta, Ogudomon (EX14-077).",

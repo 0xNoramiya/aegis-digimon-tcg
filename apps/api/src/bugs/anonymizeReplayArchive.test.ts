@@ -35,6 +35,18 @@ describe("anonymizeReplayArchive", () => {
     expect(result.frames[2]).toEqual({ atMs: 2, state: { turnCount: 2 }, events: [] });
   });
 
+  it("clears a deck name that contains a player name", () => {
+    const result = JSON.parse(
+      gunzipSync(
+        anonymizeReplayArchive(
+          archive({ players: ["Kai", "Mika"], decks: [{ deckName: "Red Hybrid" }, { deckName: "Mika" }], frames: [] }),
+        ),
+      ).toString(),
+    );
+
+    expect(result.decks).toEqual([{ deckName: "Red Hybrid" }, { deckName: "" }]);
+  });
+
   it("refuses a replay that still names a player elsewhere", () => {
     const replay = archive({
       players: ["Kai", "Mika"],

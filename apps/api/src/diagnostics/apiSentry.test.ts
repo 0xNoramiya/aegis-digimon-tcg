@@ -43,6 +43,23 @@ it("sends sanitized errors and reports confirmed connection incidents", async ()
     await apiSentry.flush();
     expect(bodies).toHaveLength(2);
     expect(bodies[1]).toContain("connection_drop_burst");
+    apiSentry.reportSeatRejection({
+      reason: "illegal deck: EX14-077 is not released yet and is only legal in beta battle mode",
+      clientRevision: "abc123",
+      betaBattleRoom: false,
+      roomId: "room-2",
+    });
+    apiSentry.reportSeatRejection({
+      reason: "illegal deck: EX14-077 is not released yet and is only legal in beta battle mode",
+      clientRevision: "abc123",
+      betaBattleRoom: false,
+      roomId: "room-3",
+    });
+    await apiSentry.flush();
+    expect(bodies).toHaveLength(3);
+    expect(bodies[2]).toContain("seat_rejected");
+    expect(bodies[2]).toContain("abc123");
+    expect(bodies[2]).toContain("EX14-077");
   } finally {
     server.close();
     server.closeAllConnections();

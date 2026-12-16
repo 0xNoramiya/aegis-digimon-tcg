@@ -63,6 +63,7 @@ import { OPPONENT_DECK_CHANNEL } from "@aegis/shared/decks/OPPONENT_DECK_CHANNEL
 import { USED_DECK_CHANNEL, type UsedDeck } from "@aegis/shared/decks/UsedDeck";
 import { validateDecklist } from "../engine/deckValidation.js";
 import { log, logError, withMatchLog } from "../logger.js";
+import { apiSentry } from "#api/diagnostics/apiSentry";
 import { CloseCode, Room, Client, ServerError, matchMaker, type Delayed } from "colyseus";
 import { canCreateRoom, deploymentDrainStartedAt } from "../deployment/admission.js";
 import { tokenBucketLimiter, type TokenBucketOptions } from "../http/rateLimit.js";
@@ -334,6 +335,7 @@ export interface AegisJoinOptions extends SeatJoinOptions {
    * at the viewer's Effect speed, so a bot opponent need not space them out itself.
    */
   presentationPacing?: "current" | "sequential";
+  clientRevision?: string;
 }
 
 /**
@@ -414,6 +416,7 @@ export class AegisRoom extends Room<{
   metadata: { unlimited: boolean; format: DeckFormat; gameMode?: GameMode; live?: LiveMatch };
 }> {
   override maxClients = 2;
+  override seatReservationTimeout = 20;
   private engine!: GameEngine;
   private spectatorClients = new Set<string>();
   private spectatorIdentities = new Map<string, { id: string; displayName: string }>();
@@ -565,6 +568,7 @@ export class AegisRoom extends Room<{
    * opened, on a board that stood still for the seconds the check was asking its questions.
    */
   private openSecurityReveal: ServerEvent | undefined;
+  private matchEndEvents: ServerEvent[] = [];
   /** Ordinal of the last replay-relevant log line (see `replays/inputs/types.ts`). */
   private replaySeq = 0;
   /** How many events the engine has emitted; places each replay input in the match. */
@@ -1282,6 +1286,7 @@ export class AegisRoom extends Room<{
           }
         }
         if (event.kind === "matchStarted") {
+          this.matchEndEvents = [];
           void this.publishSocialPresence().catch(() => undefined);
           this.casualSeries?.noteFirstSeat(event.firstSeat);
           this.rematchOffer?.noteFirstSeat(event.firstSeat);
@@ -1299,10 +1304,13 @@ export class AegisRoom extends Room<{
         } else {
           this.broadcast(EVENT_CHANNEL, this.stamp(event));
         }
+        if (event.kind === "gameOver") this.matchEndEvents.push(event);
         // A tournament set or a casual series plays on with the same decks, so its hidden cards
         // stay hidden until the last game.
         if (event.kind === "gameOver" && !this.isTournamentRoom && (this.casualSeries?.over ?? true)) {
-          this.broadcast(EVENT_CHANNEL, this.stamp({ kind: "finalReveal", players: finalRevealOf(this.state) }));
+          const reveal: ServerEvent = { kind: "finalReveal", players: finalRevealOf(this.state) };
+          this.matchEndEvents.push(reveal);
+          this.broadcast(EVENT_CHANNEL, this.stamp(reveal));
         }
         // Rebuild each client's StateView after any event that can move a CardInstance
         // into a public zone (battleArea/breeding topCard) from a private one
@@ -2429,7 +2437,18 @@ export class AegisRoom extends Room<{
       );
     }
     this.withBatch(() => {
-      this.engine.seatPlayer(seat, client.sessionId, options);
+      try {
+        this.engine.seatPlayer(seat, client.sessionId, options);
+      } catch (error) {
+        const rejection = {
+          reason: error instanceof Error ? error.message : String(error),
+          clientRevision: typeof options.clientRevision === "string" ? options.clientRevision.slice(0, 64) : undefined,
+          betaBattleRoom: this.isBetaBattleRoom,
+        };
+        log("player.seat.rejected", { seat, ...rejection });
+        apiSentry.reportSeatRejection({ ...rejection, roomId: this.roomId });
+        throw error;
+      }
       this.state.players[seat]!.equippedRankedTier = this.equippedRankedTierByClient.get(client.sessionId) ?? "";
       this.state.players[seat]!.avatarUrl = this.liveAvatarUrlByClient.get(client.sessionId) ?? "";
     });
@@ -3718,6 +3737,10 @@ export class AegisRoom extends Room<{
     // holds its own view of it open just as the defender's does.
     const reveal = this.openSecurityReveal;
     if (reveal) this.withBatch(() => client.send(EVENT_CHANNEL, this.stamp(reveal)), client);
+    if (this.matchEndEvents.length > 0)
+      this.withBatch(() => {
+        for (const ended of this.matchEndEvents) client.send(EVENT_CHANNEL, this.stamp(ended));
+      }, client);
     const window = this.state.combatWindow;
     if (!window || window.seat !== seat) return;
     const event = combatWindowEvent(window);

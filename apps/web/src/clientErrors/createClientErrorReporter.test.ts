@@ -28,6 +28,27 @@ function errorAt(message: string, line: number): Error {
 }
 
 describe("client error reporter", () => {
+  it.each([
+    [
+      "Cannot read properties of undefined (reading 'local')",
+      "    at readState (<anonymous>:80:41)\n    at flushPending (<anonymous>:96:25)",
+    ],
+    [
+      "undefined is not an object (evaluating 'window.__firefox__.reader')",
+      "global code@https://aegis-digi.online/play:1:19",
+    ],
+    ["UCShellJava.sdkEventFire is not a function", "    at <anonymous>:1:13"],
+  ])("keeps application frames when filtering injected scripts for %s", (message, stack) => {
+    const { sent, reporter } = createHarness();
+    const error = new TypeError(message);
+    error.stack = stack;
+    reporter.capture({ kind: ClientErrorKind.UNHANDLED_REJECTION.value, error });
+    expect(sent).toHaveLength(0);
+    error.stack += "\n    at render (https://aegis-digi.online/assets/game.js:12:5)";
+    reporter.capture({ kind: ClientErrorKind.UNHANDLED_REJECTION.value, error });
+    expect(sent).toHaveLength(1);
+  });
+
   it("sends one report with the release, route, and browser", () => {
     const { sent, reporter } = createHarness();
     reporter.capture({ kind: ClientErrorKind.ERROR.value, error: errorAt("boom", 3) });

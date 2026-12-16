@@ -48,7 +48,7 @@ export function useDpPulses({
   const lastStateVersionRef = useRef<number | undefined>(undefined);
   const dpSignature = state
     ? [...state.players]
-        .flatMap((player) => [...player.battleArea, ...(player.breeding ? [player.breeding] : [])])
+        .flatMap((player) => [...(player.battleArea ?? []), ...(player.breeding ? [player.breeding] : [])])
         .map((permanent) => `${permanent.permanentId}:${permanent.currentDP}`)
         .join(",")
     : "";
@@ -73,7 +73,7 @@ export function useDpPulses({
     function observe(read: GameState) {
       const current = new Map<string, number>();
       for (const player of read.players) {
-        for (const permanent of player.battleArea) current.set(permanent.permanentId, permanent.currentDP);
+        for (const permanent of player.battleArea ?? []) current.set(permanent.permanentId, permanent.currentDP);
         if (player.breeding) current.set(player.breeding.permanentId, player.breeding.currentDP);
       }
       const previous = dpByPermanentRef.current;
