@@ -95,7 +95,11 @@ export default defineConfig({
       },
       {
         extends: true,
-        test: { name: "replay-player", include: ["src/replays/ReplayPlayer.test.tsx"], environment: "jsdom" },
+        test: {
+          name: "replay-player",
+          include: ["src/replays/ReplayPlayer.test.tsx", "src/replays/ReplayDecisionPanel.test.tsx"],
+          environment: "jsdom",
+        },
       },
       {
         extends: true,
@@ -195,6 +199,7 @@ export default defineConfig({
             "src/App.deckDeletion.test.tsx",
             "src/game/screen/hooks/useBoardMeasurements.test.tsx",
             "src/replays/ReplayPlayer.test.tsx",
+            "src/replays/ReplayDecisionPanel.test.tsx",
             "src/replays/annotations/**/*.test.tsx",
             "src/social/**/*.test.tsx",
             "src/i18n/useCardTranslationState.test.tsx",

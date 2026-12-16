@@ -1,5 +1,13 @@
 export const replayEn = {
   "replay.skipThinking": "Skip thinking time",
+  "replay.decision.label": "Decision",
+  "replay.decision.heading": "{name}'s choice",
+  "replay.decision.page": "{current} of {total}",
+  "replay.decision.hide": "Hide decision",
+  "replay.decision.yes": "Yes",
+  "replay.decision.no": "No",
+  "replay.decision.nothing": "Chose nothing",
+  "replay.decision.show": "Show decisions",
   "replay.prompt.title": "Keep this replay?",
   "replay.prompt.skippedTitle": "Replay not saved",
   "replay.prompt.download": "Download file",
@@ -137,6 +145,14 @@ export const replayEn = {
 } as const;
 export const replayPtBR: Record<keyof typeof replayEn, string> = {
   "replay.skipThinking": "Pular tempo de raciocínio",
+  "replay.decision.label": "Decisão",
+  "replay.decision.heading": "Escolha de {name}",
+  "replay.decision.page": "{current} de {total}",
+  "replay.decision.hide": "Ocultar decisão",
+  "replay.decision.yes": "Sim",
+  "replay.decision.no": "Não",
+  "replay.decision.nothing": "Não escolheu nada",
+  "replay.decision.show": "Mostrar decisões",
   "replay.prompt.title": "Guardar este replay?",
   "replay.prompt.skippedTitle": "Replay não salvo",
   "replay.prompt.download": "Baixar arquivo",
@@ -275,6 +291,14 @@ export const replayPtBR: Record<keyof typeof replayEn, string> = {
 };
 export const replayEs: Record<keyof typeof replayEn, string> = {
   "replay.skipThinking": "Omitir tiempo de reflexión",
+  "replay.decision.label": "Decisión",
+  "replay.decision.heading": "Elección de {name}",
+  "replay.decision.page": "{current} de {total}",
+  "replay.decision.hide": "Ocultar decisión",
+  "replay.decision.yes": "Sí",
+  "replay.decision.no": "No",
+  "replay.decision.nothing": "No eligió nada",
+  "replay.decision.show": "Mostrar decisiones",
   "replay.prompt.title": "¿Guardar este replay?",
   "replay.prompt.skippedTitle": "Replay no guardado",
   "replay.prompt.download": "Descargar archivo",
@@ -417,6 +441,14 @@ export const replayEs: Record<keyof typeof replayEn, string> = {
 };
 export const replayIt: Record<keyof typeof replayEn, string> = {
   "replay.skipThinking": "Salta il tempo di riflessione",
+  "replay.decision.label": "Decisione",
+  "replay.decision.heading": "Scelta di {name}",
+  "replay.decision.page": "{current} di {total}",
+  "replay.decision.hide": "Nascondi decisione",
+  "replay.decision.yes": "Sì",
+  "replay.decision.no": "No",
+  "replay.decision.nothing": "Nessuna scelta",
+  "replay.decision.show": "Mostra decisioni",
   "replay.prompt.title": "Tenere questo replay?",
   "replay.prompt.skippedTitle": "Replay non salvato",
   "replay.prompt.download": "Scarica file",

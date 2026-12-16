@@ -4321,7 +4321,13 @@ export class AegisRoom extends Room<{
       });
       try {
         const inputSeat = this.engine.inputSeat;
-        const result = this.withBatch(() => this.engine.applyIntent(seat, intent));
+        const question = intent.type === "respondDecision" ? this.pendingDecisionRequest : undefined;
+        const result = this.withBatch(() => {
+          const applied = this.engine.applyIntent(seat, intent);
+          if (applied.ok && intent.type === "respondDecision" && question?.decisionId === intent.decisionId)
+            this.replayRecording?.recordDecision({ request: question, response: intent.response });
+          return applied;
+        });
         if (continuationIndex !== undefined && result.ok && this.state.gameOver)
           this.recordBotContinuation(seat, continuationIndex);
         if (actionIndex !== undefined) {

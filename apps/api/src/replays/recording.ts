@@ -8,6 +8,7 @@ import { copyWithoutSharedBacking } from "#api/replays/copyWithoutSharedBacking"
 import { createReplayPatch } from "@aegis/shared/replays/createReplayPatch";
 import { decodeReplayFrames } from "@aegis/shared/replays/decodeReplayFrames";
 import type { EncodedReplayFrame } from "@aegis/shared/replays/EncodedReplayFrame";
+import type { ReplayDecision } from "@aegis/shared/replays/ReplayDecision";
 import {
   REPLAY_FORMAT_VERSION,
   MAX_REPLAY_EXPANDED_BYTES,
@@ -148,6 +149,7 @@ export class ReplayRecording {
   private compressedFrames: Uint8Array[] = [];
   private previousState?: GameState;
   private lastAtMs = 0;
+  private answeredDecisions: ReplayDecision[] = [];
   private bytes = 0;
   private overflow = false;
   private ending?: { players: [string, string]; winnerSeat: number };
@@ -155,12 +157,19 @@ export class ReplayRecording {
 
   constructor(readonly startedAt = Date.now()) {}
 
+  recordDecision(decision: ReplayDecision): void {
+    if (this.overflow || this.ending) return;
+    this.answeredDecisions.push(structuredClone(decision));
+  }
+
   /** Captures at the closed rules batch, after mutations, with no dependency on patch ticks. */
   capture(state: GameState, events: readonly SequencedServerEvent[], now = Date.now()): void {
     if (this.overflow || this.ending) return;
     const atMs = Math.max(this.lastAtMs, now - this.startedAt);
     const recorded = recordingState(state);
-    const frame = Buffer.from(JSON.stringify(this.encodedFrame(atMs, recorded, recordingEvents(events))));
+    const decisions = this.answeredDecisions;
+    this.answeredDecisions = [];
+    const frame = Buffer.from(JSON.stringify(this.encodedFrame(atMs, recorded, recordingEvents(events), decisions)));
     this.bytes += frame.length;
     if (this.bytes > MAX_RECORDING_BYTES || this.compressedFrames.length >= MAX_REPLAY_FRAMES) {
       this.compressedFrames = [];
@@ -179,10 +188,16 @@ export class ReplayRecording {
     };
   }
 
-  private encodedFrame(atMs: number, state: GameState, events: SequencedServerEvent[]): EncodedReplayFrame {
-    if (this.previousState === undefined) return { atMs, events, state };
+  private encodedFrame(
+    atMs: number,
+    state: GameState,
+    events: SequencedServerEvent[],
+    decisions: ReplayDecision[],
+  ): EncodedReplayFrame {
+    const answered = decisions.length > 0 ? { decisions } : {};
+    if (this.previousState === undefined) return { atMs, events, ...answered, state };
     const patch = createReplayPatch(this.previousState, state);
-    return patch === undefined ? { atMs, events } : { atMs, events, patch };
+    return patch === undefined ? { atMs, events, ...answered } : { atMs, events, ...answered, patch };
   }
 
   complete(mode: ReplaySummary["mode"], finishedAt = Date.now()): MatchReplay | undefined {

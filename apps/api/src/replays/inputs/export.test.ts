@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import type { GameState, MatchReplay, ReplayFrame } from "@aegis/shared";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -64,6 +65,26 @@ describe("exportPlayerReplay", () => {
     expect(last.state.winnerSeat).toBe(1);
     expect(replay.winnerSeat).toBe(1);
     expect(last.events.map((event) => event.kind)).toContain("gameOver");
+  }, 120_000);
+
+  it("shows each answered decision with the frame its answer closed", async () => {
+    const recorded = JSON.parse(
+      readFileSync(
+        new URL("../../engine/scenarios/suspension-before-zero-dp-deletion.replay.json", import.meta.url),
+        "utf8",
+      ),
+    ) as ReplayRecord;
+    const answered = recorded.inputs.flatMap((input) =>
+      input.kind === "intent" && input.intent.type === "respondDecision" && input.ok !== false
+        ? [input.intent.decisionId]
+        : [],
+    );
+    const replay = open((await exportPlayerReplay(recorded)).file);
+    const decisions = replay.frames.flatMap((frame) => frame.decisions ?? []);
+
+    expect(answered.length).toBeGreaterThan(0);
+    expect(decisions.map((decision) => decision.request.decisionId)).toEqual(answered);
+    for (const { request, response } of decisions) expect(response.kind).toBe(request.kind);
   }, 120_000);
 
   it("times frames by when their inputs were logged", async () => {

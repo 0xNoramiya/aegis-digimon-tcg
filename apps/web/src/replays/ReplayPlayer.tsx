@@ -24,6 +24,7 @@ import { useReplayAnnotations } from "@/replays/annotations/useReplayAnnotations
 import { buildReplayAnnotationEntries } from "@/replays/annotations/buildReplayAnnotationEntries";
 import { ReplayLogCopyButton } from "@/replays/ReplayLogCopyButton";
 import type { DeckListing } from "@/game/decks";
+import { ReplayDecisionPanel } from "@/replays/ReplayDecisionPanel";
 
 const emptyDeck = { mainDeck: [], eggDeck: [] };
 const ANNOTATION_SHEET_QUERY = "(width < 600px)";
@@ -31,6 +32,7 @@ const IDLE_MS = 2500;
 const CHROME_IN_USE =
   ".replay-controls:hover, .replay-player__tools:hover, .replay-player__heading:hover, .replay-recording-trigger:hover, .replay-controls details[open], .replay-controls:has(:focus-visible), .replay-player__tools:has(:focus-visible), .replay-player__heading:has(:focus-visible)";
 const acknowledgeDecision = () => undefined;
+const DECISION_HOLD_MS = 1800;
 
 export function ReplayPlayer({
   replay,
@@ -63,6 +65,8 @@ export function ReplayPlayer({
   const [skipThinking, setSkipThinking] = useState(true);
   const [deckSeat, setDeckSeat] = useState<Seat>();
   const [showHand, setShowHand] = useState(true);
+  const [showDecisions, setShowDecisions] = useState(true);
+  const [dismissedDecisionsAt, setDismissedDecisionsAt] = useState<number>();
   const [viewerSeat, setViewerSeat] = useState<Seat>(replay.viewerSeat === 1 ? 1 : 0);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [annotationsOpen, setAnnotationsOpen] = useState(false);
@@ -111,6 +115,12 @@ export function ReplayPlayer({
   const endingFinished = useReplayEnding({ visible: resultVisible });
   const result = useMemo(() => getReplayResult({ replay, viewerSeat }), [replay, viewerSeat]);
   const state = useMemo(() => playbackState(replay, cursor.index, showHand), [replay, cursor.index, showHand]);
+  const decisionStart = cursor.animate ? cursor.from : cursor.index;
+  const decisions = useMemo(
+    () => replay.frames.slice(decisionStart, cursor.index + 1).flatMap((frame) => frame.decisions ?? []),
+    [replay, decisionStart, cursor.index],
+  );
+  const decisionsVisible = showDecisions && decisions.length > 0 && dismissedDecisionsAt !== cursor.index;
   const probe = useMemo<PresentationProbe>(
     () => ({
       onQueue(next) {
@@ -205,7 +215,8 @@ export function ReplayPlayer({
         setJumping(false);
         return;
       }
-      if (clock.elapsed() < frameDelay(replay, cursor.index, 1, skipThinking)) return;
+      const hold = decisionsVisible ? DECISION_HOLD_MS : 0;
+      if (clock.elapsed() < frameDelay(replay, cursor.index, 1, skipThinking) + hold) return;
       clock.reset();
       setSettled(false);
       setCursor((current) => ({
@@ -216,7 +227,7 @@ export function ReplayPlayer({
       }));
     }, 50);
     return () => clearInterval(interval);
-  }, [clock, playing, jumping, atEnd, replay, cursor.index, skipThinking]);
+  }, [clock, playing, jumping, atEnd, replay, cursor.index, skipThinking, decisionsVisible]);
   useEffect(() => {
     const element = surface.current;
     if (!element) return;
@@ -389,6 +400,15 @@ export function ReplayPlayer({
             onExit={onClose}
           />
         </div>
+        {decisionsVisible && !resultVisible ? (
+          <ReplayDecisionPanel
+            key={cursor.index}
+            decisions={decisions}
+            states={[replay.frames[Math.max(0, decisionStart - 1)]!.state, replay.frames[cursor.index]!.state]}
+            players={replay.players}
+            onClose={() => setDismissedDecisionsAt(cursor.index)}
+          />
+        ) : null}
         {resultVisible ? (
           <div className="replay-result" role="status" data-tone={result.tone}>
             <strong>{t(result.titleKey)}</strong>
@@ -585,6 +605,7 @@ export function ReplayPlayer({
               </summary>
               <div className="replay-controls__settings">
                 <div className="replay-controls__group">
+                  <Switch checked={showDecisions} label={t("replay.decision.show")} onChange={setShowDecisions} />
                   <Switch
                     checked={skipThinking}
                     label={t("replay.skipThinking")}

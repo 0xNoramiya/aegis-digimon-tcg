@@ -1,6 +1,6 @@
 import { GameMode } from "@aegis/shared/manual/GameMode";
 import { gzipSync } from "node:zlib";
-import type { GameState, ReplaySummary, SequencedServerEvent } from "@aegis/shared";
+import type { DecisionRequest, GameState, ReplaySummary, SequencedServerEvent } from "@aegis/shared";
 import { ReplayRecording } from "../recording.js";
 import { runReplay, type ReplayRun } from "./run.js";
 import type { ReplayDivergence, ReplayRecord, ReplayRules } from "./types.js";
@@ -40,6 +40,8 @@ export async function exportPlayerReplay(
   let frames = 0;
   let frameAt = 0;
   let started = false;
+  let recordedThrough = -1;
+  const requests = new Map<string, DecisionRequest>();
   const onBatch = (state: GameState, events: SequencedServerEvent[], lastInputIndex: number) => {
     // The room creates its recording on `matchStarted`, so earlier events and batches are left out.
     if (!started) {
@@ -48,6 +50,12 @@ export async function exportPlayerReplay(
       started = true;
       events = events.slice(start);
     }
+    for (const input of record.inputs.slice(recordedThrough + 1, lastInputIndex + 1)) {
+      if (input.kind !== "intent" || input.intent.type !== "respondDecision" || input.ok === false) continue;
+      const request = requests.get(input.intent.decisionId);
+      if (request) recording.recordDecision({ request, response: input.intent.response });
+    }
+    recordedThrough = Math.max(recordedThrough, lastInputIndex);
     frames += 1;
     const recordedAt = record.inputs[lastInputIndex]?.atMs;
     frameAt = recordedAt === undefined ? frameAt + FRAME_MS : Math.max(frameAt + 1, recordedAt);
@@ -57,6 +65,7 @@ export async function exportPlayerReplay(
   const run = await runReplay(record, {
     ...(options.until !== undefined ? { untilInput: options.until } : {}),
     onBatch,
+    onDecision: (request) => requests.set(request.decisionId, request),
   });
   options.inspect?.(run);
   let endedBy: ExportedPlayerReplay["endedBy"] = "recording";
