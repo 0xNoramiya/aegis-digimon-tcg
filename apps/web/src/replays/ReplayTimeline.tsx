@@ -66,7 +66,7 @@ export function ReplayTimeline({ replay, logLines, index: committedIndex, annota
   const scale = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
   const [width, setWidth] = useState(200);
-  const [selectedIndex, setSelectedIndex] = useState<number>();
+  const [selectedIndex, setSelectedIndex] = useState<string>();
   const popupId = useId();
   const last = Math.max(1, replay.frames.length - 1);
   const events = useMemo(() => buildReplayTimelineEvents({ replay }), [replay]);
@@ -74,18 +74,16 @@ export function ReplayTimeline({ replay, logLines, index: committedIndex, annota
   const segments = useMemo(() => buildSegments({ events, last }), [events, last]);
   const markers = useMemo(
     () =>
-      groupNearbyEvents({
-        events: events.filter((event) => event.kind === ReplayTimelineEventKind.SECURITY.value),
-        last,
-        width,
-      }),
+      [ReplayTimelineEventKind.DECISION.value, ReplayTimelineEventKind.SECURITY.value].flatMap((kind) =>
+        groupNearbyEvents({ events: events.filter((event) => event.kind === kind), last, width }),
+      ),
     [events, last, width],
   );
   const [hoverIndex, setHoverIndex] = useState<number>();
   const hoverSegment =
     hoverIndex === undefined ? undefined : segments.filter((segment) => segment.start <= hoverIndex).at(-1);
 
-  const selected = markers.find((group) => group.events[0]!.index === selectedIndex);
+  const selected = markers.find((group) => `${group.events[0]!.kind}:${group.events[0]!.index}` === selectedIndex);
 
   useEffect(() => {
     const element = scale.current;
@@ -183,10 +181,11 @@ export function ReplayTimeline({ replay, logLines, index: committedIndex, annota
             : getEventLabel(first);
           return (
             <button
-              key={first.index}
+              key={`${first.kind}:${first.index}`}
               type="button"
               className="replay-timeline__marker"
               data-seat={first.seat}
+              data-kind={first.kind}
               style={{ left: `${group.position * 100}%` }}
               title={label}
               aria-label={label}
@@ -196,11 +195,16 @@ export function ReplayTimeline({ replay, logLines, index: committedIndex, annota
               onClick={(event) => {
                 trigger.current = event.currentTarget;
                 onJump(first.index);
-                setSelectedIndex((current) => (current === first.index ? undefined : first.index));
+                const key = `${first.kind}:${first.index}`;
+                setSelectedIndex((current) => (current === key ? undefined : key));
               }}
             >
-              <ShieldMinus size={14} aria-hidden="true" />
-              {amount > 1 ? <small>{amount}</small> : null}
+              {first.kind === ReplayTimelineEventKind.DECISION.value ? null : (
+                <>
+                  <ShieldMinus size={14} aria-hidden="true" />
+                  {amount > 1 ? <small>{amount}</small> : null}
+                </>
+              )}
             </button>
           );
         })}

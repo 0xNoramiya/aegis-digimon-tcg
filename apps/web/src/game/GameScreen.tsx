@@ -164,6 +164,10 @@ import { openCombatWindow, mirroredCombatWindow } from "./combatWindowModel";
 import { buildInstanceIndex, instancePermanentId } from "./decisionModel";
 import { digivolveBasePermanentIds } from "./digivolveModel";
 import { useMatchLogHistory } from "@/game/log/useMatchLogHistory";
+import { insertLogEntries } from "@/game/log/insertLogEntries";
+import type { LogEntry } from "@/game/log/LogEntry";
+import { groupLogEntries } from "@/game/log/groupLogEntries";
+import { flattenRecentLogEntries } from "@/game/log/flattenRecentLogEntries";
 import { TutorialCoach } from "@/game/tutorial/TutorialCoach";
 import { findTutorialLesson } from "@aegis/shared/tutorial/findTutorialLesson";
 import { getSeatNames } from "@/game/log/getSeatNames";
@@ -266,6 +270,7 @@ function GameScreenSession({
   demoConnection,
   replayMode = false,
   historyEvents,
+  extraLogEntries,
   replayPlayers,
   devProbe,
   presentationPacing,
@@ -327,6 +332,7 @@ function GameScreenSession({
   /** Portable file playback uses the read-only board without live result dialogs. */
   replayMode?: boolean;
   historyEvents?: readonly ServerEvent[];
+  extraLogEntries?: readonly LogEntry[];
   replayPlayers?: readonly string[];
   /** Dev inspector hooks (the effects lab): queue controls, step events, batches, decisions. */
   devProbe?: PresentationProbe;
@@ -1042,11 +1048,7 @@ function GameScreenSession({
     () => ({ 0: playerAvatar0 || undefined, 1: playerAvatar1 || undefined }),
     [playerAvatar0, playerAvatar1],
   );
-  const {
-    turns: logTurns,
-    recent: log,
-    entries: logEntries,
-  } = useMatchLogHistory({
+  const logHistory = useMatchLogHistory({
     events: historyEvents ?? events,
     initialTurn: state
       ? { turnCount: Math.max(1, state.turnCount), turnSeat: state.turnSeat, phase: state.phase }
@@ -1058,6 +1060,15 @@ function GameScreenSession({
     instanceIndex,
     t,
   });
+  const {
+    turns: logTurns,
+    recent: log,
+    entries: logEntries,
+  } = useMemo(() => {
+    if (!extraLogEntries?.length) return logHistory;
+    const entries = insertLogEntries({ entries: logHistory.entries, extra: extraLogEntries });
+    return { entries, turns: groupLogEntries({ entries }), recent: flattenRecentLogEntries({ entries }) };
+  }, [logHistory, extraLogEntries]);
 
   const matchIntro = useMatchIntro({
     roomId: room?.roomId,
