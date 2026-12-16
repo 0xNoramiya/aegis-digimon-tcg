@@ -1301,6 +1301,13 @@ export class AegisRoom extends Room<{
                 : { ...stamped, eligibleCounters: [] },
             );
           }
+        } else if (event.kind === "cardsMoved" && event.ownerOnlyCardIds !== undefined) {
+          const { ownerOnlyCardIds, ...shared } = event;
+          const stamped = this.stamp(shared);
+          const ownerView = { ...stamped, cardIds: ownerOnlyCardIds };
+          for (const client of this.clients) {
+            client.send(EVENT_CHANNEL, this.seatByClient.get(client.sessionId) === event.seat ? ownerView : stamped);
+          }
         } else {
           this.broadcast(EVENT_CHANNEL, this.stamp(event));
         }
