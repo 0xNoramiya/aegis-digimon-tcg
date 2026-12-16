@@ -114514,6 +114514,126 @@
     "imageId": "EX14-077"
   },
   {
+    "cardId": "EX14-041",
+    "set": "EX14",
+    "rarity": "C",
+    "maxCountInDeck": 4,
+    "nameEn": "Falcomon",
+    "nameJp": "ファルコモン",
+    "colors": ["Purple"],
+    "kinds": ["Digimon"],
+    "level": 3,
+    "playCost": 3,
+    "dp": 2000,
+    "evoCosts": [
+      {
+        "color": "Purple",
+        "level": 2,
+        "memoryCost": 0
+      }
+    ],
+    "forms": ["Rookie"],
+    "attributes": ["Vaccine"],
+    "types": ["Avian", "TERMINAL"],
+    "effectText": "[Digivolve] Lv.2 w/[TERMINAL] trait: Cost 0\n[Your Turn] When this Digimon would digivolve into [Peckmon] or a [TERMINAL] trait Digimon card, reduce the cost by 1.",
+    "inheritedEffectText": "＜Retaliation＞ (When only this Digimon is deleted in battle, delete the Digimon it battled.)",
+    "imageId": "EX14-041"
+  },
+  {
+    "cardId": "EX14-046",
+    "set": "EX14",
+    "rarity": "U",
+    "maxCountInDeck": 4,
+    "nameEn": "Peckmon",
+    "nameJp": "ペックモン",
+    "colors": ["Purple"],
+    "kinds": ["Digimon"],
+    "level": 4,
+    "playCost": 5,
+    "dp": 5000,
+    "evoCosts": [
+      {
+        "color": "Purple",
+        "level": 3,
+        "memoryCost": 2
+      }
+    ],
+    "forms": ["Champion"],
+    "attributes": ["Vaccine"],
+    "types": ["Avian", "TERMINAL"],
+    "effectText": "[Digivolve] Lv.3 w/[TERMINAL] trait: Cost 2\n[When Digivolving] [When Attacking] [Once Per Turn] Delete 1 of your opponent's level 3 Digimon.\n[Main] [Once Per Turn] By trashing 2 bottom face-down cards from under any of your Tamers, this Digimon may digivolve into a [Mysterious Bird] or [TERMINAL] trait Digimon card in the trash with the cost reduced by 2.",
+    "inheritedEffectText": "＜Retaliation＞ (When only this Digimon is deleted in battle, delete the Digimon it battled.)",
+    "imageId": "EX14-046"
+  },
+  {
+    "cardId": "EX14-050",
+    "set": "EX14",
+    "rarity": "C",
+    "maxCountInDeck": 4,
+    "nameEn": "Crowmon",
+    "nameJp": "ヤタガラモン",
+    "colors": ["Purple"],
+    "kinds": ["Digimon"],
+    "level": 5,
+    "playCost": 7,
+    "dp": 7000,
+    "evoCosts": [
+      {
+        "color": "Purple",
+        "level": 4,
+        "memoryCost": 3
+      }
+    ],
+    "forms": ["Ultimate"],
+    "attributes": ["Vaccine"],
+    "types": ["Mysterious Bird", "TERMINAL"],
+    "effectText": "[Digivolve] Lv.4 w/[TERMINAL] trait: Cost 3\n＜Blocker＞ ＜Retaliation＞\n[On Deletion] You may play 1 play cost 5 or lower card with [Avian] or [Bird] in any of its traits or the [TERMINAL] trait from your trash without paying the cost.",
+    "inheritedEffectText": "[On Deletion] You may play 1 play cost 5 or lower card with [Avian] or [Bird] in any of its traits or the [TERMINAL] trait from your trash without paying the cost.",
+    "imageId": "EX14-050"
+  },
+  {
+    "cardId": "EX14-060",
+    "set": "EX14",
+    "rarity": "R",
+    "maxCountInDeck": 4,
+    "nameEn": "Ravemon",
+    "nameJp": "レイヴモン",
+    "colors": ["Purple"],
+    "kinds": ["Digimon"],
+    "level": 6,
+    "playCost": 12,
+    "dp": 12000,
+    "evoCosts": [
+      {
+        "color": "Purple",
+        "level": 5,
+        "memoryCost": 3
+      }
+    ],
+    "forms": ["Mega"],
+    "attributes": ["Vaccine"],
+    "types": ["Cyborg", "TERMINAL"],
+    "effectText": "[Digivolve] Lv.5 w/[TERMINAL] trait: Cost 3\n[Digivolve] While you have a [TERMINAL] trait Tamer, [Peckmon]: Cost 4\n＜Execute＞ ＜Blocker＞ ＜Retaliation＞\n[On Play] [When Digivolving] [On Deletion] Delete 1 of your opponent's lowest level Digimon. Then, by trashing the bottom face-down card from under any of your Tamers, your opponent trashes 1 card in their hand or security stack.",
+    "imageId": "EX14-060"
+  },
+  {
+    "cardId": "EX14-072",
+    "set": "EX14",
+    "rarity": "R",
+    "maxCountInDeck": 4,
+    "nameEn": "Sho Kahara",
+    "nameJp": "華原ショウ",
+    "colors": ["Purple"],
+    "kinds": ["Tamer"],
+    "playCost": 3,
+    "dp": 0,
+    "evoCosts": [],
+    "types": ["TERMINAL", "NEXT"],
+    "effectText": "[Start of Your Main Phase] You may place the top card of your deck face down under any of your [TERMINAL] trait Tamers. Then, if your opponent has a Digimon, gain 1 memory.\n[All Turns] When your opponent's hand is trashed from or effects trash cards from under this Tamer, by suspending this Tamer, you may return 1 card with [Ravemon] in its text or the [Mysterious Bird] or [TERMINAL] trait from your trash to the hand.",
+    "securityEffectText": "[Security] Play this card without paying the cost.",
+    "imageId": "EX14-072"
+  },
+  {
     "cardId": "BT28-039",
     "set": "BT28",
     "rarity": "SR",
