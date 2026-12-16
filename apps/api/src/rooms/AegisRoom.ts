@@ -63,6 +63,7 @@ import { OPPONENT_DECK_CHANNEL } from "@aegis/shared/decks/OPPONENT_DECK_CHANNEL
 import { USED_DECK_CHANNEL, type UsedDeck } from "@aegis/shared/decks/UsedDeck";
 import { validateDecklist } from "../engine/deckValidation.js";
 import { log, logError, withMatchLog } from "../logger.js";
+import { apiSentry } from "#api/diagnostics/apiSentry";
 import { CloseCode, Room, Client, ServerError, matchMaker, type Delayed } from "colyseus";
 import { canCreateRoom, deploymentDrainStartedAt } from "../deployment/admission.js";
 import { tokenBucketLimiter, type TokenBucketOptions } from "../http/rateLimit.js";
@@ -2438,12 +2439,13 @@ export class AegisRoom extends Room<{
       try {
         this.engine.seatPlayer(seat, client.sessionId, options);
       } catch (error) {
-        log("player.seat.rejected", {
-          seat,
+        const rejection = {
           reason: error instanceof Error ? error.message : String(error),
           clientRevision: typeof options.clientRevision === "string" ? options.clientRevision.slice(0, 64) : undefined,
           betaBattleRoom: this.isBetaBattleRoom,
-        });
+        };
+        log("player.seat.rejected", { seat, ...rejection });
+        apiSentry.reportSeatRejection({ ...rejection, roomId: this.roomId });
         throw error;
       }
       this.state.players[seat]!.equippedRankedTier = this.equippedRankedTierByClient.get(client.sessionId) ?? "";

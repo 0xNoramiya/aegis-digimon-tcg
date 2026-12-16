@@ -1,7 +1,15 @@
 import { buildSentryException } from "@aegis/shared/diagnostics/buildSentryException";
+import { buildSentryTags } from "@aegis/shared/diagnostics/buildSentryTags";
 
 const WINDOW_MS = 60_000;
 const MAX_ERRORS_PER_WINDOW = 30;
+
+type SeatRejection = {
+  reason: string;
+  clientRevision?: string;
+  betaBattleRoom: boolean;
+  roomId?: string;
+};
 
 type CaptureFailureParams = {
   args: unknown[];
@@ -42,23 +50,29 @@ export function createApiSentry(dsn?: string) {
     const prefix = typeof args[0] === "string" ? args[0].match(/^\[([a-zA-Z0-9_/-]{1,40})\]/)?.[1] : undefined;
     const event = buildSentryException({
       stack: error?.stack,
+      message: error ? `${error.name}: ${error.message}` : undefined,
       parseStack: sdk.parseStack,
       category: prefix ?? "API error",
       matchId,
       roomId,
     });
+    if (shouldSend(JSON.stringify(event.exception))) {
+      sdk.client.captureEvent(event);
+    }
+  }
+
+  function shouldSend(signature: string) {
     const now = Date.now();
     for (const [key, at] of recentErrors) {
       if (now - at >= WINDOW_MS) {
         recentErrors.delete(key);
       }
     }
-    const signature = JSON.stringify(event.exception);
     if (recentErrors.size >= MAX_ERRORS_PER_WINDOW || recentErrors.has(signature)) {
-      return;
+      return false;
     }
     recentErrors.set(signature, now);
-    sdk.client.captureEvent(event);
+    return true;
   }
 
   return {
@@ -69,6 +83,27 @@ export function createApiSentry(dsn?: string) {
             message: "Collective disconnection protection activated",
             level: "warning",
             tags: { category: "connection_drop_burst" },
+          }),
+        )
+        .catch(() => undefined);
+    },
+    reportSeatRejection({ reason, clientRevision, betaBattleRoom, roomId }: SeatRejection) {
+      const revision = clientRevision?.match(/^[\w.-]{1,64}$/)?.[0] ?? "unknown";
+      const cappedReason = reason.slice(0, 200);
+      if (!dsn || !shouldSend(`seat:${revision}:${cappedReason}`)) {
+        return;
+      }
+      void ready
+        .then((sdk) =>
+          sdk?.client.captureEvent({
+            message: "Player seat rejected",
+            level: "warning",
+            tags: {
+              ...buildSentryTags({ category: "seat_rejected", roomId }),
+              client_revision: revision,
+              beta_battle_room: String(betaBattleRoom),
+            },
+            extra: { reason: cappedReason },
           }),
         )
         .catch(() => undefined);
