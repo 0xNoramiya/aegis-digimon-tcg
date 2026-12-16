@@ -230,6 +230,9 @@ export function createRestrictionsVerbs(pc: PrimitivesContext) {
       // other end-of-turn effects even when the deleted Digimon is the opponent's
       // (KB Q5564/Q5566/Q5568).
       orderedByTurnPlayer: true,
+      publicBadge: "deleteAtTurnEnd",
+      ...(expiresOnTurnEndOf === undefined ? {} : { publicBadgeTurnEndSeat: expiresOnTurnEndOf }),
+      ...(deferredToTurnCount === undefined ? {} : { publicBadgeTurnCount: deferredToTurnCount }),
       ...(printedClause === undefined ? {} : { printedClause }),
       ...(expiresOnTurnEndOf !== undefined && deferredToTurnCount === undefined ? { expiresOnTurnEndOf } : {}),
       matches: (subCtx) =>

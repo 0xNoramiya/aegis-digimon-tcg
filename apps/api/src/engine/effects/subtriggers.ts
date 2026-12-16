@@ -68,7 +68,9 @@ export interface SubTriggerSubscription {
   /** Public text of a temporary effect granted to this watcher's permanent. */
   grantedEffectText?: string;
   /** Server-resolved standing badge exposed while this granted watcher remains installed. */
-  publicBadge?: "attackAtStartOfMainPhase";
+  publicBadge?: "attackAtStartOfMainPhase" | "deleteAtTurnEnd";
+  publicBadgeTurnEndSeat?: Seat;
+  publicBadgeTurnCount?: number;
   /** Effect provenance used to suppress the badge while its recipient is unaffected. */
   publicBadgeGrantingSeat?: Seat;
   publicBadgeSourceKinds?: ("Digimon" | "Option")[];

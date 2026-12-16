@@ -1354,6 +1354,8 @@ const interfaceMessages = {
   "game.fieldEffects.untilYourActivePhase": "直到你的解除休息阶段",
   "game.fieldEffects.untilOpponentActivePhase": "直到对手的解除休息阶段",
   "game.restriction.cannotAttack": "无法攻击",
+  "game.restriction.deletedAtEndOfTurn": "回合结束时消灭",
+  "game.restriction.deletedAtEndOfNextTurn": "下个回合结束时消灭",
   "game.restriction.cannotAttackPlayers": "无法攻击玩家",
   "game.restriction.cannotPlayByEffects": "无法通过效果登场",
   "game.restriction.cannotPlay": "无法登场",
@@ -2815,6 +2817,8 @@ const interfaceMessages = {
   "redesign.arena.restriction.cannotUnsuspendAtAll":
     "某个效果使此数码宝贝无法解除休息，无论是在解除休息阶段还是通过效果。",
   "redesign.arena.restriction.cannotAttack": "某个效果使此数码宝贝无法攻击。",
+  "redesign.arena.restriction.deletedAtEndOfTurn": "某个效果将在本回合结束时消灭此数码宝贝。",
+  "redesign.arena.restriction.deletedAtEndOfNextTurn": "某个效果将在下个回合结束时消灭此数码宝贝。",
   "redesign.arena.restriction.attackTargetLocked": "此数码宝贝的攻击目标无法改变，即使阻挡也不行。",
   "redesign.arena.restriction.cannotBlock": "某个效果使此数码宝贝无法 Block。",
   "redesign.arena.restriction.cannotSuspend": "某个效果使此数码宝贝无法休息。",

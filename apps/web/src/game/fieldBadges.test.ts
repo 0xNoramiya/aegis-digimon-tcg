@@ -105,3 +105,14 @@ it("shows the attack target lock only while the server projects it", () => {
   permanent.attackTargetLocked = false;
   expect(restrictionBadges(permanent)).toEqual([]);
 });
+
+it("marks a Digimon an effect will delete at this or the next turn end", () => {
+  const permanent = new Permanent();
+  permanent.deletedAtEndOfNextTurn = true;
+  expect(restrictionBadges(permanent)).toEqual([
+    expect.objectContaining({ kind: "deletedAtEndOfNextTurn", labelKey: "game.restriction.deletedAtEndOfNextTurn" }),
+  ]);
+  permanent.deletedAtEndOfNextTurn = false;
+  permanent.deletedAtEndOfTurn = true;
+  expect(restrictionBadges(permanent).map(({ kind }) => kind)).toEqual(["deletedAtEndOfTurn"]);
+});

@@ -1,4 +1,40 @@
 {
+  "releases.1.89.13-beta.summary": {
+    "en": "Digimon that will be deleted at the end of the turn now show a marker, plus four rules and text fixes.",
+    "pt-BR": "Digimon que serão deletados no fim do turno agora mostram um marcador, além de quatro correções de regras e texto.",
+    "es": "Los Digimon que se eliminarán al final del turno ahora muestran un marcador, además de cuatro correcciones de reglas y texto.",
+    "it": "I Digimon che verranno eliminati alla fine del turno ora mostrano un indicatore, più quattro correzioni di regole e testo."
+  },
+  "releases.1.89.13-beta.feature.turnEndDeletion": {
+    "en": "A Digimon that an effect will delete at the end of this turn or the next one now shows a trash marker on the board and in the card details.",
+    "pt-BR": "Um Digimon que um efeito vai deletar no fim deste turno ou do próximo agora mostra um marcador de lixeira no campo e nos detalhes da carta.",
+    "es": "Un Digimon que un efecto eliminará al final de este turno o del siguiente ahora muestra un marcador de papelera en el tablero y en los detalles de la carta.",
+    "it": "Un Digimon che un effetto eliminerà alla fine di questo turno o del prossimo ora mostra un indicatore a forma di cestino sul campo e nei dettagli della carta."
+  },
+  "releases.1.89.13-beta.fix.ascension": {
+    "en": "Ascension can no longer be used while an effect stops cards from being added to security.",
+    "pt-BR": "Ascensão não pode mais ser usada enquanto um efeito impede adicionar cartas à segurança.",
+    "es": "Ascensión ya no se puede usar mientras un efecto impide añadir cartas a la seguridad.",
+    "it": "Ascensione non può più essere usata mentre un effetto impedisce di aggiungere carte alla sicurezza."
+  },
+  "releases.1.89.13-beta.fix.stackPicks": {
+    "en": "Choices from digivolution cards no longer offer cards under a Digimon the effect can't affect.",
+    "pt-BR": "Escolhas de cartas de digievolução não oferecem mais cartas sob um Digimon que o efeito não pode afetar.",
+    "es": "Las elecciones de cartas de digievolución ya no ofrecen cartas bajo un Digimon al que el efecto no puede afectar.",
+    "it": "Le scelte tra carte di digievoluzione non offrono più carte sotto un Digimon che l'effetto non può influenzare."
+  },
+  "releases.1.89.13-beta.fix.invitation": {
+    "en": "BT28-101 now flips only when it actually redirects an attack.",
+    "pt-BR": "BT28-101 agora só vira quando realmente redireciona um ataque.",
+    "es": "BT28-101 ahora solo se voltea cuando realmente redirige un ataque.",
+    "it": "BT28-101 ora si gira solo quando reindirizza davvero un attacco."
+  },
+  "releases.1.89.13-beta.fix.examonChinese": {
+    "en": "Examon X's Chinese text now matches its effect: it can suspend any card.",
+    "pt-BR": "O texto em chinês de Examon X agora corresponde ao efeito: ele pode suspender qualquer carta.",
+    "es": "El texto en chino de Examon X ahora coincide con su efecto: puede suspender cualquier carta.",
+    "it": "Il testo cinese di Examon X ora corrisponde al suo effetto: può sospendere qualsiasi carta."
+  },
   "releases.1.89.12-beta.summary": {
     "en": "On phones, the Digimon you can choose from stay lit while you pick where to look.",
     "pt-BR": "No celular, os Digimon que você pode escolher ficam destacados enquanto você escolhe onde procurar.",

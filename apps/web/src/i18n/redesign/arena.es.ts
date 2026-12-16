@@ -54,6 +54,8 @@ export const arenaEs: Record<keyof typeof arenaEn, string> = {
   "redesign.arena.restriction.cannotUnsuspendAtAll":
     "Un efecto impide que este Digimon se reactive, tanto en la fase de reactivación como por efectos.",
   "redesign.arena.restriction.cannotAttack": "Un efecto impide que este Digimon ataque.",
+  "redesign.arena.restriction.deletedAtEndOfTurn": "Un efecto eliminará este Digimon al final de este turno.",
+  "redesign.arena.restriction.deletedAtEndOfNextTurn": "Un efecto eliminará este Digimon al final del próximo turno.",
   "redesign.arena.restriction.attackTargetLocked":
     "El objetivo del ataque de este Digimon no puede cambiar, ni siquiera al bloquear.",
   "redesign.arena.restriction.cannotBlock": "Un efecto impide que este Digimon bloquee.",

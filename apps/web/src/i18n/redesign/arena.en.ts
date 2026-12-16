@@ -51,6 +51,8 @@ export const arenaEn = {
   "redesign.arena.restriction.cannotUnsuspendAtAll":
     "An effect stops this Digimon from unsuspending, both in the unsuspend phase and by effects.",
   "redesign.arena.restriction.cannotAttack": "An effect stops this Digimon from attacking.",
+  "redesign.arena.restriction.deletedAtEndOfTurn": "An effect deletes this Digimon at the end of this turn.",
+  "redesign.arena.restriction.deletedAtEndOfNextTurn": "An effect deletes this Digimon at the end of the next turn.",
   "redesign.arena.restriction.attackTargetLocked": "This Digimon’s attack target can’t change, even by blocking.",
   "redesign.arena.restriction.cannotBlock": "An effect stops this Digimon from blocking.",
   "redesign.arena.restriction.cannotSuspend": "An effect stops this Digimon from suspending.",
