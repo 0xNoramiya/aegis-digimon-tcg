@@ -55,6 +55,7 @@ export const compiled: CompiledCard = {
                   hostFilter: {
                     controller: "mine",
                     nameOrTrait: [{ tokens: ["King Drasil_7D6"], match: "nameExact" }],
+                    zone: ["battleArea", "breeding"],
                   },
                 },
               ],
