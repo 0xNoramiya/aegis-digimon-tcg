@@ -28,6 +28,7 @@ export const compiled: CompiledCard = {
               },
               cost: { kind: "flipSelfSecurity", raw: "by flipping this card face down" },
               optional: true,
+              payCostBeforeOptional: false,
               abortOnDecline: true,
             },
           ],

@@ -1158,6 +1158,8 @@ export const es: Record<keyof typeof en, string> = {
   "game.fieldEffects.untilYourActivePhase": "Hasta tu fase de activación",
   "game.fieldEffects.untilOpponentActivePhase": "Hasta la fase de activación de tu rival",
   "game.restriction.cannotAttack": "No puede atacar",
+  "game.restriction.deletedAtEndOfTurn": "Se elimina al final del turno",
+  "game.restriction.deletedAtEndOfNextTurn": "Se elimina al final del próximo turno",
   "game.restriction.cannotAttackPlayers": "No puede atacar a jugadores",
   "game.restriction.cannotPlayByEffects": "No puede jugar mediante efectos",
   "game.restriction.cannotPlay": "No puede jugar",

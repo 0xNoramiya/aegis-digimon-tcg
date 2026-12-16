@@ -1,6 +1,7 @@
 import type { Filter } from "@aegis/shared";
 import type { EffectContext } from "../../EffectContext.js";
 import { permanentMatchesFilter } from "../matching/permanent.js";
+import { affectabilityBySource } from "./permanents.js";
 
 export function stackHostMatches(
   ctx: EffectContext,
@@ -8,6 +9,7 @@ export function stackHostMatches(
   hostPermanentId: string | undefined,
 ): boolean {
   if (hostPermanentId === undefined) return true;
+  if (!affectabilityBySource(ctx)(hostPermanentId)) return false;
   if (hostFilter?.sourceRef === "triggerSubject") {
     const triggerSubjectId =
       ctx.trigger.subjectPermanentId ?? ctx.trigger.attackerPermanentId ?? ctx.trigger.deletedPermanentId;

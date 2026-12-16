@@ -90,7 +90,9 @@ export type RestrictionBadgeKind =
   | "protectedFromEffectDeletion"
   | "protectedFromNonBattleDeletion"
   | "protectedFromEffectReturn"
-  | "attacksAtStartOfMainPhase";
+  | "attacksAtStartOfMainPhase"
+  | "deletedAtEndOfTurn"
+  | "deletedAtEndOfNextTurn";
 
 /** The translation key each chip prints, named per restriction so a rename is caught. */
 export type RestrictionLabelKey = `game.restriction.${RestrictionBadgeKind}`;
@@ -116,7 +118,8 @@ export interface RestrictionBadge {
     | "dpShield"
     | "deDigivolveShield"
     | "deleteShield"
-    | "returnShield";
+    | "returnShield"
+    | "pendingDeletion";
   shortLabelKey?: Extract<TranslationKey, `game.badge.${string}` | `game.protectionBadge.${string}`>;
 }
 
@@ -145,6 +148,8 @@ const RESTRICTION_BADGES: readonly RestrictionBadge[] = [
     protection: true,
     icon: "returnShield",
   },
+  { kind: "deletedAtEndOfTurn", labelKey: "game.restriction.deletedAtEndOfTurn", icon: "pendingDeletion" },
+  { kind: "deletedAtEndOfNextTurn", labelKey: "game.restriction.deletedAtEndOfNextTurn", icon: "pendingDeletion" },
   {
     kind: "attacksAtStartOfMainPhase",
     labelKey: "game.restriction.attacksAtStartOfMainPhase",

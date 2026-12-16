@@ -78,6 +78,26 @@ describe("BT28-101 Invitation to the Underworld", () => {
     expect(s.state.players[1]!.battleArea.map((permanent) => permanent.topCard.cardId)).toEqual([beelzemon]);
   });
 
+  it("stays face up at the bottom of security when the redirect is declined", async () => {
+    const s = setupEngine(
+      {
+        0: { battleArea: [{ card: attacker, as: "attacker" }], deck },
+        1: {
+          battleArea: [{ card: beelzemon }],
+          security: [filler, filler, { card: cardId, as: "invitation", faceUp: true }],
+          deck,
+        },
+      },
+      { autoDeclineOptional: true, autoSelectCards: true },
+    );
+    await s.ready();
+    expect(attackPlayer(s)).toEqual({ ok: true });
+    await settle(() => s.state.players[1]!.security.length === 2 && s.state.pendingDecision === undefined);
+
+    const invitation = s.state.players[1]!.security.find((card) => card.instanceId === s.inst("invitation").instanceId);
+    expect(invitation?.faceUp).toBe(true);
+  });
+
   it("does nothing while face down", async () => {
     const s = setupAttack({ demon: beelzemon, faceUp: false, decline: true });
     await s.ready();

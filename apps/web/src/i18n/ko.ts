@@ -1408,6 +1408,8 @@ const interfaceMessages = {
   "game.fieldEffects.untilYourActivePhase": "내 액티브 페이즈까지",
   "game.fieldEffects.untilOpponentActivePhase": "상대의 액티브 페이즈까지",
   "game.restriction.cannotAttack": "어택할 수 없음",
+  "game.restriction.deletedAtEndOfTurn": "턴 종료 시 소멸",
+  "game.restriction.deletedAtEndOfNextTurn": "다음 턴 종료 시 소멸",
   "game.restriction.cannotAttackPlayers": "플레이어를 어택할 수 없음",
   "game.restriction.cannotPlayByEffects": "효과로 등장할 수 없음",
   "game.restriction.cannotPlay": "등장할 수 없음",
@@ -2899,6 +2901,8 @@ const interfaceMessages = {
   "redesign.arena.restriction.cannotUnsuspendAtAll":
     "효과로 인해 이 디지몬은 액티브 페이즈에도, 효과로도 액티브가 될 수 없습니다.",
   "redesign.arena.restriction.cannotAttack": "효과로 인해 이 디지몬은 어택할 수 없습니다.",
+  "redesign.arena.restriction.deletedAtEndOfTurn": "효과로 인해 이 디지몬은 이번 턴 종료 시 소멸됩니다.",
+  "redesign.arena.restriction.deletedAtEndOfNextTurn": "효과로 인해 이 디지몬은 다음 턴 종료 시 소멸됩니다.",
   "redesign.arena.restriction.attackTargetLocked": "이 디지몬의 어택 대상은 블록으로도 변경할 수 없습니다.",
   "redesign.arena.restriction.cannotBlock": "효과로 인해 이 디지몬은 블록할 수 없습니다.",
   "redesign.arena.restriction.cannotSuspend": "효과로 인해 이 디지몬은 레스트할 수 없습니다.",

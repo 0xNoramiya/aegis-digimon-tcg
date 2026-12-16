@@ -1,7 +1,7 @@
 import { CardKind, Zone, requireCardDefinition, CardInstance, type Seat } from "@aegis/shared";
 import { applyOverflow, insertCard, popFromStack, setTopCard, unshiftOnStack } from "../../state/access.js";
 import type { Primitives } from "../EffectContext.js";
-import { removeLooseInstance } from "../verbs/looseInstances.js";
+import { ownerSeatOfLoose, removeLooseInstance } from "../verbs/looseInstances.js";
 
 import type { PrimitivesContext } from "./context.js";
 
@@ -176,6 +176,7 @@ export function createStackTopsVerbs(pc: PrimitivesContext) {
    * card must already be loose in trash) — mirrors ＜Fortitude＞'s replay-from-trash pattern.
    */
   const ascendToSecurity = async (instanceId: string): Promise<boolean> => {
+    if (continuous.cannotAddSecurityFromEffect(ownerSeatOfLoose(state, instanceId))) return false;
     const removed = removeLooseInstance(state, instanceId);
     if (removed === undefined) return false;
     removed.faceUp = false;
