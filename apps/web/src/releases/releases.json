@@ -1,5 +1,25 @@
 [
   {
+    "version": "1.89.10-beta",
+    "releasedAt": "2026-12-16",
+    "summaryKey": "releases.1.89.10-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.10-beta.fix.connection"
+      },
+      {
+        "textKey": "releases.1.89.10-beta.fix.loading"
+      },
+      {
+        "textKey": "releases.1.89.10-beta.fix.ogudomon"
+      },
+      {
+        "textKey": "releases.1.89.10-beta.fix.replays"
+      }
+    ]
+  },
+  {
     "version": "1.89.9-beta",
     "releasedAt": "2026-12-15",
     "summaryKey": "releases.1.89.9-beta.summary",
