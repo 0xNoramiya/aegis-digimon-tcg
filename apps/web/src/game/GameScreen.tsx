@@ -2162,6 +2162,7 @@ function GameScreenSession({
         trashEffectSource: trashChrome,
         chooseTrashSource: (seat) =>
           isTrashSourceChoice(seat) ? () => chooseSourceHost(trashSourceIdOf(seat)) : undefined,
+        pickingSource: pickingSourceHost,
       }}
       handDock={{
         handSortMode,

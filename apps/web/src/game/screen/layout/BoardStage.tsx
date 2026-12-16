@@ -178,6 +178,7 @@ export interface BoardChrome {
   /** The class an effect resolving from a seat's trash marks the pile with. */
   trashEffectSource: (seat: Seat) => string | undefined;
   chooseTrashSource?: (seat: Seat) => (() => void) | undefined;
+  pickingSource?: boolean;
 }
 
 /** The hand strip's own inputs, which the field does not share. */
@@ -670,6 +671,7 @@ export function BoardStage({
           data-board-style={boardStyle}
           data-organized-field={organizedField || undefined}
           data-breeding-mode={guards.breedingActionsOpen || undefined}
+          data-source-pick={chrome.pickingSource || undefined}
           data-battle-lanes={battleLanes}
           data-timer-decision={viewerDecisionTimed(state, viewerSeat) || undefined}
           style={{
@@ -686,6 +688,7 @@ export function BoardStage({
             flexDirection: "column",
           }}
         >
+          {chrome.pickingSource ? <div className="game-source-pick-shade" aria-hidden="true" /> : null}
           {arena3d ? null : <Arena3dUnavailableNotice />}
           {arena3d ? (
             <Arena3dLayer
