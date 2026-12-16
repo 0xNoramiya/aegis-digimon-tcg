@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.89.14-beta",
+    "releasedAt": "2026-12-16",
+    "summaryKey": "releases.1.89.14-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.14-beta.fix.rankedSearch"
+      }
+    ]
+  },
+  {
     "version": "1.89.13-beta",
     "releasedAt": "2026-12-16",
     "summaryKey": "releases.1.89.13-beta.summary",
