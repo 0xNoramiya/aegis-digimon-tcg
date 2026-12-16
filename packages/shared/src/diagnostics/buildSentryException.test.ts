@@ -32,4 +32,16 @@ describe("buildSentryException", () => {
       },
     });
   });
+
+  it("names a stackless error with a redacted message", () => {
+    const event = buildSentryException({
+      category: "unhandledrejection",
+      parseStack,
+      message: 'TimeoutError: signal timed out after 15000ms for "private-data" at https://example.org/private-data',
+    });
+    expect(event.exception.values[0]).toEqual({
+      type: "TimeoutError",
+      value: "unhandledrejection: TimeoutError: signal timed out after <number>ms for <text> at <url>",
+    });
+  });
 });

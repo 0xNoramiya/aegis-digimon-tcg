@@ -82,7 +82,7 @@ export const webSentry = {
     void ready
       .then((sdk) =>
         sdk?.client.captureEvent(
-          buildSentryException({ category: kind, stack, matchId, roomId, parseStack: sdk.parseStack }),
+          buildSentryException({ category: kind, stack, message, matchId, roomId, parseStack: sdk.parseStack }),
         ),
       )
       .catch(() => undefined);

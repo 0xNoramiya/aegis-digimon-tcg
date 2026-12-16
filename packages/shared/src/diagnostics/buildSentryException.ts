@@ -1,4 +1,5 @@
 import { buildSentryTags } from "#shared/diagnostics/buildSentryTags";
+import { redactErrorMessage } from "#shared/diagnostics/redactErrorMessage";
 
 type Frame = {
   filename?: string;
@@ -8,6 +9,7 @@ type Frame = {
 
 type BuildSentryExceptionParams = {
   stack?: string;
+  message?: string;
   parseStack: (stack: string) => Frame[];
   category: string;
   matchId?: string;
@@ -24,14 +26,20 @@ function getCodeLocation(frame: Frame) {
   return [{ filename: servedAsset ?? file, lineno: frame.lineno, colno: frame.colno }];
 }
 
-export function buildSentryException({ stack, parseStack, category, matchId, roomId }: BuildSentryExceptionParams) {
+export function buildSentryException({
+  stack,
+  message,
+  parseStack,
+  category,
+  matchId,
+  roomId,
+}: BuildSentryExceptionParams) {
   const frames = stack ? parseStack(stack.slice(0, 8192)).flatMap(getCodeLocation).slice(-30) : [];
-  const type =
-    stack?.match(/^(TypeError|ReferenceError|SyntaxError|RangeError|URIError|AggregateError|DOMException):/)?.[1] ??
-    "Error";
+  const type = (stack || message)?.match(/^([A-Z][A-Za-z]{0,40}(?:Error|Exception)):/)?.[1] ?? "Error";
+  const value = !frames.length && message ? `${category}: ${redactErrorMessage(message)}` : category;
   return {
     level: "error" as const,
-    exception: { values: [{ type, value: category, ...(frames.length ? { stacktrace: { frames } } : {}) }] },
+    exception: { values: [{ type, value, ...(frames.length ? { stacktrace: { frames } } : {}) }] },
     tags: buildSentryTags({ category, matchId, roomId }),
   };
 }
