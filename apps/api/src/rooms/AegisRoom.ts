@@ -1,3 +1,4 @@
+import type { Encoder } from "@colyseus/schema";
 import { connectionIncidentMonitor } from "#api/connections/incidentMonitor";
 import type { ConnectionIncidentMonitor } from "#api/connections/ConnectionIncidentMonitor";
 import { INCIDENT_RECONNECT_SECONDS } from "@aegis/shared/protocol/incidentReconnectSeconds";
@@ -3396,6 +3397,12 @@ export class AegisRoom extends Room<{
     this.rebuildClientViews();
   }
 
+  private discardChangesCoveredByFullState(): void {
+    const serializer = Reflect.get(this, "_serializer") as { encoder: Encoder };
+    serializer.encoder.discardChanges();
+    for (const client of this.clients) client.view?.changes.clear();
+  }
+
   /**
    * After each patch, each view forgets the cards whose move out of its sight that patch
    * carried (into a deck, or into the opponent's hand or face-down security). Otherwise a
@@ -4610,6 +4617,7 @@ export class AegisRoom extends Room<{
           room.sendFullState(client);
         }
       }
+      this.discardChangesCoveredByFullState();
       this.broadcastPatch();
       rebuilt.activate(this.guardedEngineHooks());
       this.refreshRollbackAvailability();
