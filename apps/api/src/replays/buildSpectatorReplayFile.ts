@@ -3,6 +3,7 @@ import { encodeReplayFrames } from "@aegis/shared/replays/encodeReplayFrames";
 import { SPECTATOR_REPLAY_SEAT } from "@aegis/shared/replays/spectatorReplaySeat";
 import type { ParticipantReplayFile } from "#api/replays/recording";
 import type { ReplayDecision } from "@aegis/shared/replays/ReplayDecision";
+import { replayDecisionSeat } from "@aegis/shared/replays/replayDecisionSeat";
 
 type BuildSpectatorReplayFileParams = {
   replay: MatchReplay;
@@ -69,6 +70,6 @@ function openSeatDecisions(
   decisions: readonly ReplayDecision[] | undefined,
   closedSeat: (seat: number) => boolean,
 ): { decisions?: ReplayDecision[] } {
-  const open = decisions?.filter((decision) => !closedSeat(decision.request.seat)) ?? [];
+  const open = decisions?.filter((decision) => !closedSeat(replayDecisionSeat(decision))) ?? [];
   return open.length > 0 ? { decisions: open } : {};
 }

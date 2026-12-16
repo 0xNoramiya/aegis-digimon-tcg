@@ -461,4 +461,17 @@ describe("replay decisions", () => {
       response: { kind: "optional", accept: false },
     });
   });
+
+  it("records an accepted mulligan answer for its seat", async () => {
+    const { room, players } = await start();
+    const recording = Reflect.get(room, "replayRecording") as { recordAction: (seat: number, answer: unknown) => void };
+    const recordAction = vi.spyOn(recording, "recordAction");
+    const seat = room.state.pendingDecision!.seat as 0 | 1;
+    expect(room.state.pendingDecision?.kind).toBe("mulligan");
+
+    Reflect.get(room, "handleIntent").call(room, players[1 - seat]!, { type: "mulligan", keep: true });
+    expect(recordAction).not.toHaveBeenCalled();
+    Reflect.get(room, "handleIntent").call(room, players[seat]!, { type: "mulligan", keep: false });
+    expect(recordAction).toHaveBeenCalledExactlyOnceWith(seat, { type: "mulligan", keep: false });
+  });
 });

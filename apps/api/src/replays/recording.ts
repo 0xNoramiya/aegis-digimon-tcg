@@ -8,7 +8,7 @@ import { copyWithoutSharedBacking } from "#api/replays/copyWithoutSharedBacking"
 import { createReplayPatch } from "@aegis/shared/replays/createReplayPatch";
 import { decodeReplayFrames } from "@aegis/shared/replays/decodeReplayFrames";
 import type { EncodedReplayFrame } from "@aegis/shared/replays/EncodedReplayFrame";
-import type { ReplayDecision } from "@aegis/shared/replays/ReplayDecision";
+import type { ReplayActionAnswer, ReplayActionPrompt, ReplayDecision } from "@aegis/shared/replays/ReplayDecision";
 import {
   REPLAY_FORMAT_VERSION,
   MAX_REPLAY_EXPANDED_BYTES,
@@ -24,6 +24,19 @@ import {
 // Leave room for the file envelope and metadata in the expanded import budget.
 const MAX_RECORDING_BYTES = MAX_REPLAY_EXPANDED_BYTES - 64 * 1024;
 const FRAME_COMPRESSION = { params: { [constants.ZSTD_c_compressionLevel]: 1 } };
+
+const PROMPT_KIND: Partial<Record<ReplayActionAnswer["type"], ReplayActionPrompt["kind"]>> = {
+  declareBlock: "blockWindowOpened",
+  declineBlock: "blockWindowOpened",
+  respondCounter: "counterWindowOpened",
+  respondAlliance: "alliancePrompt",
+  respondEvade: "evadePrompt",
+  respondBarrier: "barrierPrompt",
+};
+
+function isActionPrompt(event: SequencedServerEvent): event is SequencedServerEvent & ReplayActionPrompt {
+  return Object.values(PROMPT_KIND).includes(event.kind as ReplayActionPrompt["kind"]);
+}
 
 const UNRECORDED_STATE_FIELDS = new Set(["pendingDecision", "combatWindow"]);
 const UNRECORDED_PLAYER_ZONES = new Set(["deck", "eggDeck", "security"]);
@@ -150,6 +163,7 @@ export class ReplayRecording {
   private previousState?: GameState;
   private lastAtMs = 0;
   private answeredDecisions: ReplayDecision[] = [];
+  private openPrompts = new Map<ReplayActionPrompt["kind"], ReplayActionPrompt>();
   private bytes = 0;
   private overflow = false;
   private ending?: { players: [string, string]; winnerSeat: number };
@@ -162,6 +176,13 @@ export class ReplayRecording {
     this.answeredDecisions.push(structuredClone(decision));
   }
 
+  recordAction(seat: Seat, answer: ReplayActionAnswer): void {
+    const kind = PROMPT_KIND[answer.type];
+    const prompt = kind && this.openPrompts.get(kind);
+    if (kind) this.openPrompts.delete(kind);
+    this.recordDecision({ seat, answer, ...(prompt ? { prompt } : {}) });
+  }
+
   /** Captures at the closed rules batch, after mutations, with no dependency on patch ticks. */
   capture(state: GameState, events: readonly SequencedServerEvent[], now = Date.now()): void {
     if (this.overflow || this.ending) return;
@@ -169,7 +190,9 @@ export class ReplayRecording {
     const recorded = recordingState(state);
     const decisions = this.answeredDecisions;
     this.answeredDecisions = [];
-    const frame = Buffer.from(JSON.stringify(this.encodedFrame(atMs, recorded, recordingEvents(events), decisions)));
+    const visibleEvents = recordingEvents(events);
+    for (const event of visibleEvents) if (isActionPrompt(event)) this.openPrompts.set(event.kind, event);
+    const frame = Buffer.from(JSON.stringify(this.encodedFrame(atMs, recorded, visibleEvents, decisions)));
     this.bytes += frame.length;
     if (this.bytes > MAX_RECORDING_BYTES || this.compressedFrames.length >= MAX_REPLAY_FRAMES) {
       this.compressedFrames = [];

@@ -1,4 +1,5 @@
 import { GameMode } from "@aegis/shared/manual/GameMode";
+import { isReplayActionAnswer } from "@aegis/shared/replays/isReplayActionAnswer";
 import { gzipSync } from "node:zlib";
 import type { DecisionRequest, GameState, ReplaySummary, SequencedServerEvent } from "@aegis/shared";
 import { ReplayRecording } from "../recording.js";
@@ -51,7 +52,9 @@ export async function exportPlayerReplay(
       events = events.slice(start);
     }
     for (const input of record.inputs.slice(recordedThrough + 1, lastInputIndex + 1)) {
-      if (input.kind !== "intent" || input.intent.type !== "respondDecision" || input.ok === false) continue;
+      if (input.kind !== "intent" || input.ok === false) continue;
+      if (isReplayActionAnswer(input.intent)) recording.recordAction(input.seat, input.intent);
+      if (input.intent.type !== "respondDecision") continue;
       const request = requests.get(input.intent.decisionId);
       if (request) recording.recordDecision({ request, response: input.intent.response });
     }

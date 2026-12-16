@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { isReplayActionAnswer } from "@aegis/shared/replays/isReplayActionAnswer";
 import { gunzipSync } from "node:zlib";
 import type { GameState, MatchReplay, ReplayFrame } from "@aegis/shared";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -74,17 +75,22 @@ describe("exportPlayerReplay", () => {
         "utf8",
       ),
     ) as ReplayRecord;
-    const answered = recorded.inputs.flatMap((input) =>
-      input.kind === "intent" && input.intent.type === "respondDecision" && input.ok !== false
-        ? [input.intent.decisionId]
-        : [],
-    );
+    const answered = recorded.inputs.flatMap((input) => {
+      if (input.kind !== "intent" || input.ok === false) return [];
+      if (input.intent.type === "respondDecision") return [input.intent.decisionId];
+      return isReplayActionAnswer(input.intent) ? [input.intent.type] : [];
+    });
     const replay = open((await exportPlayerReplay(recorded)).file);
     const decisions = replay.frames.flatMap((frame) => frame.decisions ?? []);
 
-    expect(answered.length).toBeGreaterThan(0);
-    expect(decisions.map((decision) => decision.request.decisionId)).toEqual(answered);
-    for (const { request, response } of decisions) expect(response.kind).toBe(request.kind);
+    expect(answered).toContain("mulligan");
+    expect(answered.some((answer) => answer.startsWith("respond") || answer.endsWith("Block"))).toBe(true);
+    expect(
+      decisions.map((decision) => ("request" in decision ? decision.request.decisionId : decision.answer.type)),
+    ).toEqual(answered);
+    for (const decision of decisions)
+      if ("request" in decision) expect(decision.response.kind).toBe(decision.request.kind);
+      else if (decision.answer.type !== "mulligan") expect(decision.prompt).toBeDefined();
   }, 120_000);
 
   it("times frames by when their inputs were logged", async () => {

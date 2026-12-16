@@ -121,3 +121,23 @@ it("shows the chosen trigger order with each preset answer", () => {
   const rows = screen.getAllByRole("listitem").map((row) => row.textContent);
   expect(rows).toEqual(["1ThirdYes", "2FirstNo", "3Second"]);
 });
+
+it("shows a mulligan with the hand it kept", () => {
+  show({ seat: 0, answer: { type: "mulligan", keep: true } });
+
+  expect(screen.getByText("Mulligan", { selector: "p" })).toBeTruthy();
+  expect(screen.getByText("Keep hand").closest("[role=listitem]")?.hasAttribute("data-chosen")).toBe(true);
+  expect(screen.getAllByRole("listitem").filter((item) => item.hasAttribute("data-plain"))).toHaveLength(2);
+});
+
+it("shows a declined block with the blockers that were available", () => {
+  show({
+    seat: 1,
+    answer: { type: "declineBlock" },
+    prompt: { kind: "blockWindowOpened", attackerPermanentId: "attacker", eligibleBlockerIds: ["a"] },
+  });
+
+  expect(screen.getByText("Bia")).toBeTruthy();
+  expect(screen.getByText("Don't block")).toBeTruthy();
+  expect(screen.getAllByRole("listitem").some((item) => item.hasAttribute("data-chosen"))).toBe(false);
+});

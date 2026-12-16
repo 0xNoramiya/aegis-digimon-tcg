@@ -8,6 +8,9 @@ import { Icons } from "@/design/icons";
 import { useTranslation } from "@/i18n";
 import { useTranslatedCardName } from "@/i18n/useTranslatedCardName";
 import type { ReplayDecisionEntry } from "@/replays/decisions/ReplayDecisionEntry";
+import type { TranslationKey } from "@/i18n/translationTypes";
+import type { ReplayActionDecision } from "@aegis/shared/replays/ReplayDecision";
+import { replayDecisionSeat } from "@aegis/shared/replays/replayDecisionSeat";
 
 const MAX_SHOWN_CARDS = 8;
 const VIEWPORT_GUTTER_PX = 12;
@@ -58,18 +61,23 @@ export function ReplayDecisionPanel({
     onPositionChange(drag.position);
   }, [drag.position, onPositionChange]);
 
-  const { request, response } = entry.decision;
+  const decision = entry.decision;
+  const request = "request" in decision ? decision.request : undefined;
+  const action = "request" in decision ? undefined : decision;
+  const seat = replayDecisionSeat(decision);
   const cards = knownCards(request, states);
-  const sourceName = request.sourceCardId ? getCardName(request.sourceCardId) : undefined;
-  const question = request.promptText && request.promptText !== sourceName ? request.promptText : undefined;
+  const sourceCardId = action ? cards.get(actionSubjectId(action) ?? "")?.cardId : request?.sourceCardId;
+  const sourceName = sourceCardId ? getCardName(sourceCardId) : undefined;
+  const prompt = action ? t(ACTION_QUESTION[action.answer.type]) : request?.promptText;
+  const question = prompt && prompt !== sourceName ? prompt : undefined;
   const placed = drag.position ?? (savedPosition && keepReachable(savedPosition));
-  const player = players[request.seat] ?? "";
+  const player = players[seat] ?? "";
 
   return (
     <section
       ref={panel}
       className="replay-decision"
-      data-seat={request.seat}
+      data-seat={seat}
       data-live={live || undefined}
       data-minimized={minimized || undefined}
       data-placed={placed ? "" : undefined}
@@ -86,7 +94,7 @@ export function ReplayDecisionPanel({
       <header className="replay-decision__bar" {...drag.handleProps}>
         <PromptMoveHandle drag={drag} className="replay-decision__grip" label={t("replay.decision.move")} />
         <span className="replay-decision__seat" aria-hidden="true">
-          S{request.seat}
+          S{seat}
         </span>
         <span className="replay-decision__who">
           <strong>{player}</strong>
@@ -121,9 +129,9 @@ export function ReplayDecisionPanel({
       {minimized ? null : (
         <>
           <div className="replay-decision__question" aria-live="polite">
-            {request.sourceCardId ? (
+            {sourceCardId ? (
               <span className="replay-decision__source">
-                <CardArt cardId={request.sourceCardId} width={58} />
+                <CardArt cardId={sourceCardId} width={58} />
               </span>
             ) : null}
             <div className="replay-decision__copy">
@@ -133,7 +141,11 @@ export function ReplayDecisionPanel({
           </div>
           <div className="replay-decision__answer">
             <span className="replay-decision__label">{t("replay.decision.answer")}</span>
-            <DecisionAnswer request={request} response={response} cards={cards} />
+            {"request" in decision ? (
+              <DecisionAnswer request={decision.request} response={decision.response} cards={cards} />
+            ) : (
+              <ActionAnswer decision={decision} cards={cards} hand={openingHand(states[0], seat)} />
+            )}
           </div>
           <footer className="replay-decision__nav">
             <button type="button" disabled={!onPrevious} onClick={onPrevious}>
@@ -229,6 +241,85 @@ function DecisionAnswer({
   }
 }
 
+function ActionAnswer({
+  decision,
+  cards,
+  hand,
+}: {
+  decision: ReplayActionDecision;
+  cards: Map<string, KnownCard>;
+  hand: readonly string[];
+}) {
+  const { t } = useTranslation();
+  const { answer, prompt } = decision;
+  switch (answer.type) {
+    case "mulligan":
+      return (
+        <>
+          <div className="replay-decision__verdict" role="list">
+            <Verdict chosen={answer.keep} tone="accept">
+              {t("overlay.keep")}
+            </Verdict>
+            <Verdict chosen={!answer.keep} tone="decline">
+              {t("overlay.mulligan")}
+            </Verdict>
+          </div>
+          <CardStrip ids={hand} cards={cards} mark={() => undefined} dim={false} />
+        </>
+      );
+    case "declareBlock":
+    case "declineBlock":
+    case "respondAlliance": {
+      const chosen =
+        answer.type === "declareBlock"
+          ? answer.blockerPermanentId
+          : answer.type === "respondAlliance"
+            ? answer.allyPermanentId
+            : undefined;
+      const offered =
+        prompt?.kind === "blockWindowOpened"
+          ? prompt.eligibleBlockerIds
+          : prompt?.kind === "alliancePrompt"
+            ? prompt.eligibleAllyIds
+            : [];
+      if (chosen === undefined)
+        return (
+          <>
+            <p className="replay-decision__nothing">
+              {t(answer.type === "respondAlliance" ? "overlay.passAlliance" : "overlay.takeAttack")}
+            </p>
+            {offered.length > 0 ? <CardStrip ids={offered} cards={cards} mark={() => undefined} /> : null}
+          </>
+        );
+      return (
+        <CardStrip
+          ids={[...new Set([chosen, ...offered])]}
+          cards={cards}
+          mark={(id) => (id === chosen ? "check" : undefined)}
+        />
+      );
+    }
+    case "respondCounter":
+      return answer.sourceInstanceId ? (
+        <CardStrip ids={[answer.sourceInstanceId]} cards={cards} mark={() => "check"} />
+      ) : (
+        <p className="replay-decision__nothing">{t("overlay.passCounter")}</p>
+      );
+    case "respondEvade":
+    case "respondBarrier":
+      return (
+        <div className="replay-decision__verdict" role="list">
+          <Verdict chosen={answer.accept} tone="accept">
+            {t("replay.decision.yes")}
+          </Verdict>
+          <Verdict chosen={!answer.accept} tone="decline">
+            {t("replay.decision.no")}
+          </Verdict>
+        </div>
+      );
+  }
+}
+
 function Verdict({ chosen, tone, children }: { chosen: boolean; tone: "accept" | "decline"; children: ReactNode }) {
   return (
     <span role="listitem" className="replay-decision__choice" data-tone={tone} data-chosen={chosen || undefined}>
@@ -242,10 +333,12 @@ function CardStrip({
   ids,
   cards,
   mark,
+  dim = true,
 }: {
   ids: readonly string[];
   cards: Map<string, KnownCard>;
   mark: (id: string, index: number) => "check" | number | undefined;
+  dim?: boolean;
 }) {
   const getCardName = useTranslatedCardName();
   const hidden = ids.length - MAX_SHOWN_CARDS;
@@ -258,6 +351,7 @@ function CardStrip({
           <li
             key={id}
             data-chosen={badge !== undefined || undefined}
+            data-plain={dim ? undefined : ""}
             title={card ? getCardName(card.cardId) : undefined}
           >
             {card ? (
@@ -284,7 +378,9 @@ function answerSummary(
   getCardName: (cardId: string) => string,
   t: ReturnType<typeof useTranslation>["t"],
 ): string {
-  const { request, response } = entry.decision;
+  const decision = entry.decision;
+  if (!("request" in decision)) return actionSummary(decision, cards, getCardName, t);
+  const { request, response } = decision;
   switch (response.kind) {
     case "optional":
       return t(response.accept ? "replay.decision.yes" : "replay.decision.no");
@@ -304,6 +400,54 @@ function answerSummary(
   }
 }
 
+function actionSummary(
+  { answer }: ReplayActionDecision,
+  cards: Map<string, KnownCard>,
+  getCardName: (cardId: string) => string,
+  t: ReturnType<typeof useTranslation>["t"],
+): string {
+  const nameOf = (id: string | undefined) => {
+    const card = id === undefined ? undefined : cards.get(id);
+    return card ? getCardName(card.cardId) : undefined;
+  };
+  switch (answer.type) {
+    case "mulligan":
+      return t(answer.keep ? "overlay.keep" : "overlay.mulligan");
+    case "declareBlock":
+      return nameOf(answer.blockerPermanentId) ?? t("overlay.confirmBlock");
+    case "declineBlock":
+      return t("overlay.takeAttack");
+    case "respondAlliance":
+      return nameOf(answer.allyPermanentId) ?? t("overlay.passAlliance");
+    case "respondCounter":
+      return nameOf(answer.sourceInstanceId) ?? t("replay.decision.nothing");
+    case "respondEvade":
+    case "respondBarrier":
+      return t(answer.accept ? "replay.decision.yes" : "replay.decision.no");
+  }
+}
+
+const ACTION_QUESTION: Record<ReplayActionDecision["answer"]["type"], TranslationKey> = {
+  mulligan: "overlay.mulligan",
+  declareBlock: "overlay.blockWindow",
+  declineBlock: "overlay.blockWindow",
+  respondCounter: "overlay.counterTiming",
+  respondAlliance: "overlay.allianceWindow",
+  respondEvade: "overlay.evadeRules",
+  respondBarrier: "overlay.barrierRules",
+};
+
+function actionSubjectId({ answer, prompt }: ReplayActionDecision): string | undefined {
+  if (answer.type === "respondEvade" || answer.type === "respondBarrier") return answer.permanentId;
+  if (prompt?.kind === "blockWindowOpened" || prompt?.kind === "counterWindowOpened") return prompt.attackerPermanentId;
+  if (prompt?.kind === "alliancePrompt") return prompt.permanentId;
+  return undefined;
+}
+
+function openingHand(state: GameState | undefined, seat: number): string[] {
+  return state?.players[seat]?.hand.map((card) => card.instanceId) ?? [];
+}
+
 function keepReachable({ left, top }: WindowPosition): WindowPosition {
   return {
     left: Math.max(
@@ -317,12 +461,12 @@ function keepReachable({ left, top }: WindowPosition): WindowPosition {
   };
 }
 
-function knownCards(request: DecisionRequest, states: readonly GameState[]): Map<string, KnownCard> {
+function knownCards(request: DecisionRequest | undefined, states: readonly GameState[]): Map<string, KnownCard> {
   const cards = new Map<string, KnownCard>();
   const remember = (id: string, card: KnownCard) => {
     if (id && card.cardId && !cards.has(id)) cards.set(id, card);
   };
-  for (const card of request.options?.visibleCards ?? []) remember(card.instanceId, card);
+  for (const card of request?.options?.visibleCards ?? []) remember(card.instanceId, card);
   const visit = (value: unknown) => {
     if (Array.isArray(value)) {
       for (const item of value) visit(item);

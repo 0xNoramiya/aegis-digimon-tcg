@@ -1,4 +1,5 @@
 import type { Encoder } from "@colyseus/schema";
+import { isReplayActionAnswer } from "@aegis/shared/replays/isReplayActionAnswer";
 import { connectionIncidentMonitor } from "#api/connections/incidentMonitor";
 import type { ConnectionIncidentMonitor } from "#api/connections/ConnectionIncidentMonitor";
 import { INCIDENT_RECONNECT_SECONDS } from "@aegis/shared/protocol/incidentReconnectSeconds";
@@ -4326,6 +4327,7 @@ export class AegisRoom extends Room<{
           const applied = this.engine.applyIntent(seat, intent);
           if (applied.ok && intent.type === "respondDecision" && question?.decisionId === intent.decisionId)
             this.replayRecording?.recordDecision({ request: question, response: intent.response });
+          if (applied.ok && isReplayActionAnswer(intent)) this.replayRecording?.recordAction(seat, intent);
           return applied;
         });
         if (continuationIndex !== undefined && result.ok && this.state.gameOver)
