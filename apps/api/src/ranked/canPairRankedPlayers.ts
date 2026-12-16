@@ -5,10 +5,10 @@ export function canPairRankedPlayers({ first, second, now }: Params): boolean {
   if (first.format !== second.format || first.slot !== second.slot) {
     return false;
   }
-  const waited = Math.max(0, Math.min(now - first.queuedAt, now - second.queuedAt));
-  const spread = Math.min(400, 100 + Math.floor(waited / 30_000) * 50);
+  const waited = Math.max(0, now - first.queuedAt, now - second.queuedAt);
+  const spread = Math.min(400, 100 + Math.floor(waited / 10_000) * 50);
   return (
     Math.abs(first.rating - second.rating) <= spread &&
-    (first.region === null || second.region === null || first.region === second.region || waited >= 60_000)
+    (first.region === null || second.region === null || first.region === second.region || waited >= 30_000)
   );
 }

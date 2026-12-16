@@ -14,11 +14,19 @@ describe("competitive matchmaking rules", () => {
     expect(calculateElo({ rating: 1000, opponentRating: 1000, score: 0.5 })).toBe(1000);
     expect(calculateElo({ rating: 0, opponentRating: 0, score: 0 })).toBe(0);
   });
-  it("expands rating and region only after both players have waited", () => {
+  it("expands rating and region as the longer waiter waits, even against a new arrival", () => {
     const second = { ...entry, rating: 1200, region: "europe" };
-    expect(canPairRankedPlayers({ first: entry, second, now: 59_999 })).toBe(false);
-    expect(canPairRankedPlayers({ first: entry, second, now: 60_000 })).toBe(true);
-    expect(canPairRankedPlayers({ first: entry, second: { ...second, queuedAt: 59_000 }, now: 60_000 })).toBe(false);
+    expect(canPairRankedPlayers({ first: entry, second, now: 29_999 })).toBe(false);
+    expect(canPairRankedPlayers({ first: entry, second, now: 30_000 })).toBe(true);
+    expect(canPairRankedPlayers({ first: entry, second: { ...second, queuedAt: 30_000 }, now: 30_000 })).toBe(true);
+    expect(canPairRankedPlayers({ first: entry, second: { ...entry, rating: 1400 }, now: 60_000 })).toBe(true);
+    expect(
+      canPairRankedPlayers({
+        first: { ...entry, queuedAt: 30_000 },
+        second: { ...second, queuedAt: 30_000 },
+        now: 30_000,
+      }),
+    ).toBe(false);
     expect(canPairRankedPlayers({ first: entry, second: { ...entry, rating: 1401 }, now: 900_000 })).toBe(false);
   });
   it("pairs players without a region preference immediately", () => {
