@@ -3,13 +3,18 @@ import type { AegisRoom } from "@/net/client";
 
 type WatchRoomMessageErrorsParams = {
   room: AegisRoom;
-  report: (error: Error) => void;
+  report: (error: Error, messageKind: RoomMessageKind) => void;
 };
 
-function isStatePatch(event: MessageEvent): boolean {
+export type RoomMessageKind = "patch" | "full_state" | "message";
+
+function messageKind(event: MessageEvent): RoomMessageKind {
   const data: unknown = event.data;
   const bytes = data instanceof ArrayBuffer ? new Uint8Array(data) : data;
-  return bytes instanceof Uint8Array && bytes[0] === Protocol.ROOM_STATE_PATCH;
+  if (!(bytes instanceof Uint8Array)) return "message";
+  if (bytes[0] === Protocol.ROOM_STATE_PATCH) return "patch";
+  if (bytes[0] === Protocol.ROOM_STATE) return "full_state";
+  return "message";
 }
 
 export function watchRoomMessageErrors({ room, report }: WatchRoomMessageErrorsParams): () => void {
@@ -24,15 +29,13 @@ export function watchRoomMessageErrors({ room, report }: WatchRoomMessageErrorsP
     try {
       receive?.call(events, event);
     } catch (error) {
-      if (
-        !(error instanceof Error) ||
-        (error.message !== "Unexpected end of MessagePack data" && !isStatePatch(event))
-      ) {
+      const kind = messageKind(event);
+      if (!(error instanceof Error) || (error.message !== "Unexpected end of MessagePack data" && kind !== "patch")) {
         throw error;
       }
       failed = true;
       try {
-        report(error);
+        report(error, kind);
       } finally {
         room.connection.close(CloseCode.MAY_TRY_RECONNECT);
       }

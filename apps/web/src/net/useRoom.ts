@@ -328,10 +328,22 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
         report: (summary) =>
           webSentry.connectionLatency({ ...summary, roomId: room.roomId, matchId: room.state?.matchLogId }),
       });
+      let lastStateResetAt: number | undefined;
+      let stateResets = 0;
       stopMessageRecovery();
       stopMessageRecovery = watchRoomMessageErrors({
         room,
-        report: (error) => clientErrorReporter.capture({ kind: ClientErrorKind.ERROR.value, error }),
+        report: (error, messageKind) => {
+          clientErrorReporter.capture({ kind: ClientErrorKind.ERROR.value, error });
+          webSentry.stateDecodeFailed({
+            error,
+            messageKind,
+            msSinceStateReset: lastStateResetAt === undefined ? undefined : Date.now() - lastStateResetAt,
+            stateResets,
+            roomId: room.roomId,
+            matchId: room.state?.matchLogId,
+          });
+        },
       });
 
       room.onMessage<UsedDeck>(OPPONENT_DECK_CHANNEL, (message) => setOpponentDeck(structuredClone(message)));
@@ -396,6 +408,8 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
       // Idle matches may publish no subsequent patch, so consume that decoded state now.
       if (room.state?.players?.length === 2) acceptState(room.state);
       room.onMessage(ROLLBACK_RESET_CHANNEL, () => {
+        lastStateResetAt = Date.now();
+        stateResets += 1;
         resetRoomState(room);
         clearPendingIntents();
         answeredDecisionsRef.current.clear();
@@ -432,6 +446,7 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
         setDecisionSync({ decision: req, confirmedDecisionId: synchronized ? req.decisionId : undefined });
       });
       room.onError((code) => {
+        webSentry.roomError({ code, roomId: room.roomId, matchId: room.state?.matchLogId });
         setStatus("error");
         setError(getConnectionErrorCode({ code }) ?? ConnectionErrorCode.SERVER_UNAVAILABLE.value);
       });
@@ -519,14 +534,21 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
       }
       bindRoom(next);
       setStatus("connected");
+      const report: ConnectionReport = {
+        closeCode: drop.closeCode,
+        offlineMs: Math.max(0, Date.now() - drop.droppedAt),
+        attempts,
+        hiddenAtDrop: drop.hiddenAtDrop,
+        onlineAtDrop: drop.onlineAtDrop,
+      };
+      webSentry.reconnectSucceeded({
+        ...report,
+        source: "socket",
+        roomId: next.roomId,
+        matchId: stateRef.current?.matchLogId,
+      });
       if (!options.spectator) {
-        next.send(CONNECTION_REPORT_CHANNEL, {
-          closeCode: drop.closeCode,
-          offlineMs: Math.max(0, Date.now() - drop.droppedAt),
-          attempts,
-          hiddenAtDrop: drop.hiddenAtDrop,
-          onlineAtDrop: drop.onlineAtDrop,
-        } satisfies ConnectionReport);
+        next.send(CONNECTION_REPORT_CHANNEL, report);
         flushIntents(next);
       }
     };
@@ -541,7 +563,7 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
         const startedAt = Date.now();
         let attempts = 0;
         try {
-          return await resumeSeat({
+          const resumed = await resumeSeat({
             resume: () => {
               attempts += 1;
               return resumeReconnectSession(saved);
@@ -549,6 +571,14 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
             deadline: startedAt + reconnectBudgetMs,
             isCancelled: () => cancelled,
           });
+          webSentry.reconnectSucceeded({
+            source: "saved_session",
+            attempts,
+            offlineMs: Math.max(0, Date.now() - saved.savedAt),
+            roomId: saved.roomId,
+            matchId: saved.matchId,
+          });
+          return resumed;
         } catch (error) {
           if (!cancelled && !(error instanceof ResumeCancelledError)) {
             webSentry.reconnectFailed({
