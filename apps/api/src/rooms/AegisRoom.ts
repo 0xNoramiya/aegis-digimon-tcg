@@ -2668,7 +2668,7 @@ export class AegisRoom extends Room<{
       return;
     }
 
-    if (this.closedByServer && this.matchStartRequested && !this.state.gameOver) {
+    if (this.closedByServer) {
       await this.releaseSeatWithoutResult(client, accountId);
       return;
     }
