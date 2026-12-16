@@ -56,8 +56,8 @@ describe("inputs", () => {
     expect(await runCommand({ command: "inputs", file: "match.json" }, commandIo)).toBe(0);
 
     expect(out).toHaveLength(record.inputs.length);
-    expect(out[0]).toMatch(/^#0 +seat +seat 0 deck 50\+5 sv=0$/);
-    expect(out[2]).toMatch(/seat 1 deck 50\+5 bot sv=0$/);
+    expect(out[0]).toMatch(/^#0 +seat +seat 0 deck 50\+5 sv=0 t=\d+\.\ds$/);
+    expect(out[2]).toMatch(/seat 1 deck 50\+5 bot sv=0 t=\d+\.\ds$/);
     const digivolve = firstIndex((input) => input.kind === "intent" && input.intent.type === "digivolve");
     const input = record.inputs[digivolve] as IntentInput;
     if (input.intent.type !== "digivolve") throw new Error("unreachable");
@@ -84,6 +84,18 @@ describe("inputs", () => {
       "#7 expireCombatWindow sv=3 @batchClose",
     );
     expect(describeInput({ kind: "disconnect", seat: 0, final: true, stateVersion: 1 }, 1)).toContain("final");
+    expect(
+      describeInput(
+        {
+          kind: "expireMatchTimer",
+          seat: 1,
+          stateVersion: 40,
+          atMs: 754_321,
+          clock: { remainingMs: [245_000, 0], presentingMs: [0, 1_250], runningSeat: 1 },
+        },
+        86,
+      ),
+    ).toBe("#86 expireMatchTimer seat 1 sv=40 t=754.3s clock=245.0s/0.0s running=1 presenting=0.0s/1.3s");
   });
 });
 

@@ -66,6 +66,16 @@ describe("exportPlayerReplay", () => {
     expect(last.events.map((event) => event.kind)).toContain("gameOver");
   }, 120_000);
 
+  it("times frames by when their inputs were logged", async () => {
+    const timed = structuredClone(record);
+    timed.inputs.forEach((input, index) => (input.atMs = index * 10_000));
+    const replay = open((await exportPlayerReplay(timed)).file);
+
+    const lastInputAt = (timed.inputs.length - 1) * 10_000;
+    expect(replay.frames.at(-1)!.atMs).toBeGreaterThanOrEqual(lastInputAt);
+    expect(replay.frames.at(-1)!.atMs).toBeLessThan(lastInputAt + 1_000);
+  }, 120_000);
+
   it("paces frames in order, redacts hidden zones and records only the shared batch events", async () => {
     const replay = open((await exportPlayerReplay(record)).file);
 

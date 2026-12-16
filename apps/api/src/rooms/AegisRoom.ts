@@ -171,6 +171,7 @@ import { connectionDropStore } from "#api/connections/runtime";
 import { parseConnectionReport } from "#api/connections/parseConnectionReport";
 import { hasBlockedWord, maskBlockedWords } from "../moderation/blockedWords.js";
 import type {
+  ReplayClock,
   ReplayDeck,
   ReplayDeckRules,
   ReplayHeaderLine,
@@ -3858,8 +3859,14 @@ export class AegisRoom extends Room<{
       stateVersion: this.state.stateVersion,
       engineEvents: this.engineEvents,
       ...(this.replaySite ? { site: this.replaySite } : {}),
+      ...this.replayClockField(),
       ...input,
     } satisfies ReplayInputLine);
+  }
+
+  private replayClockField(): { clock?: ReplayClock } {
+    const clock = this.matchClock?.replayClock(performance.now());
+    return clock ? { clock } : {};
   }
 
   /**
@@ -4310,6 +4317,7 @@ export class AegisRoom extends Room<{
         stateVersion: this.state.stateVersion,
         replaySeq,
         engineEvents: this.engineEvents,
+        ...this.replayClockField(),
       });
       try {
         const inputSeat = this.engine.inputSeat;
