@@ -1,4 +1,16 @@
 {
+  "releases.1.89.14-beta.summary": {
+    "en": "Ranked search finds opponents faster.",
+    "pt-BR": "A busca ranqueada encontra oponentes mais rápido.",
+    "es": "La búsqueda clasificatoria encuentra rivales más rápido.",
+    "it": "La ricerca classificata trova avversari più in fretta."
+  },
+  "releases.1.89.14-beta.fix.rankedSearch": {
+    "en": "Ranked search now widens as you wait, even when your opponent just joined. Players with a rating far from the average no longer wait indefinitely, and the search reaches its full range after one minute.",
+    "pt-BR": "A busca ranqueada agora se amplia enquanto você espera, mesmo quando o oponente acabou de entrar. Jogadores com rating distante da média não esperam mais indefinidamente, e a busca atinge o alcance máximo após um minuto.",
+    "es": "La búsqueda clasificatoria ahora se amplía mientras esperas, incluso cuando tu rival acaba de entrar. Los jugadores con un rating lejano a la media ya no esperan indefinidamente, y la búsqueda alcanza su rango máximo tras un minuto.",
+    "it": "La ricerca classificata ora si amplia mentre aspetti, anche quando l'avversario è appena entrato. I giocatori con un rating lontano dalla media non aspettano più all'infinito, e la ricerca raggiunge l'ampiezza massima dopo un minuto."
+  },
   "releases.1.89.13-beta.summary": {
     "en": "Digimon that will be deleted at the end of the turn now show a marker, plus four rules and text fixes.",
     "pt-BR": "Digimon que serão deletados no fim do turno agora mostram um marcador, além de quatro correções de regras e texto.",
