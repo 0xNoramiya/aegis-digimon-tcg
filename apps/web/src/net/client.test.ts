@@ -211,6 +211,32 @@ describe("room-scoped deployment affinity", () => {
     expect(create).toHaveBeenCalledOnce();
   });
 
+  it("creates a fresh bot room when the first one never finishes joining", async () => {
+    vi.useFakeTimers();
+    onTestFinished(() => {
+      vi.useRealTimers();
+    });
+    const leave = vi.fn(async () => 1000);
+    const lateRoom = { ...room("late-bot-room"), leave } as unknown as Room<GameState>;
+    let finishLateJoin: (joined: Room<GameState>) => void = () => undefined;
+    const botRoom = room("bot-room");
+    const create = vi
+      .fn<ColyseusClientPort["create"]>()
+      .mockImplementationOnce(() => new Promise((resolve) => (finishLateJoin = resolve)))
+      .mockResolvedValueOnce(botRoom);
+    const client = router({
+      manifest: { version: 1, active: { slot: "green", revision: "new" }, draining: [] },
+      blue: clientPort(),
+      green: clientPort({ create }),
+    });
+    const created = client.createBot(OPTIONS);
+    await vi.advanceTimersByTimeAsync(8_000);
+    await expect(created).resolves.toBe(botRoom);
+    expect(create).toHaveBeenCalledTimes(2);
+    finishLateJoin(lateRoom);
+    await vi.waitFor(() => expect(leave).toHaveBeenCalledOnce());
+  });
+
   it("creates bot matches in an isolated room instead of entering casual matchmaking", async () => {
     const botRoom = room("bot-room");
     const greenCreate = vi.fn(async () => botRoom);

@@ -64,6 +64,31 @@ interface RouterDependencies {
 
 const roomSlots = new WeakMap<AegisRoom, RoomSlot>();
 
+const BOT_JOIN_TIMEOUT_MS = 8_000;
+
+class RoomJoinTimeoutError extends Error {}
+
+function joinWithin(join: Promise<AegisRoom>, timeoutMs: number): Promise<AegisRoom> {
+  return new Promise((resolve, reject) => {
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      reject(new RoomJoinTimeoutError("room join timed out"));
+    }, timeoutMs);
+    join.then(
+      (room) => {
+        clearTimeout(timer);
+        if (timedOut) void room.leave();
+        else resolve(room);
+      },
+      (error: unknown) => {
+        clearTimeout(timer);
+        reject(error);
+      },
+    );
+  });
+}
+
 function withDeckRules(options: AegisJoinOptions): AegisJoinOptions {
   if (options.format === undefined) return options;
   const format = deckFormat(options.format, options.unlimited);
@@ -179,21 +204,24 @@ export class AegisConnectionRouter {
     return this.createBotWithFreshManifest(withDeckRules(options), false);
   }
 
-  private async createBotWithFreshManifest(options: AegisJoinOptions, retriedAfterDrain: boolean): Promise<AegisRoom> {
+  private async createBotWithFreshManifest(options: AegisJoinOptions, retried: boolean): Promise<AegisRoom> {
     const manifest = await this.dependencies.loadManifest().catch((error: unknown) => {
-      if (error instanceof DOMException && error.name === "TimeoutError" && !retriedAfterDrain) {
+      if (error instanceof DOMException && error.name === "TimeoutError" && !retried) {
         return this.dependencies.loadManifest();
       }
       throw error;
     });
     try {
-      const created = await this.client(manifest.active.slot).create(
-        ROOM_TYPE_BOT,
-        await this.withRoomTicket(options, manifest.active.slot),
+      const created = await joinWithin(
+        this.client(manifest.active.slot).create(
+          ROOM_TYPE_BOT,
+          await this.withRoomTicket(options, manifest.active.slot),
+        ),
+        BOT_JOIN_TIMEOUT_MS,
       );
       return this.remember(created, manifest.active.slot);
     } catch (error) {
-      if (!retriedAfterDrain && isDrainingResponse(error)) {
+      if (!retried && (isDrainingResponse(error) || error instanceof RoomJoinTimeoutError)) {
         return this.createBotWithFreshManifest(options, true);
       }
       throw error;
