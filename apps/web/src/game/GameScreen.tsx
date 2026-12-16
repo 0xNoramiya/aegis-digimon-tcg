@@ -442,10 +442,11 @@ function GameScreenSession({
       setBotError(t("game.botConnectionFailedDetail"));
     });
   }, [vsBot, room, status, botDeckId, botSettings, t]);
-  const botSeatPending =
-    vsBot && !botError && (status === "connecting" || status === "connected") && !bothSeated(state);
+  const botSeatConnecting = vsBot && !botError && (status === "connecting" || status === "connected");
+  const botSeatPending = botSeatConnecting && !bothSeated(state);
   useBotMatchStartDeadline({
-    waiting: botSeatPending,
+    connecting: botSeatConnecting,
+    seated: bothSeated(state),
     onExpired: () => {
       clientErrorReporter.capture({
         kind: ClientErrorKind.ERROR.value,
