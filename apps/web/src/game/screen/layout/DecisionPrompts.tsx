@@ -37,8 +37,8 @@ export interface SourceHostStep {
   /** The offered cards under the chosen Digimon; undefined while `picking`. */
   cardIds: ReadonlySet<string> | undefined;
   onChangeHost: () => void;
-  hostPermanentIds: readonly string[];
-  onChooseHost: (permanentId: string) => void;
+  sourceIds: readonly string[];
+  includesTrash: boolean;
 }
 
 export function DecisionPrompts({
@@ -151,6 +151,7 @@ export function DecisionPrompts({
       {decision && !answerOnBoard && !isArmorPurgeDecision && sourceHost?.picking ? (
         <BoardSourceHostPrompt
           sourceCardId={sourceCardId}
+          includesTrash={sourceHost.includesTrash}
           clause={clause}
           clauseEmphasis={decision.options?.effectTextEmphasis}
           onCancel={
@@ -219,8 +220,8 @@ export function DecisionPrompts({
                 onTogglePick={onTogglePick}
                 onRespond={onRespond}
                 sourcePicker={sourceHost !== undefined}
-                {...(sourceHost?.cardIds && sourceHost.hostPermanentIds.length > 1
-                  ? { onChangeSourceHost: sourceHost.onChangeHost }
+                {...(sourceHost?.cardIds && sourceHost.sourceIds.length > 1
+                  ? { onChangeSourceHost: sourceHost.onChangeHost, sourcesIncludeTrash: sourceHost.includesTrash }
                   : {})}
               />
             );

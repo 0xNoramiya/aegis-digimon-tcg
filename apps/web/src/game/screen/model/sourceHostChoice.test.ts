@@ -30,16 +30,16 @@ const sources = ["a1", "a2", "b1"].map((instanceId) => ({ instanceId, zone: "dig
 describe("source host choice", () => {
   it("groups one-card source picks by the Digimon holding them", () => {
     const choice = sourceHostChoiceFor({ decision, answerOnBoard: false, candidates: sources, battleArea });
-    expect(choice?.hostPermanentIds).toEqual(["proximamon", "canoweissmon"]);
-    expect([...choice!.cardIdsByHost.get("proximamon")!]).toEqual(["a1", "a2"]);
-    expect([...choice!.cardIdsByHost.get("canoweissmon")!]).toEqual(["b1"]);
+    expect(choice?.sourceIds).toEqual(["proximamon", "canoweissmon"]);
+    expect([...choice!.cardIdsBySource.get("proximamon")!]).toEqual(["a1", "a2"]);
+    expect([...choice!.cardIdsBySource.get("canoweissmon")!]).toEqual(["b1"]);
   });
 
   it("identifies the sole host so its source picker can open directly", () => {
     const candidates = sources.filter((candidate) => candidate.instanceId !== "b1");
     const choice = sourceHostChoiceFor({ decision, answerOnBoard: false, candidates, battleArea });
-    expect(choice?.hostPermanentIds).toEqual(["proximamon"]);
-    expect([...choice!.cardIdsByHost.get("proximamon")!]).toEqual(["a1", "a2"]);
+    expect(choice?.sourceIds).toEqual(["proximamon"]);
+    expect([...choice!.cardIdsBySource.get("proximamon")!]).toEqual(["a1", "a2"]);
   });
 
   it("groups multi-card opponent source picks without including unoffered stacks", () => {
@@ -50,8 +50,35 @@ describe("source host choice", () => {
       candidates: opponentSources,
       battleArea: [...battleArea, permanent("unoffered", ["c1"])],
     });
-    expect(choice?.hostPermanentIds).toEqual(["proximamon", "canoweissmon"]);
-    expect([...choice!.cardIdsByHost.get("proximamon")!]).toEqual(["a1", "a2"]);
+    expect(choice?.sourceIds).toEqual(["proximamon", "canoweissmon"]);
+    expect([...choice!.cardIdsBySource.get("proximamon")!]).toEqual(["a1", "a2"]);
+  });
+
+  it("offers a trash pile as a source beside the Digimon when the effect also reaches the trash", () => {
+    const choice = sourceHostChoiceFor({
+      decision,
+      answerOnBoard: false,
+      candidates: [
+        ...sources.map((source) => ({ ...source, zone: "opponentDigivolutionCards" as const })),
+        { instanceId: "t1", zone: "opponentTrash" },
+        { instanceId: "t2", zone: "opponentTrash" },
+      ],
+      battleArea,
+    });
+    expect(choice?.sourceIds).toEqual(["proximamon", "canoweissmon", "opponentTrash"]);
+    expect([...choice!.cardIdsBySource.get("opponentTrash")!]).toEqual(["t1", "t2"]);
+    expect(choice?.includesTrash).toBe(true);
+  });
+
+  it("keeps trash-only picks in the dialog", () => {
+    expect(
+      sourceHostChoiceFor({
+        decision,
+        answerOnBoard: false,
+        candidates: [{ instanceId: "t1", zone: "opponentTrash" }],
+        battleArea,
+      }),
+    ).toBeUndefined();
   });
 
   it("keeps board picks and mixed zones in one list", () => {

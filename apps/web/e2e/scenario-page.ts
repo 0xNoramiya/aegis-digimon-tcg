@@ -299,26 +299,48 @@ export class ScenarioPage {
                     ? [instanceId!]
                     : candidates.slice(0, Math.max(1, decision.options.min ?? 1))));
             const sourceHosts = state.players.flatMap((player) => [...player.battleArea]);
-            const hostForSource = (id: string) =>
-              sourceHosts.find((host) => host.stack.some((card) => card.instanceId === id));
+            const sourceFor = (id: string) => {
+              const host = sourceHosts.find((entry) => entry.stack.some((card) => card.instanceId === id));
+              if (host)
+                return {
+                  id: host.permanentId,
+                  trash: false,
+                  selector: `[data-id="${host.permanentId}"][role="button"]`,
+                };
+              const trashSlot = state.players.findIndex((player) =>
+                player.trash?.some((card) => card.instanceId === id),
+              );
+              if (trashSlot === -1) return undefined;
+              const slot = trashSlot === 0 ? "you-trash" : "opp-trash";
+              return { id: slot, trash: true, selector: `.game-utility-slot--${slot} .game-pile` };
+            };
+            const stackedSources = candidates.some((id) =>
+              sourceHosts.some((host) => host.stack.some((card) => card.instanceId === id)),
+            );
             const pooledSources =
-              candidates.every((id) => hostForSource(id) !== undefined) &&
-              new Set(candidates.map((id) => hostForSource(id)!.permanentId)).size > 1;
+              stackedSources &&
+              candidates.every((id) => sourceFor(id) !== undefined) &&
+              new Set(candidates.map((id) => sourceFor(id)!.id)).size > 1;
             if (pooledSources) {
-              // The first visible control asks for a physical source host. Switching
-              // stacks is response time, so sample receipt-to-control only once.
-              const chooseHost = this.page.getByRole("region", { name: "Choose a Digimon", exact: true });
+              // The first visible control asks for a physical source. Switching
+              // sources is response time, so sample receipt-to-control only once.
+              const includesTrash = candidates.some((id) => sourceFor(id)!.trash);
+              const chooseHost = this.page.getByRole("region", {
+                name: includesTrash ? "Choose where to look" : "Choose a Digimon",
+                exact: true,
+              });
+              const chooseAnother = includesTrash ? "Choose another source" : "Choose another Digimon";
               await this.decisionReady(chooseHost, decision, selection.decisionBudgetMs);
               let openHost: string | undefined;
               let pickedCount = 0;
               for (const pickedId of pickedIds) {
-                const host = hostForSource(pickedId)!;
-                if (openHost !== host.permanentId) {
+                const source = sourceFor(pickedId)!;
+                if (openHost !== source.id) {
                   if (openHost !== undefined)
-                    await this.page.getByRole("button", { name: "Choose another Digimon", exact: true }).click();
+                    await this.page.getByRole("button", { name: chooseAnother, exact: true }).click();
                   await expect(chooseHost).toBeVisible({ timeout: 6_000 });
-                  await this.page.locator(`[data-id="${host.permanentId}"][role="button"]`).click();
-                  openHost = host.permanentId;
+                  await this.page.locator(source.selector).click();
+                  openHost = source.id;
                 }
                 const card = this.page.getByRole("dialog").locator(`[data-instance-id="${pickedId}"]`);
                 await expect(card).toBeVisible({ timeout: 6_000 });

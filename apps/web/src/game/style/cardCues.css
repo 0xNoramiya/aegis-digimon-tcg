@@ -1512,6 +1512,20 @@
     0 0 14px 2px color-mix(in srgb, var(--target-accent) 55%, transparent);
 }
 
+.game-pile--decision-source > .game-pile::before {
+  content: "";
+  position: absolute;
+  inset: -0.2rem;
+  z-index: 4;
+  pointer-events: none;
+  border: 2px solid rgb(245 250 255 / 92%);
+  border-radius: 0.65rem;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ds-game-sheet, #102536) 72%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--ds-game-sheet, #102536) 72%, transparent),
+    0 0 10px rgb(245 250 255 / 35%);
+}
+
 .game-permanent__picked-mark {
   position: absolute;
   top: var(--ds-space-1);

@@ -611,7 +611,7 @@ function GameScreenSession({
   const [shakeHandInstanceId, setShakeHandInstanceId] = useState<string | undefined>(undefined);
   // The Digimon whose digivolution cards a source pick is narrowed to. Keyed by the
   // decision, so the next decision starts back at choosing a Digimon.
-  const [chosenSourceHost, setChosenSourceHost] = useState<{ decisionId: string; permanentId: string }>();
+  const [chosenSourceHost, setChosenSourceHost] = useState<{ decisionId: string; sourceId: string }>();
   const lastPlayAttemptRef = useRef<string | undefined>(undefined);
   // Measured boxes of the permanents a target prompt is offering, for the mask.
 
@@ -1576,19 +1576,19 @@ function GameScreenSession({
     sourceHostChoice !== undefined &&
     chosenSourceHost !== undefined &&
     chosenSourceHost.decisionId === viewerDecision?.decisionId &&
-    sourceHostChoice.cardIdsByHost.has(chosenSourceHost.permanentId)
-      ? chosenSourceHost.permanentId
+    sourceHostChoice.cardIdsBySource.has(chosenSourceHost.sourceId)
+      ? chosenSourceHost.sourceId
       : undefined;
-  const onlySourceHostId =
-    sourceHostChoice?.hostPermanentIds.length === 1 ? sourceHostChoice.hostPermanentIds[0] : undefined;
+  const onlySourceHostId = sourceHostChoice?.sourceIds.length === 1 ? sourceHostChoice.sourceIds[0] : undefined;
   const chosenSourceHostId = explicitlyChosenSourceHostId ?? onlySourceHostId;
   const pickingSourceHost = sourceHostChoice !== undefined && chosenSourceHostId === undefined;
-  const chooseSourceHost = (permanentId: string | undefined) => {
+  const chooseSourceHost = (sourceId: string | undefined) => {
     if (decisionMax === 1) setPicks([]);
-    setChosenSourceHost(
-      viewerDecision && permanentId ? { decisionId: viewerDecision.decisionId, permanentId } : undefined,
-    );
+    setChosenSourceHost(viewerDecision && sourceId ? { decisionId: viewerDecision.decisionId, sourceId } : undefined);
   };
+  const trashSourceIdOf = (seat: Seat) => (seat === viewerSeat ? "trash" : "opponentTrash");
+  const isTrashSourceChoice = (seat: Seat) =>
+    pickingSourceHost && sourceHostChoice?.cardIdsBySource.has(trashSourceIdOf(seat)) === true;
   const securityDecisionTargetId =
     fieldDecision && decisionView.viewerDecision?.options?.selectionContext === "attackTarget"
       ? (["player", "opponent"].find((id) => decisionSelectable.has(id)) ?? undefined)
@@ -1653,7 +1653,13 @@ function GameScreenSession({
     const trash = seat === viewerSeat ? shownYou.trash : shownOpp.trash;
     const marked = trash.some((card) => effectSourceMarks.has(card.instanceId));
     return (
-      [trashEffectSource(seat), marked ? "game-pile--effect-marked" : undefined].filter(Boolean).join(" ") || undefined
+      [
+        trashEffectSource(seat),
+        marked ? "game-pile--effect-marked" : undefined,
+        isTrashSourceChoice(seat) ? "game-pile--decision-source" : undefined,
+      ]
+        .filter(Boolean)
+        .join(" ") || undefined
     );
   };
 
@@ -1771,10 +1777,10 @@ function GameScreenSession({
         sourceHostChoice
           ? {
               picking: pickingSourceHost,
-              cardIds: chosenSourceHostId ? sourceHostChoice.cardIdsByHost.get(chosenSourceHostId) : undefined,
+              cardIds: chosenSourceHostId ? sourceHostChoice.cardIdsBySource.get(chosenSourceHostId) : undefined,
               onChangeHost: () => chooseSourceHost(undefined),
-              hostPermanentIds: sourceHostChoice.hostPermanentIds,
-              onChooseHost: chooseSourceHost,
+              sourceIds: sourceHostChoice.sourceIds,
+              includesTrash: sourceHostChoice.includesTrash,
             }
           : undefined
       }
@@ -2134,7 +2140,7 @@ function GameScreenSession({
                 : combatWindows.allianceWindow
                   ? combatWindows.allianceWindow.eligibleAllyIds.includes(perm.permanentId)
                   : pickingSourceHost
-                    ? sourceHostChoice?.cardIdsByHost.has(perm.permanentId) === true
+                    ? sourceHostChoice?.cardIdsBySource.has(perm.permanentId) === true
                     : fieldDecision
                       ? decisionAllowsPermanent(perm)
                       : (handIsDigi && eligibleBase(perm)) ||
@@ -2145,7 +2151,7 @@ function GameScreenSession({
           (combatWindows.counterWindow !== undefined && counterPickableFieldSourceOf(perm.permanentId) !== undefined) ||
           combatWindows.blockWindow?.eligibleBlockerIds.includes(perm.permanentId) === true ||
           combatWindows.allianceWindow?.eligibleAllyIds.includes(perm.permanentId) === true ||
-          (pickingSourceHost && sourceHostChoice?.cardIdsByHost.has(perm.permanentId) === true) ||
+          (pickingSourceHost && sourceHostChoice?.cardIdsBySource.has(perm.permanentId) === true) ||
           (fieldDecision && decisionAllowsPermanent(perm)),
       }}
       chrome={{
@@ -2154,6 +2160,8 @@ function GameScreenSession({
         dropIntentAttrs,
         baseDropIntentAttrs,
         trashEffectSource: trashChrome,
+        chooseTrashSource: (seat) =>
+          isTrashSourceChoice(seat) ? () => chooseSourceHost(trashSourceIdOf(seat)) : undefined,
       }}
       handDock={{
         handSortMode,
@@ -2281,11 +2289,11 @@ function GameScreenSession({
                   ? {
                       ...actions,
                       onYourPerm: (perm) => () => {
-                        if (sourceHostChoice?.cardIdsByHost.has(perm.permanentId)) chooseSourceHost(perm.permanentId);
+                        if (sourceHostChoice?.cardIdsBySource.has(perm.permanentId)) chooseSourceHost(perm.permanentId);
                         else setZoomCardId(perm.topCard.cardId);
                       },
                       onOppPerm: (perm) => () => {
-                        if (sourceHostChoice?.cardIdsByHost.has(perm.permanentId)) chooseSourceHost(perm.permanentId);
+                        if (sourceHostChoice?.cardIdsBySource.has(perm.permanentId)) chooseSourceHost(perm.permanentId);
                         else setZoomCardId(perm.topCard.cardId);
                       },
                     }
