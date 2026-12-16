@@ -49,7 +49,7 @@ import type { MemoryGauge } from "../MemoryGauge.js";
 import type { UseTracker } from "../effects/kernel.js";
 import type { ContinuousEffectLedger } from "../effects/continuous.js";
 import type { ModifierLedger } from "../effects/primitives.js";
-import type { SubTriggerRegistry } from "../effects/subtriggers.js";
+import type { SubTriggerRegistry, SubTriggerSubscription } from "../effects/subtriggers.js";
 import type { CollectedEffect } from "../effects/collect.js";
 import type { EffectContext, TriggerInfo } from "../effects/EffectContext.js";
 import type { EffectEnvironment } from "../effects/index.js";
@@ -265,6 +265,15 @@ export class BoardProjection {
           }),
         );
       });
+    const pendingDeletions = this.deps.subTriggers
+      .subscriptionsFor("endOfTurn", perm.permanentId)
+      .filter(({ publicBadge }) => publicBadge === "deleteAtTurnEnd");
+    const isDueThisTurn = ({ publicBadgeTurnCount, publicBadgeTurnEndSeat }: SubTriggerSubscription): boolean =>
+      publicBadgeTurnCount !== undefined
+        ? publicBadgeTurnCount === this.deps.state.turnCount
+        : publicBadgeTurnEndSeat === undefined || publicBadgeTurnEndSeat === this.deps.state.turnSeat;
+    perm.deletedAtEndOfTurn = pendingDeletions.some(isDueThisTurn);
+    perm.deletedAtEndOfNextTurn = pendingDeletions.some((subscription) => !isDueThisTurn(subscription));
     const forcedAttackGrants = this.deps.continuous
       .listCustomEffectGrants()
       .filter(

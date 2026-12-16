@@ -24,6 +24,7 @@ const restrictionIcons = {
   deDigivolveShield: Icons.DeDigivolveShield,
   deleteShield: Icons.DeleteShield,
   returnShield: Icons.ReturnShield,
+  pendingDeletion: Icons.Trash,
 } satisfies Record<NonNullable<RestrictionBadge["icon"]>, typeof Icons.Shield>;
 
 const keywordPresentations: Readonly<Record<string, { icon: typeof Icons.Shield; tone: string }>> = {

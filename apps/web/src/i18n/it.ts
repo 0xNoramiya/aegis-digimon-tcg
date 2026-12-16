@@ -1328,6 +1328,8 @@ const interfaceMessages = {
   "game.fieldEffects.untilYourActivePhase": "Fino alla tua fase di attivazione",
   "game.fieldEffects.untilOpponentActivePhase": "Fino alla fase di attivazione dell'avversario",
   "game.restriction.cannotAttack": "Non può attaccare",
+  "game.restriction.deletedAtEndOfTurn": "Eliminato a fine turno",
+  "game.restriction.deletedAtEndOfNextTurn": "Eliminato alla fine del prossimo turno",
   "game.restriction.cannotAttackPlayers": "Non può attaccare i giocatori",
   "game.restriction.cannotPlayByEffects": "Non può giocare tramite effetti",
   "game.restriction.cannotPlay": "Non può giocare",
@@ -2745,6 +2747,8 @@ const interfaceMessages = {
   "redesign.arena.restriction.cannotUnsuspendAtAll":
     "Un effetto impedisce a questo Digimon di riattivarsi, sia nella fase di riattivazione sia tramite effetti.",
   "redesign.arena.restriction.cannotAttack": "Un effetto impedisce a questo Digimon di attaccare.",
+  "redesign.arena.restriction.deletedAtEndOfTurn": "Un effetto elimina questo Digimon alla fine di questo turno.",
+  "redesign.arena.restriction.deletedAtEndOfNextTurn": "Un effetto elimina questo Digimon alla fine del prossimo turno.",
   "redesign.arena.restriction.attackTargetLocked":
     "Il bersaglio dell’attacco di questo Digimon non può cambiare, nemmeno con un blocco.",
   "redesign.arena.restriction.cannotBlock": "Un effetto impedisce a questo Digimon di bloccare.",

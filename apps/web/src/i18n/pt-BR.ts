@@ -1172,6 +1172,8 @@ export const ptBR: Record<keyof typeof en, string> = {
   "game.fieldEffects.untilYourActivePhase": "Até a sua ativação",
   "game.fieldEffects.untilOpponentActivePhase": "Até a ativação do oponente",
   "game.restriction.cannotAttack": "Não pode atacar",
+  "game.restriction.deletedAtEndOfTurn": "Deletado no fim do turno",
+  "game.restriction.deletedAtEndOfNextTurn": "Deletado no fim do próximo turno",
   "game.restriction.cannotAttackPlayers": "Não pode atacar jogadores",
   "game.restriction.cannotPlayByEffects": "Não pode jogar por efeitos",
   "game.restriction.cannotPlay": "Não pode jogar",

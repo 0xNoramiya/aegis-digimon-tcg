@@ -1424,6 +1424,8 @@ const interfaceMessages = {
   "game.fieldEffects.untilYourActivePhase": "Sampai unsuspend phase Anda",
   "game.fieldEffects.untilOpponentActivePhase": "Sampai unsuspend phase lawan",
   "game.restriction.cannotAttack": "Tidak bisa menyerang",
+  "game.restriction.deletedAtEndOfTurn": "Di-delete di akhir giliran",
+  "game.restriction.deletedAtEndOfNextTurn": "Di-delete di akhir giliran berikutnya",
   "game.restriction.cannotAttackPlayers": "Tidak bisa menyerang pemain",
   "game.restriction.cannotPlayByEffects": "Tidak bisa memainkan lewat efek",
   "game.restriction.cannotPlay": "Tidak bisa memainkan",
@@ -2947,6 +2949,8 @@ const interfaceMessages = {
   "redesign.arena.restriction.cannotUnsuspendAtAll":
     "Sebuah efek mencegah Digimon ini unsuspend, baik saat unsuspend phase maupun oleh efek.",
   "redesign.arena.restriction.cannotAttack": "Sebuah efek mencegah Digimon ini menyerang.",
+  "redesign.arena.restriction.deletedAtEndOfTurn": "Sebuah efek men-delete Digimon ini di akhir giliran ini.",
+  "redesign.arena.restriction.deletedAtEndOfNextTurn": "Sebuah efek men-delete Digimon ini di akhir giliran berikutnya.",
   "redesign.arena.restriction.attackTargetLocked":
     "Target serangan Digimon ini tidak dapat berubah, bahkan dengan memblokir.",
   "redesign.arena.restriction.cannotBlock": "Sebuah efek mencegah Digimon ini melakukan block.",

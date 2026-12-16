@@ -1421,6 +1421,8 @@ const interfaceMessages = {
   "game.fieldEffects.untilYourActivePhase": "あなたのアクティブフェイズまで",
   "game.fieldEffects.untilOpponentActivePhase": "相手のアクティブフェイズまで",
   "game.restriction.cannotAttack": "アタックできない",
+  "game.restriction.deletedAtEndOfTurn": "ターン終了時に消滅",
+  "game.restriction.deletedAtEndOfNextTurn": "次のターン終了時に消滅",
   "game.restriction.cannotAttackPlayers": "プレイヤーにアタックできない",
   "game.restriction.cannotPlayByEffects": "効果で登場できない",
   "game.restriction.cannotPlay": "登場できない",
@@ -2922,6 +2924,8 @@ const interfaceMessages = {
   "redesign.arena.restriction.cannotUnsuspendAtAll":
     "効果により、このデジモンはアクティブフェイズでも効果でもアクティブになりません。",
   "redesign.arena.restriction.cannotAttack": "効果により、このデジモンはアタックできません。",
+  "redesign.arena.restriction.deletedAtEndOfTurn": "効果により、このデジモンはこのターンの終了時に消滅します。",
+  "redesign.arena.restriction.deletedAtEndOfNextTurn": "効果により、このデジモンは次のターンの終了時に消滅します。",
   "redesign.arena.restriction.attackTargetLocked": "このデジモンのアタック対象はブロックでも変更できない。",
   "redesign.arena.restriction.cannotBlock": "効果により、このデジモンはブロックできません。",
   "redesign.arena.restriction.cannotSuspend": "効果により、このデジモンはレストできません。",

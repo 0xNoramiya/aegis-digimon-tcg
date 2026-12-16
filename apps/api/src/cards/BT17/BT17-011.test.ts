@@ -206,6 +206,7 @@ describe("BT17-011 Agunimon", () => {
     expect(s.state.memory).toBe(6);
     const stack = s.state.players[0]!.battleArea.find((p) => p.permanentId === stackId)!;
     expect(stack.stack.map(({ cardId }) => cardId)).toEqual([BURNING_GREYMON, "BT17-011"]);
+    expect(stack).toMatchObject({ deletedAtEndOfTurn: true, deletedAtEndOfNextTurn: false });
 
     await advance(s.engine).runTurn(0);
     expect(s.state.players[0]!.battleArea.some(({ permanentId }) => permanentId === stackId)).toBe(false);

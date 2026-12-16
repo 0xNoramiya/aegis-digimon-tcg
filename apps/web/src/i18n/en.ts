@@ -1169,6 +1169,8 @@ export const en = {
   "game.fieldEffects.untilYourActivePhase": "Until your unsuspend phase",
   "game.fieldEffects.untilOpponentActivePhase": "Until your opponent’s unsuspend phase",
   "game.restriction.cannotAttack": "Can't attack",
+  "game.restriction.deletedAtEndOfTurn": "Deleted at turn end",
+  "game.restriction.deletedAtEndOfNextTurn": "Deleted at next turn end",
   "game.restriction.cannotAttackPlayers": "Can't attack players",
   "game.restriction.cannotPlayByEffects": "Can't play by effects",
   "game.restriction.cannotPlay": "Can't play",
