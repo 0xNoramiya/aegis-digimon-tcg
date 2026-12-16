@@ -34,6 +34,26 @@ it("only sends code locations, match context and typed connectivity details", as
     occurredAt: "",
     release: "",
   });
+  webSentry.capture({
+    kind: ClientErrorKind.RENDER.value,
+    message: "TypeError: Failed to fetch dynamically imported module: https://example.org/assets/Lobby-private-data.js",
+    stack: "private-data",
+    signature: "private-data",
+    userAgent: "",
+    route: "",
+    occurredAt: "",
+    release: "",
+  });
+  webSentry.capture({
+    kind: ClientErrorKind.ERROR.value,
+    message: "Error: ResizeObserver loop completed with undelivered notifications.",
+    stack: "private-data",
+    signature: "private-data",
+    userAgent: "",
+    route: "",
+    occurredAt: "",
+    release: "",
+  });
   webSentry.reconnectFailed({
     roomId: "room-5",
     matchId: "00000001-0000-4000-8000-000000000000",
@@ -51,7 +71,7 @@ it("only sends code locations, match context and typed connectivity details", as
     maxMs: 9_000,
     slowReplyCount: 2,
   });
-  await vi.waitFor(() => expect(send).toHaveBeenCalledTimes(4), { timeout: 5000 });
+  await vi.waitFor(() => expect(send).toHaveBeenCalledTimes(5), { timeout: 5000 });
   const bodies = send.mock.calls.map(([, options]) => String(options?.body)).join("\n");
   expect(bodies).toContain("room-5");
   expect(bodies).toContain("main.js");
@@ -59,6 +79,9 @@ it("only sends code locations, match context and typed connectivity details", as
   expect(bodies).toContain("reconnect_failed");
   const recovered = send.mock.calls.find(([, options]) => String(options?.body).includes("dom_mutation_recovered"));
   expect(String(recovered?.[1]?.body)).toContain('"level":"warning"');
+  const chunkFailure = send.mock.calls.find(([, options]) => String(options?.body).includes("chunk_load_failed"));
+  expect(String(chunkFailure?.[1]?.body)).toContain('"level":"warning"');
+  expect(bodies).not.toContain("ResizeObserver");
   expect(bodies).toContain('"attempts":4');
   expect(bodies).toContain('"close_code":"1006"');
   expect(bodies).toContain('"hidden_at_drop":"false"');

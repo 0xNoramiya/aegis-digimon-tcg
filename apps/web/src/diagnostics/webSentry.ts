@@ -3,6 +3,7 @@ import { ClientErrorKind } from "@aegis/shared/clientErrors/ClientErrorKind";
 import type { ClientErrorReport } from "@aegis/shared/clientErrors/ClientErrorReport";
 import { buildSentryException } from "@aegis/shared/diagnostics/buildSentryException";
 import type { ConnectionReport } from "@aegis/shared/protocol/ConnectionReport";
+import { isChunkLoadError } from "@/clientErrors/isChunkLoadError";
 import type { RoomLivenessSummary } from "@/net/watchRoomLiveness";
 
 type ReconnectFailure = Partial<ConnectionReport> & { roomId?: string; matchId?: string; gameOver?: boolean };
@@ -18,6 +19,22 @@ function latencyBucket(ms: number): string {
 }
 
 const TOLERATED_MUTATION = /^Error: Tolerated (removeChild|insertBefore) of a node moved by foreign code$/;
+const WEBGL_CONTEXT_FAILURE = /^Error: THREE\.WebGLRenderer: Error creating WebGL context/;
+const BENIGN_RESIZE_OBSERVER_LOOP = /^(Error: )?ResizeObserver loop/;
+
+const ENVIRONMENT_FAILURES = [
+  {
+    matches: (message: string) => TOLERATED_MUTATION.test(message),
+    category: "dom_mutation_recovered",
+    summary: "Recovered from an external DOM mutation",
+  },
+  { matches: isChunkLoadError, category: "chunk_load_failed", summary: "Could not download a page chunk" },
+  {
+    matches: (message: string) => WEBGL_CONTEXT_FAILURE.test(message),
+    category: "webgl_unavailable",
+    summary: "The browser refused a WebGL context",
+  },
+];
 
 async function createClient() {
   const dsn = import.meta.env.VITE_SENTRY_DSN?.trim();
@@ -43,13 +60,20 @@ const ready = createClient().catch(() => undefined);
 
 export const webSentry = {
   capture({ kind, stack, matchId, roomId, message }: ClientErrorReport) {
-    if (kind === ClientErrorKind.ERROR.value && TOLERATED_MUTATION.test(message)) {
+    if (BENIGN_RESIZE_OBSERVER_LOOP.test(message)) {
+      return;
+    }
+    const environmentFailure =
+      kind === ClientErrorKind.ERROR.value || kind === ClientErrorKind.RENDER.value
+        ? ENVIRONMENT_FAILURES.find((failure) => failure.matches(message))
+        : undefined;
+    if (environmentFailure) {
       void ready
         .then((sdk) =>
           sdk?.client.captureEvent({
             level: "warning",
-            message: "Recovered from an external DOM mutation",
-            tags: buildSentryTags({ category: "dom_mutation_recovered", matchId, roomId }),
+            message: environmentFailure.summary,
+            tags: buildSentryTags({ category: environmentFailure.category, matchId, roomId }),
           }),
         )
         .catch(() => undefined);
