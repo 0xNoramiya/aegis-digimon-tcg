@@ -1,4 +1,16 @@
 {
+  "releases.1.89.12-beta.summary": {
+    "en": "On phones, the Digimon you can choose from stay lit while you pick where to look.",
+    "pt-BR": "No celular, os Digimon que você pode escolher ficam destacados enquanto você escolhe onde procurar.",
+    "es": "En el móvil, los Digimon que puedes elegir quedan iluminados mientras eliges dónde buscar.",
+    "it": "Sul telefono, i Digimon che puoi scegliere restano illuminati mentre scegli dove cercare."
+  },
+  "releases.1.89.12-beta.fix.sourceShade": {
+    "en": "On phones in portrait, the board shade no longer covers the opponent's Digimon you can pick from. They stay lit, like on desktop.",
+    "pt-BR": "No celular em modo retrato, o escurecimento do campo não cobre mais os Digimon do oponente que você pode escolher. Eles ficam destacados, como no computador.",
+    "es": "En el móvil en vertical, el oscurecimiento del tablero ya no cubre los Digimon del rival que puedes elegir. Quedan iluminados, como en el ordenador.",
+    "it": "Sul telefono in verticale, l'oscuramento del campo non copre più i Digimon dell'avversario da cui puoi scegliere. Restano illuminati, come sul computer."
+  },
   "releases.1.89.11-beta.summary": {
     "en": "Five new EX14 TERMINAL cards, a board picker for trash and digivolution card choices, and several rules and reconnection fixes.",
     "pt-BR": "Cinco novas cartas TERMINAL de EX14, escolha de lixo e cartas de digievolução direto no campo, e várias correções de regras e reconexão.",
