@@ -202,7 +202,9 @@ export function collectDeletionPending(engine: GameEngine, pool: readonly Pooled
           isLinked: false,
           maxPerTurn: -1,
           canTrigger: () => true,
-          canActivate: () => rootZoneOfLooseInstance(engine.state, instanceId) === "trash",
+          canActivate: () =>
+            rootZoneOfLooseInstance(engine.state, instanceId) === "trash" &&
+            !engine.continuous.cannotAddSecurityFromEffect(seat),
           resolve: async (ctx) => {
             if (ctx.presetOptionalAnswer === false) return;
             if (ctx.presetOptionalAnswer === true) {
