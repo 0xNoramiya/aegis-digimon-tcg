@@ -1,3 +1,4 @@
+import { isChunkLoadError } from "@/clientErrors/isChunkLoadError";
 import { lazy, type LazyExoticComponent } from "react";
 
 type LazyComponent = Awaited<ReturnType<Parameters<typeof lazy>[0]>>["default"];
@@ -14,7 +15,12 @@ export function createLazyComponent<Module, Component extends LazyComponent>({
   pick,
 }: CreateLazyComponentParams<Module, Component>): LazyExoticComponent<Component> {
   return lazy(async () => {
-    const module: Module | undefined = await load();
+    const module: Module | undefined = await load().catch((error: unknown) => {
+      if (error instanceof TypeError && isChunkLoadError(error) && navigator.onLine) {
+        return load();
+      }
+      throw error;
+    });
     if (module === undefined) {
       return reloadInProgress;
     }
