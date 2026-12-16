@@ -2712,7 +2712,9 @@ export class AegisRoom extends Room<{
       this.state.players[seat]!.reconnectGraceSeconds = this.RECONNECT_GRACE_SECONDS;
       this.resolveConnectionDrop(drop, ConnectionDropOutcome.RECONNECTED.value);
       this.reportableDropBySeat.set(seat, drop);
-      this.debug(`[AegisRoom] reconnected sessionId=${client.sessionId} seat=${seat}`);
+      this.debug(
+        `[AegisRoom] reconnected sessionId=${client.sessionId} seat=${seat} closeCode=${code} offlineMs=${Date.now() - droppedAt}`,
+      );
       this.syncMatchClock();
       this.recordReplayInput({ kind: "reconnect", seat });
       this.withBatch(() => this.engine.handleReconnect(seat));
@@ -2735,7 +2737,19 @@ export class AegisRoom extends Room<{
     } catch {
       // Grace elapsed (or room disposed) without a reconnect: resolve as a real
       // departure — the opponent wins an in-progress match.
-      this.debug(`[AegisRoom] reconnect grace elapsed sessionId=${client.sessionId} seat=${seat}`);
+      const offlineMs = Date.now() - droppedAt;
+      this.debug(
+        `[AegisRoom] reconnect grace elapsed sessionId=${client.sessionId} seat=${seat} closeCode=${code} offlineMs=${offlineMs}`,
+      );
+      apiSentry.reportExpiredReconnect({
+        closeCode: code,
+        offlineMs,
+        graceSeconds,
+        matchStarted: this.matchStartRequested,
+        vsBot: this.isBotRoom,
+        roomId: this.roomId,
+        matchId: this.state.matchLogId,
+      });
       this.resolveConnectionDrop(drop, ConnectionDropOutcome.EXPIRED.value);
       this.seatByClient.delete(client.sessionId);
       this.readyTimeout?.clear();
