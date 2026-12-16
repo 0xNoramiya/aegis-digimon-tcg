@@ -11,6 +11,16 @@ type SeatRejection = {
   roomId?: string;
 };
 
+type ExpiredReconnect = {
+  closeCode?: number;
+  offlineMs: number;
+  graceSeconds: number;
+  matchStarted: boolean;
+  vsBot: boolean;
+  roomId?: string;
+  matchId?: string;
+};
+
 type CaptureFailureParams = {
   args: unknown[];
   matchId?: string;
@@ -104,6 +114,35 @@ export function createApiSentry(dsn?: string) {
               beta_battle_room: String(betaBattleRoom),
             },
             extra: { reason: cappedReason },
+          }),
+        )
+        .catch(() => undefined);
+    },
+    reportExpiredReconnect({
+      closeCode,
+      offlineMs,
+      graceSeconds,
+      matchStarted,
+      vsBot,
+      roomId,
+      matchId,
+    }: ExpiredReconnect) {
+      if (!dsn || !shouldSend(`reconnect-expired:${roomId}:${closeCode}`)) {
+        return;
+      }
+      void ready
+        .then((sdk) =>
+          sdk?.client.captureEvent({
+            message: "Player seat released after the reconnect window",
+            level: "warning",
+            tags: {
+              ...buildSentryTags({ category: "reconnect_expired", matchId, roomId }),
+              close_code: String(closeCode ?? "none"),
+              grace_seconds: String(graceSeconds),
+              match_started: String(matchStarted),
+              vs_bot: String(vsBot),
+            },
+            extra: { offlineMs, graceSeconds },
           }),
         )
         .catch(() => undefined);

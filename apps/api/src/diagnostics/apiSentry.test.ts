@@ -60,6 +60,22 @@ it("sends sanitized errors and reports confirmed connection incidents", async ()
     expect(bodies[2]).toContain("seat_rejected");
     expect(bodies[2]).toContain("abc123");
     expect(bodies[2]).toContain("EX14-077");
+    for (let repeat = 0; repeat < 2; repeat += 1) {
+      apiSentry.reportExpiredReconnect({
+        closeCode: 1006,
+        offlineMs: 61_000,
+        graceSeconds: 60,
+        matchStarted: true,
+        vsBot: false,
+        roomId: "room-4",
+        matchId: "00000001-0000-4000-8000-000000000000",
+      });
+    }
+    await apiSentry.flush();
+    expect(bodies).toHaveLength(4);
+    expect(bodies[3]).toContain("reconnect_expired");
+    expect(bodies[3]).toContain('"close_code":"1006"');
+    expect(bodies[3]).toContain('"offlineMs":61000');
   } finally {
     server.close();
     server.closeAllConnections();

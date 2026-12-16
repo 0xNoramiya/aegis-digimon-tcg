@@ -10,12 +10,33 @@ type ReconnectFailure = Partial<ConnectionReport> & { roomId?: string; matchId?:
 
 type LatencyReport = RoomLivenessSummary & { roomId?: string; matchId?: string };
 
+type MatchContext = { roomId?: string; matchId?: string };
+
+type ReconnectSuccess = Partial<ConnectionReport> & MatchContext & { source: "socket" | "saved_session" };
+
+type RoomError = MatchContext & { code: number };
+
+type StateDecodeFailure = MatchContext & {
+  error: Error;
+  messageKind: string;
+  msSinceStateReset?: number;
+  stateResets: number;
+};
+
 const ROUTINE_LATENCY_SAMPLE_RATE = 0.1;
+const ROUTINE_RECONNECT_SAMPLE_RATE = 0.1;
 const LATENCY_BUCKETS_MS = [250, 500, 1_000, 3_000, 6_000, 12_000];
+const OFFLINE_BUCKETS_MS = [1_000, 5_000, 15_000, 30_000, 60_000, 120_000];
+const NOTABLE_OFFLINE_MS = 5_000;
+const SCHEMA_MISMATCH = /a '(\w{1,40})' was expected, but '(\w{1,40})' was provided in ([\w#]{1,80})/;
+
+function bucket(ms: number, limits: number[]): string {
+  const ceiling = limits.find((limit) => ms < limit);
+  return ceiling === undefined ? `>=${limits.at(-1)}` : `<${ceiling}`;
+}
 
 function latencyBucket(ms: number): string {
-  const ceiling = LATENCY_BUCKETS_MS.find((limit) => ms < limit);
-  return ceiling === undefined ? `>=${LATENCY_BUCKETS_MS.at(-1)}` : `<${ceiling}`;
+  return bucket(ms, LATENCY_BUCKETS_MS);
 }
 
 const TOLERATED_MUTATION = /^Error: Tolerated (removeChild|insertBefore) of a node moved by foreign code$/;
@@ -139,6 +160,69 @@ export const webSentry = {
             routine_sample: String(!notable),
           },
           extra: summary,
+        }),
+      )
+      .catch(() => undefined);
+  },
+  reconnectSucceeded({
+    matchId,
+    roomId,
+    source,
+    closeCode,
+    attempts,
+    offlineMs,
+    hiddenAtDrop,
+    onlineAtDrop,
+  }: ReconnectSuccess) {
+    const notable = (attempts ?? 0) > 1 || (offlineMs ?? 0) >= NOTABLE_OFFLINE_MS;
+    if (!notable && Math.random() >= ROUTINE_RECONNECT_SAMPLE_RATE) {
+      return;
+    }
+    void ready
+      .then((sdk) =>
+        sdk?.client.captureEvent({
+          level: "info",
+          message: "Reconnected to match",
+          tags: {
+            ...buildSentryTags({ category: "reconnect_succeeded", matchId, roomId }),
+            reconnect_source: source,
+            routine_sample: String(!notable),
+            ...(closeCode !== undefined && { close_code: String(closeCode) }),
+            ...(offlineMs !== undefined && { offline: bucket(offlineMs, OFFLINE_BUCKETS_MS) }),
+            ...(hiddenAtDrop !== undefined && { hidden_at_drop: String(hiddenAtDrop) }),
+            ...(onlineAtDrop !== undefined && { online_at_drop: String(onlineAtDrop) }),
+          },
+          extra: { closeCode, attempts, offlineMs, hiddenAtDrop, onlineAtDrop },
+        }),
+      )
+      .catch(() => undefined);
+  },
+  roomError({ matchId, roomId, code }: RoomError) {
+    void ready
+      .then((sdk) =>
+        sdk?.client.captureEvent({
+          level: "warning",
+          message: "Match room reported an error",
+          tags: { ...buildSentryTags({ category: "room_error", matchId, roomId }), error_code: String(code) },
+        }),
+      )
+      .catch(() => undefined);
+  },
+  stateDecodeFailed({ matchId, roomId, error, messageKind, msSinceStateReset, stateResets }: StateDecodeFailure) {
+    const mismatch = SCHEMA_MISMATCH.exec(error.message);
+    void ready
+      .then((sdk) =>
+        sdk?.client.captureEvent({
+          level: "warning",
+          message: "Could not decode match state",
+          tags: {
+            ...buildSentryTags({ category: "state_decode_failed", matchId, roomId }),
+            message_kind: messageKind,
+            since_state_reset:
+              msSinceStateReset === undefined ? "never" : bucket(msSinceStateReset, OFFLINE_BUCKETS_MS),
+            ...(mismatch && { expected_type: mismatch[1], provided_type: mismatch[2], schema_field: mismatch[3] }),
+          },
+          extra: { msSinceStateReset, stateResets },
         }),
       )
       .catch(() => undefined);

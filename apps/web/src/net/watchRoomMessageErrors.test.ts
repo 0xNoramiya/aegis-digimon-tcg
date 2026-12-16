@@ -44,6 +44,7 @@ describe("room message decoding recovery", () => {
     s.receive([Protocol.ROOM_DATA, 161, 120, 42]);
     expect(s.report).toHaveBeenCalledExactlyOnceWith(
       expect.objectContaining({ message: "Unexpected end of MessagePack data" }),
+      "message",
     );
     expect(s.close).toHaveBeenCalledExactlyOnceWith(CloseCode.MAY_TRY_RECONNECT);
     expect(receiveData).not.toHaveBeenCalled();
@@ -59,13 +60,13 @@ describe("room message decoding recovery", () => {
     });
     room.connection.events.onmessage = decode;
     const close = vi.spyOn(room.connection, "close").mockImplementation(() => {});
-    const report = vi.fn<(error: Error) => void>();
+    const report = vi.fn<(error: Error, messageKind: string) => void>();
     watchRoomMessageErrors({ room, report });
     const patch = new MessageEvent("message", { data: new Uint8Array([Protocol.ROOM_STATE_PATCH]).buffer });
     room.connection.events.onmessage?.(patch);
     room.connection.events.onmessage?.(patch);
     expect(decode).toHaveBeenCalledOnce();
-    expect(report).toHaveBeenCalledExactlyOnceWith(error);
+    expect(report).toHaveBeenCalledExactlyOnceWith(error, "patch");
     expect(close).toHaveBeenCalledExactlyOnceWith(CloseCode.MAY_TRY_RECONNECT);
   });
 

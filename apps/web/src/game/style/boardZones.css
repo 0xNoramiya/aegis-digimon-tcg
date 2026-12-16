@@ -24,6 +24,31 @@
   animation: battle-breeding-dim var(--t-dialog-in, 180ms) ease-out both;
 }
 
+.game-board[data-source-pick] {
+  isolation: isolate;
+}
+
+.game-source-pick-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: rgb(4 9 18 / 62%);
+  animation: battle-breeding-dim var(--t-dialog-in, 180ms) ease-out both;
+}
+
+.game-board[data-source-pick] .game-permanent--candidate {
+  z-index: 21;
+}
+
+.game-board[data-source-pick] :has(> .game-pile--decision-source) {
+  z-index: 21 !important;
+}
+
+.game-board[data-source-pick] :has(> .game-pile--decision-source) > :not(.game-pile--decision-source) {
+  filter: brightness(0.38);
+}
+
 @keyframes battle-breeding-dim {
   from {
     opacity: 0;

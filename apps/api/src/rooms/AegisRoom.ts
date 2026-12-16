@@ -1,3 +1,4 @@
+import type { Encoder } from "@colyseus/schema";
 import { connectionIncidentMonitor } from "#api/connections/incidentMonitor";
 import type { ConnectionIncidentMonitor } from "#api/connections/ConnectionIncidentMonitor";
 import { INCIDENT_RECONNECT_SECONDS } from "@aegis/shared/protocol/incidentReconnectSeconds";
@@ -1300,6 +1301,13 @@ export class AegisRoom extends Room<{
                 ? stamped
                 : { ...stamped, eligibleCounters: [] },
             );
+          }
+        } else if (event.kind === "cardsMoved" && event.ownerOnlyCardIds !== undefined) {
+          const { ownerOnlyCardIds, ...shared } = event;
+          const stamped = this.stamp(shared);
+          const ownerView = { ...stamped, cardIds: ownerOnlyCardIds };
+          for (const client of this.clients) {
+            client.send(EVENT_CHANNEL, this.seatByClient.get(client.sessionId) === event.seat ? ownerView : stamped);
           }
         } else {
           this.broadcast(EVENT_CHANNEL, this.stamp(event));
@@ -2661,7 +2669,7 @@ export class AegisRoom extends Room<{
       return;
     }
 
-    if (this.closedByServer && this.matchStartRequested && !this.state.gameOver) {
+    if (this.closedByServer) {
       await this.releaseSeatWithoutResult(client, accountId);
       return;
     }
@@ -2704,7 +2712,9 @@ export class AegisRoom extends Room<{
       this.state.players[seat]!.reconnectGraceSeconds = this.RECONNECT_GRACE_SECONDS;
       this.resolveConnectionDrop(drop, ConnectionDropOutcome.RECONNECTED.value);
       this.reportableDropBySeat.set(seat, drop);
-      this.debug(`[AegisRoom] reconnected sessionId=${client.sessionId} seat=${seat}`);
+      this.debug(
+        `[AegisRoom] reconnected sessionId=${client.sessionId} seat=${seat} closeCode=${code} offlineMs=${Date.now() - droppedAt}`,
+      );
       this.syncMatchClock();
       this.recordReplayInput({ kind: "reconnect", seat });
       this.withBatch(() => this.engine.handleReconnect(seat));
@@ -2727,7 +2737,19 @@ export class AegisRoom extends Room<{
     } catch {
       // Grace elapsed (or room disposed) without a reconnect: resolve as a real
       // departure — the opponent wins an in-progress match.
-      this.debug(`[AegisRoom] reconnect grace elapsed sessionId=${client.sessionId} seat=${seat}`);
+      const offlineMs = Date.now() - droppedAt;
+      this.debug(
+        `[AegisRoom] reconnect grace elapsed sessionId=${client.sessionId} seat=${seat} closeCode=${code} offlineMs=${offlineMs}`,
+      );
+      apiSentry.reportExpiredReconnect({
+        closeCode: code,
+        offlineMs,
+        graceSeconds,
+        matchStarted: this.matchStartRequested,
+        vsBot: this.isBotRoom,
+        roomId: this.roomId,
+        matchId: this.state.matchLogId,
+      });
       this.resolveConnectionDrop(drop, ConnectionDropOutcome.EXPIRED.value);
       this.seatByClient.delete(client.sessionId);
       this.readyTimeout?.clear();
@@ -3387,6 +3409,12 @@ export class AegisRoom extends Room<{
     // move left one more phantom copy in the player's own hand. Refreshing per patch closes
     // the whole class: `unlockInto` is add-only and idempotent, so this is safe to repeat.
     this.rebuildClientViews();
+  }
+
+  private discardChangesCoveredByFullState(): void {
+    const serializer = Reflect.get(this, "_serializer") as { encoder: Encoder };
+    serializer.encoder.discardChanges();
+    for (const client of this.clients) client.view?.changes.clear();
   }
 
   /**
@@ -4550,6 +4578,7 @@ export class AegisRoom extends Room<{
       this.combatWindowTimeout = undefined;
       this.combatWindowTimeoutKey = undefined;
       this.openSecurityReveal = undefined;
+      this.matchEndEvents = [];
       const restored = rebuilt.state;
       restored.matchId = previous.matchId;
       restored.matchLogId = previous.matchLogId;
@@ -4602,6 +4631,7 @@ export class AegisRoom extends Room<{
           room.sendFullState(client);
         }
       }
+      this.discardChangesCoveredByFullState();
       this.broadcastPatch();
       rebuilt.activate(this.guardedEngineHooks());
       this.refreshRollbackAvailability();

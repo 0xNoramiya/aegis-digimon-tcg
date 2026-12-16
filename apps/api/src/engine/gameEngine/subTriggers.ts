@@ -700,6 +700,10 @@ export function armedAsPendingCollected(engine: GameEngine, items: readonly Arme
         ...collected.effect,
         canActivate: () => stillPending() && subTriggerHasLegalOutcome(item),
         lacksLegalOutcome: () => stillPending() && !subTriggerHasLegalOutcome(item),
+        retirePending: () => {
+          engine.parkedEntrySubTriggers = engine.parkedEntrySubTriggers.filter((entry) => entry !== item);
+          engine.pendingWindowSubTriggers = engine.pendingWindowSubTriggers.filter((entry) => entry !== item);
+        },
         resolve: async (resolverCtx: EffectContext) => {
           // Retire the pending trigger before its body can open another window, mirroring
           // `resolutionDeps.onResolving` for the printed half of the same pool.

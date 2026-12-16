@@ -107,6 +107,7 @@ export function DecisionOverlay({
   onTogglePick,
   onRespond,
   onChangeSourceHost,
+  sourcesIncludeTrash = false,
   sourcePicker = onChangeSourceHost !== undefined,
   confirmLabel,
   contextText,
@@ -126,6 +127,7 @@ export function DecisionOverlay({
    * only those cards, without the effect text, and offers to go back to choosing a Digimon.
    */
   onChangeSourceHost?: () => void;
+  sourcesIncludeTrash?: boolean;
   sourcePicker?: boolean;
 }) {
   const getCardName = useTranslatedCardName();
@@ -137,6 +139,9 @@ export function DecisionOverlay({
   const wideDialog = useMediaQuery(WIDE_DIALOG_QUERY);
   const selectedSourceHostCardId = sourcePicker
     ? candidates.find((candidate) => candidate.hostCardId)?.hostCardId
+    : undefined;
+  const selectedTrashSourceZone = sourcePicker
+    ? candidates.find((candidate) => candidate.zone === "trash" || candidate.zone === "opponentTrash")?.zone
     : undefined;
   const headerCardId = selectedSourceHostCardId ?? sourceCardId;
   const min = decisionSelectionMin(request);
@@ -333,6 +338,8 @@ export function DecisionOverlay({
   }
   if (selectedSourceHostCardId) {
     headerTitle = getCardName(selectedSourceHostCardId);
+  } else if (selectedTrashSourceZone) {
+    headerTitle = t(`overlay.candidateZone.${selectedTrashSourceZone}`);
   }
 
   const boardReturn = isViewingBoard ? (
@@ -515,7 +522,7 @@ export function DecisionOverlay({
               </div>
               {onChangeSourceHost ? (
                 <Button size="sm" variant="ghost" icon={Icons.ArrowLeft} onClick={onChangeSourceHost}>
-                  {t("overlay.chooseAnotherSourceHost")}
+                  {t(sourcesIncludeTrash ? "overlay.chooseAnotherSource" : "overlay.chooseAnotherSourceHost")}
                 </Button>
               ) : null}
             </div>
