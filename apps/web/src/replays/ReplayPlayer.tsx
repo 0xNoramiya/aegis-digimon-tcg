@@ -24,7 +24,12 @@ import { useReplayAnnotations } from "@/replays/annotations/useReplayAnnotations
 import { buildReplayAnnotationEntries } from "@/replays/annotations/buildReplayAnnotationEntries";
 import { ReplayLogCopyButton } from "@/replays/ReplayLogCopyButton";
 import type { DeckListing } from "@/game/decks";
-import { ReplayDecisionPanel } from "@/replays/ReplayDecisionPanel";
+import { ReplayDecisionPanel } from "@/replays/decisions/ReplayDecisionPanel";
+import { listReplayDecisions } from "@/replays/decisions/listReplayDecisions";
+import { readReplayDecisionPreferences } from "@/replays/decisions/readReplayDecisionPreferences";
+import { saveReplayDecisionPreferences } from "@/replays/decisions/saveReplayDecisionPreferences";
+import type { WindowPosition } from "@/game/chat/useDraggableWindow";
+import { Signpost } from "lucide-react";
 
 const emptyDeck = { mainDeck: [], eggDeck: [] };
 const ANNOTATION_SHEET_QUERY = "(width < 600px)";
@@ -65,8 +70,8 @@ export function ReplayPlayer({
   const [skipThinking, setSkipThinking] = useState(true);
   const [deckSeat, setDeckSeat] = useState<Seat>();
   const [showHand, setShowHand] = useState(true);
-  const [showDecisions, setShowDecisions] = useState(true);
-  const [dismissedDecisionsAt, setDismissedDecisionsAt] = useState<number>();
+  const [decisionPreferences, setDecisionPreferences] = useState(readReplayDecisionPreferences);
+  const [pinnedDecision, setPinnedDecision] = useState<{ number: number; frame: number }>();
   const [viewerSeat, setViewerSeat] = useState<Seat>(replay.viewerSeat === 1 ? 1 : 0);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [annotationsOpen, setAnnotationsOpen] = useState(false);
@@ -116,11 +121,34 @@ export function ReplayPlayer({
   const result = useMemo(() => getReplayResult({ replay, viewerSeat }), [replay, viewerSeat]);
   const state = useMemo(() => playbackState(replay, cursor.index, showHand), [replay, cursor.index, showHand]);
   const decisionStart = cursor.animate ? cursor.from : cursor.index;
-  const decisions = useMemo(
-    () => replay.frames.slice(decisionStart, cursor.index + 1).flatMap((frame) => frame.decisions ?? []),
-    [replay, decisionStart, cursor.index],
+  const decisionEntries = useMemo(() => listReplayDecisions(replay), [replay]);
+  const decisionEntry =
+    (pinnedDecision?.frame === cursor.index ? decisionEntries[pinnedDecision.number - 1] : undefined) ??
+    decisionEntries.filter((entry) => entry.frame <= cursor.index).at(-1);
+  const decisionLive = decisionEntry !== undefined && decisionEntry.frame >= decisionStart;
+  const decisionsVisible = decisionPreferences.visible && decisionEntry !== undefined;
+  const decisionHolds = decisionsVisible && decisionLive && !decisionPreferences.minimized;
+  const updateDecisionPreferences = useCallback(
+    (change: Partial<typeof decisionPreferences>) =>
+      setDecisionPreferences((current) => {
+        const next = { ...current, ...change };
+        saveReplayDecisionPreferences(next);
+        return next;
+      }),
+    [],
   );
-  const decisionsVisible = showDecisions && decisions.length > 0 && dismissedDecisionsAt !== cursor.index;
+  const placeDecisionPanel = useCallback(
+    (position: WindowPosition | undefined) => {
+      if (position) updateDecisionPreferences({ position });
+    },
+    [updateDecisionPreferences],
+  );
+  function showDecision(number: number) {
+    const target = decisionEntries[number - 1];
+    if (!target) return;
+    setPinnedDecision({ number, frame: target.frame });
+    if (target.frame !== cursor.index) seek(target.frame);
+  }
   const probe = useMemo<PresentationProbe>(
     () => ({
       onQueue(next) {
@@ -215,7 +243,7 @@ export function ReplayPlayer({
         setJumping(false);
         return;
       }
-      const hold = decisionsVisible ? DECISION_HOLD_MS : 0;
+      const hold = decisionHolds ? DECISION_HOLD_MS : 0;
       if (clock.elapsed() < frameDelay(replay, cursor.index, 1, skipThinking) + hold) return;
       clock.reset();
       setSettled(false);
@@ -227,7 +255,7 @@ export function ReplayPlayer({
       }));
     }, 50);
     return () => clearInterval(interval);
-  }, [clock, playing, jumping, atEnd, replay, cursor.index, skipThinking, decisionsVisible]);
+  }, [clock, playing, jumping, atEnd, replay, cursor.index, skipThinking, decisionHolds]);
   useEffect(() => {
     const element = surface.current;
     if (!element) return;
@@ -400,13 +428,26 @@ export function ReplayPlayer({
             onExit={onClose}
           />
         </div>
-        {decisionsVisible && !resultVisible ? (
+        {decisionsVisible && decisionEntry && !resultVisible ? (
           <ReplayDecisionPanel
-            key={cursor.index}
-            decisions={decisions}
-            states={[replay.frames[Math.max(0, decisionStart - 1)]!.state, replay.frames[cursor.index]!.state]}
+            entry={decisionEntry}
+            total={decisionEntries.length}
+            live={decisionLive}
+            turn={replay.frames[decisionEntry.frame]!.state.turnCount}
+            states={[
+              replay.frames[Math.max(0, decisionEntry.frame - 1)]!.state,
+              replay.frames[decisionEntry.frame]!.state,
+            ]}
             players={replay.players}
-            onClose={() => setDismissedDecisionsAt(cursor.index)}
+            minimized={decisionPreferences.minimized}
+            savedPosition={decisionPreferences.position}
+            onPrevious={decisionEntry.number > 1 ? () => showDecision(decisionEntry.number - 1) : undefined}
+            onNext={
+              decisionEntry.number < decisionEntries.length ? () => showDecision(decisionEntry.number + 1) : undefined
+            }
+            onMinimizedChange={(minimized) => updateDecisionPreferences({ minimized })}
+            onPositionChange={placeDecisionPanel}
+            onClose={() => updateDecisionPreferences({ visible: false })}
           />
         ) : null}
         {resultVisible ? (
@@ -491,6 +532,18 @@ export function ReplayPlayer({
         >
           <Icons.FileText size={20} />
         </button>
+        {decisionEntries.length > 0 ? (
+          <button
+            type="button"
+            className="replay-player__tool"
+            aria-label={t("replay.decision.show")}
+            title={t("replay.decision.show")}
+            aria-pressed={decisionPreferences.visible}
+            onClick={() => updateDecisionPreferences({ visible: !decisionPreferences.visible })}
+          >
+            <Signpost size={20} aria-hidden="true" />
+          </button>
+        ) : null}
         <button
           type="button"
           className="replay-player__tool"
@@ -605,7 +658,11 @@ export function ReplayPlayer({
               </summary>
               <div className="replay-controls__settings">
                 <div className="replay-controls__group">
-                  <Switch checked={showDecisions} label={t("replay.decision.show")} onChange={setShowDecisions} />
+                  <Switch
+                    checked={decisionPreferences.visible}
+                    label={t("replay.decision.show")}
+                    onChange={(visible) => updateDecisionPreferences({ visible })}
+                  />
                   <Switch
                     checked={skipThinking}
                     label={t("replay.skipThinking")}
