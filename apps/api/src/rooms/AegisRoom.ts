@@ -334,6 +334,7 @@ export interface AegisJoinOptions extends SeatJoinOptions {
    * at the viewer's Effect speed, so a bot opponent need not space them out itself.
    */
   presentationPacing?: "current" | "sequential";
+  clientRevision?: string;
 }
 
 /**
@@ -2434,7 +2435,17 @@ export class AegisRoom extends Room<{
       );
     }
     this.withBatch(() => {
-      this.engine.seatPlayer(seat, client.sessionId, options);
+      try {
+        this.engine.seatPlayer(seat, client.sessionId, options);
+      } catch (error) {
+        log("player.seat.rejected", {
+          seat,
+          reason: error instanceof Error ? error.message : String(error),
+          clientRevision: typeof options.clientRevision === "string" ? options.clientRevision.slice(0, 64) : undefined,
+          betaBattleRoom: this.isBetaBattleRoom,
+        });
+        throw error;
+      }
       this.state.players[seat]!.equippedRankedTier = this.equippedRankedTierByClient.get(client.sessionId) ?? "";
       this.state.players[seat]!.avatarUrl = this.liveAvatarUrlByClient.get(client.sessionId) ?? "";
     });

@@ -225,6 +225,7 @@ export function GameScreen(props: Omit<Parameters<typeof GameScreenSession>[0], 
         ((startMode === "bot" || startMode === "private_host" || startMode === "private_guest") && unlimited === true),
       betaBattleMode: startMode === "beta" || (startMode === "bot" && betaBattleMode === true),
       presentationPacing,
+      clientRevision: import.meta.env.VITE_AEGIS_REVISION,
     }),
     [joinOptions, startMode, betaBattleMode, unlimited, presentationPacing, spectating],
   );
