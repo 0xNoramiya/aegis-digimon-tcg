@@ -1659,6 +1659,7 @@ const interfaceMessages = {
   "overlay.activatePartitionPrompt": "《分割》を発動しますか？",
   "overlay.activateBlitzPrompt": "《ブリッツ》を発動しますか？",
   "overlay.digivolveHostPrompt": "進化させるカードを選んでください。",
+  "overlay.linkRecipientPrompt": "{card}をリンクするデジモンを選んでください（{position}/{total}）。",
   "overlay.armorPurgePrompt": "《アーマー解除》を使いますか？",
   "overlay.attackAlreadyResolving": "このアタックの処理中は、別のアタックを開始できません。",
   "overlay.deckTop": "デッキの一番上",

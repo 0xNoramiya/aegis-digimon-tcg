@@ -250,7 +250,8 @@ export async function runLink(ctx: EffectContext, action: Extract<Action, { kind
   };
   if (action.recipient !== undefined && action.recipientPerCard === true) {
     const groups = new Map<string, string[]>();
-    for (const instanceId of chosen) {
+    for (const [index, instanceId] of chosen.entries()) {
+      const linkCardId = hostedCandidates.find((candidate) => candidate.instanceId === instanceId)?.cardId;
       const admits = hostingRecipients.filter((permanent) =>
         candidatesHostedBy(permanent).some((candidate) => candidate.instanceId === instanceId),
       );
@@ -258,7 +259,15 @@ export async function runLink(ctx: EffectContext, action: Extract<Action, { kind
       const picked =
         admits.length === 1
           ? [admits[0]!.permanentId]
-          : await ctx.ask.chooseTargets(ctx, { candidates: admits.map((p) => p.permanentId), min: 1, max: 1 });
+          : await ctx.ask.chooseTargets(ctx, {
+              candidates: admits.map((p) => p.permanentId),
+              min: 1,
+              max: 1,
+              promptKey: "linkRecipient",
+              ...(linkCardId === undefined
+                ? {}
+                : { linkCard: { cardId: linkCardId, position: index + 1, total: chosen.length } }),
+            });
       const pickedId = picked[0];
       if (pickedId === undefined) continue;
       groups.set(pickedId, [...(groups.get(pickedId) ?? []), instanceId]);

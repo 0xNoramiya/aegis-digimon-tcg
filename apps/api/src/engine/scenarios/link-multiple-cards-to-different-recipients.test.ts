@@ -46,5 +46,9 @@ describe("Link effect that links several cards to any of your Digimon", () => {
     expect(s.perm("vulcanusmon").linked.map((card) => card.instanceId)).toEqual([s.inst("firstLink").instanceId]);
     expect(s.perm("orochimon").linked.map((card) => card.instanceId)).toEqual([s.inst("secondLink").instanceId]);
     expect(s.state.memory).toBe(0);
+    expect(s.decisions.filter(({ req }) => req.kind === "chooseTargets").map(({ req }) => req.options)).toEqual([
+      expect.objectContaining({ promptKey: "linkRecipient", linkCard: { cardId: "BT25-100", position: 1, total: 2 } }),
+      expect.objectContaining({ promptKey: "linkRecipient", linkCard: { cardId: "BT25-100", position: 2, total: 2 } }),
+    ]);
   });
 });
