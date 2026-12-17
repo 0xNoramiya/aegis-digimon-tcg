@@ -18,7 +18,7 @@ export function buildReplayDecisionLogEntries({ replay, through, getCardName, t 
     const states = [replay.frames[Math.max(0, index - 1)]!.state, frame.state];
     frame.decisions?.forEach((decision, position) => {
       const seat = replayDecisionSeat(decision);
-      const { question, answer, cardIds } = describeReplayDecision({ decision, states, getCardName, t });
+      const { question, answer, cardIds, list } = describeReplayDecision({ decision, states, getCardName, t });
       entries.push({
         id: `decision-${index}-${position}`,
         seq: lastSeq + (position + 1) / 100,
@@ -27,8 +27,9 @@ export function buildReplayDecisionLogEntries({ replay, through, getCardName, t 
         phase: frame.state.phase,
         actorSeat: seat,
         kind: seat === replay.viewerSeat ? "you" : "opp",
-        text: t("replay.decision.logLine", { name: replay.players[seat] ?? "", question, answer }),
+        text: t("replay.decision.logLine", { name: replay.players[seat] ?? "", question, answer }).trim(),
         cardIds,
+        ...(list ? { list } : {}),
       });
     });
     for (const event of frame.events) lastSeq = Math.max(lastSeq, event.seq);

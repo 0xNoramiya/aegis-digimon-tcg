@@ -90,3 +90,52 @@ it("shows the effect when a selection prompt only names its card", () => {
     "name:EX13-045 — [Your Turn] Choose 1 card",
   );
 });
+
+it("lists ordered cards one per row", () => {
+  const decision = {
+    request: {
+      decisionId: "d",
+      seat: 0,
+      kind: "orderCards",
+      promptText: "Choose the card order",
+      options: {
+        visibleCards: [
+          { instanceId: "a", cardId: "LM-029" },
+          { instanceId: "b", cardId: "ST22-04" },
+        ],
+      },
+    },
+    response: { kind: "orderCards", order: ["b", "a"] },
+  } as unknown as ReplayDecision;
+
+  expect(describeReplayDecision({ decision, states: [], getCardName, t })).toEqual({
+    question: "Choose the card order",
+    answer: "",
+    cardIds: ["ST22-04", "LM-029"],
+    list: {
+      ordered: true,
+      items: [
+        { cardId: "ST22-04", text: "name:ST22-04" },
+        { cardId: "LM-029", text: "name:LM-029" },
+      ],
+    },
+  });
+});
+
+it("keeps a single selected card inline", () => {
+  const decision = {
+    request: {
+      decisionId: "d",
+      seat: 0,
+      kind: "selectCards",
+      promptText: "Choose 1 card",
+      options: { visibleCards: [{ instanceId: "a", cardId: "ST22-03" }] },
+    },
+    response: { kind: "selectCards", instanceIds: ["a"] },
+  } as unknown as ReplayDecision;
+
+  const description = describeReplayDecision({ decision, states: [], getCardName, t });
+
+  expect(description.answer).toBe("name:ST22-03");
+  expect(description.list).toBeUndefined();
+});

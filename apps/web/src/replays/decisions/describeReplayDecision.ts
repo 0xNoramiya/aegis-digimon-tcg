@@ -2,6 +2,7 @@ import type { GameState } from "@aegis/shared";
 import { getCardDefinition } from "@aegis/shared/cards/registry";
 import type { ReplayActionDecision, ReplayDecision, ReplayPromptDecision } from "@aegis/shared/replays/ReplayDecision";
 import type { Translate, TranslationKey } from "@/i18n/translationTypes";
+import type { LogList } from "@/game/log/LogEntry";
 import { knownReplayCards, type KnownReplayCard } from "@/replays/decisions/knownReplayCards";
 
 type Params = {
@@ -15,11 +16,13 @@ export interface ReplayDecisionDescription {
   question: string;
   answer: string;
   cardIds: string[];
+  list?: LogList;
 }
 
 type Helpers = {
   named: (ids: readonly (string | undefined)[]) => KnownReplayCard[];
-  listed: (found: readonly KnownReplayCard[], numbered?: boolean) => string;
+  listed: (found: readonly KnownReplayCard[]) => string;
+  listOf: (found: readonly KnownReplayCard[], ordered: boolean) => LogList;
   yesNo: (accept: boolean) => string;
   getCardName: (cardId: string) => string;
   t: Translate;
@@ -43,8 +46,11 @@ export function describeReplayDecision({ decision, states, getCardName, t }: Par
         const card = id === undefined ? undefined : cards.get(id);
         return card ? [card] : [];
       }),
-    listed: (found, numbered = false) =>
-      found.map((card, index) => `${numbered ? `${index + 1}. ` : ""}${getCardName(card.cardId)}`).join(", "),
+    listed: (found) => found.map((card) => getCardName(card.cardId)).join(", "),
+    listOf: (found, ordered) => ({
+      ordered,
+      items: found.map((card) => ({ cardId: card.cardId, text: getCardName(card.cardId) })),
+    }),
     yesNo: (accept) => t(accept ? "replay.decision.yes" : "replay.decision.no"),
     getCardName,
     t,
@@ -54,14 +60,28 @@ export function describeReplayDecision({ decision, states, getCardName, t }: Par
     : describeAction(decision, states[0]?.players[decision.seat]?.hand.map((card) => card.instanceId) ?? [], helpers);
 }
 
-function described(question: string, answer: string, found: readonly KnownReplayCard[] = []) {
-  return { question: question.trim().replace(/[.。．]$/u, ""), answer, cardIds: found.map((card) => card.cardId) };
+function described(
+  question: string,
+  answer: string,
+  found: readonly KnownReplayCard[] = [],
+  list?: LogList,
+): ReplayDecisionDescription {
+  return {
+    question: question.trim().replace(/[.。．]$/u, ""),
+    answer,
+    cardIds: found.map((card) => card.cardId),
+    ...(list && list.items.length > 1 ? { list } : {}),
+  };
 }
 
-function describePrompt(
-  { request, response }: ReplayPromptDecision,
-  { named, listed, yesNo, getCardName, t }: Helpers,
-): ReplayDecisionDescription {
+function describedCards(question: string, found: readonly KnownReplayCard[], empty: string, helpers: Helpers) {
+  return found.length > 1
+    ? described(question, "", found, helpers.listOf(found, false))
+    : described(question, found.length ? helpers.listed(found) : empty, found);
+}
+
+function describePrompt({ request, response }: ReplayPromptDecision, helpers: Helpers): ReplayDecisionDescription {
+  const { named, listOf, yesNo, getCardName, t } = helpers;
   const source = request.sourceCardId ? [{ cardId: request.sourceCardId }] : [];
   const options = request.options;
   const sourceName = request.sourceCardId ? getCardName(request.sourceCardId) : "";
@@ -84,32 +104,31 @@ function describePrompt(
       const assemblyCardId = options?.assemblyCardId;
       if (assemblyCardId) {
         const assemblyQuestion = t("overlay.assemblyTitle", { name: getCardName(assemblyCardId) });
-        return described(assemblyQuestion, found.length ? listed(found) : t("overlay.assemblyPlayWithout"), found);
+        return describedCards(assemblyQuestion, found, t("overlay.assemblyPlayWithout"), helpers);
       }
-      return described(question, found.length ? listed(found) : t("replay.decision.nothing"), found);
+      return describedCards(question, found, t("replay.decision.nothing"), helpers);
     }
     case "orderCards": {
       const found = named(response.order);
-      return described(question, listed(found, true), found);
+      return found.length > 1
+        ? described(question, "", found, listOf(found, true))
+        : described(question, helpers.listed(found), found);
     }
     case "orderTriggers": {
       const keys = options?.triggerKeys ?? [];
       const order = (response.orderIndexes ?? response.order.map((key) => keys.indexOf(key))).filter(
         (index) => index >= 0,
       );
-      const answer = order
-        .map((index, position) => {
-          const cardId = options?.triggerCardIds?.[index];
-          const preset = response.optionalAnswersByIndex?.[index] ?? response.optionalAnswers?.[keys[index] ?? ""];
-          const name = cardId ? getCardName(cardId) : options?.triggerDescriptions?.[index] || `#${index + 1}`;
-          return `${position + 1}. ${name}${typeof preset === "boolean" ? ` (${yesNo(preset)})` : ""}`;
-        })
-        .join(", ");
-      const found = order.flatMap((index) => {
+      const items = order.map((index) => {
         const cardId = options?.triggerCardIds?.[index];
-        return cardId ? [{ cardId }] : [];
+        const preset = response.optionalAnswersByIndex?.[index] ?? response.optionalAnswers?.[keys[index] ?? ""];
+        const name = cardId ? getCardName(cardId) : options?.triggerDescriptions?.[index] || `#${index + 1}`;
+        return { cardId, text: `${name}${typeof preset === "boolean" ? ` (${yesNo(preset)})` : ""}` };
       });
-      return described(question, answer, found);
+      const found = items.flatMap(({ cardId }) => (cardId ? [{ cardId }] : []));
+      return items.length > 1
+        ? described(question, "", found, { ordered: true, items })
+        : described(question, items[0]?.text ?? "", found);
     }
   }
 }
