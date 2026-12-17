@@ -2,6 +2,7 @@ import { useManualSignalNarration } from "@/game/manual/useManualSignalNarration
 import { Phase } from "@aegis/shared/schema/enums";
 import { CardMovePosition } from "@aegis/shared/protocol/CardMovePosition";
 import { createDiscardedSourceResolution } from "./match/present/announcements";
+import { createRevealShowcaseHold } from "./match/present/createRevealShowcaseHold";
 import { createDiscardedSourcePanels } from "./match/narration/presentableNarration";
 /* Everything the board plays back at the player because the server said
    something happened: sounds, info panels, the attack call-out and target arrow, the
@@ -74,7 +75,7 @@ export type {
 } from "./match/types";
 export { CueTrack, AttackDirection, SecurityBreakPhase } from "./match/enums";
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createStackTopResolutions } from "./match/stackTopResolutions";
 import { snapshotGameState, type StateSnapshot } from "../net/presentedState";
 import {
@@ -446,10 +447,8 @@ export function useMatchCues({
   const [drawBursts, setDrawBursts] = useState<readonly DrawBurst[]>([]);
   const [zoneShowcase, setZoneShowcase] = useState<ZoneShowcase | null>(null);
   const [revealShowcase, setRevealShowcase] = useState<RevealShowcase | null>(null);
-  const revealShowcaseHeldRef = useRef(false);
-  const holdRevealShowcase = useCallback((held: boolean) => {
-    revealShowcaseHeldRef.current = held;
-  }, []);
+  const [revealShowcaseHold] = useState(() => createRevealShowcaseHold(setRevealShowcase));
+  const { clear: clearRevealShowcase, hold: holdRevealShowcase } = revealShowcaseHold;
   const [permanentBursts, setPermanentBursts] = useState<ReadonlyMap<string, PermanentBurst>>(new Map());
   const [pendingPermanentIds, setPendingPermanentIds] = useState<ReadonlySet<string>>(new Set());
   const [phaseBanner, setPhaseBanner] = useState<PhaseBanner | null>(null);
@@ -1055,7 +1054,7 @@ export function useMatchCues({
       setPendingPermanentIds,
       setZoneShowcase,
       setRevealShowcase,
-      revealShowcaseHeldRef,
+      clearRevealShowcase,
       setPermanentBursts,
       setEffectSources,
       setDeckRiffles,
