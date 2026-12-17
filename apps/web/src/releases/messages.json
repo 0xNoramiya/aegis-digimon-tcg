@@ -1,4 +1,16 @@
 {
+  "releases.1.89.17-beta.summary": {
+    "en": "Fix for effects that trigger when several digivolution cards are trashed at once.",
+    "pt-BR": "Correção para efeitos que ativam quando várias cartas de digievolução vão para o lixo ao mesmo tempo.",
+    "es": "Corrección para efectos que se activan cuando varias cartas de digievolución van a la papelera a la vez.",
+    "it": "Correzione per gli effetti che si attivano quando più carte di digievoluzione vengono scartate insieme."
+  },
+  "releases.1.89.17-beta.fix.batchSourceTrash": {
+    "en": "When one effect trashes several digivolution cards at once, each card's trash effect now triggers. For example, two Hurricane Screw Shot cards trashed together each give 1 memory.",
+    "pt-BR": "Quando um efeito manda várias cartas de digievolução para o lixo de uma vez, o efeito de cada carta agora ativa. Por exemplo, duas Hurricane Screw Shot descartadas juntas dão 1 de memória cada.",
+    "es": "Cuando un efecto envía varias cartas de digievolución a la papelera a la vez, ahora se activa el efecto de cada carta. Por ejemplo, dos Hurricane Screw Shot descartadas juntas dan 1 de memoria cada una.",
+    "it": "Quando un effetto scarta più carte di digievoluzione insieme, ora si attiva l'effetto di ciascuna carta. Ad esempio, due Hurricane Screw Shot scartate insieme danno 1 memoria ciascuna."
+  },
   "releases.1.89.16-beta.summary": {
     "en": "Fixes for attack effects, mobile prompts, card reveals and cost reducer prompts.",
     "pt-BR": "Correções para efeitos de ataque, prompts no celular, revelação de cartas e prompts de redução de custo.",
