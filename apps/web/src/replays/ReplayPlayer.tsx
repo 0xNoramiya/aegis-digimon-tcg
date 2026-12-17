@@ -18,6 +18,7 @@ import { Pause, Play, SkipBack, SkipForward } from "lucide-react";
 import { ReplayControls } from "@/replays/ReplayControls";
 import { ReplayTimeline } from "@/replays/ReplayTimeline";
 import { buildReplayDecisionLogEntries } from "@/replays/decisions/buildReplayDecisionLogEntries";
+import { interpolateReplayClock } from "@/replays/clock/interpolateReplayClock";
 import { useTranslatedCardName } from "@/i18n/useTranslatedCardName";
 import { useMediaQuery } from "@/design/useMediaQuery";
 import { ReplayQuickAnnotate } from "@/replays/annotations/ReplayQuickAnnotate";
@@ -112,7 +113,12 @@ export function ReplayPlayer({
   const resultVisible = atEnd && settled && !playing;
   const endingFinished = useReplayEnding({ visible: resultVisible });
   const result = useMemo(() => getReplayResult({ replay, viewerSeat }), [replay, viewerSeat]);
-  const state = useMemo(() => playbackState(replay, cursor.index, showHand), [replay, cursor.index, showHand]);
+  const [clockProgress, setClockProgress] = useState(0);
+  const frameState = useMemo(() => playbackState(replay, cursor.index, showHand), [replay, cursor.index, showHand]);
+  const state = useMemo(
+    () => interpolateReplayClock(frameState, replay.frames[cursor.index + 1]?.state, clockProgress),
+    [frameState, replay, cursor.index, clockProgress],
+  );
   const probe = useMemo<PresentationProbe>(
     () => ({
       onQueue(next) {
@@ -202,6 +208,13 @@ export function ReplayPlayer({
     clock.configure(speed, playing);
     controls.current?.queue.setRate(speed);
   }, [clock, speed, playing]);
+  useEffect(() => {
+    setClockProgress(0);
+    if (!playing || !replay.frames[cursor.index]!.state.matchTimer) return;
+    const delay = Math.max(1, frameDelay(replay, cursor.index, 1, skipThinking));
+    const interval = setInterval(() => setClockProgress(Math.min(1, clock.elapsed() / delay)), 250);
+    return () => clearInterval(interval);
+  }, [clock, playing, replay, cursor.index, skipThinking]);
   useEffect(() => {
     if (!playing && !jumping) return;
     const interval = setInterval(() => {
