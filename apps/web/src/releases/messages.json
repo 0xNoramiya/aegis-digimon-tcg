@@ -1,4 +1,34 @@
 {
+  "releases.1.89.16-beta.summary": {
+    "en": "Fixes for attack effects, mobile prompts, card reveals and cost reducer prompts.",
+    "pt-BR": "Correções para efeitos de ataque, prompts no celular, revelação de cartas e prompts de redução de custo.",
+    "es": "Correcciones para efectos de ataque, avisos en el móvil, revelación de cartas y avisos de reducción de coste.",
+    "it": "Correzioni per effetti di attacco, richieste su mobile, carte rivelate e richieste di riduzione del costo."
+  },
+  "releases.1.89.16-beta.fix.mayAttackPass": {
+    "en": "After you answer Yes to an optional attack effect, such as Alphamon's [Your Turn], you can now still pass instead of picking an attacker.",
+    "pt-BR": "Depois de responder Sim a um efeito de ataque opcional, como o [Your Turn] do Alphamon, agora você ainda pode passar em vez de escolher um atacante.",
+    "es": "Después de responder Sí a un efecto de ataque opcional, como el [Your Turn] de Alphamon, ahora todavía puedes pasar en lugar de elegir un atacante.",
+    "it": "Dopo aver risposto Sì a un effetto di attacco opzionale, come il [Your Turn] di Alphamon, ora puoi ancora passare invece di scegliere un attaccante."
+  },
+  "releases.1.89.16-beta.fix.mobilePrompts": {
+    "en": "On phones, every prompt now uses the same button layout: the main action on top, then the board and secondary buttons on one row.",
+    "pt-BR": "No celular, todos os prompts agora usam o mesmo layout de botões: a ação principal em cima, depois os botões do campo e secundário na mesma linha.",
+    "es": "En el móvil, todos los avisos ahora usan la misma disposición de botones: la acción principal arriba y luego los botones del tablero y secundario en una fila.",
+    "it": "Su telefono, tutte le richieste ora usano la stessa disposizione dei pulsanti: l'azione principale in alto, poi i pulsanti del campo e secondario su una riga."
+  },
+  "releases.1.89.16-beta.fix.revealHover": {
+    "en": "Hovering a revealed card no longer pauses the match. The card stays on screen while the game keeps moving.",
+    "pt-BR": "Passar o mouse sobre uma carta revelada não pausa mais a partida. A carta fica na tela enquanto o jogo continua.",
+    "es": "Pasar el cursor sobre una carta revelada ya no pausa la partida. La carta sigue en pantalla mientras el juego avanza.",
+    "it": "Passare il mouse su una carta rivelata non mette più in pausa la partita. La carta resta sullo schermo mentre il gioco continua."
+  },
+  "releases.1.89.16-beta.fix.reducerPrompt": {
+    "en": "Cost reducer prompts now show only the reducer's text instead of the whole card.",
+    "pt-BR": "Os prompts de redução de custo agora mostram só o texto do redutor, e não a carta inteira.",
+    "es": "Los avisos de reducción de coste ahora muestran solo el texto del reductor en lugar de toda la carta.",
+    "it": "Le richieste di riduzione del costo ora mostrano solo il testo del riduttore invece dell'intera carta."
+  },
   "releases.1.89.15-beta.summary": {
     "en": "Replays now show every choice each player made, and the match clock runs during playback.",
     "pt-BR": "Os replays agora mostram cada escolha de cada jogador, e o relógio da partida corre durante a reprodução.",
