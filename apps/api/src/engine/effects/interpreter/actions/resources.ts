@@ -22,7 +22,25 @@ import { unsupported } from "../errors.js";
 import { CardKind } from "@aegis/shared";
 import type { Action, CardDefinition, Permanent, Seat, Target } from "@aegis/shared";
 
+function printedWouldBePlayedLine(ctx: EffectContext): string | undefined {
+  return (ctx.source.definition.effectText ?? "")
+    .split("\n")
+    .map((line) => line.trim())
+    .find((line) => /^when this card would be (played|used)/i.test(line));
+}
+
 export async function runResourceAction(ctx: EffectContext, action: Action, scope: ActionScope): Promise<boolean> {
+  if (action.kind === "ReducePlayCost" && ctx.activeEffectTextPart === undefined) {
+    const line = printedWouldBePlayedLine(ctx);
+    if (line !== undefined) {
+      ctx.activeEffectTextPart = line;
+      try {
+        return await runResourceAction(ctx, action, scope);
+      } finally {
+        ctx.activeEffectTextPart = undefined;
+      }
+    }
+  }
   const { scale } = scope;
   switch (action.kind) {
     case "Draw": {

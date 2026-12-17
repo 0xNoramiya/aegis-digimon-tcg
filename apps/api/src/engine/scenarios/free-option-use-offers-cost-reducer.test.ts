@@ -45,6 +45,15 @@ describe("free option use offers its would-be-used cost reducer", () => {
     expect(s.state.memory).toBe(3);
   });
 
+  it("shows only the would-be-used clause in the reducer prompt", async () => {
+    const s = await useYakshaThroughCrowmon(true);
+
+    const prompt = s.decisions.find(({ req }) => req.sourceCardId === "BT27-101" && req.kind === "optional");
+    expect(prompt?.req.options?.effectText).toBe(
+      "When this card would be used, by trashing the bottom face-down card from under any of your Tamers, reduce the cost by 2.",
+    );
+  });
+
   it("keeps the Tamer's face-down cards when the reducer is declined", async () => {
     const s = await useYakshaThroughCrowmon(false);
 
