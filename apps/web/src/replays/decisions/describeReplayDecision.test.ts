@@ -3,7 +3,7 @@ import type { ReplayDecision } from "@aegis/shared/replays/ReplayDecision";
 import type { Translate } from "@/i18n/translationTypes";
 import { describeReplayDecision } from "@/replays/decisions/describeReplayDecision";
 
-const t: Translate = (key) => key;
+const t: Translate = (key, params) => (params ? `${key} ${JSON.stringify(params)}` : key);
 const getCardName = (cardId: string) => `name:${cardId}`;
 
 function optionalDecision(promptText: string, accept: boolean, options?: object): ReplayDecision {
@@ -51,4 +51,42 @@ it("prefers the asking sentence over the whole effect", () => {
   });
 
   expect(description.question).toBe("name:EX13-018 — Then, you may digivolve");
+});
+
+it("names the Assembly card when no materials were chosen", () => {
+  const decision = {
+    request: {
+      decisionId: "d",
+      seat: 0,
+      kind: "selectCards",
+      promptText: "Examon",
+      sourceCardId: "EX13-045",
+      options: { assemblyCardId: "EX13-044" },
+    },
+    response: { kind: "selectCards", instanceIds: [] },
+  } as unknown as ReplayDecision;
+
+  expect(describeReplayDecision({ decision, states: [], getCardName, t })).toEqual({
+    question: 'overlay.assemblyTitle {"name":"name:EX13-044"}',
+    answer: "overlay.assemblyPlayWithout",
+    cardIds: [],
+  });
+});
+
+it("shows the effect when a selection prompt only names its card", () => {
+  const decision = {
+    request: {
+      decisionId: "d",
+      seat: 0,
+      kind: "selectCards",
+      promptText: "name:EX13-045",
+      sourceCardId: "EX13-045",
+      options: { effectText: "[Your Turn] Choose 1 card." },
+    },
+    response: { kind: "selectCards", instanceIds: [] },
+  } as unknown as ReplayDecision;
+
+  expect(describeReplayDecision({ decision, states: [], getCardName, t }).question).toBe(
+    "name:EX13-045 — [Your Turn] Choose 1 card",
+  );
 });

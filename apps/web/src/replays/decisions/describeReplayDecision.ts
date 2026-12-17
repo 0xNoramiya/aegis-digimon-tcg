@@ -68,13 +68,12 @@ function describePrompt(
   const passage = options?.effectTextEmphasis || options?.effectTextPart;
   const englishName = request.sourceCardId ? getCardDefinition(request.sourceCardId)?.nameEn : undefined;
   const asksOnlyByName = !request.promptText || request.promptText === englishName || request.promptText === sourceName;
-  const prompt = asksOnlyByName ? passage : request.promptText;
+  const effect = (passage || options?.effectText)?.replace(/\s+/gu, " ");
+  const prompt = asksOnlyByName ? effect : request.promptText;
   const question = prompt && sourceName ? `${sourceName} — ${prompt}` : prompt || sourceName;
   switch (response.kind) {
-    case "optional": {
-      const effect = (passage || options?.effectText)?.replace(/\s+/gu, " ");
+    case "optional":
       return described(effect ? `${sourceName} — ${effect}` : question, yesNo(response.accept), source);
-    }
     case "chooseOption": {
       const label = options?.choiceClauses?.[response.optionIndex] || options?.choices?.[response.optionIndex];
       return described(question, label ?? `#${response.optionIndex + 1}`, source);
@@ -82,6 +81,11 @@ function describePrompt(
     case "chooseTargets":
     case "selectCards": {
       const found = named(response.instanceIds);
+      const assemblyCardId = options?.assemblyCardId;
+      if (assemblyCardId) {
+        const assemblyQuestion = t("overlay.assemblyTitle", { name: getCardName(assemblyCardId) });
+        return described(assemblyQuestion, found.length ? listed(found) : t("overlay.assemblyPlayWithout"), found);
+      }
       return described(question, found.length ? listed(found) : t("replay.decision.nothing"), found);
     }
     case "orderCards": {
