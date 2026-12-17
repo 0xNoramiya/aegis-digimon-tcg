@@ -1,4 +1,22 @@
 {
+  "releases.1.89.18-beta.summary": {
+    "en": "Connection signal in matches and the lobby, and fewer disconnects on slow connections.",
+    "pt-BR": "Sinal de conexão nas partidas e no lobby, e menos desconexões em conexões lentas.",
+    "es": "Señal de conexión en las partidas y en el lobby, y menos desconexiones en conexiones lentas.",
+    "it": "Segnale di connessione nelle partite e nella lobby, e meno disconnessioni con connessioni lente."
+  },
+  "releases.1.89.18-beta.feature.connectionSignal": {
+    "en": "A signal next to your name in matches and in the top bar shows your connection quality. Hover or tap it to see your ping in ms.",
+    "pt-BR": "Um sinal ao lado do seu nome nas partidas e na barra superior mostra a qualidade da sua conexão. Passe o mouse ou toque nele para ver seu ping em ms.",
+    "es": "Una señal junto a tu nombre en las partidas y en la barra superior muestra la calidad de tu conexión. Pasa el cursor o tócala para ver tu ping en ms.",
+    "it": "Un segnale accanto al tuo nome nelle partite e nella barra in alto mostra la qualità della tua connessione. Passa il cursore o toccalo per vedere il tuo ping in ms."
+  },
+  "releases.1.89.18-beta.fix.pingTolerance": {
+    "en": "The server now waits longer for slow connections before closing them, so short lag spikes no longer drop you from a match.",
+    "pt-BR": "O servidor agora espera mais por conexões lentas antes de encerrá-las, então picos curtos de lag não derrubam mais você da partida.",
+    "es": "El servidor ahora espera más a las conexiones lentas antes de cerrarlas, así que los picos cortos de lag ya no te sacan de la partida.",
+    "it": "Il server ora attende più a lungo le connessioni lente prima di chiuderle, quindi brevi picchi di lag non ti fanno più uscire dalla partita."
+  },
   "releases.1.89.17-beta.summary": {
     "en": "Fix for effects that trigger when several digivolution cards are trashed at once.",
     "pt-BR": "Correção para efeitos que ativam quando várias cartas de digievolução vão para o lixo ao mesmo tempo.",
