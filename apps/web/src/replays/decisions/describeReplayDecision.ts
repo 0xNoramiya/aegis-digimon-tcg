@@ -68,7 +68,8 @@ function describePrompt(
   const passage = options?.effectTextEmphasis || options?.effectTextPart;
   const englishName = request.sourceCardId ? getCardDefinition(request.sourceCardId)?.nameEn : undefined;
   const asksOnlyByName = !request.promptText || request.promptText === englishName || request.promptText === sourceName;
-  const question = asksOnlyByName && passage ? `${sourceName} — ${passage}` : request.promptText || sourceName;
+  const prompt = asksOnlyByName ? passage : request.promptText;
+  const question = prompt && sourceName ? `${sourceName} — ${prompt}` : prompt || sourceName;
   switch (response.kind) {
     case "optional":
       return described(question, yesNo(response.accept), source);
