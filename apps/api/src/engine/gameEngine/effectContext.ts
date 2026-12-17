@@ -94,7 +94,7 @@ import {
   shouldDeferNestedTiming,
   takeLeaveReplacementPending,
 } from "./windows.js";
-import { prepareOptionUsed, withPendingSubTriggers } from "./subTriggers.js";
+import { fireSimultaneousSubTriggers, prepareOptionUsed, withPendingSubTriggers } from "./subTriggers.js";
 import type { GameEngine } from "../GameEngine.js";
 
 export function effectAccess(engine: GameEngine): GameAccess {
@@ -849,6 +849,7 @@ export function buildPrimitives(engine: GameEngine): Primitives {
       ),
     prepareOptionUsed: (usedInstanceId, usedOptionCost) => prepareOptionUsed(engine, usedInstanceId, usedOptionCost),
     fireSubTrigger: (event, payload, sourceScope) => engine.fireSubTrigger(event, payload, sourceScope),
+    fireSimultaneousSubTriggers: (occurrences) => fireSimultaneousSubTriggers(engine, occurrences),
     trashTopSecurityForBarrier: (seat) => payBarrierSecurityCost(engine, seat, false),
     recomputeContinuousEffects: () => engine.recomputeContinuousEffects(),
     recomputeContinuousDerivedEffects: () => engine.recomputeContinuousDerivedEffects(),

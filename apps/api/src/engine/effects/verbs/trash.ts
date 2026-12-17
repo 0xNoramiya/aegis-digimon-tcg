@@ -11,6 +11,7 @@ import {
 import { isOptionPermanent } from "../../cards/cardData.js";
 import { hostOfLinkedInstance, hostOfStackInstance, removeLooseInstance } from "../verbs/looseInstances.js";
 
+import type { SubTriggerEventName, TriggerInfo } from "../EffectContext.js";
 import type { PrimitivesContext } from "./context.js";
 import { emitEffectTargetsSelected } from "./emitEffectTargetsSelected.js";
 import { fireSecurityTrashedEvents } from "./securityTrashedEvents.js";
@@ -378,57 +379,60 @@ export function createTrashVerbs(pc: PrimitivesContext) {
           },
     );
     if (moved.length > 0 && engine.fireSubTrigger) {
-      // Digi-Burst trashes all chosen sources simultaneously. Notify its self-card watchers in
-      // one batch before any per-card fire can trigger a continuous recompute and tear down the
-      // other just-trashed sources' watchers.
-      if (opts?.isDigiBurst === true) {
-        await engine.fireSubTrigger("onDigiBurstCardDiscarded", {
-          subjectPermanentId: hostPermanentId,
-          trashedDigivolutionHost: discardedHostSnapshot,
-          trashedDigivolutionInstanceIds: moved.map((card) => card.instanceId),
-          ...(opts.byEffectSeat !== undefined ? { byEffectSeat: opts.byEffectSeat } : {}),
-          ...(opts.byEffectCardId !== undefined ? { byEffectCardId: opts.byEffectCardId } : {}),
-          isDigiBurstTrash: true,
-        });
-      }
-      // Exact inherited-source reactions are simultaneous. Fire their watchers against one
-      // batch payload before any per-card event triggers a continuous recompute and removes
-      // the other just-trashed sources' subscriptions.
-      await engine.fireSubTrigger("onDigivolutionCardsDiscardedBatch", {
-        subjectPermanentId: hostPermanentId,
-        trashedDigivolutionHost: discardedHostSnapshot,
-        trashedDigivolutionInstanceIds: moved.map((card) => card.instanceId),
-        trashedFaceDownDigivolutionInstanceIds: moved
-          .filter((card) => faceDownBeforeTrash.has(card.instanceId))
-          .map((card) => card.instanceId),
+      const provenance = {
         ...(opts?.byEffectSeat !== undefined ? { byEffectSeat: opts.byEffectSeat } : {}),
         ...(opts?.byEffectCardId !== undefined ? { byEffectCardId: opts.byEffectCardId } : {}),
-        ...(opts?.isDigiBurst === true ? { isDigiBurstTrash: true } : {}),
-      });
-      for (const trashedCard of moved) {
-        // onDigivolutionCardDiscarded ("when THIS digivolution card is trashed") FIRST: its
-        // watcher is a CONTINUOUS install whose source IS the just-trashed card (isSelfRef,
-        // BT10-006). fireSubTrigger runs a trailing recomputeContinuousEffects, which drops
-        // that watcher because its source has left the field. Firing the broader
-        // whenDigivolutionTrashed first would tear the self-referential watcher down before it
-        // ever sees its own event. whenDigivolutionTrashed watchers anchor on a SURVIVING
-        // permanent (the host / another card), so they are order-insensitive.
-        await engine.fireSubTrigger("onDigivolutionCardDiscarded", {
-          subjectPermanentId: hostPermanentId,
-          trashedDigivolutionHost: discardedHostSnapshot,
-          trashedDigivolutionInstanceId: trashedCard.instanceId,
-          ...(opts?.byEffectSeat !== undefined ? { byEffectSeat: opts.byEffectSeat } : {}),
-          ...(opts?.byEffectCardId !== undefined ? { byEffectCardId: opts.byEffectCardId } : {}),
-          ...(opts?.isDigiBurst === true ? { isDigiBurstTrash: true } : {}),
-        });
-      }
-      // One effect trashing several cards at once is one event, so "when effects trash cards
-      // from under ..." watchers trigger once, not once per card (KB Q1306).
-      await engine.fireSubTrigger("whenDigivolutionTrashed", {
-        subjectPermanentId: hostPermanentId,
-        trashedDigivolutionCardWasTop: moved.some((card) => card.instanceId === topStackCardInstanceId),
-        ...(opts?.byEffectSeat !== undefined ? { byEffectSeat: opts.byEffectSeat } : {}),
-      });
+      };
+      const digiBurst = opts?.isDigiBurst === true ? { isDigiBurstTrash: true } : {};
+      const occurrences: { event: SubTriggerEventName; payload: TriggerInfo }[] = [
+        ...(opts?.isDigiBurst === true
+          ? [
+              {
+                event: "onDigiBurstCardDiscarded" as const,
+                payload: {
+                  subjectPermanentId: hostPermanentId,
+                  trashedDigivolutionHost: discardedHostSnapshot,
+                  trashedDigivolutionInstanceIds: moved.map((card) => card.instanceId),
+                  ...provenance,
+                  isDigiBurstTrash: true,
+                },
+              },
+            ]
+          : []),
+        {
+          event: "onDigivolutionCardsDiscardedBatch",
+          payload: {
+            subjectPermanentId: hostPermanentId,
+            trashedDigivolutionHost: discardedHostSnapshot,
+            trashedDigivolutionInstanceIds: moved.map((card) => card.instanceId),
+            trashedFaceDownDigivolutionInstanceIds: moved
+              .filter((card) => faceDownBeforeTrash.has(card.instanceId))
+              .map((card) => card.instanceId),
+            ...provenance,
+            ...digiBurst,
+          },
+        },
+        ...moved.map((trashedCard) => ({
+          event: "onDigivolutionCardDiscarded" as const,
+          payload: {
+            subjectPermanentId: hostPermanentId,
+            trashedDigivolutionHost: discardedHostSnapshot,
+            trashedDigivolutionInstanceId: trashedCard.instanceId,
+            ...provenance,
+            ...digiBurst,
+          },
+        })),
+        {
+          event: "whenDigivolutionTrashed",
+          payload: {
+            subjectPermanentId: hostPermanentId,
+            trashedDigivolutionCardWasTop: moved.some((card) => card.instanceId === topStackCardInstanceId),
+            ...(opts?.byEffectSeat !== undefined ? { byEffectSeat: opts.byEffectSeat } : {}),
+          },
+        },
+      ];
+      if (engine.fireSimultaneousSubTriggers) await engine.fireSimultaneousSubTriggers(occurrences);
+      else for (const { event, payload } of occurrences) await engine.fireSubTrigger(event, payload);
     }
     ledger.dropSourceInstances(
       state,

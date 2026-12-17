@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.89.17-beta",
+    "releasedAt": "2026-12-17",
+    "summaryKey": "releases.1.89.17-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.17-beta.fix.batchSourceTrash"
+      }
+    ]
+  },
+  {
     "version": "1.89.16-beta",
     "releasedAt": "2026-12-17",
     "summaryKey": "releases.1.89.16-beta.summary",
