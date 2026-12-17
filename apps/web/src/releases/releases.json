@@ -1,5 +1,25 @@
 [
   {
+    "version": "1.89.16-beta",
+    "releasedAt": "2026-12-17",
+    "summaryKey": "releases.1.89.16-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.16-beta.fix.mayAttackPass"
+      },
+      {
+        "textKey": "releases.1.89.16-beta.fix.mobilePrompts"
+      },
+      {
+        "textKey": "releases.1.89.16-beta.fix.revealHover"
+      },
+      {
+        "textKey": "releases.1.89.16-beta.fix.reducerPrompt"
+      }
+    ]
+  },
+  {
     "version": "1.89.15-beta",
     "releasedAt": "2026-12-17",
     "summaryKey": "releases.1.89.15-beta.summary",
