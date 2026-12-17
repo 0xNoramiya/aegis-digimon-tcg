@@ -1,4 +1,5 @@
 import { memo, useSyncExternalStore } from "react";
+import { Tooltip } from "radix-ui";
 import { ConnectionQuality, type ConnectionQualityEntry } from "@aegis/shared/protocol/ConnectionQuality";
 import { getConnectionQualityEntry } from "@aegis/shared/protocol/getConnectionQualityEntry";
 import { getConnectionQualityForLatency } from "@aegis/shared/protocol/getConnectionQualityForLatency";
@@ -43,18 +44,41 @@ export const ConnectionSignal = memo(function ConnectionSignal({ quality, connec
   const label =
     shown && latencyMs !== undefined ? t("connectionSignal.withLatency", { status, ms: latencyMs }) : status;
   const hint = shown?.value === ConnectionQuality.POOR.value && latency ? t("connectionSignal.poorHint") : undefined;
+  const shownQuality = shown?.value ?? "disconnected";
   return (
-    <span
-      className="connection-signal"
-      role="img"
-      aria-label={hint ? `${label}. ${hint}` : label}
-      title={hint ? `${label}\n${hint}` : label}
-      data-quality={shown?.value ?? "disconnected"}
-      data-testid="connection-signal"
-    >
-      {SIGNAL_LEVELS.map((level) => (
-        <i key={level} data-lit={shown && level <= shown.bars ? "" : undefined} />
-      ))}
-    </span>
+    <Tooltip.Provider delayDuration={150}>
+      <Tooltip.Root>
+        <Tooltip.Trigger asChild>
+          <span
+            className="connection-signal"
+            role="img"
+            tabIndex={0}
+            aria-label={hint ? `${label}. ${hint}` : label}
+            data-quality={shownQuality}
+            data-testid="connection-signal"
+          >
+            {SIGNAL_LEVELS.map((level) => (
+              <i key={level} data-lit={shown && level <= shown.bars ? "" : undefined} />
+            ))}
+          </span>
+        </Tooltip.Trigger>
+        <Tooltip.Portal>
+          <Tooltip.Content
+            className="connection-signal-tooltip"
+            data-quality={shownQuality}
+            side="top"
+            sideOffset={6}
+            collisionPadding={12}
+          >
+            <span className="connection-signal-tooltip__status">{status}</span>
+            {shown && latencyMs !== undefined ? (
+              <span className="connection-signal-tooltip__latency">{latencyMs} ms</span>
+            ) : null}
+            {hint ? <span className="connection-signal-tooltip__hint">{hint}</span> : null}
+            <Tooltip.Arrow className="connection-signal-tooltip__arrow" width={10} height={5} />
+          </Tooltip.Content>
+        </Tooltip.Portal>
+      </Tooltip.Root>
+    </Tooltip.Provider>
   );
 });
