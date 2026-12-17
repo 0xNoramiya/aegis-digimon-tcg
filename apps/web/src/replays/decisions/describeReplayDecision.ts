@@ -71,8 +71,10 @@ function describePrompt(
   const prompt = asksOnlyByName ? passage : request.promptText;
   const question = prompt && sourceName ? `${sourceName} — ${prompt}` : prompt || sourceName;
   switch (response.kind) {
-    case "optional":
-      return described(question, yesNo(response.accept), source);
+    case "optional": {
+      const effect = (passage || options?.effectText)?.replace(/\s+/gu, " ");
+      return described(effect ? `${sourceName} — ${effect}` : question, yesNo(response.accept), source);
+    }
     case "chooseOption": {
       const label = options?.choiceClauses?.[response.optionIndex] || options?.choices?.[response.optionIndex];
       return described(question, label ?? `#${response.optionIndex + 1}`, source);
