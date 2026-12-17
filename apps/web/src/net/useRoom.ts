@@ -58,6 +58,7 @@ import {
 } from "./reconnectSession";
 import { ResumeCancelledError, SeatLostError, resumeSeat } from "./resumeSeat";
 import { watchRoomLiveness } from "@/net/watchRoomLiveness";
+import { createLatencyStore, type LatencyStore } from "@/net/createLatencyStore";
 import type { AegisJoinOptions } from "./types";
 import { keepLocalReplay } from "../replays/local";
 import { clientErrorReporter } from "@/clientErrors/clientErrorReporter";
@@ -153,6 +154,8 @@ export interface UseRoomResult {
   replayDownload?: ReplayDownloadMessage;
   usedDeck?: UsedDeck;
   opponentDeck?: UsedDeck;
+  /** This client's own round-trip time to the match server, for the signal tooltip. */
+  latency?: LatencyStore;
 }
 
 /** Where the next game of a series is and how this player takes their seat in it. */
@@ -253,6 +256,7 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
     !disabled && !options.devScenario && loadReconnectSession() ? "reconnecting" : "connecting",
   );
   const [patchVersion, setVersion] = useState(0);
+  const [latency] = useState(createLatencyStore);
   const [snapshots, setSnapshots] = useState<readonly StateSnapshot[]>([]);
   const snapshotsRef = useRef<readonly StateSnapshot[]>([]);
   const [events, setEvents] = useState<SequencedServerEvent[]>([]);
@@ -327,6 +331,7 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
         room,
         report: (summary) =>
           webSentry.connectionLatency({ ...summary, roomId: room.roomId, matchId: room.state?.matchLogId }),
+        onLatency: latency.set,
       });
       let lastStateResetAt: number | undefined;
       let stateResets = 0;
@@ -670,5 +675,6 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
     replayDownload,
     usedDeck,
     opponentDeck,
+    latency,
   };
 }

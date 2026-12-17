@@ -1,5 +1,20 @@
 [
   {
+    "version": "1.89.18-beta",
+    "releasedAt": "2026-12-17",
+    "summaryKey": "releases.1.89.18-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.89.18-beta.feature.connectionSignal"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.18-beta.fix.pingTolerance"
+      }
+    ]
+  },
+  {
     "version": "1.89.17-beta",
     "releasedAt": "2026-12-17",
     "summaryKey": "releases.1.89.17-beta.summary",

@@ -1,10 +1,10 @@
-import { CloseCode } from "@colyseus/sdk";
-import type { AegisRoom } from "@/net/client";
+import { CloseCode, type Room } from "@colyseus/sdk";
 
 const PROBE_INTERVAL_MS = 2_000;
 const SILENCE_LIMIT_MS = 12_000;
 const SLOW_REPLY_MS = 6_000;
 const STALLED_CHECK_GAP_MS = PROBE_INTERVAL_MS * 2;
+const RECENT_REPLY_COUNT = 5;
 
 const isHidden = () => typeof document !== "undefined" && document.hidden;
 
@@ -18,19 +18,34 @@ export type RoomLivenessSummary = {
 };
 
 type WatchRoomLivenessParams = {
-  room: AegisRoom;
+  room: Room;
   report?: (summary: RoomLivenessSummary) => void;
+  onLatency?: (latencyMs: number) => void;
 };
 
 function percentile(sorted: readonly number[], fraction: number): number {
   return sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * fraction))] ?? 0;
 }
 
-export function watchRoomLiveness({ room, report }: WatchRoomLivenessParams): () => void {
+export function watchRoomLiveness({ room, report, onLatency }: WatchRoomLivenessParams): () => void {
   let probeSentAt: number | undefined;
   let lastCheckAt = Date.now();
   let stopped = false;
   const replyMs: number[] = [];
+  const recentReplyMs: number[] = [];
+
+  const publishLatency = (now: number) => {
+    if (!onLatency) return;
+    const pendingMs = probeSentAt === undefined ? 0 : now - probeSentAt;
+    const recentMedian = recentReplyMs.length
+      ? percentile(
+          [...recentReplyMs].sort((a, b) => a - b),
+          0.5,
+        )
+      : 0;
+    const latencyMs = Math.max(recentMedian, pendingMs);
+    if (latencyMs > 0) onLatency(latencyMs);
+  };
 
   const probe = () => {
     const sentAt = Date.now();
@@ -38,7 +53,11 @@ export function watchRoomLiveness({ room, report }: WatchRoomLivenessParams): ()
     room.ping(() => {
       if (probeSentAt !== sentAt) return;
       probeSentAt = undefined;
-      replyMs.push(Date.now() - sentAt);
+      const now = Date.now();
+      replyMs.push(now - sentAt);
+      recentReplyMs.push(now - sentAt);
+      if (recentReplyMs.length > RECENT_REPLY_COUNT) recentReplyMs.shift();
+      publishLatency(now);
     });
   };
 
@@ -55,7 +74,10 @@ export function watchRoomLiveness({ room, report }: WatchRoomLivenessParams): ()
       return;
     }
     const silenceMs = now - probeSentAt;
-    if (silenceMs < SILENCE_LIMIT_MS) return;
+    if (silenceMs < SILENCE_LIMIT_MS) {
+      publishLatency(now);
+      return;
+    }
     stop(silenceMs);
     room.connection.close(CloseCode.MAY_TRY_RECONNECT);
   };

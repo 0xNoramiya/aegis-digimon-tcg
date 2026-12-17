@@ -1,4 +1,5 @@
 import type { QuickChatState } from "@/messages/QuickChatState";
+import type { LatencyStore } from "@/net/createLatencyStore";
 import type { Friend } from "@aegis/shared/friends/Friend";
 import type { SocialPresence } from "@aegis/shared/social/SocialPresence";
 import type { MatchInvite } from "@aegis/shared/social/MatchInvite";
@@ -17,6 +18,7 @@ export type SocialConnection = {
   readMessages?: (friendId: string) => void;
   accountId?: string;
   connected: boolean;
+  latency?: LatencyStore;
   friends: (Friend & SocialPresence)[];
   invites: MatchInvite[];
   revision: number;
