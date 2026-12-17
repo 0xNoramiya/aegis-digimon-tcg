@@ -73,28 +73,13 @@
     aspect-ratio: 5 / 7;
     transform: translateY(calc(-1 * var(--ds-space-2)));
   }
-  .game-modal__panel.effect-prompt-family[data-prompt-surface]
-    :is(
-      .decision-overlay__footer,
-      .trigger-chooser__footer,
-      .counter-overlay__board-action,
-      .effect-prompt-family__board-action,
-      .material-prompt__footer,
-      .game-actions-row
-    ) {
+  .game-modal__panel.effect-prompt-family[data-prompt-surface] .material-prompt__footer {
     position: static !important;
     flex: none;
     margin: 0 !important;
     padding: 0 !important;
     bottom: auto !important;
     gap: var(--ds-space-2);
-  }
-  .game-modal__panel.effect-prompt-family[data-prompt-surface] .decision-overlay__choices > button {
-    padding: var(--ds-space-3);
-    font-size: var(--ds-text-sm);
-    text-align: left;
-    text-transform: none;
-    letter-spacing: 0;
   }
   .game-modal__panel.effect-prompt-family[data-prompt-surface]
     :is(.decision-overlay__choice-layout, .trigger-chooser__layout) {
@@ -155,34 +140,6 @@
     max-width: 100%;
     height: auto !important;
   }
-  .game-modal__panel.material-prompt.effect-prompt-family[data-prompt-surface]
-    .material-prompt__footer
-    .game-actions-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .game-modal__panel.material-prompt.effect-prompt-family[data-prompt-surface]
-    .material-prompt__footer
-    .game-actions-row
-    > button:last-child {
-    grid-column: 1 / -1;
-  }
-  .game-modal__panel.effect-prompt-family[data-prompt-surface] .decision-overlay__footer.game-actions-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--ds-space-2);
-  }
-  .game-modal__panel.effect-prompt-family[data-prompt-surface] .decision-overlay__footer.game-actions-row > button {
-    grid-column: auto;
-    width: 100%;
-    min-height: var(--ds-touch-target);
-    border-radius: var(--ds-radius-md);
-  }
-  .game-modal__panel.effect-prompt-family[data-prompt-surface]
-    .decision-overlay__footer.game-actions-row
-    > button:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
   .game-modal__panel.effect-prompt-family[data-prompt-surface] .effect-choice__option {
     padding: var(--ds-space-3);
   }
@@ -197,9 +154,6 @@
     width: 4rem !important;
     height: auto !important;
     aspect-ratio: 5 / 7;
-  }
-  .game-modal__panel.effect-prompt-family[data-prompt-surface] .digivolve-cost-choice__view-board {
-    min-height: var(--ds-touch-target);
   }
   .board-prompt[data-prompt-surface][data-variant] .board-prompt__actions {
     flex: none;
@@ -216,15 +170,6 @@
     max-height: calc(
       100dvh - var(--mobile-prompt-hand-clearance, 0px) - var(--ds-space-4) - env(safe-area-inset-top, 0px)
     ) !important;
-  }
-  .game-modal__panel.effect-prompt-family[data-prompt-surface]
-    .decision-overlay__footer.game-actions-row:has(> button:nth-child(3)) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .game-modal__panel.effect-prompt-family[data-prompt-surface]
-    .decision-overlay__footer.game-actions-row:has(> button:nth-child(3))
-    > button:last-child:nth-child(odd) {
-    grid-column: auto;
   }
 }
 
@@ -272,7 +217,7 @@
   }
   .game-modal__panel.decision-overlay.effect-prompt-family[data-prompt-surface]
     > .decision-overlay__selection
-    ~ .decision-overlay__footer {
+    ~ .decision-action-bar {
     grid-area: footer;
   }
 }
@@ -690,9 +635,6 @@
   .board-prompt.combat-prompt[data-prompt-surface][data-variant] {
     padding-left: max(var(--ds-space-4), env(safe-area-inset-left, 0px)) !important;
     padding-right: max(var(--ds-space-4), env(safe-area-inset-right, 0px)) !important;
-  }
-  .game-modal__panel.effect-prompt-family[data-prompt-surface] .decision-overlay__footer {
-    flex-shrink: 0;
   }
 }
 

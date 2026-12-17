@@ -4,6 +4,7 @@ import { useTranslation } from "../i18n";
 import { BoardPromptRail } from "./BoardDecisionRail";
 import { useBoardPreview } from "./overlay/choice/useBoardPreview";
 import { DecisionViewBoardButton } from "./overlay/choice/DecisionViewBoardButton";
+import { DecisionActionBar } from "@/game/overlay/choice/DecisionActionBar";
 import { dnaFieldChoice } from "./screen/model/dnaMaterialSelection";
 import type { ProjectedDnaDigivolveRoute } from "./digivolveModel";
 import "./DnaMaterialChoiceOverlay.css";
@@ -32,6 +33,33 @@ export function DnaMaterialChoiceOverlay({
   const { isViewingBoard, openBoard, boardReturn } = useBoardPreview();
   const choice = dnaFieldChoice(routes, permanents, pickedPermanentIds);
   if (isViewingBoard) return boardReturn;
+  const alternatives = (
+    <>
+      {onNormalEvolution ? (
+        <Button variant="secondary" onClick={onNormalEvolution}>
+          {t("overlay.digivolveNormally")}
+        </Button>
+      ) : null}
+      {onNormalPlay ? (
+        <Button variant="secondary" disabled={disabled} onClick={onNormalPlay}>
+          {t("overlay.playNormally")}
+        </Button>
+      ) : null}
+    </>
+  );
+  const cancel = (
+    <Button variant="secondary" data-arena-cancel onClick={onCancel}>
+      {t("common.cancel")}
+    </Button>
+  );
+  const confirm = (
+    <Button
+      disabled={disabled || !choice.selected}
+      onClick={() => choice.selected && onConfirm([...choice.selected.materialPermanentIds])}
+    >
+      {t("overlay.confirmDna")}
+    </Button>
+  );
   return (
     <BoardPromptRail
       variant="field-selection"
@@ -51,28 +79,22 @@ export function DnaMaterialChoiceOverlay({
           {t("overlay.appFusionCost", { cost: choice.selected.projectedCost })} · {t("overlay.dnaStackOrder")}
         </p>
       ) : null}
-      {onNormalEvolution ? (
-        <Button variant="secondary" onClick={onNormalEvolution}>
-          {t("overlay.digivolveNormally")}
-        </Button>
-      ) : null}
-      {onNormalPlay ? (
-        <Button variant="secondary" disabled={disabled} onClick={onNormalPlay}>
-          {t("overlay.playNormally")}
-        </Button>
-      ) : null}
-      <div className="dna-material-choice__actions">
-        <Button variant="secondary" data-arena-cancel onClick={onCancel}>
-          {t("common.cancel")}
-        </Button>
-        <Button
-          disabled={disabled || !choice.selected}
-          onClick={() => choice.selected && onConfirm([...choice.selected.materialPermanentIds])}
-        >
-          {t("overlay.confirmDna")}
-        </Button>
-      </div>
-      <DecisionViewBoardButton onOpenBoard={openBoard} />
+      <DecisionActionBar
+        onOpenBoard={openBoard}
+        options={alternatives}
+        secondary={cancel}
+        primary={confirm}
+        desktop={
+          <>
+            {alternatives}
+            <div className="dna-material-choice__actions">
+              {cancel}
+              {confirm}
+            </div>
+            <DecisionViewBoardButton onOpenBoard={openBoard} />
+          </>
+        }
+      />
     </BoardPromptRail>
   );
 }

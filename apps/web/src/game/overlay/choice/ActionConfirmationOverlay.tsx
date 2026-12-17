@@ -4,6 +4,7 @@ import { useTranslation } from "../../../i18n";
 import { useEffectPromptFocus } from "./useEffectPromptFocus";
 import { useBoardPreview } from "./useBoardPreview";
 import { DecisionViewBoardButton } from "./DecisionViewBoardButton";
+import { DecisionActionBar } from "@/game/overlay/choice/DecisionActionBar";
 import "../effectPromptFamily.css";
 import { useEffectPromptPosition } from "@/game/effectPromptPosition";
 
@@ -36,6 +37,22 @@ export function ActionConfirmationOverlay({
   const effectPromptPosition = useEffectPromptPosition();
   if (isViewingBoard) return boardReturn;
   const emphasisStart = emphasis ? detail.indexOf(emphasis) : -1;
+  const confirm = (
+    <Button full onClick={onConfirm}>
+      {confirmLabel}
+    </Button>
+  );
+  const alternate =
+    alternateLabel && onAlternate ? (
+      <Button full variant="secondary" onClick={onAlternate}>
+        {alternateLabel}
+      </Button>
+    ) : null;
+  const cancel = (
+    <Button full variant="ghost" data-arena-cancel onClick={onCancel}>
+      {t("common.cancel")}
+    </Button>
+  );
   return (
     <div className="effect-prompt-layer" onClick={(event) => event.stopPropagation()}>
       <div
@@ -76,22 +93,28 @@ export function ActionConfirmationOverlay({
         ) : (
           <h2 className="action-confirmation__title">{confirmLabel}</h2>
         )}
-        <div className="game-actions-row">
-          <Button full onClick={onConfirm}>
-            {confirmLabel}
-          </Button>
-          {alternateLabel && onAlternate ? (
-            <Button full variant="secondary" onClick={onAlternate}>
-              {alternateLabel}
-            </Button>
-          ) : null}
-          <Button full variant="ghost" data-arena-cancel onClick={onCancel}>
-            {t("common.cancel")}
-          </Button>
-        </div>
-        <div className="effect-prompt-family__board-action">
-          <DecisionViewBoardButton onOpenBoard={openBoard} />
-        </div>
+        <DecisionActionBar
+          onOpenBoard={openBoard}
+          secondary={
+            <>
+              {alternate}
+              {cancel}
+            </>
+          }
+          primary={confirm}
+          desktop={
+            <>
+              <div className="game-actions-row">
+                {confirm}
+                {alternate}
+                {cancel}
+              </div>
+              <div className="effect-prompt-family__board-action">
+                <DecisionViewBoardButton onOpenBoard={openBoard} />
+              </div>
+            </>
+          }
+        />
       </div>
     </div>
   );
