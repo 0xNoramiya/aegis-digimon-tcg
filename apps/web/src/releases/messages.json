@@ -1,4 +1,28 @@
 {
+  "releases.1.89.15-beta.summary": {
+    "en": "Replays now show every choice each player made, and the match clock runs during playback.",
+    "pt-BR": "Os replays agora mostram cada escolha de cada jogador, e o relógio da partida corre durante a reprodução.",
+    "es": "Las repeticiones ahora muestran cada elección de cada jugador, y el reloj de la partida corre durante la reproducción.",
+    "it": "I replay ora mostrano ogni scelta di ciascun giocatore, e l'orologio della partita scorre durante la riproduzione."
+  },
+  "releases.1.89.15-beta.feature.replayDecisions": {
+    "en": "The replay log shows each choice a player made: the question, the card that asked, and the answer, such as a mulligan, a block, a target or an effect order. Answers with several cards are listed one per row. Dots on the timeline mark where players made choices. This works for replays recorded from this version on.",
+    "pt-BR": "O log do replay mostra cada escolha que um jogador fez: a pergunta, a carta que perguntou e a resposta, como um mulligan, um bloqueio, um alvo ou uma ordem de efeitos. Respostas com várias cartas aparecem uma por linha. Pontos na linha do tempo marcam onde os jogadores fizeram escolhas. Funciona para replays gravados a partir desta versão.",
+    "es": "El registro de la repetición muestra cada elección de un jugador: la pregunta, la carta que preguntó y la respuesta, como un mulligan, un bloqueo, un objetivo o un orden de efectos. Las respuestas con varias cartas aparecen una por fila. Puntos en la línea de tiempo marcan dónde los jugadores eligieron. Funciona con repeticiones grabadas desde esta versión.",
+    "it": "Il registro del replay mostra ogni scelta di un giocatore: la domanda, la carta che l'ha posta e la risposta, come un mulligan, un blocco, un bersaglio o un ordine degli effetti. Le risposte con più carte sono elencate una per riga. Dei punti sulla linea temporale segnano dove i giocatori hanno scelto. Funziona con i replay registrati da questa versione in poi."
+  },
+  "releases.1.89.15-beta.feature.replayClock": {
+    "en": "In replays of timed matches, the running match clock now counts down while the replay plays, instead of jumping between moves.",
+    "pt-BR": "Em replays de partidas com relógio, o relógio da partida agora conta para baixo enquanto o replay toca, em vez de pular entre as jogadas.",
+    "es": "En repeticiones de partidas con reloj, el reloj de la partida ahora cuenta hacia atrás mientras se reproduce, en lugar de saltar entre jugadas.",
+    "it": "Nei replay delle partite a tempo, l'orologio della partita ora scorre mentre il replay è in riproduzione, invece di saltare tra una mossa e l'altra."
+  },
+  "releases.1.89.15-beta.fix.deckTexts": {
+    "en": "Deck texts in German, Indonesian and Traditional Chinese now use the formal address and the correct word for deck.",
+    "pt-BR": "Os textos de deck em alemão, indonésio e chinês tradicional agora usam o tratamento formal e a palavra correta para deck.",
+    "es": "Los textos de mazo en alemán, indonesio y chino tradicional ahora usan el trato formal y la palabra correcta para mazo.",
+    "it": "I testi del mazzo in tedesco, indonesiano e cinese tradizionale ora usano la forma di cortesia e la parola corretta per mazzo."
+  },
   "releases.1.89.14-beta.summary": {
     "en": "Ranked search finds opponents faster.",
     "pt-BR": "A busca ranqueada encontra oponentes mais rápido.",
