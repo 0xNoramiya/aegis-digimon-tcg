@@ -6,8 +6,8 @@ type Params = {
   server: Server;
 };
 
-const SOCKET_PING_INTERVAL_MS = 4_000;
-const SOCKET_PING_MAX_RETRIES = 3;
+const SOCKET_PING_INTERVAL_MS = 5_000;
+const SOCKET_PING_MAX_RETRIES = 4;
 
 export function createGameTransport({ server }: Params): WebSocketTransport {
   return new WebSocketTransport({

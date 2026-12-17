@@ -151,11 +151,11 @@ describe("game transport message limits", () => {
 });
 
 describe("game transport heartbeat", () => {
-  it("waits as long as the client watchdog before dropping a socket that stops answering pings", () => {
+  it("outlasts the client watchdog before dropping a socket that stops answering pings", () => {
     const transport = createGameTransport({ server: createServer() }) as unknown as {
       pingIntervalMS: number;
       pingMaxRetries: number;
     };
-    expect(transport.pingIntervalMS * transport.pingMaxRetries).toBeGreaterThanOrEqual(12_000);
+    expect(transport.pingIntervalMS * transport.pingMaxRetries).toBeGreaterThan(12_000);
   });
 });
