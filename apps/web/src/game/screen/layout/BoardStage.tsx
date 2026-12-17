@@ -98,6 +98,8 @@ import { LogTicker } from "./LogTicker";
 import { FixedMatchLog } from "@/game/log/FixedMatchLog";
 import { useMatchLogDisplay } from "@/game/log/useMatchLogDisplay";
 import { DecisionMatchTimer, MatchTimer, SeriesBadge, viewerDecisionTimed } from "../../MatchTimer";
+import { ConnectionSignal } from "./ConnectionSignal";
+import type { LatencyStore } from "@/net/createLatencyStore";
 import { MemoryBand } from "./MemoryBand";
 import { OpponentBar } from "./OpponentBar";
 import { OpponentBattleRow } from "./OpponentBattleRow";
@@ -217,6 +219,7 @@ export function BoardStage({
   opponent,
   viewerSeat,
   room,
+  latency,
   chat,
   chatWindow,
   look,
@@ -257,6 +260,8 @@ export function BoardStage({
   replayMode?: boolean;
   onLeaveSpectator?: () => void;
   room: Parameters<typeof intents.surrender>[0] | undefined;
+  /** The viewer's own measured round trip; absent for spectators, replays and demos. */
+  latency?: LatencyStore;
   /** Absent when there is no live room to talk through, as in a demo. */
   chat?: MatchChat;
   chatWindow: MatchChatWindowState;
@@ -323,6 +328,12 @@ export function BoardStage({
   useBreedingTransferOrigins(anchors.board);
   useFieldShatterOrigins(anchors.board);
   const other = otherSeat(viewerSeat);
+  const viewerSignal = replayMode ? undefined : (
+    <ConnectionSignal quality={viewer.connectionQuality} connected={viewer.connected} latency={latency} />
+  );
+  const opponentSignal = replayMode ? undefined : (
+    <ConnectionSignal quality={opponent.connectionQuality} connected={opponent.connected} />
+  );
   const matchLogDisplay = useMatchLogDisplay();
   const showsFixedLog = matchLogDisplay.showsPanel && !layout.narrowGameLayout;
   const shownNarration = matchLogDisplay.showsPopups ? cues.narration : HIDDEN_NARRATION;
@@ -750,6 +761,7 @@ export function BoardStage({
                 <MatchTimer state={state} seat={other} opponent />
               ) : undefined
             }
+            signal={opponentSignal}
             handStripRef={anchors.opponentHandStrip}
             opponentName={opponentName}
             opponentAvatarId={opponent.avatarId}
@@ -923,6 +935,7 @@ export function BoardStage({
             onMoveHandCard={handDock.onMoveHandCard}
             reorderDropBeforeInstanceId={handDock.reorderDropBeforeInstanceId}
             timer={state.matchTimer && opponentClockInBar ? <MatchTimer state={state} seat={viewerSeat} /> : undefined}
+            signal={viewerSignal}
             clocks={
               state.matchTimer && !opponentClockInBar ? (
                 <div className="match-clock-panel">

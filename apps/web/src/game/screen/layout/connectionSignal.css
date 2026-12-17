@@ -1,0 +1,64 @@
+.connection-signal {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: flex-end;
+  gap: 1px;
+  height: 12px;
+  margin-inline: 4px;
+  --connection-signal-color: var(--ds-success);
+}
+
+.connection-signal > i {
+  width: 3px;
+  border-radius: 1px;
+  background: currentcolor;
+  color: var(--ds-line);
+  opacity: 0.6;
+}
+
+.connection-signal > i:nth-child(1) {
+  height: 25%;
+}
+
+.connection-signal > i:nth-child(2) {
+  height: 50%;
+}
+
+.connection-signal > i:nth-child(3) {
+  height: 75%;
+}
+
+.connection-signal > i:nth-child(4) {
+  height: 100%;
+}
+
+.connection-signal > i[data-lit] {
+  color: var(--connection-signal-color);
+  opacity: 1;
+}
+
+.connection-signal[data-quality="fair"] {
+  --connection-signal-color: var(--ds-warning);
+}
+
+.connection-signal[data-quality="poor"],
+.connection-signal[data-quality="disconnected"] {
+  --connection-signal-color: var(--ds-danger);
+}
+
+.connection-signal[data-quality="disconnected"] > i {
+  color: var(--ds-danger);
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .connection-signal[data-quality="poor"] > i[data-lit] {
+    animation: connection-signal-pulse 1.2s ease-in-out infinite;
+  }
+}
+
+@keyframes connection-signal-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}

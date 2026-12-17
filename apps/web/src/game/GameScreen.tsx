@@ -2094,6 +2094,7 @@ function GameScreenSession({
       spectating={spectating}
       onLeaveSpectator={() => onExit("lobby")}
       room={spectating ? undefined : room}
+      latency={spectating || replayMode || demoConnection ? undefined : liveConnection.latency}
       chat={liveChat}
       chatWindow={chatWindow}
       look={arenaLook}

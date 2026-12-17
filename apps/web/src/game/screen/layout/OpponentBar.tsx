@@ -48,6 +48,7 @@ export function OpponentBar({
   spectatorNamesJson,
   anonymousSpectatorCount,
   timer,
+  signal,
   handStripRef,
   opponentName,
   opponentAvatarId,
@@ -85,6 +86,7 @@ export function OpponentBar({
   spectatorNamesJson?: string;
   anonymousSpectatorCount?: number;
   timer?: ReactNode;
+  signal?: ReactNode;
   handStripRef: RefObject<HTMLDivElement | null>;
   opponentName: string;
   opponentAvatarId: string;
@@ -171,6 +173,7 @@ export function OpponentBar({
         side="opponent"
         maxLength={OPPONENT_NAME_MAX_LENGTH}
         timer={timer}
+        signal={signal}
         actingLabel={actingLabel}
       />
       <div

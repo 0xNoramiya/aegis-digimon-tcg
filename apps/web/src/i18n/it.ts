@@ -7,6 +7,7 @@ import { tournamentCircuitsIt } from "@/i18n/tournamentCircuits.it";
 import { tournamentOfficialRequestIt } from "@/i18n/tournamentOfficialRequest.it";
 import { matchQueueIt } from "@/i18n/matchQueue.it";
 import { matchIntroIt } from "@/i18n/matchIntro.it";
+import { connectionSignalIt } from "@/i18n/connectionSignal.it";
 import { staffRolesIt } from "@/i18n/staffRoles.it";
 import { tournamentDetailIt } from "@/i18n/tournamentDetail.it";
 import { tournamentSpectatorsIt } from "@/i18n/tournamentSpectators.it";
@@ -2865,6 +2866,7 @@ const interfaceMessages = {
   ...deckOddsIt,
   ...chatActionsIt,
   ...matchIntroIt,
+  ...connectionSignalIt,
   ...staffRolesIt,
   ...achievementsIt,
   ...bugForumIt,

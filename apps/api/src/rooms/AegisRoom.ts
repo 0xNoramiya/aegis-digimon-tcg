@@ -166,6 +166,9 @@ import { TOURNAMENT_CANCELLED_CLOSE_CODE } from "@aegis/shared/protocol/tourname
 import { REMATCH_BEST_OF } from "@aegis/shared/protocol/RematchStatus";
 import { parsePresentationReport } from "./presentationReport.js";
 import { CONNECTION_REPORT_CHANNEL } from "@aegis/shared/protocol/ConnectionReport";
+import { CONNECTION_QUALITY_CHANNEL } from "@aegis/shared/protocol/connectionQualityChannel";
+import { ConnectionQuality } from "@aegis/shared/protocol/ConnectionQuality";
+import { getConnectionQualityEntry } from "@aegis/shared/protocol/getConnectionQualityEntry";
 import { ConnectionDropOutcome, type ResolvedConnectionDropOutcome } from "#api/connections/ConnectionDropOutcome";
 import type { ConnectionDropStore } from "#api/connections/ConnectionDropStore";
 import { connectionDropStore } from "#api/connections/runtime";
@@ -1402,6 +1405,10 @@ export class AegisRoom extends Room<{
 
       if (type === CONNECTION_REPORT_CHANNEL) {
         this.handleConnectionReport(client, payload);
+        return;
+      }
+      if (type === CONNECTION_QUALITY_CHANNEL) {
+        this.handleConnectionQuality(client, payload);
         return;
       }
       if (type === OPPONENT_DECK_CHANNEL) {
@@ -3955,6 +3962,15 @@ export class AegisRoom extends Room<{
     if (seat === undefined) return;
     const speed = (payload as { speed?: unknown } | null)?.speed;
     if (isEffectSpeed(speed)) this.animationSpeed[seat] = speed;
+  }
+
+  private handleConnectionQuality(client: Client, payload: unknown): void {
+    const seat = this.seatByClient.get(client.sessionId);
+    if (seat === undefined) return;
+    const quality = getConnectionQualityEntry((payload as { quality?: unknown } | null)?.quality);
+    if (!quality || quality.value === ConnectionQuality.UNKNOWN.value) return;
+    const player = this.state.players[seat];
+    if (player && player.connectionQuality !== quality.value) player.connectionQuality = quality.value;
   }
 
   private handlePresentationReport(client: Client, payload: unknown): void {

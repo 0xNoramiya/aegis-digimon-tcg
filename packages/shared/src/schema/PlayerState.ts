@@ -1,4 +1,5 @@
 import { RECONNECT_GRACE_SECONDS } from "#shared/protocol/messages";
+import { ConnectionQuality } from "#shared/protocol/ConnectionQuality";
 import { Schema, ArraySchema, type, view } from "@colyseus/schema";
 import { CardInstance } from "./CardInstance.js";
 import { Permanent } from "./Permanent.js";
@@ -151,4 +152,5 @@ export class PlayerState extends Schema {
   @view(PLAYER_IDENTITY_VIEW_TAG) @type("string") equippedRankedTier = "";
   @view(PLAYER_IDENTITY_VIEW_TAG) @type("string") avatarUrl = "";
   @type("uint8") reconnectGraceSeconds: number = RECONNECT_GRACE_SECONDS;
+  @type("string") connectionQuality: ConnectionQuality = ConnectionQuality.UNKNOWN.value;
 }

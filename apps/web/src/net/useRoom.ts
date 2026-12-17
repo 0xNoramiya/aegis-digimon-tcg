@@ -58,6 +58,9 @@ import {
 } from "./reconnectSession";
 import { ResumeCancelledError, SeatLostError, resumeSeat } from "./resumeSeat";
 import { watchRoomLiveness } from "@/net/watchRoomLiveness";
+import { createLatencyStore, type LatencyStore } from "@/net/createLatencyStore";
+import { CONNECTION_QUALITY_CHANNEL } from "@aegis/shared/protocol/connectionQualityChannel";
+import { getConnectionQualityForLatency } from "@aegis/shared/protocol/getConnectionQualityForLatency";
 import type { AegisJoinOptions } from "./types";
 import { keepLocalReplay } from "../replays/local";
 import { clientErrorReporter } from "@/clientErrors/clientErrorReporter";
@@ -82,6 +85,7 @@ const FINAL_CLOSE_CODES = new Set([
 ]);
 /** Grace runs from the drop, not the join, so a live seat keeps its saved session fresh. */
 const SESSION_HEARTBEAT_MS = 5_000;
+const QUALITY_RESEND_MS = 10_000;
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -153,6 +157,8 @@ export interface UseRoomResult {
   replayDownload?: ReplayDownloadMessage;
   usedDeck?: UsedDeck;
   opponentDeck?: UsedDeck;
+  /** This client's own round-trip time to the match server, for the signal tooltip. */
+  latency?: LatencyStore;
 }
 
 /** Where the next game of a series is and how this player takes their seat in it. */
@@ -253,6 +259,7 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
     !disabled && !options.devScenario && loadReconnectSession() ? "reconnecting" : "connecting",
   );
   const [patchVersion, setVersion] = useState(0);
+  const [latency] = useState(createLatencyStore);
   const [snapshots, setSnapshots] = useState<readonly StateSnapshot[]>([]);
   const snapshotsRef = useRef<readonly StateSnapshot[]>([]);
   const [events, setEvents] = useState<SequencedServerEvent[]>([]);
@@ -323,10 +330,22 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
       const heartbeat = setInterval(stampSession, SESSION_HEARTBEAT_MS);
       stopHeartbeat = () => clearInterval(heartbeat);
       stopLiveness();
+      let sentQuality: string | undefined;
+      let sentQualityAt = 0;
       stopLiveness = watchRoomLiveness({
         room,
         report: (summary) =>
           webSentry.connectionLatency({ ...summary, roomId: room.roomId, matchId: room.state?.matchLogId }),
+        onLatency: (latencyMs) => {
+          latency.set(latencyMs);
+          if (options.spectator || !room.connection.isOpen) return;
+          const quality = getConnectionQualityForLatency(latencyMs).value;
+          const now = Date.now();
+          if (quality === sentQuality && now - sentQualityAt < QUALITY_RESEND_MS) return;
+          sentQuality = quality;
+          sentQualityAt = now;
+          room.send(CONNECTION_QUALITY_CHANNEL, { quality });
+        },
       });
       let lastStateResetAt: number | undefined;
       let stateResets = 0;
@@ -670,5 +689,6 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
     replayDownload,
     usedDeck,
     opponentDeck,
+    latency,
   };
 }
