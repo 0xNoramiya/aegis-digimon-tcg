@@ -203,6 +203,78 @@ export async function runLink(ctx: EffectContext, action: Extract<Action, { kind
     });
     if (names.some((name) => name === undefined) || new Set(names).size !== names.length) return;
   }
+  // Real link-cost calculation (the seam Phase 8's BT25-004/045 link-cost REDUCTION builds on).
+  // Each link card carries a printed link cost ("Cost N" in linkRequirement); `costDelta` is a
+  // signed adjustment ("with the cost reduced by N" => negative). Pay the floored cost per card
+  // via the shared memory plumbing — the engine now HAS a link cost to reduce.
+  const payLinkCosts = async (recipientId: string, instanceIds: string[]): Promise<void> => {
+    for (const instanceId of instanceIds) {
+      const cand = hostedCandidates.find((c) => c.instanceId === instanceId);
+      if (cand === undefined) continue;
+      const def = ctx.game.definitionOf({ cardId: cand.cardId } as never);
+      // The link cost combines the declaring action's own `costDelta` (BT25-045's baked self-link
+      // reduction) with the RECIPIENT's continuous link-cost-reduction grant (BT25-004's cross-actor
+      // rule implementation): when a [Social]/[Tool]/[Game] card would link to a granted
+      // recipient, ANY actor's declaration is reduced. Per KB BT25-089 Q6423 the recipient grant does
+      // not stack on one declaration (the store returns its largest single matching grant); both the
+      // self delta and the recipient reduction are signed-summed and floored at 0 by linkCostOf.
+      const cardTraits = [...(def.types ?? []), ...(def.forms ?? []), ...(def.attributes ?? [])];
+      const grantResolver = ctx.game.linkCostReductionGrant;
+      const grant = grantResolver?.(recipientId, cardTraits);
+      // When the live engine exposes the declaration-time grant resolver, its `undefined`
+      // result is authoritative: it can mean a matching once-per-turn grant was already
+      // consumed. Falling back to the legacy amount-only reader in that case would silently
+      // re-apply the reduction on later Link declarations. Lightweight contexts that only
+      // implement the legacy reader still retain that compatibility path.
+      let recipientReduction =
+        grant !== undefined
+          ? grant.amount
+          : grantResolver === undefined
+            ? (ctx.game.linkCostReduction?.(recipientId, cardTraits) ?? 0)
+            : 0;
+      if (grant?.oncePerTurnKey !== undefined && ctx.fx.linkCostReductionUsed?.(grant.oncePerTurnKey)) {
+        recipientReduction = 0;
+      } else if (recipientReduction > 0 && grant?.optional === true) {
+        const accepted = await ctx.ask.optional(
+          grantSourceContext(ctx, grant.sourceCardId),
+          `Reduce this Link cost by ${recipientReduction}?`,
+        );
+        if (!accepted) recipientReduction = 0;
+      }
+      if (recipientReduction > 0 && grant?.oncePerTurnKey !== undefined) {
+        ctx.fx.markLinkCostReductionUsed?.(grant.oncePerTurnKey);
+      }
+      const cost = action.payCost === false ? 0 : linkCostOf(def, (action.costDelta ?? 0) - recipientReduction);
+      if (cost > 0) ctx.fx.gainMemory(-cost);
+    }
+  };
+  if (action.recipient !== undefined && action.recipientPerCard === true) {
+    const groups = new Map<string, string[]>();
+    for (const instanceId of chosen) {
+      const admits = hostingRecipients.filter((permanent) =>
+        candidatesHostedBy(permanent).some((candidate) => candidate.instanceId === instanceId),
+      );
+      if (admits.length === 0) continue;
+      const picked =
+        admits.length === 1
+          ? [admits[0]!.permanentId]
+          : await ctx.ask.chooseTargets(ctx, { candidates: admits.map((p) => p.permanentId), min: 1, max: 1 });
+      const pickedId = picked[0];
+      if (pickedId === undefined) continue;
+      groups.set(pickedId, [...(groups.get(pickedId) ?? []), instanceId]);
+    }
+    if (groups.size === 0) return;
+    for (const [groupRecipientId, instanceIds] of groups) {
+      await payLinkCosts(groupRecipientId, instanceIds);
+      await ctx.fx.link(groupRecipientId, instanceIds);
+    }
+    if (action.bindRecipientAs !== undefined) {
+      ctx.boundPlayed ??= new Map();
+      ctx.boundPlayed.set(action.bindRecipientAs, new Set(groups.keys()));
+    }
+    ctx.lastEffectActed = true;
+    return;
+  }
   if (action.recipient !== undefined) {
     const admitsChosen = hostingRecipients.filter((permanent) => {
       const hosted = candidatesHostedBy(permanent).map((candidate) => candidate.instanceId);
@@ -223,49 +295,7 @@ export async function runLink(ctx: EffectContext, action: Extract<Action, { kind
     }
   }
   if (recipientId === undefined) return;
-  // Real link-cost calculation (the seam Phase 8's BT25-004/045 link-cost REDUCTION builds on).
-  // Each link card carries a printed link cost ("Cost N" in linkRequirement); `costDelta` is a
-  // signed adjustment ("with the cost reduced by N" => negative). Pay the floored cost per card
-  // via the shared memory plumbing — the engine now HAS a link cost to reduce.
-  for (const instanceId of chosen) {
-    const cand = hostedCandidates.find((c) => c.instanceId === instanceId);
-    if (cand === undefined) continue;
-    const def = ctx.game.definitionOf({ cardId: cand.cardId } as never);
-    // The link cost combines the declaring action's own `costDelta` (BT25-045's baked self-link
-    // reduction) with the RECIPIENT's continuous link-cost-reduction grant (BT25-004's cross-actor
-    // rule implementation): when a [Social]/[Tool]/[Game] card would link to a granted
-    // recipient, ANY actor's declaration is reduced. Per KB BT25-089 Q6423 the recipient grant does
-    // not stack on one declaration (the store returns its largest single matching grant); both the
-    // self delta and the recipient reduction are signed-summed and floored at 0 by linkCostOf.
-    const cardTraits = [...(def.types ?? []), ...(def.forms ?? []), ...(def.attributes ?? [])];
-    const grantResolver = ctx.game.linkCostReductionGrant;
-    const grant = grantResolver?.(recipientId, cardTraits);
-    // When the live engine exposes the declaration-time grant resolver, its `undefined`
-    // result is authoritative: it can mean a matching once-per-turn grant was already
-    // consumed. Falling back to the legacy amount-only reader in that case would silently
-    // re-apply the reduction on later Link declarations. Lightweight contexts that only
-    // implement the legacy reader still retain that compatibility path.
-    let recipientReduction =
-      grant !== undefined
-        ? grant.amount
-        : grantResolver === undefined
-          ? (ctx.game.linkCostReduction?.(recipientId, cardTraits) ?? 0)
-          : 0;
-    if (grant?.oncePerTurnKey !== undefined && ctx.fx.linkCostReductionUsed?.(grant.oncePerTurnKey)) {
-      recipientReduction = 0;
-    } else if (recipientReduction > 0 && grant?.optional === true) {
-      const accepted = await ctx.ask.optional(
-        grantSourceContext(ctx, grant.sourceCardId),
-        `Reduce this Link cost by ${recipientReduction}?`,
-      );
-      if (!accepted) recipientReduction = 0;
-    }
-    if (recipientReduction > 0 && grant?.oncePerTurnKey !== undefined) {
-      ctx.fx.markLinkCostReductionUsed?.(grant.oncePerTurnKey);
-    }
-    const cost = action.payCost === false ? 0 : linkCostOf(def, (action.costDelta ?? 0) - recipientReduction);
-    if (cost > 0) ctx.fx.gainMemory(-cost);
-  }
+  await payLinkCosts(recipientId, chosen);
   await ctx.fx.link(recipientId, chosen);
   if (action.bindRecipientAs !== undefined) {
     ctx.boundPlayed ??= new Map();

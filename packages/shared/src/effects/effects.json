@@ -107698,6 +107698,7 @@
             "kind": "Link",
             "target": { "filter": { "controller": "mine", "hasLinkRequirement": true }, "count": 2, "upTo": true },
             "recipient": { "filter": { "controller": "mine", "kind": ["Digimon"] }, "count": 1 },
+            "recipientPerCard": true,
             "from": ["hand", "trash"],
             "payCost": false,
             "optional": true
@@ -107718,6 +107719,7 @@
             "kind": "Link",
             "target": { "filter": { "controller": "mine", "hasLinkRequirement": true }, "count": 2, "upTo": true },
             "recipient": { "filter": { "controller": "mine", "kind": ["Digimon"] }, "count": 1 },
+            "recipientPerCard": true,
             "from": ["hand", "trash"],
             "payCost": false,
             "optional": true
