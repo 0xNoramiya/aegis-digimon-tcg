@@ -66,4 +66,22 @@ describe("rarity data across the legacy enum boundary", () => {
     expect(cardData["BT25-043"]?.rarity).toBe("UR");
     expect(cardData["BT25-103"]?.rarity).toBe("SEC");
   });
+
+  it("gives every card a printed rarity", () => {
+    expect(cardList.filter((card) => !["C", "U", "R", "SR", "UR", "SEC", "P"].includes(card.rarity ?? ""))).toEqual([]);
+  });
+
+  it("matches the official rarity of cards once listed wrong", () => {
+    const officialRarities = {
+      "BT26-091": "R",
+      "BT27-035": "UR",
+      "EX10-019": "SR",
+      "EX11-005": "C",
+      "EX11-057": "R",
+      "EX14-012": "UR",
+    };
+    for (const [cardId, rarity] of Object.entries(officialRarities)) {
+      expect(cardData[cardId]?.rarity, cardId).toBe(rarity);
+    }
+  });
 });
