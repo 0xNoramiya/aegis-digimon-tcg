@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { isReplayActionAnswer } from "@aegis/shared/replays/isReplayActionAnswer";
 import { gunzipSync } from "node:zlib";
 import type { GameState, MatchReplay, ReplayFrame } from "@aegis/shared";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -64,6 +66,41 @@ describe("exportPlayerReplay", () => {
     expect(last.state.winnerSeat).toBe(1);
     expect(replay.winnerSeat).toBe(1);
     expect(last.events.map((event) => event.kind)).toContain("gameOver");
+  }, 120_000);
+
+  it("shows each answered decision with the frame its answer closed", async () => {
+    const recorded = JSON.parse(
+      readFileSync(
+        new URL("../../engine/scenarios/suspension-before-zero-dp-deletion.replay.json", import.meta.url),
+        "utf8",
+      ),
+    ) as ReplayRecord;
+    const answered = recorded.inputs.flatMap((input) => {
+      if (input.kind !== "intent" || input.ok === false) return [];
+      if (input.intent.type === "respondDecision") return [input.intent.decisionId];
+      return isReplayActionAnswer(input.intent) ? [input.intent.type] : [];
+    });
+    const replay = open((await exportPlayerReplay(recorded)).file);
+    const decisions = replay.frames.flatMap((frame) => frame.decisions ?? []);
+
+    expect(answered).toContain("mulligan");
+    expect(answered.some((answer) => answer.startsWith("respond") || answer.endsWith("Block"))).toBe(true);
+    expect(
+      decisions.map((decision) => ("request" in decision ? decision.request.decisionId : decision.answer.type)),
+    ).toEqual(answered);
+    for (const decision of decisions)
+      if ("request" in decision) expect(decision.response.kind).toBe(decision.request.kind);
+      else if (decision.answer.type !== "mulligan") expect(decision.prompt).toBeDefined();
+  }, 120_000);
+
+  it("times frames by when their inputs were logged", async () => {
+    const timed = structuredClone(record);
+    timed.inputs.forEach((input, index) => (input.atMs = index * 10_000));
+    const replay = open((await exportPlayerReplay(timed)).file);
+
+    const lastInputAt = (timed.inputs.length - 1) * 10_000;
+    expect(replay.frames.at(-1)!.atMs).toBeGreaterThanOrEqual(lastInputAt);
+    expect(replay.frames.at(-1)!.atMs).toBeLessThan(lastInputAt + 1_000);
   }, 120_000);
 
   it("paces frames in order, redacts hidden zones and records only the shared batch events", async () => {

@@ -12,6 +12,7 @@ import {
   REPLAY_FORMAT,
   type ReplayDeck,
   type ReplayDeckRules,
+  type ReplayClock,
   type ReplayInput,
   type ReplayRecord,
   type ReplaySeat,
@@ -83,6 +84,7 @@ interface Entry {
   payload: Record<string, unknown>;
   /** Position in the input, which breaks ties and orders lines that lack an ordinal. */
   position: number;
+  loggedAt?: number;
 }
 
 const SITES = new Set<string>([
@@ -183,12 +185,14 @@ function parseEntry(line: string, matchId: string, position: number): Entry | un
   const replaySeq = payload.replaySeq;
   // Lines written before the replay format existed carry no ordinal and cannot be ordered safely.
   if (typeof replaySeq !== "number") return undefined;
-  return { name, replaySeq, payload, position };
+  const loggedAt = typeof parsed.timestamp === "string" ? Date.parse(parsed.timestamp) : Number.NaN;
+  return { name, replaySeq, payload, position, ...(Number.isFinite(loggedAt) ? { loggedAt } : {}) };
 }
 
 function buildRecord(entries: Entry[], matchId: string): ReplayRecord {
   entries.sort((a, b) => a.replaySeq - b.replaySeq || a.position - b.position);
-  const header = entries.find((entry) => entry.name === "replay.header")?.payload;
+  const headerEntry = entries.find((entry) => entry.name === "replay.header");
+  const header = headerEntry?.payload;
   if (!header || typeof header.seed !== "number")
     throw new ReplayExtractionError(
       `No replay.header with a seed for match ${matchId}: the match predates replay recording, or its logs were pruned.`,
@@ -205,7 +209,7 @@ function buildRecord(entries: Entry[], matchId: string): ReplayRecord {
   const seats: (ReplaySeat | undefined)[] = [undefined, undefined];
   let started = false;
   let versionOffset = 0;
-  for (const { name, payload, replaySeq } of entries) {
+  for (const { name, payload, replaySeq, loggedAt } of entries) {
     if (name === "replay.rollback") {
       if (
         Number.isInteger(payload.index) &&
@@ -222,6 +226,7 @@ function buildRecord(entries: Entry[], matchId: string): ReplayRecord {
     const placed = {
       stateVersion: typeof payload.stateVersion === "number" ? payload.stateVersion - versionOffset : 0,
       ...(typeof payload.engineEvents === "number" ? { engineEvents: payload.engineEvents } : {}),
+      ...timingOf(loggedAt, headerEntry?.loggedAt, payload.clock),
     };
     if (name === "replay.seat") {
       const seat = seatOf(payload.seat);
@@ -294,7 +299,7 @@ function buildRecord(entries: Entry[], matchId: string): ReplayRecord {
 
 function roomInputOf(
   payload: Record<string, unknown>,
-  placed: { stateVersion: number; engineEvents?: number; site?: ReplaySite },
+  placed: { stateVersion: number; engineEvents?: number; atMs?: number; clock?: ReplayClock; site?: ReplaySite },
 ): ReplayInput | undefined {
   const kind = payload.kind;
   if (typeof kind !== "string" || !ROOM_INPUT_KINDS.has(kind)) return undefined;
@@ -326,6 +331,37 @@ function roomInputOf(
     default:
       return undefined;
   }
+}
+
+function timingOf(
+  loggedAt: number | undefined,
+  headerLoggedAt: number | undefined,
+  clock: unknown,
+): { atMs?: number; clock?: ReplayClock } {
+  const parsedClock = clockOf(clock);
+  return {
+    ...(loggedAt !== undefined && headerLoggedAt !== undefined
+      ? { atMs: Math.max(0, Math.round(loggedAt - headerLoggedAt)) }
+      : {}),
+    ...(parsedClock ? { clock: parsedClock } : {}),
+  };
+}
+
+function clockOf(value: unknown): ReplayClock | undefined {
+  if (!isObject(value)) return undefined;
+  const remainingMs = millisecondPair(value.remainingMs);
+  const presentingMs = millisecondPair(value.presentingMs);
+  if (!remainingMs || !presentingMs) return undefined;
+  const runningSeat = seatOf(value.runningSeat);
+  return { remainingMs, presentingMs, ...(runningSeat === undefined ? {} : { runningSeat }) };
+}
+
+function millisecondPair(value: unknown): [number, number] | undefined {
+  return Array.isArray(value) &&
+    value.length === 2 &&
+    value.every((item) => typeof item === "number" && Number.isFinite(item) && item >= 0)
+    ? [value[0], value[1]]
+    : undefined;
 }
 
 function seatOf(value: unknown): Seat | undefined {

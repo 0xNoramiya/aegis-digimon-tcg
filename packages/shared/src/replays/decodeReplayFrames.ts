@@ -14,6 +14,11 @@ export function decodeReplayFrames(frames: unknown, maxCopiedEntries = MAX_COPIE
     if ("state" in entry) state = entry.state;
     else if (index === 0) throw new Error("The first replay frame needs a full state");
     else if (entry.patch !== undefined) state = applyReplayPatch(state, entry.patch, budget);
-    return { atMs: entry.atMs, events: entry.events, state } as ReplayFrame;
+    return {
+      atMs: entry.atMs,
+      events: entry.events,
+      ...(Array.isArray(entry.decisions) && entry.decisions.length > 0 ? { decisions: entry.decisions } : {}),
+      state,
+    } as ReplayFrame;
   });
 }

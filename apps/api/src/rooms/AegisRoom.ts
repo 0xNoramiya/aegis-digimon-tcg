@@ -1,4 +1,5 @@
 import type { Encoder } from "@colyseus/schema";
+import { isReplayActionAnswer } from "@aegis/shared/replays/isReplayActionAnswer";
 import { connectionIncidentMonitor } from "#api/connections/incidentMonitor";
 import type { ConnectionIncidentMonitor } from "#api/connections/ConnectionIncidentMonitor";
 import { INCIDENT_RECONNECT_SECONDS } from "@aegis/shared/protocol/incidentReconnectSeconds";
@@ -171,6 +172,7 @@ import { connectionDropStore } from "#api/connections/runtime";
 import { parseConnectionReport } from "#api/connections/parseConnectionReport";
 import { hasBlockedWord, maskBlockedWords } from "../moderation/blockedWords.js";
 import type {
+  ReplayClock,
   ReplayDeck,
   ReplayDeckRules,
   ReplayHeaderLine,
@@ -3858,8 +3860,14 @@ export class AegisRoom extends Room<{
       stateVersion: this.state.stateVersion,
       engineEvents: this.engineEvents,
       ...(this.replaySite ? { site: this.replaySite } : {}),
+      ...this.replayClockField(),
       ...input,
     } satisfies ReplayInputLine);
+  }
+
+  private replayClockField(): { clock?: ReplayClock } {
+    const clock = this.matchClock?.replayClock(performance.now());
+    return clock ? { clock } : {};
   }
 
   /**
@@ -4310,10 +4318,18 @@ export class AegisRoom extends Room<{
         stateVersion: this.state.stateVersion,
         replaySeq,
         engineEvents: this.engineEvents,
+        ...this.replayClockField(),
       });
       try {
         const inputSeat = this.engine.inputSeat;
-        const result = this.withBatch(() => this.engine.applyIntent(seat, intent));
+        const question = intent.type === "respondDecision" ? this.pendingDecisionRequest : undefined;
+        const result = this.withBatch(() => {
+          const applied = this.engine.applyIntent(seat, intent);
+          if (applied.ok && intent.type === "respondDecision" && question?.decisionId === intent.decisionId)
+            this.replayRecording?.recordDecision({ request: question, response: intent.response });
+          if (applied.ok && isReplayActionAnswer(intent)) this.replayRecording?.recordAction(seat, intent);
+          return applied;
+        });
         if (continuationIndex !== undefined && result.ok && this.state.gameOver)
           this.recordBotContinuation(seat, continuationIndex);
         if (actionIndex !== undefined) {

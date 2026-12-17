@@ -2,6 +2,7 @@ import type { MatchReplay } from "@aegis/shared/replays";
 import { Zone, type Seat } from "@aegis/shared/schema/enums";
 import type { ReplayTimelineEvent } from "@/replays/ReplayTimelineEvent";
 import { ReplayTimelineEventKind } from "@/replays/ReplayTimelineEventKind";
+import { replayDecisionSeat } from "@aegis/shared/replays/replayDecisionSeat";
 
 type Params = { replay: MatchReplay };
 
@@ -55,6 +56,16 @@ export function buildReplayTimelineEvents({ replay }: Params): ReplayTimelineEve
       const amount = removed + Math.max(0, decrease - settled);
       if (amount > 0) {
         events.push({ index, kind: ReplayTimelineEventKind.SECURITY.value, seat, turn: frame.state.turnCount, amount });
+      }
+      const decisions = frame.decisions?.filter((decision) => replayDecisionSeat(decision) === seat).length ?? 0;
+      if (decisions > 0) {
+        events.push({
+          index,
+          kind: ReplayTimelineEventKind.DECISION.value,
+          seat,
+          turn: frame.state.turnCount,
+          amount: decisions,
+        });
       }
     }
     return events;
