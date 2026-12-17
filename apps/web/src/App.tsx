@@ -1,3 +1,5 @@
+import { ConnectionSignal } from "@/design/ConnectionSignal";
+import { ConnectionQuality } from "@aegis/shared/protocol/ConnectionQuality";
 import { enqueueDeckMutation } from "@/account/decks/enqueueDeckMutation";
 import { getDeletedDecks } from "@/account/decks/getDeletedDecks";
 import { getSyncedDeckIds } from "@/account/decks/getSyncedDeckIds";
@@ -985,6 +987,15 @@ function LoadedAegisClient({
                   navigate({ screen: "settings", settingsSectionId: SOUND_SETTINGS_SECTION_ID })
                 }
               />
+            }
+            connection={
+              account ? (
+                <ConnectionSignal
+                  quality={ConnectionQuality.UNKNOWN.value}
+                  connected={social.connected}
+                  latency={social.latency}
+                />
+              ) : undefined
             }
             friends={account ? <FriendsDrawerButton /> : undefined}
             notifications={

@@ -98,7 +98,7 @@ import { LogTicker } from "./LogTicker";
 import { FixedMatchLog } from "@/game/log/FixedMatchLog";
 import { useMatchLogDisplay } from "@/game/log/useMatchLogDisplay";
 import { DecisionMatchTimer, MatchTimer, SeriesBadge, viewerDecisionTimed } from "../../MatchTimer";
-import { ConnectionSignal } from "./ConnectionSignal";
+import { ConnectionSignal } from "@/design/ConnectionSignal";
 import type { LatencyStore } from "@/net/createLatencyStore";
 import { MemoryBand } from "./MemoryBand";
 import { OpponentBar } from "./OpponentBar";

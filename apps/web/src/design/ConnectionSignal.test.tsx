@@ -4,7 +4,7 @@ import { afterEach, expect, it } from "vitest";
 import { ConnectionQuality } from "@aegis/shared/protocol/ConnectionQuality";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import { createLatencyStore } from "@/net/createLatencyStore";
-import { ConnectionSignal } from "@/game/screen/layout/ConnectionSignal";
+import { ConnectionSignal } from "@/design/ConnectionSignal";
 
 afterEach(cleanup);
 
@@ -55,4 +55,18 @@ it("hides an unreported signal and marks a dropped player as disconnected", () =
   );
   expect(screen.getByRole("img", { name: "Disconnected" })).toBeTruthy();
   expect(litBars()).toBe(0);
+});
+
+it("stays hidden while connecting and shows a drop after the first measurement", () => {
+  const latency = createLatencyStore();
+  const signal = (connected: boolean) => (
+    <I18nProvider>
+      <ConnectionSignal quality={ConnectionQuality.UNKNOWN.value} connected={connected} latency={latency} />
+    </I18nProvider>
+  );
+  const { rerender } = render(signal(false));
+  expect(screen.queryByTestId("connection-signal")).toBeNull();
+  act(() => latency.set(120));
+  rerender(signal(false));
+  expect(screen.getByRole("img", { name: "Disconnected" })).toBeTruthy();
 });

@@ -1,5 +1,4 @@
-import { CloseCode } from "@colyseus/sdk";
-import type { AegisRoom } from "@/net/client";
+import { CloseCode, type Room } from "@colyseus/sdk";
 
 const PROBE_INTERVAL_MS = 2_000;
 const SILENCE_LIMIT_MS = 12_000;
@@ -19,7 +18,7 @@ export type RoomLivenessSummary = {
 };
 
 type WatchRoomLivenessParams = {
-  room: AegisRoom;
+  room: Room;
   report?: (summary: RoomLivenessSummary) => void;
   onLatency?: (latencyMs: number) => void;
 };

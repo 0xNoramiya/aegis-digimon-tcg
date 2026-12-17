@@ -36,8 +36,9 @@ export const ConnectionSignal = memo(function ConnectionSignal({ quality, connec
   const latencyMs = useSyncExternalStore(latency?.subscribe ?? subscribeToNothing, latency?.get ?? readNothing);
   const entry =
     latencyMs !== undefined ? getConnectionQualityForLatency(latencyMs) : getConnectionQualityEntry(quality);
+  const neverMeasured = latency !== undefined && latencyMs === undefined;
   const shown = connected && isKnown(entry) ? entry : undefined;
-  if (connected && !shown) return null;
+  if ((connected && !shown) || (!connected && neverMeasured)) return null;
   const status = shown ? t(STATUS_KEYS[shown.value]) : t("connectionSignal.disconnected");
   const label =
     shown && latencyMs !== undefined ? t("connectionSignal.withLatency", { status, ms: latencyMs }) : status;
