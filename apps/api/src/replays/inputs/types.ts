@@ -118,6 +118,14 @@ interface Placed {
   stateVersion: number;
   /** Absent in records from before it was logged; the position check is then skipped. */
   engineEvents?: number;
+  atMs?: number;
+  clock?: ReplayClock;
+}
+
+export interface ReplayClock {
+  remainingMs: [number, number];
+  presentingMs: [number, number];
+  runningSeat?: Seat;
 }
 
 export type ReplayInputKind = ReplayInput["kind"];
@@ -170,6 +178,7 @@ export type ReplayInputLine = ReplayRoomInput & {
   stateVersion: number;
   engineEvents: number;
   site?: ReplaySite;
+  clock?: ReplayClock;
 };
 
 /*

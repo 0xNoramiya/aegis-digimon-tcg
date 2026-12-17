@@ -1,5 +1,23 @@
 [
   {
+    "version": "1.89.15-beta",
+    "releasedAt": "2026-12-17",
+    "summaryKey": "releases.1.89.15-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.89.15-beta.feature.replayDecisions"
+      },
+      {
+        "textKey": "releases.1.89.15-beta.feature.replayClock"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.15-beta.fix.deckTexts"
+      }
+    ]
+  },
+  {
     "version": "1.89.14-beta",
     "releasedAt": "2026-12-16",
     "summaryKey": "releases.1.89.14-beta.summary",

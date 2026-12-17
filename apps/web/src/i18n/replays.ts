@@ -1,5 +1,9 @@
 export const replayEn = {
   "replay.skipThinking": "Skip thinking time",
+  "replay.decision.yes": "Yes",
+  "replay.decision.no": "No",
+  "replay.decision.nothing": "Nothing",
+  "replay.decision.logLine": "{name} · {question} → Chose: {answer}",
   "replay.prompt.title": "Keep this replay?",
   "replay.prompt.skippedTitle": "Replay not saved",
   "replay.prompt.download": "Download file",
@@ -50,6 +54,7 @@ export const replayEn = {
   "replay.timeline.seek": "Go to action {action}",
   "replay.timeline.turn": "Turn {turn} · {name} · Action {action}",
   "replay.timeline.security": "{name}: {amount} security removed · Action {action}",
+  "replay.timeline.decision": "{name}: {amount} decision(s) · Action {action}",
   "replay.timeline.securityShort": "Security removed",
   "replay.timeline.events": "Timeline events",
   "replay.timeline.group": "{count} events near action {action}",
@@ -137,6 +142,10 @@ export const replayEn = {
 } as const;
 export const replayPtBR: Record<keyof typeof replayEn, string> = {
   "replay.skipThinking": "Pular tempo de raciocínio",
+  "replay.decision.yes": "Sim",
+  "replay.decision.no": "Não",
+  "replay.decision.nothing": "Nada",
+  "replay.decision.logLine": "{name} · {question} → Escolheu: {answer}",
   "replay.prompt.title": "Guardar este replay?",
   "replay.prompt.skippedTitle": "Replay não salvo",
   "replay.prompt.download": "Baixar arquivo",
@@ -187,6 +196,7 @@ export const replayPtBR: Record<keyof typeof replayEn, string> = {
   "replay.timeline.seek": "Ir para a ação {action}",
   "replay.timeline.turn": "Turno {turn} · {name} · Ação {action}",
   "replay.timeline.security": "{name}: {amount} security removido(s) · Ação {action}",
+  "replay.timeline.decision": "{name}: {amount} decisão(ões) · Ação {action}",
   "replay.timeline.securityShort": "Security removido",
   "replay.timeline.events": "Eventos da timeline",
   "replay.timeline.group": "{count} eventos perto da ação {action}",
@@ -275,6 +285,10 @@ export const replayPtBR: Record<keyof typeof replayEn, string> = {
 };
 export const replayEs: Record<keyof typeof replayEn, string> = {
   "replay.skipThinking": "Omitir tiempo de reflexión",
+  "replay.decision.yes": "Sí",
+  "replay.decision.no": "No",
+  "replay.decision.nothing": "Nada",
+  "replay.decision.logLine": "{name} · {question} → Eligió: {answer}",
   "replay.prompt.title": "¿Guardar este replay?",
   "replay.prompt.skippedTitle": "Replay no guardado",
   "replay.prompt.download": "Descargar archivo",
@@ -326,6 +340,7 @@ export const replayEs: Record<keyof typeof replayEn, string> = {
   "replay.timeline.seek": "Ir a la acción {action}",
   "replay.timeline.turn": "Turno {turn} · {name} · Acción {action}",
   "replay.timeline.security": "{name}: {amount} security retirado(s) · Acción {action}",
+  "replay.timeline.decision": "{name}: {amount} decisión(es) · Acción {action}",
   "replay.timeline.securityShort": "Security retirado",
   "replay.timeline.events": "Eventos de la línea de tiempo",
   "replay.timeline.group": "{count} eventos cerca de la acción {action}",
@@ -417,6 +432,10 @@ export const replayEs: Record<keyof typeof replayEn, string> = {
 };
 export const replayIt: Record<keyof typeof replayEn, string> = {
   "replay.skipThinking": "Salta il tempo di riflessione",
+  "replay.decision.yes": "Sì",
+  "replay.decision.no": "No",
+  "replay.decision.nothing": "Niente",
+  "replay.decision.logLine": "{name} · {question} → Ha scelto: {answer}",
   "replay.prompt.title": "Tenere questo replay?",
   "replay.prompt.skippedTitle": "Replay non salvato",
   "replay.prompt.download": "Scarica file",
@@ -467,6 +486,7 @@ export const replayIt: Record<keyof typeof replayEn, string> = {
   "replay.timeline.seek": "Vai all’azione {action}",
   "replay.timeline.turn": "Turno {turn} · {name} · Azione {action}",
   "replay.timeline.security": "{name}: {amount} security rimosse · Azione {action}",
+  "replay.timeline.decision": "{name}: {amount} decisione/i · Azione {action}",
   "replay.timeline.securityShort": "Security rimosse",
   "replay.timeline.events": "Eventi della timeline",
   "replay.timeline.group": "{count} eventi vicino all’azione {action}",

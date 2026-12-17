@@ -1,6 +1,7 @@
 import { GameMode } from "@aegis/shared/manual/GameMode";
+import { isReplayActionAnswer } from "@aegis/shared/replays/isReplayActionAnswer";
 import { gzipSync } from "node:zlib";
-import type { GameState, ReplaySummary, SequencedServerEvent } from "@aegis/shared";
+import type { DecisionRequest, GameState, ReplaySummary, SequencedServerEvent } from "@aegis/shared";
 import { ReplayRecording } from "../recording.js";
 import { runReplay, type ReplayRun } from "./run.js";
 import type { ReplayDivergence, ReplayRecord, ReplayRules } from "./types.js";
@@ -21,7 +22,6 @@ export interface ExportedPlayerReplay {
   endedBy: "recording" | "surrender";
 }
 
-/** Frame pacing only: one second per frame, since a headless run has no wall clock worth keeping. */
 const FRAME_MS = 1_000;
 
 /**
@@ -39,8 +39,11 @@ export async function exportPlayerReplay(
 ): Promise<ExportedPlayerReplay> {
   const recording = new ReplayRecording(0);
   let frames = 0;
+  let frameAt = 0;
   let started = false;
-  const onBatch = (state: GameState, events: SequencedServerEvent[]) => {
+  let recordedThrough = -1;
+  const requests = new Map<string, DecisionRequest>();
+  const onBatch = (state: GameState, events: SequencedServerEvent[], lastInputIndex: number) => {
     // The room creates its recording on `matchStarted`, so earlier events and batches are left out.
     if (!started) {
       const start = events.findIndex((event) => event.kind === "matchStarted");
@@ -48,13 +51,24 @@ export async function exportPlayerReplay(
       started = true;
       events = events.slice(start);
     }
+    for (const input of record.inputs.slice(recordedThrough + 1, lastInputIndex + 1)) {
+      if (input.kind !== "intent" || input.ok === false) continue;
+      if (isReplayActionAnswer(input.intent)) recording.recordAction(input.seat, input.intent);
+      if (input.intent.type !== "respondDecision") continue;
+      const request = requests.get(input.intent.decisionId);
+      if (request) recording.recordDecision({ request, response: input.intent.response });
+    }
+    recordedThrough = Math.max(recordedThrough, lastInputIndex);
     frames += 1;
-    recording.capture(state, events, frames * FRAME_MS);
+    const recordedAt = record.inputs[lastInputIndex]?.atMs;
+    frameAt = recordedAt === undefined ? frameAt + FRAME_MS : Math.max(frameAt + 1, recordedAt);
+    recording.capture(state, events, frameAt);
   };
 
   const run = await runReplay(record, {
     ...(options.until !== undefined ? { untilInput: options.until } : {}),
     onBatch,
+    onDecision: (request) => requests.set(request.decisionId, request),
   });
   options.inspect?.(run);
   let endedBy: ExportedPlayerReplay["endedBy"] = "recording";
@@ -68,7 +82,7 @@ export async function exportPlayerReplay(
     endedBy = "surrender";
   }
 
-  const replay = recording.participantFile(replayMode(record.rules), 0, frames * FRAME_MS);
+  const replay = recording.participantFile(replayMode(record.rules), 0, frameAt);
   if (!replay)
     throw new Error(
       recording.exceededLimit

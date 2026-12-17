@@ -17,6 +17,9 @@ import { ReplayRecording } from "./ReplayRecording";
 import { Pause, Play, SkipBack, SkipForward } from "lucide-react";
 import { ReplayControls } from "@/replays/ReplayControls";
 import { ReplayTimeline } from "@/replays/ReplayTimeline";
+import { buildReplayDecisionLogEntries } from "@/replays/decisions/buildReplayDecisionLogEntries";
+import { interpolateReplayClock } from "@/replays/clock/interpolateReplayClock";
+import { useTranslatedCardName } from "@/i18n/useTranslatedCardName";
 import { useMediaQuery } from "@/design/useMediaQuery";
 import { ReplayQuickAnnotate } from "@/replays/annotations/ReplayQuickAnnotate";
 import { ReplayAnnotationPanel } from "@/replays/annotations/ReplayAnnotationPanel";
@@ -110,7 +113,12 @@ export function ReplayPlayer({
   const resultVisible = atEnd && settled && !playing;
   const endingFinished = useReplayEnding({ visible: resultVisible });
   const result = useMemo(() => getReplayResult({ replay, viewerSeat }), [replay, viewerSeat]);
-  const state = useMemo(() => playbackState(replay, cursor.index, showHand), [replay, cursor.index, showHand]);
+  const [clockProgress, setClockProgress] = useState(0);
+  const frameState = useMemo(() => playbackState(replay, cursor.index, showHand), [replay, cursor.index, showHand]);
+  const state = useMemo(
+    () => interpolateReplayClock(frameState, replay.frames[cursor.index + 1]?.state, clockProgress),
+    [frameState, replay, cursor.index, clockProgress],
+  );
   const probe = useMemo<PresentationProbe>(
     () => ({
       onQueue(next) {
@@ -169,6 +177,11 @@ export function ReplayPlayer({
     () => replay.frames.slice(0, cursor.index + 1).flatMap((frame) => frame.events),
     [replay, cursor.index],
   );
+  const getCardName = useTranslatedCardName();
+  const decisionLogEntries = useMemo(
+    () => buildReplayDecisionLogEntries({ replay, through: cursor.index, getCardName, t }),
+    [replay, cursor.index, getCardName, t],
+  );
   const events = useMemo(() => presentedFrames.flatMap((entry) => entry.events), [presentedFrames]);
   const snapshotStart = Math.min(Math.max(0, cursor.index - 39), Math.max(0, cursor.from - 1));
   const connection = useMemo(
@@ -195,6 +208,13 @@ export function ReplayPlayer({
     clock.configure(speed, playing);
     controls.current?.queue.setRate(speed);
   }, [clock, speed, playing]);
+  useEffect(() => {
+    setClockProgress(0);
+    if (!playing || !replay.frames[cursor.index]!.state.matchTimer) return;
+    const delay = Math.max(1, frameDelay(replay, cursor.index, 1, skipThinking));
+    const interval = setInterval(() => setClockProgress(Math.min(1, clock.elapsed() / delay)), 250);
+    return () => clearInterval(interval);
+  }, [clock, playing, replay, cursor.index, skipThinking]);
   useEffect(() => {
     if (!playing && !jumping) return;
     const interval = setInterval(() => {
@@ -380,6 +400,7 @@ export function ReplayPlayer({
             key={`${cursor.epoch}-${viewerSeat}`}
             replayMode
             historyEvents={historyEvents}
+            extraLogEntries={decisionLogEntries}
             replayPlayers={replay.players}
             presentationPacing={SEQUENTIAL_PACING_ENABLED ? "sequential" : "current"}
             joinOptions={{ displayName: replay.players[viewerSeat], deck: emptyDeck }}
