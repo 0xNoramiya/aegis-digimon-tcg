@@ -1,4 +1,16 @@
 {
+  "releases.1.89.19-beta.summary": {
+    "en": "Corrected card rarities in the deck editor.",
+    "pt-BR": "Raridades de cartas corrigidas no editor de deck.",
+    "es": "Rarezas de cartas corregidas en el editor de mazos.",
+    "it": "Rarità delle carte corrette nell'editor dei mazzi."
+  },
+  "releases.1.89.19-beta.fix.cardRarities": {
+    "en": "Six cards had the wrong rarity, so the rarity filter showed them in the wrong place. VictoryGreymon (EX14-012) and MirageGaogamon: Burst Mode (BT27-035) are now UR, Warudamon (EX10-019) is SR, Yoshino Fujieda (BT26-091) and Suzune Kazuki (EX11-057) are R, and Yaamon (EX11-005) is C.",
+    "pt-BR": "Seis cartas estavam com a raridade errada, e o filtro de raridade as mostrava no lugar errado. VictoryGreymon (EX14-012) e MirageGaogamon: Burst Mode (BT27-035) agora são UR, Warudamon (EX10-019) é SR, Yoshino Fujieda (BT26-091) e Suzune Kazuki (EX11-057) são R, e Yaamon (EX11-005) é C.",
+    "es": "Seis cartas tenían la rareza equivocada, así que el filtro de rareza las mostraba en el lugar incorrecto. VictoryGreymon (EX14-012) y MirageGaogamon: Burst Mode (BT27-035) ahora son UR, Warudamon (EX10-019) es SR, Yoshino Fujieda (BT26-091) y Suzune Kazuki (EX11-057) son R, y Yaamon (EX11-005) es C.",
+    "it": "Sei carte avevano la rarità sbagliata, quindi il filtro per rarità le mostrava nel posto sbagliato. VictoryGreymon (EX14-012) e MirageGaogamon: Burst Mode (BT27-035) ora sono UR, Warudamon (EX10-019) è SR, Yoshino Fujieda (BT26-091) e Suzune Kazuki (EX11-057) sono R, e Yaamon (EX11-005) è C."
+  },
   "releases.1.89.18-beta.summary": {
     "en": "Connection signal in matches and the lobby, and fewer disconnects on slow connections.",
     "pt-BR": "Sinal de conexão nas partidas e no lobby, e menos desconexões em conexões lentas.",
