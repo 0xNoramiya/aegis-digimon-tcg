@@ -196,26 +196,26 @@ button.play-log__card:focus-visible {
   transform: scale(1.6);
   transform-origin: 50% 22%;
 }
-.play-log__list {
+.play-log__answers {
   display: grid;
   gap: var(--ds-space-1);
   margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: play-log-list;
+  counter-reset: play-log-answers;
   color: var(--ds-text-2);
   font-size: var(--ds-text-sm);
   line-height: 1.4;
 }
-.play-log__list li {
+.play-log__answers li {
   display: flex;
   align-items: center;
   gap: var(--ds-space-2);
   min-width: 0;
-  counter-increment: play-log-list;
+  counter-increment: play-log-answers;
 }
-ol.play-log__list li::before {
-  content: counter(play-log-list);
+ol.play-log__answers li::before {
+  content: counter(play-log-answers);
   display: grid;
   flex: none;
   place-items: center;
@@ -228,7 +228,7 @@ ol.play-log__list li::before {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
-.play-log__list .play-log__card {
+.play-log__answers .play-log__card {
   width: 1.75rem;
   height: 1.75rem;
   min-height: 0;

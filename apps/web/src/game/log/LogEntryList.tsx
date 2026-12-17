@@ -7,7 +7,7 @@ type Props = { list: LogList; highlight?: string; onOpenCard?: (cardId: string) 
 export function LogEntryList({ list, highlight, onOpenCard }: Props) {
   const ListTag = list.ordered ? "ol" : "ul";
   return (
-    <ListTag className="play-log__list">
+    <ListTag className="play-log__answers">
       {list.items.map((item, position) => (
         <li key={`${position}-${item.text}`}>
           {item.cardId ? <LogCardThumbnail cardId={item.cardId} onOpenCard={onOpenCard} /> : null}
