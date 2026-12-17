@@ -25,6 +25,11 @@ export function BlockOverlay({
   const { t } = useTranslation();
   const effectPromptPosition = useEffectPromptPosition();
   const forced = mustBlock && blockers.length > 0;
+  const takeAttack = !forced ? (
+    <Button full variant="secondary" icon={Icons.Shield} onClick={onDecline}>
+      {t("overlay.takeAttack")}
+    </Button>
+  ) : null;
   return (
     <CardPromptFrame
       cardId={attackerCardId}
@@ -47,6 +52,7 @@ export function BlockOverlay({
       description={
         blockers.length ? <span>{t(forced ? "overlay.blockForcedPrompt" : "overlay.blockPrompt")}</span> : undefined
       }
+      actions={{ secondary: takeAttack, desktop: takeAttack }}
     >
       {blockers.length ? (
         <div className="counter-overlay__gallery block-overlay__gallery">
@@ -74,11 +80,6 @@ export function BlockOverlay({
             );
           })}
         </div>
-      ) : null}
-      {!forced ? (
-        <Button full variant="secondary" icon={Icons.Shield} onClick={onDecline}>
-          {t("overlay.takeAttack")}
-        </Button>
       ) : null}
     </CardPromptFrame>
   );

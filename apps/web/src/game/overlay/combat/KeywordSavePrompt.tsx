@@ -3,6 +3,7 @@ import { useTranslation } from "../../../i18n";
 import { BoardPromptRail } from "../../BoardDecisionRail";
 import { useBoardPreview } from "../choice/useBoardPreview";
 import { DecisionViewBoardButton } from "../choice/DecisionViewBoardButton";
+import { DecisionActionBar } from "@/game/overlay/choice/DecisionActionBar";
 
 /** A keyword's original rules, with use / decline and a way to inspect the board. */
 export function KeywordSavePrompt({
@@ -21,6 +22,16 @@ export function KeywordSavePrompt({
   const { t } = useTranslation();
   const { isViewingBoard, openBoard, boardReturn } = useBoardPreview();
   if (isViewingBoard) return boardReturn;
+  const accept = (
+    <Button full onClick={onAccept}>
+      {t("overlay.use")}
+    </Button>
+  );
+  const decline = (
+    <Button full variant="secondary" onClick={onDecline}>
+      {t("overlay.notUse")}
+    </Button>
+  );
   return (
     <BoardPromptRail
       variant="prompt"
@@ -31,13 +42,18 @@ export function KeywordSavePrompt({
       clause={rulesText}
       clauseLang="en"
     >
-      <Button full onClick={onAccept}>
-        {t("overlay.use")}
-      </Button>
-      <Button full variant="secondary" onClick={onDecline}>
-        {t("overlay.notUse")}
-      </Button>
-      <DecisionViewBoardButton onOpenBoard={openBoard} />
+      <DecisionActionBar
+        onOpenBoard={openBoard}
+        secondary={decline}
+        primary={accept}
+        desktop={
+          <>
+            {accept}
+            {decline}
+            <DecisionViewBoardButton onOpenBoard={openBoard} />
+          </>
+        }
+      />
     </BoardPromptRail>
   );
 }

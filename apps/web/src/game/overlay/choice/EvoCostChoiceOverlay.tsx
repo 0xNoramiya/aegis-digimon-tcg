@@ -8,6 +8,7 @@ import type { EvoCostOption } from "../../digivolveModel";
 import { predictedMemory } from "../../memoryArc";
 import { printedCardName } from "../printedCardName";
 import { useBoardPreview } from "./useBoardPreview";
+import { DecisionActionBar } from "@/game/overlay/choice/DecisionActionBar";
 
 const ROUTE_CARD_WIDTH = 72;
 
@@ -40,6 +41,11 @@ export function EvoCostChoiceOverlay({
   if (isViewingBoard) return boardReturn;
 
   const byCost = [...options].sort((a, b) => a.cost - b.cost);
+  const cancel = (
+    <Button variant="ghost" data-arena-cancel onClick={onCancel}>
+      {t("common.cancel")}
+    </Button>
+  );
   return (
     <BoardPromptRail
       variant="prompt"
@@ -77,12 +83,16 @@ export function EvoCostChoiceOverlay({
           );
         })}
       </div>
-      <div className="evo-cost-prompt__footer">
-        <Button variant="ghost" data-arena-cancel onClick={onCancel}>
-          {t("common.cancel")}
-        </Button>
-        <ViewBoardButton onClick={openBoard} />
-      </div>
+      <DecisionActionBar
+        onOpenBoard={openBoard}
+        secondary={cancel}
+        desktop={
+          <div className="evo-cost-prompt__footer">
+            {cancel}
+            <ViewBoardButton onClick={openBoard} />
+          </div>
+        }
+      />
     </BoardPromptRail>
   );
 }

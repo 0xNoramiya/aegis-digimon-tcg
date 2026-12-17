@@ -7,10 +7,13 @@ import { useCardOpener } from "../../cardLinks";
 import { useTranslation } from "../../../i18n";
 import { useBoardPreview } from "../choice/useBoardPreview";
 import { DecisionViewBoardButton } from "../choice/DecisionViewBoardButton";
+import { DecisionActionBar } from "@/game/overlay/choice/DecisionActionBar";
 import { trapDialogFocus } from "../choice/decisionFocusTrap";
 import "./counterOverlay.css";
 import "../effectPromptFamily.css";
 import { usePromptHandSpace } from "../choice/usePromptHandSpace";
+
+type PromptActions = { secondary?: ReactNode; primary?: ReactNode; desktop: ReactNode };
 
 /** Shared artwork header and keyboard boundary for the arena's combat questions. */
 export function CardPromptFrame({
@@ -25,6 +28,7 @@ export function CardPromptFrame({
   onBack,
   reserveHand = true,
   boardAction = true,
+  actions,
   children,
 }: {
   cardId?: string;
@@ -38,6 +42,7 @@ export function CardPromptFrame({
   onBack?: () => void;
   reserveHand?: boolean;
   boardAction?: boolean;
+  actions?: PromptActions;
   children: ReactNode;
 }) {
   const getCardName = useTranslatedCardName();
@@ -110,11 +115,21 @@ export function CardPromptFrame({
           </div>
         </header>
         {children}
-        {boardAction ? (
-          <div className="counter-overlay__board-action">
-            <DecisionViewBoardButton onOpenBoard={openBoard} />
-          </div>
-        ) : null}
+        <DecisionActionBar
+          onOpenBoard={boardAction ? openBoard : undefined}
+          secondary={actions?.secondary}
+          primary={actions?.primary}
+          desktop={
+            <>
+              {actions?.desktop}
+              {boardAction ? (
+                <div className="counter-overlay__board-action">
+                  <DecisionViewBoardButton onOpenBoard={openBoard} />
+                </div>
+              ) : null}
+            </>
+          }
+        />
       </div>
     </>
   );

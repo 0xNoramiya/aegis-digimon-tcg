@@ -10,6 +10,7 @@ import { CardPromptFrame } from "./CardPromptFrame";
 
 import { useBoardPreview } from "../choice/useBoardPreview";
 import { DecisionViewBoardButton } from "../choice/DecisionViewBoardButton";
+import { DecisionActionBar } from "@/game/overlay/choice/DecisionActionBar";
 
 type CounterChoice = { instanceId: string; effectKey: string; description: string };
 
@@ -143,6 +144,18 @@ export function CounterOverlay({
   if (selectedBlast) {
     const offered = [...uniqueChoices.values()];
     const changeCardLabel = mustPickSource ? t("overlay.counterBack") : t("common.cancel");
+    const galleryActions = (
+      <>
+        {selectedInstanceId ? (
+          <Button full variant="ghost" onClick={() => onSelectInstance(undefined)}>
+            {changeCardLabel}
+          </Button>
+        ) : null}
+        <Button full variant="secondary" onClick={onPass}>
+          {t("overlay.passNoSelection")}
+        </Button>
+      </>
+    );
     if (offered.every((choice) => choice.effectKey.startsWith("blast-digivolve:"))) {
       return (
         <BoardPromptRail
@@ -173,6 +186,7 @@ export function CounterOverlay({
         title={t("overlay.counterChooseField")}
         description={t("overlay.counterPrompt")}
         onBack={selectedInstanceId ? () => onSelectInstance(undefined) : undefined}
+        actions={{ secondary: galleryActions, desktop: galleryActions }}
       >
         <div className="counter-overlay__gallery block-overlay__gallery">
           {offered.map((choice, index) => {
@@ -197,17 +211,37 @@ export function CounterOverlay({
             );
           })}
         </div>
-        {selectedInstanceId ? (
-          <Button full variant="ghost" onClick={() => onSelectInstance(undefined)}>
-            {mustPickSource ? t("overlay.counterBack") : t("common.cancel")}
-          </Button>
-        ) : null}
-        <Button full variant="secondary" onClick={onPass}>
-          {t("overlay.passNoSelection")}
-        </Button>
       </CardPromptFrame>
     );
   }
+  const showsBoardAction = !loneChoice || !mustPickSource;
+  const activateLone = loneChoice ? (
+    <Button
+      className="board-prompt__use"
+      full
+      icon={Icons.Sparkles}
+      onClick={() => onActivate(loneChoice.instanceId, loneChoice.effectKey)}
+    >
+      {t("overlay.activateCounter")}
+    </Button>
+  ) : undefined;
+  const activateOptions = loneChoice
+    ? undefined
+    : [...uniqueChoices.values()].map((choice) => (
+        <Button
+          key={`${choice.instanceId}-${choice.effectKey}`}
+          full
+          variant="secondary"
+          onClick={() => onActivate(choice.instanceId, choice.effectKey)}
+        >
+          {choiceLabel(choice)}
+        </Button>
+      ));
+  const pass = (
+    <Button className="board-prompt__decline" full variant="secondary" onClick={onPass}>
+      {t("overlay.passNoSelection")}
+    </Button>
+  );
   return (
     <BoardPromptRail
       variant={variant}
@@ -220,31 +254,19 @@ export function CounterOverlay({
       prompt={prompt}
       onOpenDialog={selectedInstanceId ? () => onSelectInstance(undefined) : undefined}
     >
-      {loneChoice ? (
-        <Button
-          className="board-prompt__use"
-          full
-          icon={Icons.Sparkles}
-          onClick={() => onActivate(loneChoice.instanceId, loneChoice.effectKey)}
-        >
-          {t("overlay.activateCounter")}
-        </Button>
-      ) : (
-        [...uniqueChoices.values()].map((choice) => (
-          <Button
-            key={`${choice.instanceId}-${choice.effectKey}`}
-            full
-            variant="secondary"
-            onClick={() => onActivate(choice.instanceId, choice.effectKey)}
-          >
-            {choiceLabel(choice)}
-          </Button>
-        ))
-      )}
-      <Button className="board-prompt__decline" full variant="secondary" onClick={onPass}>
-        {t("overlay.passNoSelection")}
-      </Button>
-      {!loneChoice || !mustPickSource ? <DecisionViewBoardButton onOpenBoard={openBoard} /> : null}
+      <DecisionActionBar
+        onOpenBoard={showsBoardAction ? openBoard : undefined}
+        options={activateOptions}
+        secondary={pass}
+        primary={activateLone}
+        desktop={
+          <>
+            {activateLone ?? activateOptions}
+            {pass}
+            {showsBoardAction ? <DecisionViewBoardButton onOpenBoard={openBoard} /> : null}
+          </>
+        }
+      />
     </BoardPromptRail>
   );
 }

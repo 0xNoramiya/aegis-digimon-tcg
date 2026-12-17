@@ -1,6 +1,6 @@
 import { useArenaInputCancel } from "@/game/input/useArenaInputCancel";
 import { useTranslatedCardName } from "@/i18n/useTranslatedCardName";
-import { useMediaQuery } from "@/design/useMediaQuery";
+import { PHONE_PROMPT_QUERY, useMediaQuery } from "@/design/useMediaQuery";
 import { EffectStepText } from "@/game/overlay/choice/EffectStepText";
 /* Simple actions use the dialog at the chosen prompt position. Hand and field choices use their physical cards;
    other card choices use the central gallery. The pill tells
@@ -14,6 +14,7 @@ import { useTranslation, type TranslationKey } from "../i18n";
 import { en } from "../i18n/en";
 import { useCardOpener } from "./cardLinks";
 import { DecisionBoardReturn } from "./overlay/choice/DecisionBoardReturn";
+import { DecisionActionBar } from "@/game/overlay/choice/DecisionActionBar";
 import { recordViewBoardOrigin } from "@/game/overlay/choice/recordViewBoardOrigin";
 import { useEffectPromptFocus } from "./overlay/choice/useEffectPromptFocus";
 import "./overlay/fieldDecisionRail.css";
@@ -116,7 +117,7 @@ export function BoardPromptRail({
   const { t } = useTranslation();
   useEscapeToDialog(onOpenDialog);
   const [isTextExpanded, setIsTextExpanded] = useState(true);
-  const mobile = useMediaQuery("(width < 768px), (height < 520px) and (orientation: landscape)");
+  const mobile = useMediaQuery(PHONE_PROMPT_QUERY);
   const modal = variant === "prompt";
   const effectPromptPosition = useEffectPromptPosition();
   const surface = getBoardPromptSurface({ variant, position: effectPromptPosition });
@@ -317,6 +318,26 @@ export function BoardSelectionRail({
     );
   }
 
+  const confirm = (
+    <Button full icon={Icons.Check} disabled={pickCount === 0 || !canConfirm} onClick={onConfirm}>
+      {resolvedConfirmLabel}
+    </Button>
+  );
+  const decline = (
+    <>
+      {onCancelActivation ? (
+        <Button full variant="secondary" onClick={onCancelActivation}>
+          {cancelLabel ?? t("overlay.cancelActivation")}
+        </Button>
+      ) : null}
+      {!onCancelActivation && min === 0 ? (
+        <Button full variant="secondary" onClick={onNoSelection}>
+          {t(fieldSelection || attackSelection ? "overlay.passNoSelection" : "overlay.noSelection")}
+        </Button>
+      ) : null}
+    </>
+  );
+  const boardLabel = t(fieldSelection || attackSelection ? "overlay.selectOnBoard" : "overlay.viewBoard");
   const selectionLabel = attackSelection
     ? t("overlay.attackTarget")
     : fieldSelection
@@ -337,31 +358,30 @@ export function BoardSelectionRail({
       handClearance={handClearance}
       onOpenDialog={fieldSelection ? undefined : onOpenDialog}
     >
-      <Button full icon={Icons.Check} disabled={pickCount === 0 || !canConfirm} onClick={onConfirm}>
-        {resolvedConfirmLabel}
-      </Button>
-      {onCancelActivation ? (
-        <Button full variant="secondary" onClick={onCancelActivation}>
-          {cancelLabel ?? t("overlay.cancelActivation")}
-        </Button>
-      ) : null}
-      {!onCancelActivation && min === 0 ? (
-        <Button full variant="secondary" onClick={onNoSelection}>
-          {t(fieldSelection || attackSelection ? "overlay.passNoSelection" : "overlay.noSelection")}
-        </Button>
-      ) : null}
-      <Button
-        className="board-prompt__select-on-board"
-        full
-        variant="secondary"
-        icon={Icons.Map}
-        onClick={(event) => {
-          recordViewBoardOrigin({ element: event.currentTarget });
-          setIsViewingBoard(true);
-        }}
-      >
-        {t(fieldSelection || attackSelection ? "overlay.selectOnBoard" : "overlay.viewBoard")}
-      </Button>
+      <DecisionActionBar
+        onOpenBoard={() => setIsViewingBoard(true)}
+        boardLabel={boardLabel}
+        secondary={decline}
+        primary={confirm}
+        desktop={
+          <>
+            {confirm}
+            {decline}
+            <Button
+              className="board-prompt__select-on-board"
+              full
+              variant="secondary"
+              icon={Icons.Map}
+              onClick={(event) => {
+                recordViewBoardOrigin({ element: event.currentTarget });
+                setIsViewingBoard(true);
+              }}
+            >
+              {boardLabel}
+            </Button>
+          </>
+        }
+      />
     </BoardPromptRail>
   );
 }
@@ -379,6 +399,11 @@ export function BoardBlockPrompt({
   const { t } = useTranslation();
   const { boardReturn, viewBoard } = useBoardView();
   if (boardReturn) return boardReturn;
+  const takeAttack = !mustBlock ? (
+    <Button full variant="secondary" icon={Icons.Shield} onClick={onDecline}>
+      {t("overlay.takeAttack")}
+    </Button>
+  ) : null;
   return (
     <BoardPromptRail
       variant="field-selection"
@@ -390,12 +415,16 @@ export function BoardBlockPrompt({
       clause={en[mustBlock ? "overlay.blockForcedPrompt" : "overlay.blockPrompt"]}
       clauseLang="en"
     >
-      {!mustBlock ? (
-        <Button full variant="secondary" icon={Icons.Shield} onClick={onDecline}>
-          {t("overlay.takeAttack")}
-        </Button>
-      ) : null}
-      <ViewBoardButton onClick={viewBoard} />
+      <DecisionActionBar
+        onOpenBoard={viewBoard}
+        secondary={takeAttack}
+        desktop={
+          <>
+            {takeAttack}
+            <ViewBoardButton onClick={viewBoard} />
+          </>
+        }
+      />
     </BoardPromptRail>
   );
 }
@@ -413,6 +442,11 @@ export function BoardAlliancePrompt({ attackerCardId, onPass }: { attackerCardId
   if (isViewingBoard) {
     return <DecisionBoardReturn returnControlRef={returnControlRef} onReturn={() => setIsViewingBoard(false)} />;
   }
+  const pass = (
+    <Button variant="secondary" onClick={onPass}>
+      {t("overlay.passAlliance")}
+    </Button>
+  );
   return (
     <BoardPromptRail
       variant="field-selection"
@@ -424,19 +458,25 @@ export function BoardAlliancePrompt({ attackerCardId, onPass }: { attackerCardId
       clause={en["overlay.alliancePrompt"]}
       clauseLang="en"
     >
-      <Button variant="secondary" onClick={onPass}>
-        {t("overlay.passAlliance")}
-      </Button>
-      <Button
-        variant="secondary"
-        icon={Icons.Map}
-        onClick={(event) => {
-          recordViewBoardOrigin({ element: event.currentTarget });
-          setIsViewingBoard(true);
-        }}
-      >
-        {t("overlay.viewBoard")}
-      </Button>
+      <DecisionActionBar
+        onOpenBoard={() => setIsViewingBoard(true)}
+        secondary={pass}
+        desktop={
+          <>
+            {pass}
+            <Button
+              variant="secondary"
+              icon={Icons.Map}
+              onClick={(event) => {
+                recordViewBoardOrigin({ element: event.currentTarget });
+                setIsViewingBoard(true);
+              }}
+            >
+              {t("overlay.viewBoard")}
+            </Button>
+          </>
+        }
+      />
     </BoardPromptRail>
   );
 }
@@ -497,6 +537,20 @@ export function BoardSourceHostPrompt({
   const { t } = useTranslation();
   const { boardReturn, viewBoard } = useBoardView();
   if (boardReturn) return boardReturn;
+  const decline = (
+    <>
+      {onCancel ? (
+        <Button full variant="secondary" onClick={onCancel}>
+          {t("common.cancel")}
+        </Button>
+      ) : null}
+      {!onCancel && onNoSelection ? (
+        <Button full variant="secondary" onClick={onNoSelection}>
+          {t("overlay.noSelection")}
+        </Button>
+      ) : null}
+    </>
+  );
   return (
     <BoardPromptRail
       variant="field-selection"
@@ -508,17 +562,16 @@ export function BoardSourceHostPrompt({
       clause={clause}
       clauseEmphasis={clauseEmphasis}
     >
-      {onCancel ? (
-        <Button full variant="secondary" onClick={onCancel}>
-          {t("common.cancel")}
-        </Button>
-      ) : null}
-      {!onCancel && onNoSelection ? (
-        <Button full variant="secondary" onClick={onNoSelection}>
-          {t("overlay.noSelection")}
-        </Button>
-      ) : null}
-      <ViewBoardButton onClick={viewBoard} />
+      <DecisionActionBar
+        onOpenBoard={viewBoard}
+        secondary={decline}
+        desktop={
+          <>
+            {decline}
+            <ViewBoardButton onClick={viewBoard} />
+          </>
+        }
+      />
     </BoardPromptRail>
   );
 }
@@ -551,6 +604,16 @@ export function BoardOptionalPrompt({
   const { boardReturn, viewBoard } = useBoardView();
   const sourceName = sourceCardId ? getCardName(sourceCardId) : undefined;
   if (boardReturn) return boardReturn;
+  const use = (
+    <Button className="board-prompt__use" full icon={Icons.Sparkles} onClick={onUse}>
+      {t("overlay.use")}
+    </Button>
+  );
+  const decline = (
+    <Button className="board-prompt__decline" full variant="secondary" onClick={onDecline}>
+      {t("overlay.notUse")}
+    </Button>
+  );
   return (
     <BoardPromptRail
       variant="prompt"
@@ -566,13 +629,18 @@ export function BoardOptionalPrompt({
       // The dialog shows nothing the rail does not, so Escape is the only way back to it.
       onOpenDialog={onOpenDialog}
     >
-      <Button className="board-prompt__use" full icon={Icons.Sparkles} onClick={onUse}>
-        {t("overlay.use")}
-      </Button>
-      <Button className="board-prompt__decline" full variant="secondary" onClick={onDecline}>
-        {t("overlay.notUse")}
-      </Button>
-      <ViewBoardButton onClick={viewBoard} />
+      <DecisionActionBar
+        onOpenBoard={viewBoard}
+        secondary={decline}
+        primary={use}
+        desktop={
+          <>
+            {use}
+            {decline}
+            <ViewBoardButton onClick={viewBoard} />
+          </>
+        }
+      />
     </BoardPromptRail>
   );
 }
