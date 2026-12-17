@@ -7,11 +7,20 @@ type Params = {
   activeEffectTextEmphasis?: string;
 };
 
+function printedClausesWithPreamble(text: string | undefined): { text: string }[] {
+  const clauses = splitPrintedClauses(text);
+  const first = clauses[0];
+  const preamble = (first === undefined || text === undefined ? "" : text.slice(0, text.indexOf(first.text))).trim();
+  return preamble === "" ? clauses : [{ text: preamble }, ...clauses];
+}
+
 export function getEffectDecisionText(ctx: Params) {
   const part = ctx.activeEffectTextPart;
   const focus = ctx.activeEffectTextEmphasis ?? part;
   const matchingClauses = focus
-    ? splitPrintedClauses(ctx.activeEffectText).filter((clause) => printedPassage(clause.text, focus) !== undefined)
+    ? printedClausesWithPreamble(ctx.activeEffectText).filter(
+        (clause) => printedPassage(clause.text, focus) !== undefined,
+      )
     : undefined;
   const keywordLines = focus?.startsWith("＜")
     ? (ctx.activeEffectText ?? "")
@@ -36,7 +45,7 @@ export function getEffectDecisionText(ctx: Params) {
       ? printedPart
       : undefined);
   return {
-    effectText: emphasis && fullText ? fullText : ctx.activeEffectText,
+    effectText: fullText,
     ...(part !== undefined ? { effectTextPart: part } : {}),
     ...(emphasis !== undefined ? { effectTextEmphasis: emphasis } : {}),
   };

@@ -4,6 +4,7 @@ import { Button } from "../../../design/primitives";
 import { Icons } from "../../../design/icons";
 import { useTranslation } from "../../../i18n";
 import { choiceLabel } from "./decisionChoiceLabels";
+import { DecisionActionBar } from "@/game/overlay/choice/DecisionActionBar";
 import { DecisionViewBoardButton } from "./DecisionViewBoardButton";
 
 /**
@@ -31,6 +32,16 @@ export function DecisionClauseChoice({
 }) {
   const { t } = useTranslation();
   const hasDecline = declineIndex !== undefined && declineIndex >= 0 && declineIndex < choices.length;
+  const decline = hasDecline ? (
+    <Button
+      full
+      size="lg"
+      variant="ghost"
+      onClick={() => onRespond({ kind: "chooseOption", optionIndex: declineIndex })}
+    >
+      {t("overlay.notUse")}
+    </Button>
+  ) : null;
   return (
     <div className="decision-overlay__choice-layout">
       {activation && activation.total > 1 ? (
@@ -67,19 +78,16 @@ export function DecisionClauseChoice({
           );
         })}
       </ol>
-      <div className="decision-overlay__footer decision-overlay__choices">
-        {hasDecline ? (
-          <Button
-            full
-            size="lg"
-            variant="ghost"
-            onClick={() => onRespond({ kind: "chooseOption", optionIndex: declineIndex })}
-          >
-            {t("overlay.notUse")}
-          </Button>
-        ) : null}
-        <DecisionViewBoardButton onOpenBoard={onOpenBoard} />
-      </div>
+      <DecisionActionBar
+        onOpenBoard={onOpenBoard}
+        secondary={decline}
+        desktop={
+          <div className="decision-overlay__footer decision-overlay__choices">
+            {decline}
+            <DecisionViewBoardButton onOpenBoard={onOpenBoard} />
+          </div>
+        }
+      />
     </div>
   );
 }

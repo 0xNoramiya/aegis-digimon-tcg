@@ -91,6 +91,12 @@ describe("RevealShowcase", () => {
     expect(onHoldChange).toHaveBeenLastCalledWith(false);
   });
 
+  it("holds a row that mounted under a resting pointer once the pointer moves", () => {
+    const { onHoldChange } = renderRow();
+    fireEvent.pointerMove(revealedCards()[0]!, { pointerType: "mouse" });
+    expect(onHoldChange).toHaveBeenLastCalledWith(true);
+  });
+
   it("holds the row while a card detail opened from it stays open", () => {
     const { onHoldChange, rerender } = renderRow();
     fireEvent.pointerEnter(revealedCards()[0]!, { pointerType: "mouse" });

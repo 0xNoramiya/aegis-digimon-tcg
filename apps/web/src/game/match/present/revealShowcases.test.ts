@@ -37,7 +37,11 @@ function liveContext(overrides: Partial<AnimationStepContext> = {}): AnimationSt
   };
 }
 
-function enqueued(showcases: readonly RevealShowcase[], gate = createPresentationGate(), held?: () => boolean) {
+function enqueued(
+  showcases: readonly RevealShowcase[],
+  gate = createPresentationGate(),
+  clearRevealShowcase?: (key: number) => void,
+) {
   const steps: AnimationStep[] = [];
   const shown: (RevealShowcase | null)[] = [];
   let current: RevealShowcase | null = null;
@@ -51,7 +55,7 @@ function enqueued(showcases: readonly RevealShowcase[], gate = createPresentatio
       shown.push(current);
     },
     enqueue: (step) => steps.push(step),
-    held,
+    clearRevealShowcase,
   });
   return { steps, shown, queue };
 }
@@ -326,22 +330,19 @@ describe("enqueueRevealShowcases", () => {
     expect(shown.at(-1)).toBeNull();
   });
 
-  it("keeps the row up while the viewer holds it and clears it once they let go", async () => {
-    let held = true;
+  it("hands the row's clear to its owner on schedule instead of waiting for the viewer", async () => {
     const [showcase] = revealShowcasesFromEvents(opponentReveal, VIEWER, keys());
     const gate = createPresentationGate();
     gate.release();
-    const { steps, shown } = enqueued([showcase!], gate, () => held);
+    const cleared: number[] = [];
+    const { steps, shown } = enqueued([showcase!], gate, (key) => cleared.push(key));
     const context = liveContext({ wait: (ms) => new Promise((resolve) => setTimeout(resolve, ms)) });
     const running = steps[0]!.run(context);
 
-    await vi.advanceTimersByTimeAsync(REVEAL_SHOWCASE_TOTAL_MS * 3);
-    expect(shown.at(-1)).toEqual(showcase);
-
-    held = false;
-    await vi.advanceTimersByTimeAsync(200);
+    await vi.advanceTimersByTimeAsync(REVEAL_SHOWCASE_TOTAL_MS + 16);
     await running;
-    expect(shown.at(-1)).toBeNull();
+    expect(shown.at(-1)).toEqual(showcase);
+    expect(cleared).toContain(showcase!.key);
   });
 
   it.each([
