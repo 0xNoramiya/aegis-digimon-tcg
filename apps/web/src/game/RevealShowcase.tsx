@@ -93,6 +93,9 @@ export function RevealShowcase({
                   onPointerEnter={(event) => {
                     if (event.pointerType === "mouse") setHoveredIndex(index);
                   }}
+                  onPointerMove={(event) => {
+                    if (event.pointerType === "mouse") setHoveredIndex(index);
+                  }}
                   onPointerLeave={() => setHoveredIndex((current) => (current === index ? null : current))}
                   onFocus={() => setFocused(true)}
                   onBlur={() => setFocused(false)}
