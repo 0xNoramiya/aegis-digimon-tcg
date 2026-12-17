@@ -238,6 +238,43 @@ export async function fireSubTrigger(
   if (event !== "onDigivolutionCardsDiscardedBatch") await engine.recomputeContinuousEffects();
 }
 
+export type SimultaneousSubTrigger = { event: SubTriggerEventName; payload: TriggerInfo };
+
+export async function fireSimultaneousSubTriggers(
+  engine: GameEngine,
+  occurrences: readonly SimultaneousSubTrigger[],
+): Promise<void> {
+  const firesImmediately =
+    !(engine.ruleProcessing && !engine.resolvingBarrierSecurityCost) &&
+    engine.digivolveCostSubTriggers === undefined &&
+    !(shouldDeferNestedTiming(engine) && !engine.resolvingBarrierSecurityCost);
+  if (!firesImmediately) {
+    for (const { event, payload } of occurrences) await fireSubTrigger(engine, event, payload);
+    return;
+  }
+  const causingEffectBody = currentCausingEffectBody(engine);
+  const pools = occurrences.map(({ event, payload }) => {
+    const numberedPayload =
+      isDigivolutionTrashEvent(event) && payload.digivolutionTrashEventId === undefined
+        ? { ...payload, digivolutionTrashEventId: ++engine.digivolutionTrashEventSeq }
+        : payload;
+    return {
+      payload: withCausingEffectBody(numberedPayload, causingEffectBody),
+      subscriptions: [...engine.subTriggers.subscriptionsFor(event)],
+    };
+  });
+  await withTriggeredMutations(engine, async () => {
+    const armed = pools.flatMap(({ subscriptions, payload }) => armedSubTriggers(engine, subscriptions, payload));
+    if (engine.activeWindowToken === undefined && armed.length > 0) {
+      await runPendingTimingWindow(engine, armedAsPendingCollected(engine, armed));
+      for (const { subscriptions, payload } of pools) await fireContextlessSubTriggers(engine, subscriptions, payload);
+    } else if (armed.length > 0) {
+      await runSubTriggersInChosenOrder(engine, armed);
+    }
+  });
+  await engine.recomputeContinuousEffects();
+}
+
 /**
  * Capture the watchers armed when an event occurs, then return a deferred activation.
  * This is distinct from a nested timing deferral: combat deliberately resolves its
