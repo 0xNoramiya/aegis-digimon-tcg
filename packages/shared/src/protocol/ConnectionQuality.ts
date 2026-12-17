@@ -1,5 +1,4 @@
 export const ConnectionQuality = {
-  UNKNOWN: { name: "UNKNOWN", value: "unknown", bars: 0, maxLatencyMs: undefined },
   EXCELLENT: { name: "EXCELLENT", value: "excellent", bars: 4, maxLatencyMs: 150 },
   GOOD: { name: "GOOD", value: "good", bars: 3, maxLatencyMs: 300 },
   FAIR: { name: "FAIR", value: "fair", bars: 2, maxLatencyMs: 600 },

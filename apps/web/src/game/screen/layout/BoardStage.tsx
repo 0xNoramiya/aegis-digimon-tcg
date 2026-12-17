@@ -260,7 +260,6 @@ export function BoardStage({
   replayMode?: boolean;
   onLeaveSpectator?: () => void;
   room: Parameters<typeof intents.surrender>[0] | undefined;
-  /** The viewer's own measured round trip; absent for spectators, replays and demos. */
   latency?: LatencyStore;
   /** Absent when there is no live room to talk through, as in a demo. */
   chat?: MatchChat;
@@ -328,12 +327,7 @@ export function BoardStage({
   useBreedingTransferOrigins(anchors.board);
   useFieldShatterOrigins(anchors.board);
   const other = otherSeat(viewerSeat);
-  const viewerSignal = replayMode ? undefined : (
-    <ConnectionSignal quality={viewer.connectionQuality} connected={viewer.connected} latency={latency} />
-  );
-  const opponentSignal = replayMode ? undefined : (
-    <ConnectionSignal quality={opponent.connectionQuality} connected={opponent.connected} />
-  );
+  const viewerSignal = latency ? <ConnectionSignal connected={viewer.connected} latency={latency} /> : undefined;
   const matchLogDisplay = useMatchLogDisplay();
   const showsFixedLog = matchLogDisplay.showsPanel && !layout.narrowGameLayout;
   const shownNarration = matchLogDisplay.showsPopups ? cues.narration : HIDDEN_NARRATION;
@@ -761,7 +755,6 @@ export function BoardStage({
                 <MatchTimer state={state} seat={other} opponent />
               ) : undefined
             }
-            signal={opponentSignal}
             handStripRef={anchors.opponentHandStrip}
             opponentName={opponentName}
             opponentAvatarId={opponent.avatarId}

@@ -92,7 +92,6 @@
   grid-column: 3;
   grid-row: 1 / 3;
 }
-.aegis-arena .game-board .game-opponent-bar > .game-player-line[data-timed]:has(> .connection-signal),
 .aegis-arena .game-board .game-player-dock > .game-player-line[data-timed]:has(> .connection-signal) {
   grid-template-columns: 18px minmax(0, 1fr) auto auto;
 }
