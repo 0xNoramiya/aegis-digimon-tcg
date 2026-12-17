@@ -608,6 +608,7 @@ export function TopNav({
   notifications,
   friends,
   music,
+  connection,
 }: {
   screen: Screen;
   onNav: (s: Screen) => void;
@@ -624,6 +625,7 @@ export function TopNav({
   onOpenTheme?: () => void;
   onSendFeedback?: () => void;
   music?: ReactNode;
+  connection?: ReactNode;
 }) {
   const { t } = useTranslation();
   const section = getNavSection(screen);
@@ -721,6 +723,7 @@ export function TopNav({
         </div>
         <div className="aegis-top-nav__account">
           {actions}
+          {connection}
           {friends}
           {notifications}
           {feedback}
@@ -743,6 +746,7 @@ export function TopNav({
           >
             <Icons.Globe size={18} />
           </button>
+          {connection}
           {friends}
           {notifications}
           {feedback}

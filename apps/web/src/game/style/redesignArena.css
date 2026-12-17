@@ -603,6 +603,16 @@ button.game-player-line__name {
       padding: 0.25rem;
     }
 
+    .aegis-arena .game-board .game-player-dock > .game-player-line > .connection-signal {
+      position: absolute;
+      right: -0.5rem;
+      bottom: -0.5rem;
+      height: 1rem;
+      padding: 0.1875rem 0.3125rem;
+      background: color-mix(in srgb, var(--connection-signal-color) 14%, var(--ds-ink));
+      box-shadow: 0 1px 3px rgb(0 0 0 / 45%);
+    }
+
     .aegis-arena .game-board .game-player-dock > .game-player-line .game-player-line__acting-text {
       position: absolute;
       width: 1px;

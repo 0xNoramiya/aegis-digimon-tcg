@@ -4,6 +4,8 @@ import type { SocialEvent, SocialIntent } from "@aegis/shared/protocol/social";
 import type { SocialConnection } from "@/social/SocialConnection";
 import type { MatchInvite } from "@aegis/shared/social/MatchInvite";
 import { getSocialEndpoint } from "@/social/getSocialEndpoint";
+import { createLatencyStore } from "@/net/createLatencyStore";
+import { watchRoomLiveness } from "@/net/watchRoomLiveness";
 
 type UseSocialConnectionParams = {
   accountId?: string;
@@ -32,12 +34,14 @@ export function useSocialConnection({
   const callbacks = useRef({ onNotifications, onAccept });
   callbacks.current = { onNotifications, onAccept };
   const pending = useRef(new Map<string, MatchInvite>());
+  const [latency] = useState(createLatencyStore);
 
   useEffect(() => {
     let stopped = false;
     let retry: ReturnType<typeof setTimeout> | undefined;
     let prune: ReturnType<typeof setInterval> | undefined;
     let attempts = 0;
+    let stopLiveness: (() => void) | undefined;
     setMessageAcknowledgment(undefined);
     setMessageReceipts([]);
     setMessages([]);
@@ -55,6 +59,7 @@ export function useSocialConnection({
         return;
       }
       setConnected(false);
+      stopLiveness?.();
       const oldRoom = roomRef.current;
       roomRef.current = undefined;
       oldRoom?.removeAllListeners();
@@ -175,6 +180,7 @@ export function useSocialConnection({
         room.onMessage("social", receive);
         room.onLeave(scheduleReconnect);
         room.onError(scheduleReconnect);
+        stopLiveness = watchRoomLiveness({ room, onLatency: latency.set });
         attempts = 0;
         setError(undefined);
         setConnected(true);
@@ -200,11 +206,12 @@ export function useSocialConnection({
       stopped = true;
       clearTimeout(retry);
       clearInterval(prune);
+      stopLiveness?.();
       const room = roomRef.current;
       roomRef.current = undefined;
       void room?.leave().catch(() => undefined);
     };
-  }, [accountId]);
+  }, [accountId, latency]);
 
   const send = useCallback((intent: SocialIntent) => {
     if (!roomRef.current) {
@@ -250,6 +257,7 @@ export function useSocialConnection({
     readMessages: (friendId) => send({ kind: "readMessages", friendId }),
     accountId,
     connected,
+    latency,
     friends,
     invites,
     revision,

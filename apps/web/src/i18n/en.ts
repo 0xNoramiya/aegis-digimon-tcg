@@ -7,6 +7,7 @@ import { tournamentCircuitsEn } from "@/i18n/tournamentCircuits.en";
 import { tournamentOfficialRequestEn } from "@/i18n/tournamentOfficialRequest.en";
 import { matchQueueEn } from "@/i18n/matchQueue.en";
 import { matchIntroEn } from "@/i18n/matchIntro.en";
+import { connectionSignalEn } from "@/i18n/connectionSignal.en";
 import { staffRolesEn } from "@/i18n/staffRoles.en";
 import { tournamentDetailEn } from "@/i18n/tournamentDetail.en";
 import { tournamentSpectatorsEn } from "@/i18n/tournamentSpectators.en";
@@ -2331,6 +2332,7 @@ export const en = {
   ...deckOddsEn,
   ...chatActionsEn,
   ...matchIntroEn,
+  ...connectionSignalEn,
   ...staffRolesEn,
   ...achievementsEn,
   ...learnEn,

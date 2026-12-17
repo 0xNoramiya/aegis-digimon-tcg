@@ -71,3 +71,20 @@ it("probes again instead of closing when the page's timers were frozen", async (
   expect(ping).toHaveBeenCalledTimes(2);
   stop();
 });
+
+it("reports the median of recent replies and raises it while a reply is overdue", async () => {
+  const replyDelays = [100, 120, 900, 110];
+  const close = vi.fn<(code?: number) => void>();
+  const ping = vi.fn<(callback: (latencyMs: number) => void) => void>((callback) => {
+    const delay = replyDelays.shift();
+    if (delay !== undefined) setTimeout(() => callback(delay), delay);
+  });
+  const room = { ping, connection: { close } } as unknown as AegisRoom;
+  const latencies: number[] = [];
+  const stop = watchRoomLiveness({ room, onLatency: (latencyMs) => latencies.push(latencyMs) });
+  await vi.advanceTimersByTimeAsync(9_000);
+  expect(latencies.slice(0, 4)).toEqual([100, 120, 120, 120]);
+  await vi.advanceTimersByTimeAsync(4_000);
+  expect(latencies.at(-1)).toBeGreaterThanOrEqual(2_000);
+  stop();
+});

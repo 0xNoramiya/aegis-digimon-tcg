@@ -7,6 +7,7 @@ import { tournamentCircuitsEs } from "@/i18n/tournamentCircuits.es";
 import { tournamentOfficialRequestEs } from "@/i18n/tournamentOfficialRequest.es";
 import { matchQueueEs } from "@/i18n/matchQueue.es";
 import { matchIntroEs } from "@/i18n/matchIntro.es";
+import { connectionSignalEs } from "@/i18n/connectionSignal.es";
 import { staffRolesEs } from "@/i18n/staffRoles.es";
 import { tournamentDetailEs } from "@/i18n/tournamentDetail.es";
 import { tournamentSpectatorsEs } from "@/i18n/tournamentSpectators.es";
@@ -2547,6 +2548,7 @@ export const es: Record<keyof typeof en, string> = {
   ...deckOddsEs,
   ...chatActionsEs,
   ...matchIntroEs,
+  ...connectionSignalEs,
   ...staffRolesEs,
   ...achievementsEs,
   ...learnEs,
