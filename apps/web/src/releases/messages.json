@@ -1,4 +1,40 @@
 {
+  "releases.1.89.21-beta.summary": {
+    "en": "New EX14 Gaomon cards, and the opponent's reveals no longer hide the start of your turn.",
+    "pt-BR": "Novas cartas de EX14 da linha Gaomon, e as revelações do oponente não escondem mais o início do seu turno.",
+    "es": "Nuevas cartas de EX14 de la línea Gaomon, y las revelaciones del oponente ya no ocultan el inicio de tu turno.",
+    "it": "Nuove carte EX14 della linea Gaomon, e le rivelazioni dell’avversario non nascondono più l’inizio del tuo turno."
+  },
+  "releases.1.89.21-beta.feature.gaomonLine": {
+    "en": "New cards: Gaomon (EX14-013), Gaogamon (EX14-015), MachGaogamon (EX14-017), ZeedGarurumon (EX14-019) and Yu Inui (EX14-067), with English and Japanese artwork.",
+    "pt-BR": "Novas cartas: Gaomon (EX14-013), Gaogamon (EX14-015), MachGaogamon (EX14-017), ZeedGarurumon (EX14-019) e Yu Inui (EX14-067), com artes em inglês e japonês.",
+    "es": "Nuevas cartas: Gaomon (EX14-013), Gaogamon (EX14-015), MachGaogamon (EX14-017), ZeedGarurumon (EX14-019) y Yu Inui (EX14-067), con ilustraciones en inglés y japonés.",
+    "it": "Nuove carte: Gaomon (EX14-013), Gaogamon (EX14-015), MachGaogamon (EX14-017), ZeedGarurumon (EX14-019) e Yu Inui (EX14-067), con illustrazioni in inglese e giapponese."
+  },
+  "releases.1.89.21-beta.fix.revealRow": {
+    "en": "Cards the opponent reveals no longer stay on screen while your cursor rests on them, so they no longer hide that your turn has started. The card under your cursor stays enlarged until you move the mouse, and the turn banner shows above it.",
+    "pt-BR": "As cartas reveladas pelo oponente não ficam mais na tela enquanto o cursor está parado sobre elas, então não escondem mais que seu turno começou. A carta sob o cursor continua ampliada até você mover o mouse, e o aviso de turno aparece por cima dela.",
+    "es": "Las cartas que revela el oponente ya no se quedan en pantalla mientras el cursor descansa sobre ellas, así que ya no ocultan que tu turno empezó. La carta bajo el cursor sigue ampliada hasta que muevas el ratón, y el aviso de turno aparece encima.",
+    "it": "Le carte rivelate dall’avversario non restano più sullo schermo mentre il cursore è fermo su di esse, quindi non nascondono più l’inizio del tuo turno. La carta sotto il cursore resta ingrandita finché non muovi il mouse, e l’avviso del turno appare sopra di essa."
+  },
+  "releases.1.89.21-beta.fix.revealPanels": {
+    "en": "The panels on the right no longer repeat the cards the opponent revealed and the card they took. The reveal row in the centre already shows them.",
+    "pt-BR": "Os painéis à direita não repetem mais as cartas reveladas pelo oponente e a carta que ele pegou. A fileira de revelação no centro já mostra essas cartas.",
+    "es": "Los paneles de la derecha ya no repiten las cartas que reveló el oponente ni la carta que tomó. La fila de revelación del centro ya las muestra.",
+    "it": "I pannelli a destra non ripetono più le carte rivelate dall’avversario e la carta che ha preso. La fila delle rivelazioni al centro le mostra già."
+  },
+  "releases.1.89.21-beta.fix.traitSearch": {
+    "en": "Trait search in the deck builder now matches from the start of a word, so “TS” no longer finds Saneiketsu. The trait search box now sits right under the name search.",
+    "pt-BR": "A busca por traço no montador de decks agora compara pelo início das palavras, então “TS” não encontra mais Saneiketsu. A caixa de busca por traço agora fica logo abaixo da busca por nome.",
+    "es": "La búsqueda por rasgo en el editor de mazos ahora compara desde el inicio de cada palabra, así que “TS” ya no encuentra Saneiketsu. El cuadro de búsqueda por rasgo ahora está justo debajo de la búsqueda por nombre.",
+    "it": "La ricerca per tratto nel costruttore di mazzi ora confronta dall’inizio di ogni parola, quindi “TS” non trova più Saneiketsu. La casella di ricerca per tratto ora si trova subito sotto la ricerca per nome."
+  },
+  "releases.1.89.21-beta.fix.kurisarimon": {
+    "en": "Kurisarimon (BT2-059) now compares a Digimon's current name. A Digimon renamed by KingSukamon no longer gains memory from it under its printed name.",
+    "pt-BR": "Kurisarimon (BT2-059) agora compara o nome atual do Digimon. Um Digimon renomeado por KingSukamon não ganha mais memória com ele pelo nome impresso.",
+    "es": "Kurisarimon (BT2-059) ahora compara el nombre actual del Digimon. Un Digimon renombrado por KingSukamon ya no gana memoria con él por su nombre impreso.",
+    "it": "Kurisarimon (BT2-059) ora confronta il nome attuale del Digimon. Un Digimon rinominato da KingSukamon non guadagna più memoria con esso in base al nome stampato."
+  },
   "releases.1.89.20-beta.summary": {
     "en": "Vulcanusmon can now link each card to a different Digimon.",
     "pt-BR": "Vulcanusmon agora pode linkar cada carta a um Digimon diferente.",
