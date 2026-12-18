@@ -156,6 +156,7 @@ export class GameState extends Schema {
 
   /** Public, server-owned clock snapshots; -1 means both clocks are paused. */
   @type("boolean") matchTimer = false;
+  @type("boolean") spectatorsSeeHands = false;
   @type("uint16") timerStartSeconds = MATCH_TIMER_START_SECONDS;
   @type("uint16") timerRefillSeconds = 60;
   @type("uint16") timerRemaining0 = MATCH_TIMER_START_SECONDS;

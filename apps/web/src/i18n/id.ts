@@ -1198,6 +1198,8 @@ const interfaceMessages = {
   "game.alreadyInMatch":
     "Akun Anda sudah ada di pertandingan lain. Lanjutkan di sini atau selesaikan dulu. Pertandingan yang kehilangan koneksi membebaskan akun Anda dalam satu menit.",
   "game.rankedSearchActive": "Akun Anda sedang mencari pertandingan ranked. Batalkan pencarian itu, lalu coba lagi.",
+  "game.matchmakingCooldown":
+    "Akun Anda sedang terkena cooldown matchmaking karena meninggalkan pertandingan sebelumnya tanpa menyerah.",
   "game.joinRefused": "Server tidak menerima permintaan bergabung. Kembali ke lobi dan coba lagi.",
   "game.seatTransferred": "Anda melanjutkan pertandingan ini di perangkat lain.",
   "game.tooManyMessages": "Terlalu banyak aksi dikirim sekaligus. Tunggu sebentar, lalu kembali ke lobi.",
@@ -1261,6 +1263,13 @@ const interfaceMessages = {
   "lobby.approval.label": "Wajib persetujuan",
   "lobby.approval.hint":
     "Saat seseorang bergabung dengan kode Anda, Anda dapat melihat siapa dia lalu menerima atau menolaknya sebelum pertandingan dimulai.",
+  "lobby.spectatorHands.label": "Penonton dapat melihat tangan",
+  "lobby.spectatorHands.hint":
+    "Izinkan penonton melihat kartu tangan kedua pemain secara langsung di ruang privat ini.",
+  "lobby.spectatorHands.guest": "Penonton dapat melihat kedua tangan di ruang ini.",
+  "lobby.cooldown.title": "Cooldown matchmaking: {time}",
+  "lobby.cooldown.body":
+    "Meninggalkan pertandingan aktif tanpa menyerah akan memberikan cooldown matchmaking yang meningkat. Ruang privat dan bot tetap tersedia.",
   "game.opponent": "Lawan",
   "game.you": "Anda",
   "game.activeKeywords": "Kata kunci aktif",
@@ -1382,6 +1391,8 @@ const interfaceMessages = {
   "game.surrenderConfirmBody": "Pertandingan berakhir sekarang dan dihitung sebagai kekalahan.",
   "game.leaveConfirmTitle": "Tinggalkan pertandingan ini?",
   "game.leaveConfirmBody": "Keluar akan mengakhiri pertandingan dan dihitung sebagai kekalahan.",
+  "game.leaveConfirmAbandonNote":
+    "Menyerah mengakhiri pertandingan dengan rapi; memutus koneksi tanpa menyerah dikenai cooldown matchmaking.",
   "game.stats.turns": "Giliran",
   "game.stats.duration": "Durasi",
   "game.stats.oppBoard": "Papan lawan",
@@ -1977,6 +1988,7 @@ const interfaceMessages = {
   "showcase.opponentTookWith": "Lawan menambahkan ke tangan dengan {source}",
   "showcase.addedToHand": "Ke tangan",
   "showcase.underTamer": "Di bawah Tamer",
+  "showcase.placedUnder": "Diletakkan di bawah",
   "showcase.notTaken": "Tidak diambil",
   "field.newOption": "Baru",
   "field.newOptionHint": "Dipakai giliran ini.",

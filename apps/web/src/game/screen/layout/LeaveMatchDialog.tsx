@@ -11,7 +11,7 @@ export function LeaveMatchDialog({ onConfirm, onClose }: { onConfirm: () => void
     <MatchConfirmDialog
       icon={<Icons.LogOut size={22} />}
       title={t("game.leaveConfirmTitle")}
-      body={t("game.leaveConfirmBody")}
+      body={`${t("game.leaveConfirmBody")} ${t("game.leaveConfirmAbandonNote")}`}
       confirmLabel={t("game.leaveMatch")}
       onConfirm={onConfirm}
       onClose={onClose}

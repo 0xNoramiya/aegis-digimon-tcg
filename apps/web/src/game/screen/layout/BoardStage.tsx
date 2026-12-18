@@ -771,7 +771,9 @@ export function BoardStage({
             handCount={seats.shownOpponentHandCount}
             revealedHand={
               seats.revealed?.opponent.hand ??
-              (replayMode && opponent.hand.length > 0 ? Array.from(opponent.hand) : undefined)
+              ((replayMode || (spectating && state.spectatorsSeeHands)) && opponent.hand.length > 0
+                ? Array.from(opponent.hand)
+                : undefined)
             }
             deckCount={shownOpponent.deckCount}
             trashCount={shownOpponent.trash.length}
@@ -922,7 +924,9 @@ export function BoardStage({
             spectating={spectating}
             handSortMode={handDock.handSortMode}
             handSortDirection={handDock.handSortDirection}
-            showRecordedHand={replayMode && seats.shownHandEntries.length > 0}
+            showRecordedHand={
+              (replayMode || (spectating && state.spectatorsSeeHands)) && seats.shownHandEntries.length > 0
+            }
             revealedHand={spectating ? seats.revealed?.viewer.hand : undefined}
             onSortHand={handDock.onSortHand}
             onMoveHandCard={handDock.onMoveHandCard}
@@ -966,8 +970,11 @@ export function BoardStage({
             selectCard={(index) => {
               const entry = seats.shownHandEntries[index];
               if (entry) {
-                if (replayMode) onOpenCard(entry.cardId, entry.artId);
-                else actions.selectHandCard(entry);
+                if (replayMode || spectating) {
+                  onOpenCard(entry.cardId, entry.artId);
+                } else {
+                  actions.selectHandCard(entry);
+                }
               }
             }}
             onHoverChange={handDock.onHoverChange}

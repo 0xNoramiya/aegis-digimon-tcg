@@ -564,3 +564,31 @@ it("marks a revealed Tamer material independently from a hand pick across batche
     { cardId: "BT17-077", taken: true, underTamer: true },
   ]);
 });
+
+it("shows opponent cards selected from trash and placed under a permanent", () => {
+  const rows = revealShowcasesFromEvents(
+    [
+      {
+        kind: "cardsMoved",
+        from: "trash",
+        to: "battleArea",
+        seat: OPPONENT,
+        instanceIds: ["from-trash"],
+        cardIds: ["ST23-06"],
+        placedUnder: { permanentId: "tamer-1" },
+      },
+    ],
+    VIEWER,
+    keys(),
+    new Map(),
+  );
+  expect(rows).toEqual([
+    {
+      key: 1,
+      seat: OPPONENT,
+      cards: [{ cardId: "ST23-06", taken: true, placedUnder: true }],
+      eventIndices: [0],
+      outcome: true,
+    },
+  ]);
+});

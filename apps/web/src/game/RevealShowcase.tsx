@@ -55,8 +55,9 @@ export function RevealShowcase({
   }, [previewCard, zoomPoint, onPreviewChange]);
 
   const source = showcase.sourceCardId === undefined ? undefined : getCardName(showcase.sourceCardId);
+  const hasPlacedCard = showcase.cards.some((card) => card.underTamer || card.placedUnder);
   const caption =
-    showcase.outcome && !showcase.cards.some((card) => card.underTamer)
+    showcase.outcome && !hasPlacedCard
       ? source === undefined
         ? t("showcase.opponentTook")
         : t("showcase.opponentTookWith", { source })
@@ -69,6 +70,9 @@ export function RevealShowcase({
     }
     if (card.underTamer) {
       return t("showcase.underTamer");
+    }
+    if (card.placedUnder) {
+      return t("showcase.placedUnder");
     }
     return t(card.taken ? "showcase.addedToHand" : "showcase.notTaken");
   }

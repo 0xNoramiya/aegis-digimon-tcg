@@ -8,3 +8,5 @@
 export const PRIVATE_VIEW_TAG = 1;
 
 export const PLAYER_IDENTITY_VIEW_TAG = 16;
+
+export const HAND_VIEW_TAG = 32;

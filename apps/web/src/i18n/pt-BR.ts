@@ -943,6 +943,7 @@ export const ptBR: Record<keyof typeof en, string> = {
   "game.alreadyInMatch":
     "Sua conta já está em outra partida. Retome-a aqui ou termine-a antes. Uma partida que perdeu a conexão libera sua conta em até um minuto.",
   "game.rankedSearchActive": "Sua conta está procurando uma partida ranqueada. Cancele essa busca e tente novamente.",
+  "game.matchmakingCooldown": "Você está em espera de pareamento por abandonar uma partida anterior sem se render.",
   "game.joinRefused": "O servidor não aceitou a entrada. Volte ao lobby e tente novamente.",
   "game.seatTransferred": "Você continuou esta partida em outro aparelho.",
   "game.tooManyMessages": "Muitas ações foram enviadas ao mesmo tempo. Aguarde um pouco e volte ao lobby.",
@@ -998,6 +999,13 @@ export const ptBR: Record<keyof typeof en, string> = {
   "lobby.approval.label": "Exigir aprovação",
   "lobby.approval.hint":
     "Quando alguém entrar com seu código, você vê quem é e aceita ou recusa antes de a partida começar.",
+  "lobby.spectatorHands.label": "Espectadores podem ver as mãos",
+  "lobby.spectatorHands.hint":
+    "Permite que espectadores vejam as mãos de ambos os jogadores ao vivo nesta sala privada.",
+  "lobby.spectatorHands.guest": "Espectadores podem ver as duas mãos nesta sala.",
+  "lobby.cooldown.title": "Espera de pareamento: {time}",
+  "lobby.cooldown.body":
+    "Abandonar uma partida ativa sem se render aplica um tempo de espera crescente no pareamento. Salas privadas e contra bots continuam disponíveis.",
   "game.connectingPrivate": "Conectando à sala privada…",
   "game.waitingSpectate": "Entrando como espectador…",
   "game.spectateDetail":
@@ -1124,6 +1132,8 @@ export const ptBR: Record<keyof typeof en, string> = {
   "game.surrenderConfirmBody": "A partida termina agora e conta como derrota.",
   "game.leaveConfirmTitle": "Sair desta partida?",
   "game.leaveConfirmBody": "Sair encerra a partida e conta como derrota.",
+  "game.leaveConfirmAbandonNote":
+    "Render-se encerra a partida na hora; desconectar sem se render aplica espera no pareamento.",
   "game.stats.turns": "Turnos",
   "game.stats.duration": "Duração",
   "game.stats.oppBoard": "Mesa do opon.",
@@ -1723,6 +1733,7 @@ export const ptBR: Record<keyof typeof en, string> = {
   "showcase.opponentTookWith": "O oponente adicionou à mão com {source}",
   "showcase.addedToHand": "Para a mão",
   "showcase.underTamer": "Sob Tamer",
+  "showcase.placedUnder": "Colocada abaixo",
   "showcase.notTaken": "Não escolhida",
   "field.newOption": "Nova",
   "field.newOptionHint": "Usada neste turno.",

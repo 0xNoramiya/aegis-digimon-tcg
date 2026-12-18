@@ -29,6 +29,7 @@ export type RemoteAccount = {
   isAdmin: boolean;
   /** Sent by `/auth/me` and the Discord avatar refresh; other account responses omit it. */
   discordLinked?: boolean;
+  matchmakingCooldownUntil?: number | null;
 };
 export type AccountPreferences = {
   cardImageLanguage?: CardImageLanguage;
