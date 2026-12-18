@@ -1,5 +1,29 @@
 [
   {
+    "version": "1.89.21-beta",
+    "releasedAt": "2026-12-18",
+    "summaryKey": "releases.1.89.21-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.89.21-beta.feature.gaomonLine"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.21-beta.fix.revealRow"
+      },
+      {
+        "textKey": "releases.1.89.21-beta.fix.revealPanels"
+      },
+      {
+        "textKey": "releases.1.89.21-beta.fix.traitSearch"
+      },
+      {
+        "textKey": "releases.1.89.21-beta.fix.kurisarimon"
+      }
+    ]
+  },
+  {
     "version": "1.89.20-beta",
     "releasedAt": "2026-12-17",
     "summaryKey": "releases.1.89.20-beta.summary",
