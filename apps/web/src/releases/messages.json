@@ -1,4 +1,16 @@
 {
+  "releases.1.89.20-beta.summary": {
+    "en": "Vulcanusmon can now link each card to a different Digimon.",
+    "pt-BR": "Vulcanusmon agora pode linkar cada carta a um Digimon diferente.",
+    "es": "Vulcanusmon ahora puede vincular cada carta a un Digimon distinto.",
+    "it": "Vulcanusmon ora può collegare ogni carta a un Digimon diverso."
+  },
+  "releases.1.89.20-beta.fix.vulcanusmonLink": {
+    "en": "Vulcanusmon (BT25-075) linked every chosen card to the same Digimon. You now choose a Digimon for each card, and the prompt shows which card you are placing.",
+    "pt-BR": "Vulcanusmon (BT25-075) linkava todas as cartas escolhidas ao mesmo Digimon. Agora você escolhe um Digimon para cada carta, e o aviso mostra qual carta está sendo colocada.",
+    "es": "Vulcanusmon (BT25-075) vinculaba todas las cartas elegidas al mismo Digimon. Ahora eliges un Digimon para cada carta, y el aviso muestra qué carta estás colocando.",
+    "it": "Vulcanusmon (BT25-075) collegava tutte le carte scelte allo stesso Digimon. Ora scegli un Digimon per ogni carta, e il messaggio mostra quale carta stai collocando."
+  },
   "releases.1.89.19-beta.summary": {
     "en": "Corrected card rarities in the deck editor.",
     "pt-BR": "Raridades de cartas corrigidas no editor de deck.",
