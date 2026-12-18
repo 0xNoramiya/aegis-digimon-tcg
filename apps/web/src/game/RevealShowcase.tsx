@@ -30,7 +30,7 @@ export function RevealShowcase({
   const [openedDetail, setOpenedDetail] = useState(false);
   const zoomPoint = useBoardHoverZoom(hoveredIndex === null ? null : `${showcase.key}:${hoveredIndex}`);
   const detailOpenFromRow = openedDetail && cardDetailOpen;
-  const held = hoveredIndex !== null || focused || detailOpenFromRow;
+  const held = focused || detailOpenFromRow;
 
   useEffect(() => {
     if (!cardDetailOpen) setOpenedDetail(false);

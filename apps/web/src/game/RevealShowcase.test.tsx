@@ -82,19 +82,12 @@ describe("RevealShowcase", () => {
     expect(screen.queryByTestId("card-zoom-preview")).toBeNull();
   });
 
-  it("holds the row while hovered and lets it go when the pointer leaves", () => {
+  it("keeps the match moving while the pointer rests on a card", () => {
     const { onHoldChange } = renderRow();
     fireEvent.pointerEnter(revealedCards()[0]!, { pointerType: "mouse" });
-    expect(onHoldChange).toHaveBeenLastCalledWith(true);
-    expect(screen.getByTestId("reveal-showcase").dataset.held).toBe("true");
-    fireEvent.pointerLeave(revealedCards()[0]!, { pointerType: "mouse" });
-    expect(onHoldChange).toHaveBeenLastCalledWith(false);
-  });
-
-  it("holds a row that mounted under a resting pointer once the pointer moves", () => {
-    const { onHoldChange } = renderRow();
     fireEvent.pointerMove(revealedCards()[0]!, { pointerType: "mouse" });
-    expect(onHoldChange).toHaveBeenLastCalledWith(true);
+    expect(onHoldChange).not.toHaveBeenCalledWith(true);
+    expect(screen.getByTestId("reveal-showcase").dataset.held).toBeUndefined();
   });
 
   it("holds the row while a card detail opened from it stays open", () => {
