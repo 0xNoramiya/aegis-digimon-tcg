@@ -1414,7 +1414,7 @@ const interfaceMessages = {
   "game.leaveConfirmTitle": "Quitter ce match ?",
   "game.leaveConfirmBody": "Partir met fin au match et compte comme une défaite.",
   "game.leaveConfirmAbandonNote":
-    "Capituler met fin à la partie proprement ; se déconnecter sans capituler entraîne un délai de matchmaking.",
+    "Capituler met fin à la partie proprement ; fermer l’onglet ou le navigateur sans capituler entraîne un délai de matchmaking.",
   "game.stats.turns": "Tours",
   "game.stats.duration": "Durée",
   "game.stats.oppBoard": "Terrain adv.",

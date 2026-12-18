@@ -1392,7 +1392,7 @@ const interfaceMessages = {
   "game.leaveConfirmTitle": "Tinggalkan pertandingan ini?",
   "game.leaveConfirmBody": "Keluar akan mengakhiri pertandingan dan dihitung sebagai kekalahan.",
   "game.leaveConfirmAbandonNote":
-    "Menyerah mengakhiri pertandingan dengan rapi; memutus koneksi tanpa menyerah dikenai cooldown matchmaking.",
+    "Menyerah mengakhiri pertandingan dengan rapi; menutup tab atau browser tanpa menyerah dikenai cooldown matchmaking.",
   "game.stats.turns": "Giliran",
   "game.stats.duration": "Durasi",
   "game.stats.oppBoard": "Papan lawan",

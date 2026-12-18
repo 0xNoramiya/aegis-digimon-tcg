@@ -2,6 +2,7 @@ import { EventEmitter } from "node:events";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { CloseCode, LocalPresence, matchMaker, type Client } from "colyseus";
 import { MATCH_EXPIRED_CLOSE_CODE } from "@aegis/shared";
+import { PAGE_EXIT_CLOSE_CODE } from "@aegis/shared/protocol/pageExitCloseCode";
 import type { AccountStore } from "#api/accounts/AccountStore";
 import type { ConnectionDropStore } from "#api/connections/ConnectionDropStore";
 import { AegisRoom } from "#api/rooms/AegisRoom";
@@ -25,6 +26,7 @@ class RecordingRoom extends AegisRoom {
   };
 
   readonly recordRecentMatch = vi.fn<AccountStore["recordRecentMatch"]>(async () => {});
+  readonly recordMatchAbandon = vi.fn<AccountStore["recordMatchAbandon"]>(async () => {});
 
   protected override connectionDrops(): DropRecorder {
     return this.drops;
@@ -33,6 +35,7 @@ class RecordingRoom extends AegisRoom {
   protected override accounts(): AccountStore {
     return {
       recordRecentMatch: this.recordRecentMatch,
+      recordMatchAbandon: this.recordMatchAbandon,
       pool: { query: vi.fn<() => Promise<void>>(async () => {}) },
     } as unknown as AccountStore;
   }
@@ -153,5 +156,32 @@ describe("a live match the server closes", () => {
       room.roomId,
       expect.objectContaining({ result: "win" }),
     );
+  });
+});
+
+describe("the matchmaking cooldown when a reconnect window expires", () => {
+  it("is not applied after a network drop", async () => {
+    const { room, second } = await createStartedMatch();
+    room.allowReconnection = vi.fn<() => Promise<Client>>(async () => {
+      throw new Error("reconnect grace elapsed");
+    }) as unknown as AegisRoom["allowReconnection"];
+
+    await room.onLeave(second, CloseCode.ABNORMAL_CLOSURE);
+    await flushPromises();
+
+    expect(room.state.gameOver).toBe(true);
+    expect(room.recordMatchAbandon).not.toHaveBeenCalled();
+  });
+
+  it("is applied after the player closes the tab without surrendering", async () => {
+    const { room, second } = await createStartedMatch();
+    room.allowReconnection = vi.fn<() => Promise<Client>>(async () => {
+      throw new Error("reconnect grace elapsed");
+    }) as unknown as AegisRoom["allowReconnection"];
+
+    await room.onLeave(second, PAGE_EXIT_CLOSE_CODE);
+    await flushPromises();
+
+    expect(room.recordMatchAbandon).toHaveBeenCalledWith(room.roomId, "account-b", "disconnect");
   });
 });
