@@ -662,6 +662,8 @@ export const en = {
   "bot.style.aggressive": "Aggressive",
   "bot.style.defensive": "Defensive",
   "lobby.botDeck": "Bot's deck",
+  "lobby.playerSecurity": "Your security cards",
+  "lobby.botSecurity": "Bot security cards",
   "bot.identity.label": "Bot",
   "bot.line.greeting": "Let's battle! Show me your best.",
   "bot.line.bossGreeting": "You made it this far. Now face my full strength!",

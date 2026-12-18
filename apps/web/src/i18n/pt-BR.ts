@@ -665,6 +665,8 @@ export const ptBR: Record<keyof typeof en, string> = {
   "bot.style.aggressive": "Agressivo",
   "bot.style.defensive": "Defensivo",
   "lobby.botDeck": "Deck do bot",
+  "lobby.playerSecurity": "Suas cartas de segurança",
+  "lobby.botSecurity": "Cartas de segurança do bot",
   "bot.identity.label": "Bot",
   "bot.line.greeting": "Vamos duelar! Mostre o seu melhor.",
   "bot.line.bossGreeting": "Você chegou longe. Agora enfrente toda a minha força!",

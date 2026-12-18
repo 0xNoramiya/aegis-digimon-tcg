@@ -944,6 +944,8 @@ const interfaceMessages = {
   "bot.style.aggressive": "Aggressive",
   "bot.style.defensive": "Defensive",
   "lobby.botDeck": "Deck du bot",
+  "lobby.playerSecurity": "Vos cartes de sécurité",
+  "lobby.botSecurity": "Cartes de sécurité du bot",
   "lobby.botDeckRandom": "Aléatoire",
   "lobby.botDeckRandomSet": "Aléatoire parmi {set}",
   "lobby.enterQueue": "Entrer dans la file d'attente",

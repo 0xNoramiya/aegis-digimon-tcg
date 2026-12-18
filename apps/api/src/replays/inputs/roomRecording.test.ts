@@ -136,6 +136,24 @@ describe("AegisRoom replay recording", () => {
     expect(internals(room).engine.hooks.smoothLevel3Opening).toBe(true);
   });
 
+  it("records a bot handicap as each seat's security stack size", () => {
+    const room = makeRoom({ botRoom: true, botHandicap: { playerSecurity: 3, botSecurity: 8 } });
+    expect(replayLines(room, "replay.header")[0]?.securityStackSizes).toEqual([3, 8]);
+    expect(internals(room).engine.hooks.securityStackSizes).toEqual([3, 8]);
+  });
+
+  it.each([
+    { botHandicap: { playerSecurity: 3, botSecurity: 8 } },
+    { private: true, botHandicap: { playerSecurity: 3, botSecurity: 8 } },
+    { botRoom: true, storyBattleId: "dw1-001", botHandicap: { playerSecurity: 3, botSecurity: 8 } },
+    { botRoom: true, botHandicap: { playerSecurity: 5, botSecurity: 5 } },
+    { botRoom: true, botHandicap: { playerSecurity: 0, botSecurity: 99 } },
+  ])("keeps the standard security stack for %o", (options) => {
+    const room = makeRoom(options);
+    expect(replayLines(room, "replay.header")[0]).not.toHaveProperty("securityStackSizes");
+    expect(internals(room).engine.hooks.securityStackSizes).toBeUndefined();
+  });
+
   const replayRoomModes = [{}, { rankedRoom: true }, { tournamentRoom: true }];
   it.each(replayRoomModes)("replays smoothed and legacy openings in %o", async (options) => {
     const room = makeRoom({ seed: 6, ...options });

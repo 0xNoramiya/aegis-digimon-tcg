@@ -655,6 +655,8 @@ export const es: Record<keyof typeof en, string> = {
   "bot.style.aggressive": "Agresivo",
   "bot.style.defensive": "Defensivo",
   "lobby.botDeck": "Deck del bot",
+  "lobby.playerSecurity": "Tus cartas de seguridad",
+  "lobby.botSecurity": "Cartas de seguridad del bot",
   "bot.identity.label": "Bot",
   "bot.line.greeting": "¡A combatir! Muéstrame lo mejor de ti.",
   "bot.line.bossGreeting": "Llegaste lejos. ¡Ahora enfrenta todo mi poder!",

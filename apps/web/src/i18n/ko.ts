@@ -923,6 +923,8 @@ const interfaceMessages = {
   "bot.style.aggressive": "Aggressive",
   "bot.style.defensive": "Defensive",
   "lobby.botDeck": "봇의 덱",
+  "lobby.playerSecurity": "내 시큐리티 카드",
+  "lobby.botSecurity": "봇 시큐리티 카드",
   "lobby.botDeckRandom": "랜덤",
   "lobby.botDeckRandomSet": "{set}에서 랜덤",
   "lobby.enterQueue": "대기열 참가",

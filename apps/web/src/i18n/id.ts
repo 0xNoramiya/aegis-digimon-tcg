@@ -928,6 +928,8 @@ const interfaceMessages = {
   "bot.style.aggressive": "Aggressive",
   "bot.style.defensive": "Defensive",
   "lobby.botDeck": "Deck bot",
+  "lobby.playerSecurity": "Kartu security Anda",
+  "lobby.botSecurity": "Kartu security bot",
   "lobby.botDeckRandom": "Acak",
   "lobby.botDeckRandomSet": "Acak dari {set}",
   "lobby.enterQueue": "Masuk antrean",

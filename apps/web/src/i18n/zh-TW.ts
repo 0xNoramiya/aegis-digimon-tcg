@@ -889,6 +889,8 @@ const interfaceMessages = {
   "bot.style.aggressive": "Aggressive",
   "bot.style.defensive": "Defensive",
   "lobby.botDeck": "機器人的卡組",
+  "lobby.playerSecurity": "你的安防卡數",
+  "lobby.botSecurity": "機器人的安防卡數",
   "lobby.botDeckRandom": "隨機",
   "lobby.botDeckRandomSet": "從 {set} 中隨機",
   "lobby.enterQueue": "進入佇列",

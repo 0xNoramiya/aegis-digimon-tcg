@@ -8,6 +8,7 @@ import { createInterface } from "node:readline";
 import type { DeckFormat, Intent, Seat } from "@aegis/shared";
 import type { ScenarioFixture } from "../../engine/scenario/types.js";
 import { REPLAY_LINE_NAMES } from "#api/replays/inputs/replayLineNames";
+import { isSecurityStackSizes } from "#api/replays/inputs/isSecurityStackSizes";
 import {
   REPLAY_FORMAT,
   type ReplayDeck,
@@ -291,6 +292,7 @@ function buildRecord(entries: Entry[], matchId: string): ReplayRecord {
       ...(typeof header.devScenario === "string" ? { devScenario: header.devScenario as string } : {}),
       ...(header.keepTurnOpenWithoutActions === true ? { keepTurnOpenWithoutActions: true as const } : {}),
       ...(header.smoothLevel3Opening === true ? { smoothLevel3Opening: true as const } : {}),
+      ...(isSecurityStackSizes(header.securityStackSizes) ? { securityStackSizes: header.securityStackSizes } : {}),
     },
     seats: [seats[0]!, seats[1]!],
     inputs,

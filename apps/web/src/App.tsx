@@ -875,6 +875,7 @@ function LoadedAegisClient({
       deckId: matchDeck?.id,
       deckName: matchDeck?.name,
       community: matchDeck?.community,
+      ...(startMode === "bot" && botSettings?.handicap ? { botHandicap: botSettings.handicap } : {}),
       botDeck: customBotDeck
         ? {
             mainDeck: customBotDeck.mainDeck,
@@ -900,6 +901,7 @@ function LoadedAegisClient({
       timerOptions,
       bestOf,
       customBotDeck,
+      botSettings,
       deckFormat,
       allowRollback,
       requireGuestApproval,

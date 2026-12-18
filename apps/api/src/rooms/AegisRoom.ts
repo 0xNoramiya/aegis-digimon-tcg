@@ -36,6 +36,8 @@ import { BotDifficulty } from "@aegis/shared/bot/BotDifficulty";
 import type { BotStyle } from "@aegis/shared/bot/BotStyle";
 import { isBotDifficulty } from "@aegis/shared/bot/isBotDifficulty";
 import { isBotStyle } from "@aegis/shared/bot/isBotStyle";
+import { isBotHandicap } from "@aegis/shared/bot/isBotHandicap";
+import { SECURITY_STACK_SIZE } from "@aegis/shared/rules/SECURITY_STACK_SIZE";
 import { createLevelBotOptions } from "#api/bot/levels/createLevelBotOptions";
 import { defaultStyleForDeck } from "#api/bot/levels/defaultStyleForDeck";
 import { GameMode } from "@aegis/shared/manual/GameMode";
@@ -178,6 +180,7 @@ import type {
   ReplayHeaderLine,
   ReplayInputLine,
   ReplayRoomInput,
+  ReplayRules,
   ReplaySeatLine,
   ReplaySite,
 } from "../replays/inputs/types.js";
@@ -229,6 +232,7 @@ interface RoomCreateOptions extends Partial<SeriesContinuationOptions> {
   /** Reopens a private room under the code of the one that just finished. */
   roomCode?: unknown;
   botRoom?: boolean;
+  botHandicap?: unknown;
   rankedRoom?: boolean;
   manualRoom?: boolean;
   betaBattleRoom?: boolean;
@@ -1195,10 +1199,27 @@ export class AegisRoom extends Room<{
     });
     this.turnOrder = turnOrder.value;
     const fixedFirstSeat = this.casualSeries?.fixedFirstSeat ?? turnOrder.firstSeat;
-    const matchRules = {
+    const botHandicap =
+      this.isBotRoom &&
+      this.storyBattleId === undefined &&
+      this.devScenario === undefined &&
+      isBotHandicap(options.botHandicap) &&
+      (options.botHandicap.playerSecurity !== SECURITY_STACK_SIZE ||
+        options.botHandicap.botSecurity !== SECURITY_STACK_SIZE)
+        ? options.botHandicap
+        : undefined;
+    const matchRules: Pick<ReplayRules, "keepTurnOpenWithoutActions" | "smoothLevel3Opening" | "securityStackSizes"> = {
       keepTurnOpenWithoutActions: true,
       ...OPENING_HAND_RULES,
-    } as const;
+      ...(botHandicap
+        ? {
+            securityStackSizes:
+              this.BOT_SEAT === 1
+                ? [botHandicap.playerSecurity, botHandicap.botSecurity]
+                : [botHandicap.botSecurity, botHandicap.playerSecurity],
+          }
+        : {}),
+    };
     this.state.allowRollback = options.allowRollback === true && !this.isRankedRoom && !this.isTournamentRoom;
     const offersBotContinuation =
       !this.isTournamentRoom &&

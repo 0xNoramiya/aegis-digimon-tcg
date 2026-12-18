@@ -933,6 +933,8 @@ const interfaceMessages = {
   "bot.style.aggressive": "Aggressive",
   "bot.style.defensive": "Defensive",
   "lobby.botDeck": "ボットのデッキ",
+  "lobby.playerSecurity": "あなたのセキュリティ枚数",
+  "lobby.botSecurity": "ボットのセキュリティ枚数",
   "lobby.botDeckRandom": "ランダム",
   "lobby.botDeckRandomSet": "{set}からランダム",
   "lobby.enterQueue": "キューに入る",
