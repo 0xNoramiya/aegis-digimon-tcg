@@ -2488,6 +2488,7 @@ const interfaceMessages = {
     "Aegis ist ein kostenloses Fanprojekt. Wir verdienen damit kein Geld: Es gibt keine Verkäufe, Anzeigen, Abonnements oder Spenden. Aegis ist nicht mit Bandai verbunden und wird von Bandai weder unterstützt noch gesponsert. Digimon, das Digimon Card Game, Kartenbilder und alle zugehörigen Marken gehören Bandai und den jeweiligen Rechteinhabern; sie werden hier ausschließlich für nichtkommerzielle Fanzwecke verwendet. Wenn Ihnen Aegis gefällt, unterstützen Sie das offizielle Digimon Card Game. Sie dürfen Aegis-Spielaufnahmen auf jeder Plattform streamen, aufnehmen, bearbeiten, hochladen und teilen, auch als monetarisierte Inhalte. Eine vorherige Genehmigung, Zahlung oder Nennung von Aegis ist nicht erforderlich.",
   "settings.themeLight": "Hell",
   "settings.themeDark": "Dunkel",
+  "settings.themeSystem": "System",
   "account.loading": "Konto wird geladen…",
   "account.signInTitle": "Bei Ihrem Konto anmelden",
   "account.signInCopy":

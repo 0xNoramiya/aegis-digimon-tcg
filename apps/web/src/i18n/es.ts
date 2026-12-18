@@ -2155,6 +2155,7 @@ export const es: Record<keyof typeof en, string> = {
     "Aegis es un proyecto de fans gratuito. No ganamos dinero con él: no hay ventas, anuncios, suscripciones ni donaciones. Aegis no está afiliado, respaldado ni patrocinado por Bandai. Digimon, el Digimon Card Game, las imágenes de las cartas y todas las marcas relacionadas pertenecen a Bandai y a sus respectivos propietarios; se usan aquí solo con fines de fans y no comerciales. Si disfrutas Aegis, apoya el Digimon Card Game oficial. Puedes transmitir, grabar, editar, publicar y compartir partidas de Aegis en cualquier plataforma, incluido contenido monetizado. No necesitas autorización previa, pagar ni dar créditos a Aegis.",
   "settings.themeLight": "Claro",
   "settings.themeDark": "Oscuro",
+  "settings.themeSystem": "Sistema",
   "account.loading": "Cargando cuenta…",
   "account.signInTitle": "Inicia sesión en tu cuenta",
   "account.signInCopy":

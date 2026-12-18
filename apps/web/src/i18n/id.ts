@@ -2441,6 +2441,7 @@ const interfaceMessages = {
     "Aegis adalah proyek penggemar gratis. Kami tidak menghasilkan uang darinya: tidak ada penjualan, iklan, langganan, atau donasi. Aegis tidak berafiliasi dengan, didukung oleh, atau disponsori oleh Bandai. Digimon, Digimon Card Game, gambar kartu, dan semua merek dagang terkait adalah milik Bandai dan pemiliknya masing-masing; semuanya digunakan di sini hanya untuk tujuan penggemar non-komersial. Jika Anda menyukai Aegis, dukung Digimon Card Game resmi. Anda boleh melakukan streaming, merekam, mengedit, mengunggah, dan membagikan permainan Aegis di platform apa pun, termasuk konten yang dimonetisasi. Tidak diperlukan izin sebelumnya, pembayaran, atau kredit kepada Aegis.",
   "settings.themeLight": "Terang",
   "settings.themeDark": "Gelap",
+  "settings.themeSystem": "Sistem",
   "account.loading": "Memuat akun…",
   "account.signInTitle": "Masuk ke akun Anda",
   "account.signInCopy":

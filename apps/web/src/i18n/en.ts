@@ -2193,6 +2193,7 @@ export const en = {
 
   "settings.themeLight": "Light",
   "settings.themeDark": "Dark",
+  "settings.themeSystem": "System",
 
   "account.loading": "Loading account…",
   "account.signInTitle": "Sign in to your account",

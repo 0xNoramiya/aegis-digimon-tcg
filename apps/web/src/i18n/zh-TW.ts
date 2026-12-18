@@ -2341,6 +2341,7 @@ const interfaceMessages = {
     "Aegis 是一個免費的粉絲專案。我們不從中獲利：沒有銷售、廣告、訂閱或捐款。Aegis 與萬代無關，也未獲得萬代的認可或贊助。數碼寶貝、數碼寶貝卡牌對戰、卡片圖像及所有相關商標均歸萬代及其各自擁有者所有；此處僅用於非商業性的粉絲用途。如果你喜歡 Aegis，請支持官方的數碼寶貝卡牌對戰。 你可以在任何平台自由直播、錄製、編輯、上傳和分享 Aegis 遊戲內容，包括營利內容。無須事先取得許可、付費或註明 Aegis。",
   "settings.themeLight": "淺色",
   "settings.themeDark": "深色",
+  "settings.themeSystem": "跟隨系統",
   "account.loading": "正在載入帳戶…",
   "account.signInTitle": "登入你的帳戶",
   "account.signInCopy": "儲存你的卡組，跨裝置同步，並記錄你的對局歷史。休閒對局無需登入即可進行。",

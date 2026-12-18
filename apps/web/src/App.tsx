@@ -52,7 +52,7 @@ import type { PrivateRoom, StartMode } from "./screens/Lobby";
 import { loadMatchFormatPreference } from "./screens/matchFormatPreference";
 import { loadIdentity, saveIdentity, loadDecks, saveDecks, loadActiveDeckId, saveActiveDeckId } from "./identity";
 import { accentForAvatar } from "./guest";
-import { applyDarkMode, setDarkMode, useDarkMode } from "./design/darkMode";
+import { applyDarkMode, setDarkMode, systemTheme, useDarkMode } from "./design/darkMode";
 import { setDeckEggSleeveId, setDeckSleeveId } from "./design/sleeve";
 import { applyTextScale } from "./design/textScale";
 import { I18nProvider, useTranslation } from "./i18n";
@@ -470,7 +470,12 @@ function LoadedAppShell({ famousDecks }: { famousDecks: readonly DeckListing[] }
   useEffect(applyDarkMode, []);
   useEffect(applyTextScale, []);
 
-  const preferencesReady = usePreferencesSync({ accountId: account?.id, dark, setDark });
+  const manualDark = systemTheme.useManualDark();
+  const preferencesReady = usePreferencesSync({
+    accountId: account?.id,
+    dark: manualDark,
+    setDark: systemTheme.restoreManualDark,
+  });
 
   const saveDeck = (deck: DeckListing, setActive: boolean) => {
     const filtered = { ...filterDeckToKnownCards(deck), updatedAt: Date.now() };

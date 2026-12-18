@@ -38,6 +38,7 @@ export type AccountPreferences = {
   groupIdenticalTamers?: boolean;
   groupIdenticalOptions?: boolean;
   darkMode?: boolean;
+  followSystemTheme?: boolean;
   locale?: string;
   sleeve?: string;
   eggSleeve?: string;

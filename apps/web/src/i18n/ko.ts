@@ -2403,6 +2403,7 @@ const interfaceMessages = {
     "Aegis는 무료 팬 프로젝트입니다. 판매, 광고, 구독, 후원이 전혀 없으며 수익을 얻지 않습니다. Aegis는 Bandai와 제휴하거나 Bandai의 승인 또는 후원을 받지 않았습니다. 디지몬, 디지몬 카드 게임, 카드 이미지 및 모든 관련 상표는 Bandai 및 각 권리자에게 있으며, 여기서는 비상업적인 팬 활동 목적으로만 사용합니다. Aegis가 즐거우셨다면 공식 디지몬 카드 게임도 응원해 주세요. 수익 창출 콘텐츠를 포함하여 모든 플랫폼에서 Aegis 플레이를 자유롭게 스트리밍, 녹화, 편집, 업로드하고 공유할 수 있습니다. 사전 허가, 비용 지불 또는 Aegis 출처 표기는 필요하지 않습니다.",
   "settings.themeLight": "라이트",
   "settings.themeDark": "다크",
+  "settings.themeSystem": "시스템",
   "account.loading": "계정 불러오는 중…",
   "account.signInTitle": "계정에 로그인",
   "account.signInCopy":

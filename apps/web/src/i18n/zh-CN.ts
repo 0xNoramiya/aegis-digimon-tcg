@@ -2335,6 +2335,7 @@ const interfaceMessages = {
     "Aegis 是一个免费的粉丝项目，我们从中不获取任何收入：没有销售、广告、订阅或捐赠。Aegis 与万代（Bandai）无任何关联，未获其认可或赞助。数码宝贝、数码宝贝卡牌游戏、卡牌图片及相关商标均归万代及其各自所有者所有，此处仅用于非商业粉丝用途。如果你喜欢 Aegis，请支持官方数码宝贝卡牌游戏。 你可以在任何平台自由直播、录制、编辑、上传和分享 Aegis 游戏内容，包括用于获利的内容。无需事先获得许可、付费或注明 Aegis。",
   "settings.themeLight": "浅色",
   "settings.themeDark": "深色",
+  "settings.themeSystem": "跟随系统",
   "account.loading": "正在加载账号…",
   "account.signInTitle": "登录你的账号",
   "account.signInCopy": "保存卡组、在多设备间同步，并追踪你的对局记录。不登录也可以进行休闲对局。",

@@ -163,6 +163,15 @@ describe("/account/preferences", () => {
     expect((await putPreferences({ eggSleeve: "x".repeat(65) })).status).toBe(400);
   });
 
+  it("persists the follow system theme choice and rejects non-boolean values", async () => {
+    expect((await putPreferences({ followSystemTheme: true })).status).toBe(200);
+    expect(await getPreferences()).toEqual({ followSystemTheme: true });
+    for (const value of ["true", 1, null, {}]) {
+      expect((await putPreferences({ followSystemTheme: value })).status).toBe(400);
+    }
+    expect(await getPreferences()).toEqual({ followSystemTheme: true });
+  });
+
   it("persists the identical Option grouping opt-out and rejects non-boolean values", async () => {
     expect((await putPreferences({ groupIdenticalOptions: false })).status).toBe(200);
     expect(await getPreferences()).toEqual({ groupIdenticalOptions: false });

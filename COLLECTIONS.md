@@ -240,6 +240,8 @@ All presence and invite access is authenticated and restricted to current friend
 
 The account JSON preferences include optional booleans `groupIdenticalTamers` and `groupIdenticalOptions` (both default true). They control client presentation of identical Tamers and Option cards in the organized field and synchronize with device storage. They do not change authoritative permanent references or game state. No PostgreSQL migration is required.
 
+The account JSON preferences include optional boolean `followSystemTheme` (default false). When true, the client follows the device light or dark theme instead of `darkMode`, which keeps the last theme the player picked by hand. No PostgreSQL migration is required.
+
 The account JSON preferences include optional boolean `skipNothingToDo` (default true). When false, the client sends the `showNothingToDoPrompts` intent, and the server then shows a triggered effect's optional prompt even when it has no legal result. It synchronizes with device storage and does not change game rules. No PostgreSQL migration is required.
 
 Completed replay files can include optional consent-filtered deck snapshots. Replay index summary JSON and new Drive file metadata retain only the corresponding deck cover card IDs, never full deck lists. Older replay files and index summaries omit this metadata and remain valid. Participant files include the owner’s own deck; opponent decks require post-match sharing, and spectator files also honor hidden identities. Migration 061 rewrites the stored deck cover IDs of participant index rows to each deck's featured Digimon, using the decks kept in `account_recent_matches`; a seat whose cover was withheld stays null.

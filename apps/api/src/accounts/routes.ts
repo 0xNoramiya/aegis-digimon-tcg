@@ -1266,6 +1266,7 @@ function parsePreferences(value: unknown): AccountPreferences | undefined {
     groupIdenticalTamers,
     groupIdenticalOptions,
     darkMode,
+    followSystemTheme,
     locale,
     sleeve,
     eggSleeve,
@@ -1297,6 +1298,7 @@ function parsePreferences(value: unknown): AccountPreferences | undefined {
   if (autoHatch !== undefined && typeof autoHatch !== "boolean") return undefined;
   if (skipNothingToDo !== undefined && typeof skipNothingToDo !== "boolean") return undefined;
   if (darkMode !== undefined && typeof darkMode !== "boolean") return undefined;
+  if (followSystemTheme !== undefined && typeof followSystemTheme !== "boolean") return undefined;
   if (locale !== undefined && !isShortText(locale)) return undefined;
   if (sleeve !== undefined && !isShortText(sleeve)) return undefined;
   if (eggSleeve !== undefined && !isShortText(eggSleeve)) return undefined;
@@ -1331,6 +1333,7 @@ function parsePreferences(value: unknown): AccountPreferences | undefined {
     ...(groupIdenticalTamers !== undefined && { groupIdenticalTamers }),
     ...(groupIdenticalOptions !== undefined && { groupIdenticalOptions }),
     ...(darkMode !== undefined && { darkMode }),
+    ...(followSystemTheme !== undefined && { followSystemTheme }),
     ...(locale !== undefined && { locale: locale as string }),
     ...(sleeve !== undefined && { sleeve: sleeve as string }),
     ...(eggSleeve !== undefined && { eggSleeve: eggSleeve as string }),

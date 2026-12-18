@@ -2,6 +2,7 @@ import { useProfileTrophiesShown } from "@/achievements/useProfileTrophiesShown"
 import { setProfileTrophiesShown } from "@/achievements/setProfileTrophiesShown";
 import { useTamerGrouping } from "@/design/tamerGrouping/useTamerGrouping";
 import { setTamerGroupingEnabled } from "@/design/tamerGrouping/setTamerGroupingEnabled";
+import { systemTheme } from "@/design/darkMode";
 import { useOptionGrouping } from "@/design/optionGrouping/useOptionGrouping";
 import { setOptionGroupingEnabled } from "@/design/optionGrouping/setOptionGroupingEnabled";
 import { useCardImageLanguage } from "@/screens/cardLanguage/useCardImageLanguage";
@@ -52,6 +53,7 @@ export function usePreferencesSync({
   const autoHatch = useAutoHatch();
   const skipNothingToDo = useSkipNothingToDo();
   const groupIdenticalTamers = useTamerGrouping();
+  const followSystemTheme = systemTheme.useFollowing();
   const groupIdenticalOptions = useOptionGrouping();
   const profileStats = useProfileStatsShown();
   const profileTrophies = useProfileTrophiesShown();
@@ -71,6 +73,7 @@ export function usePreferencesSync({
       .then((preferences) => {
         if (cancelled) return;
         if (typeof preferences.darkMode === "boolean") setDark(preferences.darkMode);
+        if (typeof preferences.followSystemTheme === "boolean") systemTheme.setFollowing(preferences.followSystemTheme);
         if (isCardImageLanguage(preferences.cardImageLanguage)) {
           setCardImageLanguage(preferences.cardImageLanguage);
         }
@@ -110,6 +113,7 @@ export function usePreferencesSync({
       ...(!groupIdenticalTamers || stored.groupIdenticalTamers !== undefined ? { groupIdenticalTamers } : {}),
       ...(!groupIdenticalOptions || stored.groupIdenticalOptions !== undefined ? { groupIdenticalOptions } : {}),
       darkMode: dark,
+      ...(followSystemTheme || stored.followSystemTheme !== undefined ? { followSystemTheme } : {}),
       locale,
       ...(sleeve !== CUSTOM_CARD_SLEEVE_ID && { sleeve }),
       // Unlike the older keys, the default egg sleeve is not backfilled, so existing accounts see no write.
@@ -139,6 +143,7 @@ export function usePreferencesSync({
     skipNothingToDo,
     groupIdenticalTamers,
     groupIdenticalOptions,
+    followSystemTheme,
     profileStats,
     profileTrophies,
     dark,

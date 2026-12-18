@@ -2204,6 +2204,7 @@ export const ptBR: Record<keyof typeof en, string> = {
 
   "settings.themeLight": "Claro",
   "settings.themeDark": "Escuro",
+  "settings.themeSystem": "Sistema",
 
   "account.loading": "Carregando conta…",
   "account.signInTitle": "Entre na sua conta",
