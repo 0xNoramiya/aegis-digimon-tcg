@@ -360,6 +360,7 @@ describe("enqueueRevealShowcases", () => {
 function announce(
   fresh: readonly ServerEvent[],
   discardedSourceResolution?: (event: ServerEvent) => string | undefined,
+  showcasedEventIndices?: ReadonlySet<number>,
 ) {
   const flights: { side: Side; card?: DrawFlightCard }[] = [];
   const result = collectBatchAnnouncements({
@@ -369,6 +370,7 @@ function announce(
     state: undefined,
     now: 0,
     showcasePlays: true,
+    ...(showcasedEventIndices ? { showcasedEventIndices } : {}),
     attackLeadInMs: 0,
     securityReveal: undefined,
     revealOnStageRef: { current: null },
@@ -389,11 +391,27 @@ function announce(
 }
 
 describe("collectBatchAnnouncements: reveals and public hand additions", () => {
-  it("still lists the opponent's reveals in the narration panel", () => {
+  it("lists the opponent's reveals in the narration panel when no centre row shows them", () => {
     expect(announce(opponentReveal).panels.map((panel) => panel.titleKey)).toEqual([
       "panel.revealedCards",
       "panel.revealedCards",
     ]);
+  });
+
+  it("leaves the reveal and the card taken from it to the centre row", () => {
+    const taken: ServerEvent = {
+      kind: "cardsMoved",
+      instanceIds: ["s1-27"],
+      from: "various",
+      to: "hand",
+      cardIds: ["BT17-077"],
+      artIds: ["BT17-077"],
+      seat: OPPONENT,
+    };
+    const fresh = [...opponentReveal, taken];
+    const showcased = new Set(revealShowcasesFromEvents(fresh, VIEWER, keys()).flatMap((row) => row.eventIndices));
+    expect(announce(fresh).panels.length).toBeGreaterThan(0);
+    expect(announce(fresh, undefined, showcased).panels).toEqual([]);
   });
 
   it("flies a card taken from a reveal into the opponent's hand face-up", () => {

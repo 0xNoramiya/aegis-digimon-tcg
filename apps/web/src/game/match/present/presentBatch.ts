@@ -825,6 +825,7 @@ export function presentServerBatch({
       },
       now,
       showcasePlays,
+      showcasedEventIndices: new Set(revealShowcases.flatMap((showcase) => showcase.eventIndices)),
       attackLeadInMs,
       securityReveal: securityPresentation,
       revealOnStageRef,

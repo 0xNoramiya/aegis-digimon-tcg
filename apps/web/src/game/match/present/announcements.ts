@@ -59,6 +59,7 @@ export function collectBatchAnnouncements({
   observedHandCounts,
   now,
   showcasePlays,
+  showcasedEventIndices,
   attackLeadInMs,
   securityReveal,
   revealOnStageRef,
@@ -98,6 +99,7 @@ export function collectBatchAnnouncements({
    * `sidePanelFromEvent` is told to keep it.
    */
   showcasePlays: boolean;
+  showcasedEventIndices?: ReadonlySet<number>;
   securityReveal: ServerEvent | undefined;
   revealOnStageRef: MutableRefObject<RevealOnStage | null>;
   /** Mutated: the seats owed a digivolution draw, so its ribbon waits for the card burst. */
@@ -226,15 +228,9 @@ export function collectBatchAnnouncements({
     }
     sidePanelSequenceRef.current += 1;
     const id = `side-panel-${sidePanelSequenceRef.current}`;
-    const announced = sidePanelFromEvent(
-      event,
-      viewerSeat,
-      sidePanelLookupRef.current,
-      id,
-      now,
-      showcasePlays,
-      spectating,
-    );
+    const announced = showcasedEventIndices?.has(eventIndex)
+      ? null
+      : sidePanelFromEvent(event, viewerSeat, sidePanelLookupRef.current, id, now, showcasePlays, spectating);
     const panel =
       announced?.titleKey === "panel.playedCard" && announced.cards[0]?.cardId === dockedCardId ? null : announced;
     if (panel) {

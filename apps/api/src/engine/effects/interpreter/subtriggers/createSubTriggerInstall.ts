@@ -923,7 +923,7 @@ export function createSubTriggerInstall({
       ? (subCtx: EffectContext): boolean => subCtx.trigger.placedOwnTopAtStackBottom === true
       : undefined;
   // `sourceFilter.nameMatchesInheritedHost` (CAP-G2, BT2-059 Kurisarimon): fires ONLY when the
-  // played card's name matches the HOST permanent's current top-card name. "This Digimon" in an
+  // played card's name matches the HOST permanent's current effective name. "This Digimon" in an
   // inherited effect text refers to the Digimon whose digivolution stack contains this card —
   // the anchor permanent. KB Q1024: compare at fire time so a digivolved host's new top-card
   // name is used. The event subject is the just-played permanent (subjectPermanentId).
@@ -934,10 +934,6 @@ export function createSubTriggerInstall({
           if (hostPerm?.topCard === undefined) {
             return false;
           }
-          const hostName = subCtx.game.definitionOf(hostPerm.topCard).nameEn;
-          if (hostName === undefined) {
-            return false;
-          }
           const subjectId = subCtx.trigger.subjectPermanentId;
           if (subjectId === undefined) {
             return false;
@@ -946,8 +942,13 @@ export function createSubTriggerInstall({
           if (subject?.topCard === undefined) {
             return false;
           }
-          const subjectName = subCtx.game.definitionOf(subject.topCard).nameEn;
-          return subjectName === hostName;
+          const hostNames = subCtx.game.effectiveNames?.(hostPerm) ?? [
+            subCtx.game.definitionOf(hostPerm.topCard).nameEn.toLowerCase(),
+          ];
+          const subjectNames = subCtx.game.effectiveNames?.(subject) ?? [
+            subCtx.game.definitionOf(subject.topCard).nameEn.toLowerCase(),
+          ];
+          return subjectNames.some((name) => hostNames.includes(name));
         }
       : undefined;
   const linkedCardGate =

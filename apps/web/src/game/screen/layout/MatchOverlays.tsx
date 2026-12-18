@@ -370,6 +370,7 @@ export function MatchOverlays({
           {...scenes}
           cardDetailOpen={Boolean(overlays.zoomCardId)}
           compact={collapseNotices}
+          boardElement={boardRef.current}
           stowBranches={
             decisionView.answerOnBoard &&
             allPermanents.some(
