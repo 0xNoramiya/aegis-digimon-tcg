@@ -1229,6 +1229,8 @@ const interfaceMessages = {
     "Ihr Konto ist bereits in einer anderen Partie. Setzen Sie sie hier fort oder beenden Sie sie zuerst. Eine Partie mit unterbrochener Verbindung gibt Ihr Konto innerhalb einer Minute frei.",
   "game.rankedSearchActive":
     "Ihr Konto sucht gerade eine Ranglistenpartie. Brechen Sie diese Suche ab und versuchen Sie es erneut.",
+  "game.matchmakingCooldown":
+    "Für Ihr Konto gilt eine Matchmaking-Sperre, weil Sie ein vorheriges Match ohne Aufgabe verlassen haben.",
   "game.joinRefused": "Der Server hat den Beitritt abgelehnt. Kehren Sie zur Lobby zurück und versuchen Sie es erneut.",
   "game.seatTransferred": "Sie haben diese Partie auf einem anderen Gerät fortgesetzt.",
   "game.tooManyMessages":
@@ -1293,6 +1295,12 @@ const interfaceMessages = {
   "lobby.approval.label": "Zustimmung erforderlich",
   "lobby.approval.hint":
     "Wenn jemand mit Ihrem Code beitritt, sehen Sie, wer es ist, und können die Person vor Matchbeginn annehmen oder ablehnen.",
+  "lobby.spectatorHands.label": "Zuschauer können Hände sehen",
+  "lobby.spectatorHands.hint": "Ermöglicht Zuschauern in diesem privaten Raum, die Hände beider Spieler live zu sehen.",
+  "lobby.spectatorHands.guest": "Zuschauer können in diesem Raum beide Hände sehen.",
+  "lobby.cooldown.title": "Matchmaking-Sperre: {time}",
+  "lobby.cooldown.body":
+    "Das Verlassen eines aktiven Matches ohne Aufgabe führt zu einer steigenden Matchmaking-Sperre. Private Räume und Bot-Spiele bleiben verfügbar.",
   "game.opponent": "Gegner",
   "game.you": "Sie",
   "game.activeKeywords": "Aktive Schlüsselwörter",
@@ -1414,6 +1422,8 @@ const interfaceMessages = {
   "game.surrenderConfirmBody": "Das Match endet sofort und zählt als Niederlage.",
   "game.leaveConfirmTitle": "Dieses Match verlassen?",
   "game.leaveConfirmBody": "Das Verlassen beendet das Match und zählt als Niederlage.",
+  "game.leaveConfirmAbandonNote":
+    "Aufgeben beendet das Match sofort; Trennen ohne Aufgabe führt zu einer Matchmaking-Sperre.",
   "game.stats.turns": "Züge",
   "game.stats.duration": "Dauer",
   "game.stats.oppBoard": "Feld Gegner",
@@ -2015,6 +2025,7 @@ const interfaceMessages = {
   "showcase.opponentTookWith": "Der Gegner nahm mit {source} auf die Hand",
   "showcase.addedToHand": "Auf die Hand",
   "showcase.underTamer": "Unter Tamer",
+  "showcase.placedUnder": "Darunter gelegt",
   "showcase.notTaken": "Nicht genommen",
   "field.newOption": "Neu",
   "field.newOptionHint": "In diesem Zug eingesetzt.",

@@ -67,6 +67,8 @@ import { deckFormatLabel } from "@/screens/deckFormatLabel";
 import { MatchFormatSettings } from "./MatchFormatSettings";
 import { RollbackSettings } from "@/screens/RollbackSettings";
 import { GuestApprovalSettings } from "@/screens/GuestApprovalSettings";
+import { SpectatorHandsSettings } from "@/screens/SpectatorHandsSettings";
+import { MatchmakingCooldownBanner } from "@/screens/MatchmakingCooldownBanner";
 import { TurnOrderSettings } from "@/screens/TurnOrderSettings";
 import { PrivateTurnOrder } from "@aegis/shared/protocol/PrivateTurnOrder";
 import { MatchTimerSettings } from "./MatchTimerSettings";
@@ -233,6 +235,9 @@ export function Lobby({
   onAllowRollbackChange,
   requireGuestApproval = false,
   onRequireGuestApprovalChange,
+  spectatorsSeeHands = false,
+  onSpectatorsSeeHandsChange,
+  matchmakingCooldownUntil = null,
   turnOrder = PrivateTurnOrder.RANDOM.value,
   onTurnOrderChange,
   gameMode = GameMode.AUTOMATIC.value,
@@ -258,6 +263,9 @@ export function Lobby({
   onAllowRollbackChange?: (allow: boolean) => void;
   requireGuestApproval?: boolean;
   onRequireGuestApprovalChange?: (required: boolean) => void;
+  spectatorsSeeHands?: boolean;
+  onSpectatorsSeeHandsChange?: (enabled: boolean) => void;
+  matchmakingCooldownUntil?: number | null;
   turnOrder?: PrivateTurnOrder;
   onTurnOrderChange?: (turnOrder: PrivateTurnOrder) => void;
   timerOptions?: MatchTimerOptions;
@@ -336,6 +344,7 @@ export function Lobby({
     format?: DeckFormat;
     gameMode?: GameMode;
     turnOrder: PrivateTurnOrder;
+    spectatorsSeeHands?: boolean;
   }>();
   const [guestLookupFailed, setGuestLookupFailed] = useState(false);
   const guestCode = privateRoom?.code ?? roomCodeInput;
@@ -355,6 +364,7 @@ export function Lobby({
               format: rules.format,
               gameMode: rules.gameMode,
               turnOrder: rules.turnOrder,
+              ...(rules.spectatorsSeeHands ? { spectatorsSeeHands: true } : {}),
             });
         })
         .catch(() => {
@@ -573,7 +583,12 @@ export function Lobby({
       randomDrawVersion.current += 1;
     };
   }, [mode, format, randomPoolScope, randomSelected, betaAllowed]);
+  const cooldownActive =
+    (mode === "casual" || mode === "ranked") &&
+    typeof matchmakingCooldownUntil === "number" &&
+    matchmakingCooldownUntil > Date.now();
   const selectionLegal =
+    !cooldownActive &&
     !randomDrawing &&
     (randomSelected ? randomPoolScope === "all" || randomPool.length > 0 : deckLegal) &&
     (!privateGuest || !!privateRoom || guestRules?.code === guestCode) &&
@@ -1133,6 +1148,9 @@ export function Lobby({
               <div className="lobby-setup__rules">
                 {matchSummary}
                 {queueActivity}
+                {mode === "casual" || mode === "ranked" ? (
+                  <MatchmakingCooldownBanner cooldownUntil={matchmakingCooldownUntil} />
+                ) : null}
               </div>
               {mode === "private" && (privateGuest || privateRoom) ? (
                 <div>
@@ -1148,6 +1166,9 @@ export function Lobby({
                     <p role="status">
                       {t("lobby.turnOrder.guest", { order: t(`lobby.turnOrder.${guestRules.turnOrder}`) })}
                     </p>
+                  ) : null}
+                  {!privateRoom && guestRules?.code === guestCode && guestRules.spectatorsSeeHands ? (
+                    <p role="status">{t("lobby.spectatorHands.guest")}</p>
                   ) : null}
                 </div>
               ) : null}
@@ -1196,10 +1217,16 @@ export function Lobby({
                       <div className="lobby-match-rules">
                         {!vsBot ? <GameModeSwitch value={gameMode} onChange={onGameModeChange} /> : null}
                         {mode === "private" ? (
-                          <GuestApprovalSettings
-                            enabled={requireGuestApproval}
-                            onChange={onRequireGuestApprovalChange ?? (() => {})}
-                          />
+                          <>
+                            <GuestApprovalSettings
+                              enabled={requireGuestApproval}
+                              onChange={onRequireGuestApprovalChange ?? (() => {})}
+                            />
+                            <SpectatorHandsSettings
+                              enabled={spectatorsSeeHands}
+                              onChange={onSpectatorsSeeHandsChange ?? (() => {})}
+                            />
+                          </>
                         ) : null}
                         {gameMode !== GameMode.MANUAL.value ? (
                           <RollbackSettings enabled={allowRollback} onChange={onAllowRollbackChange ?? (() => {})} />

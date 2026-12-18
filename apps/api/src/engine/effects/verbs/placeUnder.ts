@@ -60,16 +60,18 @@ export function createPlaceUnderVerbs(pc: PrimitivesContext) {
     );
     if (placed.length > 0) {
       for (const { cards, ...origin } of groupCardsByOrigin({ origins, cards: placed })) {
+        const revealedUnderPermanent = cards.every((card) => opts?.revealedIds?.includes(card.instanceId));
         const revealedUnderTamer =
-          requireCardDefinition(permanent.topCard.cardId).kinds.includes(CardKind.Tamer) &&
-          cards.every((card) => opts?.revealedIds?.includes(card.instanceId));
+          requireCardDefinition(permanent.topCard.cardId).kinds.includes(CardKind.Tamer) && revealedUnderPermanent;
+        const exposeIdentities =
+          opts?.faceUp !== false || revealedUnderTamer || origin.from === Zone.Trash || revealedUnderPermanent;
         engine.emit({
           kind: "cardsMoved",
           instanceIds: cards.map((card) => card.instanceId),
           ...origin,
           to: Zone.BattleArea,
           placedUnder: { permanentId: targetPermanentId, ...(revealedUnderTamer ? { revealedUnderTamer: true } : {}) },
-          ...(opts?.faceUp !== false || revealedUnderTamer
+          ...(exposeIdentities
             ? {
                 cardIds: cards.map((card) => card.cardId),
                 artIds: cards.map((card) => card.artId || card.cardId),

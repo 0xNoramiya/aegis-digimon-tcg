@@ -18,6 +18,8 @@ import type { DeckHistoryDetails } from "@aegis/shared/decks/DeckHistoryDetails"
 import { getDeckRecentResults } from "#api/accounts/getDeckRecentResults";
 import { getDeckMatchWinRate } from "#api/accounts/getDeckMatchWinRate";
 import { buildDeckCompositionKey } from "#api/accounts/buildDeckCompositionKey";
+import { ABANDON_COOLDOWN_WINDOW_MS } from "@aegis/shared/account/abandonCooldownWindowMs";
+import { getAbandonCooldownMs } from "@aegis/shared/account/getAbandonCooldownMs";
 import type { SpectatorAccess } from "@aegis/shared/account/SpectatorAccess";
 import type { AccountRole } from "@aegis/shared/account/AccountRole";
 import { isAccountRole } from "@aegis/shared/account/isAccountRole";
@@ -1048,6 +1050,51 @@ export class AccountStore {
       );
       return true;
     });
+  }
+
+  async recordMatchAbandon(
+    roomId: string,
+    accountId: string,
+    kind: "disconnect" | "ranked_dodge",
+    now = Date.now(),
+  ): Promise<number | null> {
+    return this.transaction(async (client) => {
+      const existing = await client.query("SELECT 1 FROM match_abandon_records WHERE room_id=$1 AND account_id=$2", [
+        roomId,
+        accountId,
+      ]);
+      if (existing.rowCount) {
+        return null;
+      }
+      const recent = await client.query<{ total: string }>(
+        "SELECT COUNT(*)::text AS total FROM match_abandon_records WHERE account_id=$1 AND created_at>=$2",
+        [accountId, now - ABANDON_COOLDOWN_WINDOW_MS],
+      );
+      const recentCount = Number(recent.rows[0]?.total ?? 0) + 1;
+      const cooldownUntil = now + getAbandonCooldownMs({ recentCount });
+      const inserted = await client.query<{ cooldown_until: string }>(
+        "INSERT INTO match_abandon_records (room_id,account_id,kind,created_at,cooldown_until) VALUES ($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING RETURNING cooldown_until",
+        [roomId, accountId, kind, now, cooldownUntil],
+      );
+      if (!inserted.rows[0]) {
+        return null;
+      }
+      return Number(inserted.rows[0].cooldown_until);
+    });
+  }
+
+  async getActiveMatchmakingCooldown(accountId: string, now = Date.now()): Promise<number | null> {
+    await this.ensureReady();
+    const result = await this.pool.query<{ until: string | null }>(
+      "SELECT MAX(cooldown_until)::text AS until FROM match_abandon_records WHERE account_id=$1 AND cooldown_until>$2",
+      [accountId, now],
+    );
+    const raw = result.rows[0]?.until;
+    if (!raw) {
+      return null;
+    }
+    const until = Number(raw);
+    return Number.isFinite(until) && until > now ? until : null;
   }
 
   /**

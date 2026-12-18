@@ -343,6 +343,11 @@ export function installRankedRoutes({
             res.status(400).json({ error: "ranked_invalid_queue" });
             return;
           }
+          const cooldownUntil = await accounts.getActiveMatchmakingCooldown(accountId);
+          if (cooldownUntil !== null) {
+            res.status(409).json({ error: "ranked_matchmaking_cooldown", cooldownUntil });
+            return;
+          }
           res.json(
             await queue.joinQueue({
               accountId,

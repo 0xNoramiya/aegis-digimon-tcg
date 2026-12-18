@@ -1219,6 +1219,8 @@ const interfaceMessages = {
   "game.alreadyInMatch":
     "Votre compte est déjà dans une autre partie. Reprenez-la ici ou terminez-la d'abord. Une partie qui a perdu la connexion libère votre compte en moins d'une minute.",
   "game.rankedSearchActive": "Votre compte recherche une partie classée. Annulez cette recherche, puis réessayez.",
+  "game.matchmakingCooldown":
+    "Votre compte est en délai de matchmaking pour avoir abandonné une partie précédente sans capituler.",
   "game.joinRefused": "Le serveur a refusé la connexion. Retournez au lobby et réessayez.",
   "game.seatTransferred": "Vous avez poursuivi cette partie sur un autre appareil.",
   "game.tooManyMessages":
@@ -1283,6 +1285,13 @@ const interfaceMessages = {
   "lobby.approval.label": "Exiger une approbation",
   "lobby.approval.hint":
     "Quand quelqu'un rejoint avec votre code, vous voyez qui c'est et l'acceptez ou le refusez avant le début du match.",
+  "lobby.spectatorHands.label": "Les spectateurs voient les mains",
+  "lobby.spectatorHands.hint":
+    "Autorise les spectateurs à voir les mains des deux joueurs en direct dans cette salle privée.",
+  "lobby.spectatorHands.guest": "Les spectateurs peuvent voir les deux mains dans cette salle.",
+  "lobby.cooldown.title": "Délai de matchmaking : {time}",
+  "lobby.cooldown.body":
+    "Quitter une partie active sans capituler applique un délai de matchmaking croissant. Les salles privées et les parties contre bot restent disponibles.",
   "game.opponent": "Adversaire",
   "game.you": "Vous",
   "game.activeKeywords": "Mots-clés actifs",
@@ -1404,6 +1413,8 @@ const interfaceMessages = {
   "game.surrenderConfirmBody": "Le match se termine maintenant et compte comme une défaite.",
   "game.leaveConfirmTitle": "Quitter ce match ?",
   "game.leaveConfirmBody": "Partir met fin au match et compte comme une défaite.",
+  "game.leaveConfirmAbandonNote":
+    "Capituler met fin à la partie proprement ; se déconnecter sans capituler entraîne un délai de matchmaking.",
   "game.stats.turns": "Tours",
   "game.stats.duration": "Durée",
   "game.stats.oppBoard": "Terrain adv.",
@@ -2005,6 +2016,7 @@ const interfaceMessages = {
   "showcase.opponentTookWith": "L'adversaire a ajouté à sa main avec {source}",
   "showcase.addedToHand": "En main",
   "showcase.underTamer": "Sous un Tamer",
+  "showcase.placedUnder": "Placée dessous",
   "showcase.notTaken": "Non prise",
   "field.newOption": "Nouvelle",
   "field.newOptionHint": "Utilisée ce tour-ci.",

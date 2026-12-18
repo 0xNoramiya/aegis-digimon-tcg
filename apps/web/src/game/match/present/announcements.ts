@@ -128,7 +128,7 @@ export function collectBatchAnnouncements({
     arrived?: PresentationGate,
     draw?: DrawHandArrival,
   ) => void;
-  launchDeckToUnderFlight: (seat: Seat, permanentId: string) => void;
+  launchDeckToUnderFlight: (seat: Seat, permanentId: string, card?: DrawFlightCard) => void;
 }): BatchAnnouncements {
   let announcement: AttackAnnouncement | null = null;
   const opened: SidePanel[] = [];
@@ -224,7 +224,11 @@ export function collectBatchAnnouncements({
     }
     if (event.kind === "cardsMoved" && event.deckToUnder) {
       const { seat, permanentId, count } = event.deckToUnder;
-      for (let index = 0; index < count; index += 1) launchDeckToUnderFlight(seat, permanentId);
+      for (let index = 0; index < count; index += 1) {
+        const cardId = event.cardIds?.[index];
+        const artId = event.artIds?.[index];
+        launchDeckToUnderFlight(seat, permanentId, cardId ? { cardId, ...(artId ? { artId } : {}) } : undefined);
+      }
     }
     sidePanelSequenceRef.current += 1;
     const id = `side-panel-${sidePanelSequenceRef.current}`;

@@ -1,5 +1,26 @@
 [
   {
+    "version": "1.89.22-beta",
+    "releasedAt": "2026-12-18",
+    "summaryKey": "releases.1.89.22-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.89.22-beta.feature.spectatorHands"
+      },
+      {
+        "textKey": "releases.1.89.22-beta.feature.abandonCooldown"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.22-beta.fix.trashRecovery"
+      },
+      {
+        "textKey": "releases.1.89.22-beta.fix.rollbackPlay"
+      }
+    ]
+  },
+  {
     "version": "1.89.21-beta",
     "releasedAt": "2026-12-18",
     "summaryKey": "releases.1.89.21-beta.summary",

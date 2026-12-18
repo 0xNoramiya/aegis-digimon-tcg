@@ -929,6 +929,8 @@ export const es: Record<keyof typeof en, string> = {
     "Tu cuenta ya está en otra partida. Reanúdala aquí o termínala antes. Una partida que perdió la conexión libera tu cuenta en menos de un minuto.",
   "game.rankedSearchActive":
     "Tu cuenta está buscando una partida clasificatoria. Cancela esa búsqueda e inténtalo de nuevo.",
+  "game.matchmakingCooldown":
+    "Tienes una espera de emparejamiento activa por abandonar una partida anterior sin rendirte.",
   "game.joinRefused": "El servidor no aceptó la conexión. Vuelve al lobby e inténtalo de nuevo.",
   "game.seatTransferred": "Continuaste esta partida en otro dispositivo.",
   "game.tooManyMessages": "Se enviaron demasiadas acciones a la vez. Espera un momento y vuelve al lobby.",
@@ -985,6 +987,13 @@ export const es: Record<keyof typeof en, string> = {
   "lobby.approval.label": "Requerir aprobación",
   "lobby.approval.hint":
     "Cuando alguien entre con tu código, verás quién es y podrás aceptarlo o rechazarlo antes de que empiece la partida.",
+  "lobby.spectatorHands.label": "Los espectadores pueden ver las manos",
+  "lobby.spectatorHands.hint":
+    "Permite que los espectadores vean las manos de ambos jugadores en vivo en esta sala privada.",
+  "lobby.spectatorHands.guest": "Los espectadores pueden ver ambas manos en esta sala.",
+  "lobby.cooldown.title": "Espera de emparejamiento: {time}",
+  "lobby.cooldown.body":
+    "Abandonar una partida activa sin rendirse aplica una espera creciente en el emparejamiento. Las salas privadas y contra bots siguen disponibles.",
   "game.connectingPrivate": "Conectando a la sala privada…",
   "game.waitingSpectate": "Entrando como espectador…",
   "game.spectateDetail":
@@ -1111,6 +1120,8 @@ export const es: Record<keyof typeof en, string> = {
   "game.surrenderConfirmBody": "La partida termina ahora y cuenta como derrota.",
   "game.leaveConfirmTitle": "¿Salir de esta partida?",
   "game.leaveConfirmBody": "Salir termina la partida y cuenta como derrota.",
+  "game.leaveConfirmAbandonNote":
+    "Rendirse termina la partida al instante; desconectarse sin rendirse aplica una espera de emparejamiento.",
   "game.stats.turns": "Turnos",
   "game.stats.duration": "Duración",
   "game.stats.oppBoard": "Mesa rival",
@@ -1691,6 +1702,7 @@ export const es: Record<keyof typeof en, string> = {
   "showcase.opponentTookWith": "El oponente añadió a la mano con {source}",
   "showcase.addedToHand": "A la mano",
   "showcase.underTamer": "Debajo de Tamer",
+  "showcase.placedUnder": "Colocada debajo",
   "showcase.notTaken": "No elegida",
   "field.newOption": "Nueva",
   "field.newOptionHint": "Usada este turno.",

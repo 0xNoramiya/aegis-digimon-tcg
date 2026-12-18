@@ -454,6 +454,8 @@ const interfaceMessages = {
     "{count} carta/e di questo mazzo sono fuori dal formato selezionato. Rimuovile o cambia formato.",
   "game.leaveConfirmTitle": "Lasciare questa partita?",
   "game.leaveConfirmBody": "Se esci, la partita termina e conta come una sconfitta.",
+  "game.leaveConfirmAbandonNote":
+    "Arrendersi chiude subito la partita; disconnettersi senza arrendersi comporta una pausa di matchmaking.",
   "library.japaneseArt": "{label}, edizione giapponese",
   "library.koreanArt": "{label}, edizione coreana",
   "library.chineseArt": "{label}, edizione cinese",
@@ -1099,6 +1101,8 @@ const interfaceMessages = {
   "game.alreadyInMatch":
     "Il tuo account è già in un'altra partita. Riprendila qui oppure terminala prima. Una partita che ha perso la connessione libera il tuo account entro un minuto.",
   "game.rankedSearchActive": "Il tuo account sta cercando una partita classificata. Annulla la ricerca, poi riprova.",
+  "game.matchmakingCooldown":
+    "Hai una pausa di matchmaking attiva per aver abbandonato una partita precedente senza arrenderti.",
   "game.joinRefused": "Il server non ha accettato l'accesso. Torna alla lobby e riprova.",
   "game.seatTransferred": "Hai continuato questa partita su un altro dispositivo.",
   "game.tooManyMessages": "Sono state inviate troppe azioni insieme. Attendi un momento, poi torna alla lobby.",
@@ -1163,6 +1167,13 @@ const interfaceMessages = {
   "lobby.approval.label": "Richiedi approvazione",
   "lobby.approval.hint":
     "Quando qualcuno entra con il tuo codice, vedi chi è e lo accetti o rifiuti prima che inizi la partita.",
+  "lobby.spectatorHands.label": "Gli spettatori possono vedere le mani",
+  "lobby.spectatorHands.hint":
+    "Consenti agli spettatori di vedere le mani di entrambi i giocatori in diretta in questa stanza privata.",
+  "lobby.spectatorHands.guest": "Gli spettatori possono vedere entrambe le mani in questa stanza.",
+  "lobby.cooldown.title": "Pausa matchmaking: {time}",
+  "lobby.cooldown.body":
+    "Abbandonare una partita attiva senza arrendersi applica una pausa crescente nel matchmaking. Le stanze private e contro i bot restano disponibili.",
   "game.opponent": "Avversario",
   "game.you": "Tu",
   "game.activeKeywords": "Parole chiave attive",
@@ -1878,6 +1889,7 @@ const interfaceMessages = {
   "showcase.opponentTookWith": "L'avversario ha aggiunto alla mano con {source}",
   "showcase.addedToHand": "In mano",
   "showcase.underTamer": "Sotto un Tamer",
+  "showcase.placedUnder": "Messa sotto",
   "showcase.notTaken": "Non presa",
   "field.newOption": "Nuova",
   "field.newOptionHint": "Usata in questo turno.",

@@ -1055,6 +1055,7 @@ describe("primitives: return to hand / deck", () => {
         seat: 1,
         handAddition: "transfer",
         instanceIds: [ids[1]],
+        cardIds: [OPTION],
       },
       {
         kind: "cardsMoved",

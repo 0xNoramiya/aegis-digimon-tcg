@@ -57,6 +57,9 @@ it("never publishes a field departure for private zone additions", async () => {
   expect(additions).toHaveLength(2);
   for (const event of additions) {
     expect(event).not.toHaveProperty("returnedPermanents");
-    expect(event).not.toHaveProperty("cardIds");
   }
+  const trashEvent = additions.find((event) => event.kind === "cardsMoved" && event.from === "trash");
+  const deckEvent = additions.find((event) => event.kind === "cardsMoved" && event.from === "deck");
+  expect(trashEvent).toMatchObject({ cardIds: ["BT1-043"] });
+  expect(deckEvent).not.toHaveProperty("cardIds");
 });

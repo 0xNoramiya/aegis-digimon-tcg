@@ -1188,6 +1188,7 @@ const interfaceMessages = {
   "game.alreadyInMatch":
     "이 계정은 이미 다른 대전에 참가 중입니다. 여기에서 재개하거나 먼저 그 대전을 끝내 주세요. 연결이 끊긴 대전은 1분 안에 계정을 해제합니다.",
   "game.rankedSearchActive": "이 계정은 랭크 대전을 검색 중입니다. 검색을 취소한 뒤 다시 시도해 주세요.",
+  "game.matchmakingCooldown": "이전 경기에서 항복하지 않고 이탈하여 매치메이킹 대기 시간이 적용되었습니다.",
   "game.joinRefused": "서버가 참가를 받아들이지 않았습니다. 로비로 돌아가 다시 시도해 주세요.",
   "game.seatTransferred": "다른 기기에서 이 대전을 이어서 진행했습니다.",
   "game.tooManyMessages": "한 번에 너무 많은 동작을 전송했습니다. 잠시 기다린 후 로비로 돌아가 주세요.",
@@ -1247,6 +1248,12 @@ const interfaceMessages = {
   "lobby.turnOrder.guest": "1게임 선공·후공: {order}",
   "lobby.approval.label": "참가 승인 필요",
   "lobby.approval.hint": "누군가 코드로 참가하면 누구인지 확인하고 대전 시작 전에 수락하거나 거절할 수 있습니다.",
+  "lobby.spectatorHands.label": "관전자에게 패 공개",
+  "lobby.spectatorHands.hint": "이 비공개 방에서 관전자가 양 플레이어의 패를 실시간으로 볼 수 있게 합니다.",
+  "lobby.spectatorHands.guest": "이 방에서는 관전자가 양쪽 패를 볼 수 있습니다.",
+  "lobby.cooldown.title": "매치메이킹 대기 시간: {time}",
+  "lobby.cooldown.body":
+    "진행 중인 경기에서 항복 없이 이탈하면 누적 매치메이킹 대기 시간이 적용됩니다. 비공개 방과 봇전은 이용할 수 있습니다.",
   "game.opponent": "상대",
   "game.you": "나",
   "game.activeKeywords": "적용 중인 키워드",
@@ -1366,6 +1373,8 @@ const interfaceMessages = {
   "game.surrenderConfirmBody": "대전이 즉시 끝나고 패배로 기록됩니다.",
   "game.leaveConfirmTitle": "이 대전에서 나가시겠습니까?",
   "game.leaveConfirmBody": "나가면 대전이 끝나고 패배로 기록됩니다.",
+  "game.leaveConfirmAbandonNote":
+    "항복하면 경기가 즉시 종료됩니다. 항복 없이 연결을 끊으면 매치메이킹 대기 시간이 적용됩니다.",
   "game.stats.turns": "턴",
   "game.stats.duration": "경기 시간",
   "game.stats.oppBoard": "상대 보드",
@@ -1952,6 +1961,7 @@ const interfaceMessages = {
   "showcase.opponentTookWith": "상대가 {source}의 효과로 패에 추가",
   "showcase.addedToHand": "패로",
   "showcase.underTamer": "테이머 아래",
+  "showcase.placedUnder": "아래에 배치",
   "showcase.notTaken": "선택 안 됨",
   "field.newOption": "신규",
   "field.newOptionHint": "이번 턴에 사용.",

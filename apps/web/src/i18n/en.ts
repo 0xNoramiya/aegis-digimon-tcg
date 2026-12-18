@@ -940,6 +940,8 @@ export const en = {
   "game.alreadyInMatch":
     "Your account is already in another match. Resume it here, or finish it first. A match that lost its connection frees your account within a minute.",
   "game.rankedSearchActive": "Your account is searching for a ranked match. Cancel that search, then try again.",
+  "game.matchmakingCooldown":
+    "You have an active matchmaking cooldown for abandoning a previous match without surrendering.",
   "game.joinRefused": "The server did not accept this join. Return to the lobby and try again.",
   "game.seatTransferred": "You continued this match on another device.",
   "game.tooManyMessages": "Too many actions were sent at once. Wait a moment, then return to the lobby.",
@@ -1002,6 +1004,12 @@ export const en = {
   "lobby.approval.label": "Require approval",
   "lobby.approval.hint":
     "When someone joins with your code, you see who it is and accept or decline them before the match starts.",
+  "lobby.spectatorHands.label": "Spectators can see hands",
+  "lobby.spectatorHands.hint": "Let spectators view both players' hands live in this private room.",
+  "lobby.spectatorHands.guest": "Spectators can see both hands in this room.",
+  "lobby.cooldown.title": "Matchmaking cooldown: {time}",
+  "lobby.cooldown.body":
+    "Leaving an active match without surrendering applies an escalating matchmaking cooldown. Solo and private rooms stay available.",
   "game.opponent": "Opponent",
   "game.you": "You",
   "game.activeKeywords": "Active keywords",
@@ -1121,6 +1129,8 @@ export const en = {
   "game.surrenderConfirmBody": "The match ends now and counts as a loss.",
   "game.leaveConfirmTitle": "Leave this match?",
   "game.leaveConfirmBody": "Leaving ends the match and counts as a loss.",
+  "game.leaveConfirmAbandonNote":
+    "Surrendering cleanly ends the match immediately; disconnecting without surrendering incurs a matchmaking cooldown.",
   "game.stats.turns": "Turns",
   "game.stats.duration": "Duration",
   "game.stats.oppBoard": "Opp. board",
@@ -1717,6 +1727,7 @@ export const en = {
   "showcase.opponentTookWith": "Opponent added to hand with {source}",
   "showcase.addedToHand": "Added to hand",
   "showcase.underTamer": "Under Tamer",
+  "showcase.placedUnder": "Placed under",
   "showcase.notTaken": "Not taken",
   "field.newOption": "New",
   "field.newOptionHint": "Used this turn.",

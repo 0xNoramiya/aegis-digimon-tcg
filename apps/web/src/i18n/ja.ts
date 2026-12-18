@@ -1198,6 +1198,7 @@ const interfaceMessages = {
   "game.alreadyInMatch":
     "このアカウントはすでに別の対戦に参加しています。ここで再開するか、先にその対戦を終えてください。接続が切れた対戦は、1分以内にアカウントを解放します。",
   "game.rankedSearchActive": "このアカウントはランクマッチを検索中です。検索をキャンセルしてから再試行してください。",
+  "game.matchmakingCooldown": "前回の対戦を降参せずに離脱したため、マッチング待機時間が発生しています。",
   "game.joinRefused": "サーバーが参加を受け付けませんでした。ロビーに戻って再試行してください。",
   "game.seatTransferred": "この対戦は別のデバイスで続行されました。",
   "game.tooManyMessages": "一度に送信された操作が多すぎます。少し待ってからロビーに戻ってください。",
@@ -1259,6 +1260,13 @@ const interfaceMessages = {
   "lobby.turnOrder.guest": "第1ゲームの先攻・後攻: {order}",
   "lobby.approval.label": "参加を承認制にする",
   "lobby.approval.hint": "コードで誰かが参加すると、相手を確認して対戦開始前に承認または拒否できます。",
+  "lobby.spectatorHands.label": "観戦者に手札を公開",
+  "lobby.spectatorHands.hint":
+    "このプライベートルームで、観戦者が両プレイヤーの手札をリアルタイムで見られるようにします。",
+  "lobby.spectatorHands.guest": "このルームでは観戦者が双方の手札を見られます。",
+  "lobby.cooldown.title": "マッチング待機中: {time}",
+  "lobby.cooldown.body":
+    "対戦中に降参せず離脱すると、段階的なマッチング待機時間が適用されます。プライベートルームやボット戦は利用できます。",
   "game.opponent": "対戦相手",
   "game.you": "あなた",
   "game.activeKeywords": "有効なキーワード",
@@ -1379,6 +1387,7 @@ const interfaceMessages = {
   "game.surrenderConfirmBody": "対戦はここで終了し、敗北として記録されます。",
   "game.leaveConfirmTitle": "この対戦を離れますか？",
   "game.leaveConfirmBody": "離れると対戦は終了し、敗北として記録されます。",
+  "game.leaveConfirmAbandonNote": "降参すると即座に終了します。降参せずに切断するとマッチング待機時間が発生します。",
   "game.stats.turns": "ターン",
   "game.stats.duration": "対戦時間",
   "game.stats.oppBoard": "相手の盤面",
@@ -1968,6 +1977,7 @@ const interfaceMessages = {
   "showcase.opponentTookWith": "相手が{source}で手札に加えた",
   "showcase.addedToHand": "手札へ",
   "showcase.underTamer": "テイマーの下",
+  "showcase.placedUnder": "下に配置",
   "showcase.notTaken": "選ばれず",
   "field.newOption": "新規",
   "field.newOptionHint": "このターンに使用。",
