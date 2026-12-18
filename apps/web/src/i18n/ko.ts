@@ -1374,7 +1374,7 @@ const interfaceMessages = {
   "game.leaveConfirmTitle": "이 대전에서 나가시겠습니까?",
   "game.leaveConfirmBody": "나가면 대전이 끝나고 패배로 기록됩니다.",
   "game.leaveConfirmAbandonNote":
-    "항복하면 경기가 즉시 종료됩니다. 항복 없이 연결을 끊으면 매치메이킹 대기 시간이 적용됩니다.",
+    "항복하면 경기가 즉시 종료됩니다. 항복 없이 탭이나 브라우저를 닫으면 매치메이킹 대기 시간이 적용됩니다.",
   "game.stats.turns": "턴",
   "game.stats.duration": "경기 시간",
   "game.stats.oppBoard": "상대 보드",

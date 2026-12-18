@@ -1324,7 +1324,7 @@ const interfaceMessages = {
   "game.surrenderConfirmBody": "對局將立即結束，並計為落敗。",
   "game.leaveConfirmTitle": "離開這場對局？",
   "game.leaveConfirmBody": "離開將結束對局並計為落敗。",
-  "game.leaveConfirmAbandonNote": "投降會立即結束對局；未投降直接斷線將觸發配對冷卻。",
+  "game.leaveConfirmAbandonNote": "投降會立即結束對局；未投降直接關閉分頁或瀏覽器將觸發配對冷卻。",
   "game.stats.turns": "回合數",
   "game.stats.duration": "對局時長",
   "game.stats.oppBoard": "對手場面",

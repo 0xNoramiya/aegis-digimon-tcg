@@ -2782,6 +2782,7 @@ export class AegisRoom extends Room<{
       const incidentProtected = this.incidentProtectedDropSessions.delete(client.sessionId);
       const abandonEligible =
         accountId !== undefined &&
+        pageExit &&
         this.matchStartRequested &&
         !this.state.gameOver &&
         !this.isBotRoom &&

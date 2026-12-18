@@ -1387,7 +1387,8 @@ const interfaceMessages = {
   "game.surrenderConfirmBody": "対戦はここで終了し、敗北として記録されます。",
   "game.leaveConfirmTitle": "この対戦を離れますか？",
   "game.leaveConfirmBody": "離れると対戦は終了し、敗北として記録されます。",
-  "game.leaveConfirmAbandonNote": "降参すると即座に終了します。降参せずに切断するとマッチング待機時間が発生します。",
+  "game.leaveConfirmAbandonNote":
+    "降参すると即座に終了します。降参せずにタブやブラウザを閉じるとマッチング待機時間が発生します。",
   "game.stats.turns": "ターン",
   "game.stats.duration": "対戦時間",
   "game.stats.oppBoard": "相手の盤面",
