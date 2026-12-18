@@ -2764,6 +2764,7 @@ const interfaceMessages = {
   "community.subtitle": "他のプレイヤーが公開したデッキです。強いと思ったデッキに「いいね」しましょう。",
   "community.search": "デッキ名を検索",
   "community.searchCards": "デッキ内のカードも検索",
+  "community.searchCardsPlaceholder": "カード名（カンマ区切り）",
   "community.sortLabel": "並べ替え",
   "community.sortTop": "人気",
   "community.sortNew": "新着",

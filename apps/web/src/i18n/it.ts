@@ -2636,6 +2636,7 @@ const interfaceMessages = {
   "community.subtitle": "Mazzi resi pubblici da altri giocatori. Metti Mi piace a quelli che funzionano.",
   "community.search": "Cerca titoli dei mazzi",
   "community.searchCards": "Cerca carte nei mazzi",
+  "community.searchCardsPlaceholder": "Nomi delle carte, separati da virgole",
   "community.sortLabel": "Ordina",
   "community.sortTop": "Popolari",
   "community.sortNew": "Nuovi",

@@ -2834,6 +2834,7 @@ const interfaceMessages = {
   "community.subtitle": "Decks, die andere Spieler veröffentlicht haben. Liken Sie die, die funktionieren.",
   "community.search": "Deck-Titel suchen",
   "community.searchCards": "Karten in Decks suchen",
+  "community.searchCardsPlaceholder": "Kartennamen, durch Kommas getrennt",
   "community.sortLabel": "Sortieren",
   "community.sortTop": "Top",
   "community.sortNew": "Neu",

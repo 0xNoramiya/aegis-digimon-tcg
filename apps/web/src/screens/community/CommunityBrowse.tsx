@@ -162,8 +162,8 @@ export function CommunityBrowse({
             <input
               type="search"
               value={searchInput}
-              placeholder={t("community.search")}
-              maxLength={60}
+              placeholder={searchCards ? t("community.searchCardsPlaceholder") : t("community.search")}
+              maxLength={120}
               onChange={(event) => setSearchInput(event.target.value)}
             />
           </label>

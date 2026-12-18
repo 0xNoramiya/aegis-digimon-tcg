@@ -32,6 +32,7 @@ import { isEligibleCommunityDeck } from "#api/community/isEligibleCommunityDeck"
 const SHOWN_COLORS = 3;
 const CARD_SEARCH_MIN_LENGTH = 3;
 const CARD_SEARCH_MAX_IDS = 200;
+const CARD_SEARCH_MAX_TERMS = 5;
 const MATCHUP_DEFAULT_SCAN = 64;
 const DAY_MS = 86_400_000;
 const PERIOD_MS: Record<Exclude<CommunityPeriod, "all">, number> = { week: 7 * DAY_MS, month: 30 * DAY_MS };
@@ -235,7 +236,20 @@ export class CommunityDeckStore {
     for (const color of query.colors) filters.push(`p.colors @> ${param(JSON.stringify([color]))}::jsonb`);
     if (query.withGuide) filters.push("p.guide IS NOT NULL");
     const search = query.search.trim().toLowerCase();
-    if (search) {
+    const cardTerms =
+      query.searchScope === CommunitySearchScope.CARDS.value
+        ? search
+            .split(",")
+            .map((term) => term.trim())
+            .filter(Boolean)
+            .slice(0, CARD_SEARCH_MAX_TERMS)
+        : [];
+    if (cardTerms.length > 1) {
+      for (const term of cardTerms) {
+        const ids = param(cardIdsNamed(term));
+        filters.push(`(jsonb_exists_any(p.main_deck, ${ids}::text[]) OR jsonb_exists_any(p.egg_deck, ${ids}::text[]))`);
+      }
+    } else if (search) {
       const pattern = param(`%${escapeLike(search)}%`);
       const matches = [`lower(p.name) LIKE ${pattern}`];
       const cardIds = query.searchScope === CommunitySearchScope.CARDS.value ? cardIdsNamed(search) : [];

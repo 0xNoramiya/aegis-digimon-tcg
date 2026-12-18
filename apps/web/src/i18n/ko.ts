@@ -2741,6 +2741,7 @@ const interfaceMessages = {
   "community.subtitle": "다른 플레이어가 공개한 덱입니다. 좋은 덱에 좋아요를 눌러 주세요.",
   "community.search": "덱 제목 검색",
   "community.searchCards": "덱에 포함된 카드 검색",
+  "community.searchCardsPlaceholder": "카드 이름, 쉼표로 구분",
   "community.sortLabel": "정렬",
   "community.sortTop": "인기순",
   "community.sortNew": "최신순",

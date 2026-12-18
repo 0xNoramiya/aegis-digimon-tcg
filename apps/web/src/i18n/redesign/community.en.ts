@@ -28,6 +28,7 @@ export const communityEn = {
   "community.subtitle": "Decks other players made public. Like the ones that work.",
   "community.search": "Search deck titles",
   "community.searchCards": "Search cards in decks",
+  "community.searchCardsPlaceholder": "Card names, separated by commas",
   "community.sortLabel": "Sort",
   "community.sortTop": "Top",
   "community.sortNew": "New",

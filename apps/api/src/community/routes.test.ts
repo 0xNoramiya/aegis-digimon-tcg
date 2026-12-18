@@ -244,6 +244,18 @@ describe("browsing", () => {
     expect((await browse("?q=ag&scope=cards")).decks).toEqual([]);
     expect((await browse("?q=wargreymon&cards=yes")).decks).toEqual([]);
   });
+
+  it("finds decks that contain every card in a comma-separated card search", async () => {
+    const author = await signIn("Gotsumon");
+    await saveAndPublish(author, "one", "Jesmon Blitz", redList);
+    await saveAndPublish(author, "two", "Something else", otherList);
+    expect((await browse("?q=wargreymon,koromon&scope=cards")).decks.map((deck) => deck.name)).toEqual([
+      "Jesmon Blitz",
+    ]);
+    expect((await browse("?q=wargreymon,%20volcanicdramon&scope=cards")).decks).toEqual([]);
+    expect((await browse("?q=wargreymon,nosuchcard&scope=cards")).decks).toEqual([]);
+    expect((await browse("?q=wargreymon,koromon")).decks).toEqual([]);
+  });
 });
 
 describe("player profiles", () => {

@@ -2782,6 +2782,7 @@ const interfaceMessages = {
   "community.subtitle": "Deck yang dipublikasikan pemain lain. Beri suka pada deck yang ampuh.",
   "community.search": "Cari judul deck",
   "community.searchCards": "Cari kartu di dalam deck",
+  "community.searchCardsPlaceholder": "Nama kartu, dipisahkan koma",
   "community.sortLabel": "Urutkan",
   "community.sortTop": "Teratas",
   "community.sortNew": "Baru",

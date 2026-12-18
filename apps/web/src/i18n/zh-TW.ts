@@ -2665,6 +2665,7 @@ const interfaceMessages = {
   "community.subtitle": "其他玩家公開的卡組。為好用的卡組按讚吧。",
   "community.search": "搜尋卡組標題",
   "community.searchCards": "搜尋卡組中的卡牌",
+  "community.searchCardsPlaceholder": "卡片名稱，用逗號分隔",
   "community.sortLabel": "排序",
   "community.sortTop": "最熱門",
   "community.sortNew": "最新",

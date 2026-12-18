@@ -2659,6 +2659,7 @@ const interfaceMessages = {
   "community.subtitle": "其他玩家公开的卡组。给好用的点个赞。",
   "community.search": "搜索卡组标题",
   "community.searchCards": "搜索卡组中的卡牌",
+  "community.searchCardsPlaceholder": "卡牌名称，用逗号分隔",
   "community.sortLabel": "排序",
   "community.sortTop": "热门",
   "community.sortNew": "最新",

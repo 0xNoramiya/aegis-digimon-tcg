@@ -35,7 +35,7 @@ const REVIEW_ERROR_STATUS: Record<CommunityReviewError, number> = {
   deck_not_legal: 422,
   name_not_allowed: 422,
 };
-const MAX_SEARCH = 60;
+const MAX_SEARCH = 120;
 const MAX_PAGE = 200;
 const DECK_COLORS: readonly string[] = Object.values(CardColor).filter((color) => color !== CardColor.None);
 
