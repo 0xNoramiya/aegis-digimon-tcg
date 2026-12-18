@@ -88,6 +88,8 @@ export const ptBR: Record<keyof typeof en, string> = {
   "story.character": "Personagem",
   "story.start": "Iniciar batalha",
   "story.replay": "Jogar novamente",
+  "story.playWith": "Jogar com",
+  "story.storyDeck": "Deck da história",
   "story.locked": "Conclua a batalha anterior",
   "story.pending": "Cenário em preparação",
   "story.completed": "Concluída",

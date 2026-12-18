@@ -150,6 +150,8 @@ const interfaceMessages = {
   "story.character": "캐릭터",
   "story.start": "배틀 시작",
   "story.replay": "다시 플레이",
+  "story.playWith": "사용할 덱",
+  "story.storyDeck": "스토리 덱",
   "story.locked": "이전 배틀을 완료하세요",
   "story.pending": "시나리오 준비 중",
   "story.completed": "완료",

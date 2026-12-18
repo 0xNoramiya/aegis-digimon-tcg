@@ -87,6 +87,8 @@ export const en = {
   "story.character": "Character",
   "story.start": "Start battle",
   "story.replay": "Play again",
+  "story.playWith": "Play with",
+  "story.storyDeck": "Story deck",
   "story.locked": "Complete the previous battle",
   "story.pending": "Scenario in preparation",
   "story.completed": "Completed",

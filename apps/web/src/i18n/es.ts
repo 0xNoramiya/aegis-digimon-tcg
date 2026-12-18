@@ -84,6 +84,8 @@ export const es: Record<keyof typeof en, string> = {
   "story.character": "Personaje",
   "story.start": "Iniciar batalla",
   "story.replay": "Volver a jugar",
+  "story.playWith": "Jugar con",
+  "story.storyDeck": "Mazo de la historia",
   "story.locked": "Completa la batalla anterior",
   "story.pending": "Escenario en preparación",
   "story.completed": "Completada",

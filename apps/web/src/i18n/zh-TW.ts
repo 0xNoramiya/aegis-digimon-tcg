@@ -143,6 +143,8 @@ const interfaceMessages = {
   "story.character": "角色",
   "story.start": "開始戰鬥",
   "story.replay": "再次遊玩",
+  "story.playWith": "使用牌組",
+  "story.storyDeck": "劇情牌組",
   "story.locked": "請先完成上一場戰鬥",
   "story.pending": "場景準備中",
   "story.completed": "已完成",

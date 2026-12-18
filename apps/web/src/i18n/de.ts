@@ -145,6 +145,8 @@ const interfaceMessages = {
   "story.character": "Charakter",
   "story.start": "Kampf starten",
   "story.replay": "Erneut spielen",
+  "story.playWith": "Spielen mit",
+  "story.storyDeck": "Story-Deck",
   "story.locked": "Schließen Sie den vorherigen Kampf ab",
   "story.pending": "Szenario in Vorbereitung",
   "story.completed": "Abgeschlossen",

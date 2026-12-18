@@ -661,6 +661,7 @@ function LoadedAegisClient({
   const [tournamentGame, setTournamentGame] = useState<TournamentGameTicket>();
   const [spectatedTournamentMatch, setSpectatedTournamentMatch] = useState<TournamentSpectateTarget>();
   const [storyBattleId, setStoryBattleId] = useState<string>();
+  const [storyOwnDeck, setStoryOwnDeck] = useState(false);
   const [startMode, setStartMode] = useState<StartMode>("casual");
   const [editingDeck, setEditingDeck] = useState<DeckListing | null>(null);
   // A community deck picked to play with. It lives for this session only and is never saved.
@@ -801,6 +802,7 @@ function LoadedAegisClient({
     setSpectatedTournamentMatch(undefined);
     if (mode !== "private_host" && mode !== "private_guest") setPrivateRoom(undefined);
     setStoryBattleId(undefined);
+    setStoryOwnDeck(false);
     setStartMode(mode);
     setSpectatorFriendId(undefined);
     if (requestedGameMode) {
@@ -863,6 +865,7 @@ function LoadedAegisClient({
       ...(effectiveGameMode === GameMode.MANUAL.value ? { matchTimer: false } : {}),
       storyBattleId,
       storyGuestToken: storyBattleId ? getStoryGuestToken() : undefined,
+      ...(storyBattleId && storyOwnDeck ? { storyOwnDeck: true } : {}),
       gameMode: effectiveGameMode,
       allowRollback: effectiveGameMode !== GameMode.MANUAL.value && allowRollback,
       ...(startMode === "private_host" && requireGuestApproval ? { requireApproval: true } : {}),
@@ -894,6 +897,7 @@ function LoadedAegisClient({
     [
       tournamentGame,
       storyBattleId,
+      storyOwnDeck,
       startMode,
       effectivePlayer.name,
       effectivePlayer.avatarId,
@@ -1132,10 +1136,12 @@ function LoadedAegisClient({
                   key={account?.id ?? "guest"}
                   initialBattleId={storyBattleId}
                   signedIn={!!account}
+                  decks={decks}
                   onSignIn={() => navigateScreen("login")}
-                  onStart={(battleId) => {
-                    startMatch("bot");
+                  onStart={(battleId, deckId) => {
+                    startMatch("bot", undefined, undefined, undefined, deckId);
                     setStoryBattleId(battleId);
+                    setStoryOwnDeck(deckId !== undefined);
                   }}
                 />
               )}

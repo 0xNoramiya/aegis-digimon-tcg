@@ -135,6 +135,8 @@ const interfaceMessages = {
   "story.character": "Personaggio",
   "story.start": "Inizia battaglia",
   "story.replay": "Gioca di nuovo",
+  "story.playWith": "Gioca con",
+  "story.storyDeck": "Mazzo della storia",
   "story.locked": "Completa la battaglia precedente",
   "story.pending": "Scenario in preparazione",
   "story.completed": "Completata",

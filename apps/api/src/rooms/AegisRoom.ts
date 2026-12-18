@@ -52,6 +52,8 @@ import { StoryDifficulty } from "@aegis/shared/story/StoryDifficulty";
 import type { SoloBattle } from "#api/story/SoloBattle";
 import { StoryProgressStore } from "#api/story/StoryProgressStore";
 import { getStorySeatDeck } from "#api/story/getStorySeatDeck";
+import { withOwnStoryDeck } from "#api/story/withOwnStoryDeck";
+import { catalogStoryBattles } from "@aegis/shared/story/catalogStoryBattles";
 import { getTournamentGameRules } from "#api/tournaments/lifecycle/getTournamentGameRules";
 import { canSpectateTournament } from "#api/tournaments/spectators/canSpectateTournament";
 import { TournamentSpectatorStore } from "#api/tournaments/spectators/TournamentSpectatorStore";
@@ -320,6 +322,7 @@ export interface AegisJoinOptions extends SeatJoinOptions {
   gameMode?: GameMode;
   storyBattleId?: string;
   storyGuestToken?: string;
+  storyOwnDeck?: boolean;
   allowRollback?: boolean;
   spectator?: boolean;
   botDeck?: SeatJoinOptions["deck"];
@@ -508,6 +511,8 @@ export class AegisRoom extends Room<{
   private scenarioFixture: ScenarioFixture | undefined;
   private storyBattleId: string | undefined;
   private soloBattle: SoloBattle | undefined;
+  private storyShuffle: { seed: number; randomKey: string } | undefined;
+  private storyOwnDeck = false;
   private storyAccountId: string | undefined;
   private storyGuestHash: string | undefined;
   private readonly BOT_SEAT = 1 as Seat;
@@ -1122,6 +1127,7 @@ export class AegisRoom extends Room<{
       this.soloBattle = battle;
       if (battle.shuffleDecks) {
         shuffleStoryDecks({ fixture: battle.fixture, seed, randomKey });
+        this.storyShuffle = { seed, randomKey };
       }
       this.scenarioFixture = battle.fixture;
       options.allowRollback = false;
@@ -2394,7 +2400,14 @@ export class AegisRoom extends Room<{
     if (this.matchStartRequested || this.seatByClient.size + this.occupiedBotSeats().length >= 2) {
       throw new ServerError(403, "Player seats are full");
     }
-    if (this.soloBattle && this.scenarioFixture) {
+    this.storyOwnDeck =
+      options.storyOwnDeck === true &&
+      this.storyShuffle !== undefined &&
+      catalogStoryBattles.some((battle) => battle.id === this.scenarioFixture?.name);
+    if (this.soloBattle && this.scenarioFixture && this.storyOwnDeck) {
+      options = { ...options, botDeck: undefined };
+      this.customBotDeck = getStorySeatDeck({ fixture: this.scenarioFixture, seat: 1 });
+    } else if (this.soloBattle && this.scenarioFixture) {
       const battle = this.soloBattle;
       options = {
         ...options,
@@ -2520,7 +2533,12 @@ export class AegisRoom extends Room<{
     this.matchStartRequested = true;
     this.readyTimeout?.clear();
     this.readyTimeout = undefined;
-    const fixture = bindScenarioDecks(this.scenarioFixture, [this.engine.stagedDecks[0]!, this.engine.stagedDecks[1]!]);
+    const playerDeck = this.engine.stagedDecks[0]!;
+    const storyFixture =
+      this.storyOwnDeck && this.storyShuffle
+        ? withOwnStoryDeck({ fixture: this.scenarioFixture, deck: playerDeck, ...this.storyShuffle })
+        : this.scenarioFixture;
+    const fixture = bindScenarioDecks(storyFixture, [playerDeck, this.engine.stagedDecks[1]!]);
     this.recordReplayInput({ kind: "startScenarioFixture", fixture });
     this.withBatch(() => this.engine.startScenarioFixture(fixture));
   }

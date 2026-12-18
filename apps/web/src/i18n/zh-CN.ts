@@ -144,6 +144,8 @@ const interfaceMessages = {
   "story.character": "角色",
   "story.start": "开始对战",
   "story.replay": "再来一局",
+  "story.playWith": "使用卡组",
+  "story.storyDeck": "剧情卡组",
   "story.locked": "请先完成上一场对战",
   "story.pending": "情景筹备中",
   "story.completed": "已完成",

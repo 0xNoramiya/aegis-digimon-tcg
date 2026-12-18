@@ -145,6 +145,8 @@ const interfaceMessages = {
   "story.character": "Karakter",
   "story.start": "Mulai pertarungan",
   "story.replay": "Main lagi",
+  "story.playWith": "Main dengan",
+  "story.storyDeck": "Deck cerita",
   "story.locked": "Selesaikan pertarungan sebelumnya",
   "story.pending": "Skenario sedang disiapkan",
   "story.completed": "Selesai",

@@ -148,6 +148,8 @@ const interfaceMessages = {
   "story.character": "キャラクター",
   "story.start": "バトル開始",
   "story.replay": "もう一度プレイ",
+  "story.playWith": "使用デッキ",
+  "story.storyDeck": "ストーリーデッキ",
   "story.locked": "前のバトルをクリアしてください",
   "story.pending": "シナリオ準備中",
   "story.completed": "クリア済み",

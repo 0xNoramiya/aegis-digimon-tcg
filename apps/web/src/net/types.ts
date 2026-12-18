@@ -12,6 +12,7 @@ export interface AegisJoinOptions {
   tournamentGameToken?: string;
   gameMode?: GameMode;
   storyBattleId?: string;
+  storyOwnDeck?: boolean;
   storyGuestToken?: string;
   allowRollback?: boolean;
   requireApproval?: boolean;
