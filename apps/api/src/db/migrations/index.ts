@@ -74,6 +74,7 @@ import { replayMarkers } from "#api/db/migrations/055-replay-markers";
 import { replayNotes } from "#api/db/migrations/056-replay-notes";
 import { matchAbandonCooldowns } from "#api/db/migrations/070-match-abandon-cooldowns";
 import { deckFolder } from "#api/db/migrations/071-deck-folder";
+import { communityDeckComments } from "#api/db/migrations/072-community-deck-comments";
 
 export const migrations: readonly Migration[] = [
   initialSchema,
@@ -147,4 +148,5 @@ export const migrations: readonly Migration[] = [
   voidOutageResults,
   matchAbandonCooldowns,
   deckFolder,
+  communityDeckComments,
 ];

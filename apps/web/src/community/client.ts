@@ -1,4 +1,5 @@
 import type { CommunityPlayer } from "@aegis/shared/decks/CommunityPlayer";
+import type { CommunityDeckComment } from "@aegis/shared/decks/CommunityDeckComment";
 import type { DeckFormat } from "@aegis/shared/deckFormat";
 import type { CommunityRandomResult } from "@aegis/shared/decks/CommunityRandomResult";
 import type { CommunitySearchScope } from "@aegis/shared/decks/CommunitySearchScope";
@@ -66,6 +67,16 @@ export const communityApi = {
   setLike: (id: string, liked: boolean) =>
     request<CommunityLikeResult>(`/community/decks/${encodeURIComponent(id)}/like`, {
       method: liked ? "PUT" : "DELETE",
+    }),
+  comments: (id: string) => request<CommunityDeckComment[]>(`/community/decks/${encodeURIComponent(id)}/comments`),
+  addComment: (id: string, body: string) =>
+    request<CommunityDeckComment[]>(`/community/decks/${encodeURIComponent(id)}/comments`, {
+      method: "POST",
+      body: JSON.stringify({ body }),
+    }),
+  deleteComment: (id: string, commentId: number) =>
+    request<CommunityDeckComment[]>(`/community/decks/${encodeURIComponent(id)}/comments/${commentId}`, {
+      method: "DELETE",
     }),
   recordCopy: (id: string) => send(`/community/decks/${encodeURIComponent(id)}/copies`, "POST"),
   publications: () => request<CommunityPublication[]>("/community/publications"),

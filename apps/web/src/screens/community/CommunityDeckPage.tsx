@@ -1,6 +1,7 @@
 import { useTranslatedCardName } from "@/i18n/useTranslatedCardName";
 import { DeckGuide } from "@/screens/community/DeckGuide";
 import { DeckGuideEditor } from "@/screens/community/DeckGuideEditor";
+import { DeckComments } from "@/screens/community/DeckComments";
 import { CardDetailDrawer } from "@/screens/CardDetailDrawer";
 import { CopyLinkButton } from "@/screens/CopyLinkButton";
 import { useEffect, useState } from "react";
@@ -292,6 +293,7 @@ export function CommunityDeckPage({
             ))}
           </div>
         </section>
+        {hidden ? null : <DeckComments deckId={deck.id} signedIn={signedIn} onOpenPlayer={onOpenPlayer} />}
       </div>
       {inspectedCardId ? <CardDetailDrawer cardId={inspectedCardId} onClose={() => setInspectedCardId(null)} /> : null}
     </div>

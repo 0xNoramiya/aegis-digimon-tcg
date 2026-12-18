@@ -1,4 +1,6 @@
 import { reviewDeckGuide } from "#api/community/reviewDeckGuide";
+import { reviewDeckComment } from "#api/community/reviewDeckComment";
+import type { DeckCommentStore } from "#api/community/DeckCommentStore";
 import { isDeckFormat } from "@aegis/shared/deckFormat";
 import type { CommunitySearchScope } from "@aegis/shared/decks/CommunitySearchScope";
 import { parseCommunitySearchScope } from "@aegis/shared/decks/parseCommunitySearchScope";
@@ -28,6 +30,7 @@ const LIKE_RATE_LIMIT: TokenBucketOptions = { capacity: 30, refillMs: 2_000 };
 const PUBLISH_RATE_LIMIT: TokenBucketOptions = { capacity: 10, refillMs: 30_000 };
 // A report is typed by hand and may also become a public issue, so the budget is a few per minute.
 const REPORT_RATE_LIMIT: TokenBucketOptions = { capacity: 5, refillMs: 60_000 };
+const COMMENT_RATE_LIMIT: TokenBucketOptions = { capacity: 5, refillMs: 20_000 };
 const REVIEW_ERROR_STATUS: Record<CommunityReviewError, number> = {
   deck_not_found: 404,
   deck_not_hidden: 409,
@@ -45,6 +48,7 @@ export type CommunityDeckRouteDeps = {
   /** The session lookup the account routes already own, so there is one cookie reader. */
   session: (req: Request) => Promise<AuthSession | undefined>;
   reportStore: DeckReportStore;
+  commentStore: DeckCommentStore;
   /** Optional public copy of each report; Postgres is always the record. */
   reports?: DeckReportTracker;
 };
@@ -61,11 +65,13 @@ export function installCommunityDeckRoutes({
   store,
   session,
   reportStore,
+  commentStore,
   reports,
 }: CommunityDeckRouteDeps): void {
   const limitLike = tokenBucketLimiter(LIKE_RATE_LIMIT);
   const limitPublish = tokenBucketLimiter(PUBLISH_RATE_LIMIT);
   const limitReport = tokenBucketLimiter(REPORT_RATE_LIMIT);
+  const limitComment = tokenBucketLimiter(COMMENT_RATE_LIMIT);
   const route =
     (handler: (req: Request<Record<string, string>>, res: Response) => Promise<unknown>) =>
     (req: Request, res: Response, next: NextFunction) => {
@@ -185,6 +191,57 @@ export function installCommunityDeckRoutes({
       const current = await requireSession(req, res);
       if (!current) return;
       res.sendStatus((await store.recordCopy(current.account.id, req.params.id!)) ? 204 : 404);
+    }),
+  );
+
+  app.get(
+    "/community/decks/:id/comments",
+    route(async (req, res) => {
+      const viewer = await session(req);
+      const comments = await commentStore.list(
+        req.params.id!,
+        viewer && { accountId: viewer.account.id, isAdmin: viewer.account.isAdmin },
+      );
+      if (comments) res.json(comments);
+      else res.status(404).json({ error: "deck_not_found" });
+    }),
+  );
+
+  app.post(
+    "/community/decks/:id/comments",
+    route(async (req, res) => {
+      const current = await requireSession(req, res);
+      if (!current) return;
+      const review = reviewDeckComment({ raw: req.body?.body });
+      if (!review.allowed) {
+        res.status(review.error === "comment_not_allowed" ? 422 : 400).json({ error: review.error });
+        return;
+      }
+      if (!limitComment(current.account.id)) {
+        res.status(429).json({ error: "too_many_requests" });
+        return;
+      }
+      const viewer = { accountId: current.account.id, isAdmin: current.account.isAdmin };
+      const comments = await commentStore.add(viewer, req.params.id!, review.body);
+      if (comments) res.status(201).json(comments);
+      else res.status(404).json({ error: "deck_not_found" });
+    }),
+  );
+
+  app.delete(
+    "/community/decks/:id/comments/:commentId",
+    route(async (req, res) => {
+      const current = await requireSession(req, res);
+      if (!current) return;
+      const commentId = Number(req.params.commentId);
+      if (!Number.isSafeInteger(commentId) || commentId < 1) {
+        res.status(404).json({ error: "comment_not_found" });
+        return;
+      }
+      const viewer = { accountId: current.account.id, isAdmin: current.account.isAdmin };
+      const comments = await commentStore.remove(viewer, req.params.id!, commentId);
+      if (comments) res.json(comments);
+      else res.status(404).json({ error: "comment_not_found" });
     }),
   );
 

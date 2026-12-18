@@ -85,6 +85,7 @@ import { CommunityDeckStore } from "../community/CommunityDeckStore.js";
 import type { DeckReportTracker } from "../community/deckReports.js";
 import { installCommunityDeckRoutes } from "../community/routes.js";
 import { DeckReportStore } from "../community/DeckReportStore.js";
+import { DeckCommentStore } from "#api/community/DeckCommentStore";
 import { TopCutProgram } from "../tournaments/topcut/index.js";
 import { tokenBucketLimiter, type TokenBucketOptions } from "../http/rateLimit.js";
 import { AvatarImageError, inspectAvatarImage } from "./avatarImage.js";
@@ -239,6 +240,7 @@ export function installAccountRoutes(
     store: communityDecks,
     session: sessionFromRequest,
     reportStore: new DeckReportStore(store),
+    commentStore: new DeckCommentStore(store),
     reports: deckReports,
   });
   installTournamentReportRoutes({
