@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.89.23-beta",
+    "releasedAt": "2026-12-18",
+    "summaryKey": "releases.1.89.23-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.23-beta.fix.abandonCooldown"
+      }
+    ]
+  },
+  {
     "version": "1.89.22-beta",
     "releasedAt": "2026-12-18",
     "summaryKey": "releases.1.89.22-beta.summary",
