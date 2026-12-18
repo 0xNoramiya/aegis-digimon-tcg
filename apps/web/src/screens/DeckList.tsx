@@ -38,6 +38,9 @@ import { useFavoriteDeckIds } from "@/screens/favoriteDecks/useFavoriteDeckIds";
 import { deckHasBetaCards } from "@/screens/deckHasBetaCards";
 import "@/design/pageHeader.css";
 import { listDeckFolders } from "@/screens/deckFolders/listDeckFolders";
+import { DeckListLayout } from "@/screens/deckListLayout/DeckListLayout";
+import { setDeckListLayout } from "@/screens/deckListLayout/setDeckListLayout";
+import { useDeckListLayout } from "@/screens/deckListLayout/useDeckListLayout";
 import "@/screens/deckList.css";
 
 const SORT_LABELS: Record<DeckListSort, TranslationKey> = {
@@ -90,6 +93,7 @@ export function DeckList({
   const [chosenFolder, setChosenFolder] = useState("");
   const folder = folders.includes(chosenFolder) ? chosenFolder : "";
   const sort = useDeckListSort();
+  const layout = useDeckListLayout();
   const favoriteDeckIds = useFavoriteDeckIds();
   const folderDecks = folder ? decks.filter((deck) => deck.folder === folder) : decks;
   const shownDecks = placeFavoriteDecksFirst({ decks: orderDecks(folderDecks, sort, query), favoriteDeckIds });
@@ -201,6 +205,23 @@ export function DeckList({
               </h2>
               {decks.length > 0 ? (
                 <div className="deck-list-toolbar">
+                  <div className="deck-segmented" role="group" aria-label={t("deck.viewLabel")}>
+                    {Object.values(DeckListLayout).map((option) => {
+                      const Icon = Icons[option.icon];
+                      return (
+                        <button
+                          key={option.value}
+                          type="button"
+                          aria-pressed={layout === option.value}
+                          aria-label={t(option.labelKey)}
+                          title={t(option.labelKey)}
+                          onClick={() => setDeckListLayout(option.value)}
+                        >
+                          <Icon size={14} />
+                        </button>
+                      );
+                    })}
+                  </div>
                   <Field
                     className="deck-list-toolbar__search"
                     label={t("redesign.decks.list.search")}
@@ -248,6 +269,7 @@ export function DeckList({
             <DeckListContent
               decks={decks}
               shownDecks={shownDecks}
+              layout={layout}
               query={query}
               activeDeckId={activeDeckId}
               favoriteDeckIds={favoriteDeckIds}
@@ -272,6 +294,7 @@ export function DeckList({
 type DeckListContentParams = {
   decks: readonly DeckListing[];
   shownDecks: readonly DeckListing[];
+  layout: DeckListLayout;
   query: string;
   activeDeckId: string;
   favoriteDeckIds: readonly string[];
@@ -290,6 +313,7 @@ type DeckListContentParams = {
 function DeckListContent({
   decks,
   shownDecks,
+  layout,
   query,
   activeDeckId,
   favoriteDeckIds,
@@ -323,7 +347,7 @@ function DeckListContent({
     );
   }
   return (
-    <div className="deck-list-table" role="table" aria-labelledby="deck-list-saved-title">
+    <div className="deck-list-table" data-layout={layout} role="table" aria-labelledby="deck-list-saved-title">
       <div className="deck-list-table__head" role="rowgroup">
         <div className="deck-list-table__row" role="row">
           <span role="columnheader">{t("redesign.decks.list.columnDeck")}</span>

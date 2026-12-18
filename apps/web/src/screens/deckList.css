@@ -251,6 +251,56 @@
     0 0 0 4px var(--ds-accent);
 }
 
+.deck-list-page .deck-list-table[data-layout="cards"] {
+  display: block;
+}
+
+.deck-list-page .deck-list-table[data-layout="cards"] .deck-list-table__head {
+  display: none;
+}
+
+.deck-list-page .deck-list-table[data-layout="cards"] .deck-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: var(--ds-space-4);
+  padding-bottom: var(--ds-space-4);
+}
+
+.deck-list-page .deck-list-table[data-layout="cards"] .deck-list-row {
+  display: flex;
+  grid-column: auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-3);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-md);
+}
+
+.deck-list-page .deck-list-table[data-layout="cards"] .deck-list-row.is-active {
+  border-color: var(--ds-accent);
+}
+
+.deck-list-page .deck-list-table[data-layout="cards"] .deck-list-row__deck {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.deck-list-page .deck-list-table[data-layout="cards"] .deck-list-row__cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.deck-list-page .deck-list-table[data-layout="cards"] .deck-list-row__colors {
+  display: flex;
+}
+
+.deck-list-page .deck-list-table[data-layout="cards"] .deck-list-row__actions {
+  justify-content: flex-start;
+  margin-top: auto;
+}
+
 .deck-list-row__name {
   display: flex;
   min-width: 0;

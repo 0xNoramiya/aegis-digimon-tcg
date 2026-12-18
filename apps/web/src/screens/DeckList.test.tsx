@@ -6,12 +6,15 @@ import { en } from "../i18n/en";
 import type { DeckListing } from "../game/decks";
 import { DeckList } from "./DeckList";
 import { getDeckListSort, setDeckListSort } from "./deckListOrder";
+import { DeckListLayout } from "@/screens/deckListLayout/DeckListLayout";
+import { setDeckListLayout } from "@/screens/deckListLayout/setDeckListLayout";
 import { getFavoriteDeckIds } from "@/screens/favoriteDecks/getFavoriteDeckIds";
 import { setFavoriteDeckIds } from "@/screens/favoriteDecks/setFavoriteDeckIds";
 
 afterEach(() => {
   cleanup();
   setDeckListSort("recent");
+  setDeckListLayout(DeckListLayout.ROWS.value);
   setFavoriteDeckIds([]);
 });
 
@@ -72,6 +75,17 @@ describe("DeckList order and filter", () => {
     expect(names()).toEqual(["Gamma"]);
     fireEvent.change(search, { target: { value: "omega" } });
     expect(screen.getByRole("status").textContent).toBe("No deck name contains “omega”.");
+  });
+});
+
+describe("DeckList layout", () => {
+  it("switches to large deck cards and remembers the choice", () => {
+    renderList();
+    const table = screen.getByRole("table");
+    expect(table.getAttribute("data-layout")).toBe(DeckListLayout.ROWS.value);
+    fireEvent.click(screen.getByRole("button", { name: en["deck.viewGrid"] }));
+    expect(table.getAttribute("data-layout")).toBe(DeckListLayout.CARDS.value);
+    expect(localStorage.getItem("aegis:deckListLayout")).toBe(DeckListLayout.CARDS.value);
   });
 });
 
