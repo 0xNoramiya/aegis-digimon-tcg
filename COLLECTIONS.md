@@ -238,7 +238,7 @@ The Colyseus cluster presence owns the social keys. LocalPresence is used for a 
 
 All presence and invite access is authenticated and restricted to current friends without blocks in either direction. Multiple connections keep independent leases.
 
-The account JSON preferences include optional boolean `groupIdenticalTamers` (default true). It controls client presentation of identical Tamers in the organized field and synchronizes with device storage. It does not change authoritative permanent references or game state. No PostgreSQL migration is required.
+The account JSON preferences include optional booleans `groupIdenticalTamers` and `groupIdenticalOptions` (both default true). They control client presentation of identical Tamers and Option cards in the organized field and synchronize with device storage. They do not change authoritative permanent references or game state. No PostgreSQL migration is required.
 
 The account JSON preferences include optional boolean `skipNothingToDo` (default true). When false, the client sends the `showNothingToDoPrompts` intent, and the server then shows a triggered effect's optional prompt even when it has no legal result. It synchronizes with device storage and does not change game rules. No PostgreSQL migration is required.
 

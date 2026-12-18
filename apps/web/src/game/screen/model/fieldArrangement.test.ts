@@ -249,6 +249,21 @@ it("displays each identical Tamer separately when grouping is disabled while ret
   expect(field.map((item) => item.permanentId)).toEqual(["perm-8", "perm-12", "perm-15", "perm-16"]);
 });
 
+it("displays each identical Option separately when Option grouping is disabled", () => {
+  const field = [
+    permanent("perm-8", AMI_AIBA),
+    permanent("perm-12", AMI_AIBA),
+    permanent("perm-15", KUREMI_AGENCY),
+    permanent("perm-16", KUREMI_AGENCY),
+  ];
+  const disabled = arrangeField(field, { ...plainOptions, groupIdenticalOptions: false });
+  expect(disabled.support.map((group) => ids(group.members))).toEqual([
+    ["perm-8", "perm-12"],
+    ["perm-15"],
+    ["perm-16"],
+  ]);
+});
+
 it("keeps Tamers with different retained DP reductions in separate groups", () => {
   const plain = permanent("plain", AMI_AIBA);
   const reduced = permanent("reduced", AMI_AIBA);

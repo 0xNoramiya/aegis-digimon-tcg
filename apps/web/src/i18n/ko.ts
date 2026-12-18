@@ -1129,6 +1129,9 @@ const interfaceMessages = {
   "settings.groupIdenticalTamers": "동일한 테이머 묶기",
   "settings.groupIdenticalTamersDesc":
     "정리된 필드에서 동일한 테이머를 묶어 표시합니다. 끄면 각 카드를 개별적으로 표시합니다.",
+  "settings.groupIdenticalOptions": "동일한 옵션 묶기",
+  "settings.groupIdenticalOptionsDesc":
+    "정리된 필드에서 동일한 옵션 카드를 함께 표시합니다. 끄면 각 카드를 따로 표시합니다.",
   "game.fieldReference": "필드 참조 {reference}",
   "log.cardsMovedNamed": "{cards}을(를) {from}에서 {to}(으)로 이동",
   "log.returnedCardsInOrder": "{cards}을(를) {to}에 되돌림. 위에서 아래 순서",

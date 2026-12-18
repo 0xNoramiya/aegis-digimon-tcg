@@ -83,6 +83,7 @@ export type AccountPreferences = {
   autoHatch?: boolean;
   skipNothingToDo?: boolean;
   groupIdenticalTamers?: boolean;
+  groupIdenticalOptions?: boolean;
   darkMode?: boolean;
   locale?: string;
   sleeve?: string;

@@ -1041,6 +1041,9 @@ const interfaceMessages = {
   "settings.groupIdenticalTamers": "Raggruppa i Tamer identici",
   "settings.groupIdenticalTamersDesc":
     "Mostra insieme i Tamer identici nel campo ordinato. Disattiva per mostrare ogni copia separatamente.",
+  "settings.groupIdenticalOptions": "Raggruppa le Option identiche",
+  "settings.groupIdenticalOptionsDesc":
+    "Mostra insieme le carte Option identiche nel campo ordinato. Disattiva per mostrare ogni copia separatamente.",
   "game.fieldReference": "Riferimento sul campo {reference}",
   "log.cardsMovedNamed": "Spostate {cards} da {from} a {to}",
   "log.returnedCardsInOrder": "Rimesse {cards} in {to}. Dall’alto verso il basso",

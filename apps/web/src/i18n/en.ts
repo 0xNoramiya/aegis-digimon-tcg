@@ -880,6 +880,9 @@ export const en = {
   "settings.groupIdenticalTamers": "Group identical Tamers",
   "settings.groupIdenticalTamersDesc":
     "Show identical Tamers together in the organized field. Turn off to display each copy separately.",
+  "settings.groupIdenticalOptions": "Group identical Options",
+  "settings.groupIdenticalOptionsDesc":
+    "Show identical Option cards together in the organized field. Turn off to display each copy separately.",
   "game.fieldReference": "Field reference {reference}",
   "log.cardsMovedNamed": "Moved {cards} from {from} to {to}",
   "log.returnedCardsInOrder": "Returned {cards} to {to}. Listed from top to bottom",

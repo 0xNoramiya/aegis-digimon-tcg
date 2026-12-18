@@ -875,6 +875,9 @@ export const es: Record<keyof typeof en, string> = {
   "settings.groupIdenticalTamers": "Agrupar Tamers idénticos",
   "settings.groupIdenticalTamersDesc":
     "Muestra juntos los Tamers idénticos en el campo ordenado. Desactívalo para mostrar cada copia por separado.",
+  "settings.groupIdenticalOptions": "Agrupar Options idénticas",
+  "settings.groupIdenticalOptionsDesc":
+    "Muestra juntas las cartas Option idénticas en el campo organizado. Desactívalo para mostrar cada copia por separado.",
   "game.fieldReference": "Referencia de campo {reference}",
   "log.cardsMovedNamed": "Movió {cards} de {from} a {to}",
   "log.returnedCardsInOrder": "Devolvió {cards} a {to}. De arriba hacia abajo",

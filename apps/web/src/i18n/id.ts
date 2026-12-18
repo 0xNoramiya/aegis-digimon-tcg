@@ -1138,6 +1138,9 @@ const interfaceMessages = {
   "settings.groupIdenticalTamers": "Kelompokkan Tamer identik",
   "settings.groupIdenticalTamersDesc":
     "Tampilkan Tamer identik bersama di field tertata. Nonaktifkan untuk menampilkan setiap salinan secara terpisah.",
+  "settings.groupIdenticalOptions": "Kelompokkan Option identik",
+  "settings.groupIdenticalOptionsDesc":
+    "Tampilkan kartu Option identik bersama di area yang tertata. Matikan untuk menampilkan setiap salinan secara terpisah.",
   "game.fieldReference": "Referensi field {reference}",
   "log.cardsMovedNamed": "Memindahkan {cards} dari {from} ke {to}",
   "log.returnedCardsInOrder": "Mengembalikan {cards} ke {to}. Dari atas ke bawah",

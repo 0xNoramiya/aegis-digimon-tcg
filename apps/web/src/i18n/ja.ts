@@ -1139,6 +1139,9 @@ const interfaceMessages = {
   "settings.groupIdenticalTamers": "同じテイマーをまとめる",
   "settings.groupIdenticalTamersDesc":
     "整理された場で同じテイマーをまとめて表示します。オフにすると各カードを個別に表示します。",
+  "settings.groupIdenticalOptions": "同じオプションをまとめる",
+  "settings.groupIdenticalOptionsDesc":
+    "整理されたフィールドで同じオプションカードをまとめて表示します。オフにすると1枚ずつ表示します。",
   "game.fieldReference": "場の参照番号 {reference}",
   "log.cardsMovedNamed": "{cards}を{from}から{to}へ移動",
   "log.returnedCardsInOrder": "{cards}を{to}に戻しました。上から下の順",

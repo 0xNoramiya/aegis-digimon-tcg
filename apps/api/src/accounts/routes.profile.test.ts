@@ -163,6 +163,15 @@ describe("/account/preferences", () => {
     expect((await putPreferences({ eggSleeve: "x".repeat(65) })).status).toBe(400);
   });
 
+  it("persists the identical Option grouping opt-out and rejects non-boolean values", async () => {
+    expect((await putPreferences({ groupIdenticalOptions: false })).status).toBe(200);
+    expect(await getPreferences()).toEqual({ groupIdenticalOptions: false });
+    for (const value of ["false", 0, null, []]) {
+      expect((await putPreferences({ groupIdenticalOptions: value })).status).toBe(400);
+    }
+    expect(await getPreferences()).toEqual({ groupIdenticalOptions: false });
+  });
+
   it("persists the identical Tamer grouping opt-out and rejects non-boolean values", async () => {
     expect((await putPreferences({ groupIdenticalTamers: false })).status).toBe(200);
     expect(await getPreferences()).toEqual({ groupIdenticalTamers: false });

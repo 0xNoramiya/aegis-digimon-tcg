@@ -2,6 +2,8 @@ import { useProfileTrophiesShown } from "@/achievements/useProfileTrophiesShown"
 import { setProfileTrophiesShown } from "@/achievements/setProfileTrophiesShown";
 import { useTamerGrouping } from "@/design/tamerGrouping/useTamerGrouping";
 import { setTamerGroupingEnabled } from "@/design/tamerGrouping/setTamerGroupingEnabled";
+import { useOptionGrouping } from "@/design/optionGrouping/useOptionGrouping";
+import { setOptionGroupingEnabled } from "@/design/optionGrouping/setOptionGroupingEnabled";
 import { useCardImageLanguage } from "@/screens/cardLanguage/useCardImageLanguage";
 import { setCardImageLanguage } from "@/screens/cardLanguage/setCardImageLanguage";
 import { isCardImageLanguage } from "@aegis/shared/cards/isCardImageLanguage";
@@ -50,6 +52,7 @@ export function usePreferencesSync({
   const autoHatch = useAutoHatch();
   const skipNothingToDo = useSkipNothingToDo();
   const groupIdenticalTamers = useTamerGrouping();
+  const groupIdenticalOptions = useOptionGrouping();
   const profileStats = useProfileStatsShown();
   const profileTrophies = useProfileTrophiesShown();
   const sleeve = useSyncExternalStore(subscribeCardSleeve, getCardSleeveId, () => DEFAULT_CARD_SLEEVE.id);
@@ -80,6 +83,9 @@ export function usePreferencesSync({
         if (typeof preferences.groupIdenticalTamers === "boolean") {
           setTamerGroupingEnabled(preferences.groupIdenticalTamers);
         }
+        if (typeof preferences.groupIdenticalOptions === "boolean") {
+          setOptionGroupingEnabled(preferences.groupIdenticalOptions);
+        }
         setProfileStatsShown(preferences.profileStats !== false);
         setProfileTrophiesShown(preferences.profileTrophies !== false);
         if (preferences.favoriteDeckIds) {
@@ -102,6 +108,7 @@ export function usePreferencesSync({
       ...(!profileStats || stored.profileStats !== undefined ? { profileStats } : {}),
       ...(!profileTrophies || stored.profileTrophies !== undefined ? { profileTrophies } : {}),
       ...(!groupIdenticalTamers || stored.groupIdenticalTamers !== undefined ? { groupIdenticalTamers } : {}),
+      ...(!groupIdenticalOptions || stored.groupIdenticalOptions !== undefined ? { groupIdenticalOptions } : {}),
       darkMode: dark,
       locale,
       ...(sleeve !== CUSTOM_CARD_SLEEVE_ID && { sleeve }),
@@ -131,6 +138,7 @@ export function usePreferencesSync({
     autoHatch,
     skipNothingToDo,
     groupIdenticalTamers,
+    groupIdenticalOptions,
     profileStats,
     profileTrophies,
     dark,

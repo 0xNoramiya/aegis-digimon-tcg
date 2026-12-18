@@ -882,6 +882,9 @@ export const ptBR: Record<keyof typeof en, string> = {
   "settings.groupIdenticalTamers": "Agrupar Tamers idênticos",
   "settings.groupIdenticalTamersDesc":
     "Mostra Tamers idênticos juntos no campo organizado. Desative para exibir cada cópia separadamente.",
+  "settings.groupIdenticalOptions": "Agrupar Options idênticas",
+  "settings.groupIdenticalOptionsDesc":
+    "Mostra cartas Option idênticas juntas no campo organizado. Desative para exibir cada cópia separadamente.",
   "game.fieldReference": "Referência de campo {reference}",
   "log.cardsMovedNamed": "Moveu {cards} de {from} para {to}",
   "log.returnedCardsInOrder": "Devolveu {cards} para {to}. Listados de cima para baixo",

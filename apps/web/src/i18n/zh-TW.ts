@@ -1089,6 +1089,8 @@ const interfaceMessages = {
   "settings.noticeSizeCompact": "精簡",
   "settings.groupIdenticalTamers": "合併相同馴獸師",
   "settings.groupIdenticalTamersDesc": "在整理場地中合併顯示相同馴獸師。關閉後分別顯示每張卡。",
+  "settings.groupIdenticalOptions": "合併相同選項卡",
+  "settings.groupIdenticalOptionsDesc": "在整理場地中合併顯示相同選項卡。關閉後分別顯示每張卡。",
   "game.fieldReference": "場地編號 {reference}",
   "log.cardsMovedNamed": "將{cards}從{from}移至{to}",
   "log.returnedCardsInOrder": "將{cards}放回{to}。按從上到下的順序列出",

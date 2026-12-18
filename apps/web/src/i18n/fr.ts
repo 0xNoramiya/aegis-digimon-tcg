@@ -1156,6 +1156,9 @@ const interfaceMessages = {
   "settings.groupIdenticalTamers": "Regrouper les Tamers identiques",
   "settings.groupIdenticalTamersDesc":
     "Regroupe les Tamers identiques sur le terrain organisé. Désactivez pour afficher chaque exemplaire séparément.",
+  "settings.groupIdenticalOptions": "Regrouper les Options identiques",
+  "settings.groupIdenticalOptionsDesc":
+    "Affiche ensemble les cartes Option identiques dans le terrain organisé. Désactivez pour afficher chaque copie séparément.",
   "game.fieldReference": "Référence du terrain {reference}",
   "log.cardsMovedNamed": "Déplace {cards} de {from} vers {to}",
   "log.returnedCardsInOrder": "Replace {cards} dans {to}. De haut en bas",

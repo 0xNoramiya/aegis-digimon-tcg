@@ -1,6 +1,8 @@
 import { ArenaAppearanceControls } from "@/design/arenaAppearance/ArenaAppearanceControls";
 import { useTamerGrouping } from "@/design/tamerGrouping/useTamerGrouping";
 import { setTamerGroupingEnabled } from "@/design/tamerGrouping/setTamerGroupingEnabled";
+import { setOptionGroupingEnabled } from "@/design/optionGrouping/setOptionGroupingEnabled";
+import { useOptionGrouping } from "@/design/optionGrouping/useOptionGrouping";
 /* Board display choices for the match dialog. They share their stores with the
    Settings screen, so a change here shows on the board behind the dialog at once. */
 
@@ -62,6 +64,7 @@ export function ArenaBoardSettings() {
   const autoHatch = useAutoHatch();
   const skipNothingToDo = useSkipNothingToDo();
   const groupIdenticalTamers = useTamerGrouping();
+  const groupIdenticalOptions = useOptionGrouping();
   const effectConfirmationHold = useEffectConfirmationHold();
   const finaleZoomEnabled = finaleZoomPreference.useEnabled();
   const effectPromptPosition = useEffectPromptPosition();
@@ -240,6 +243,14 @@ export function ArenaBoardSettings() {
             label={t("settings.groupIdenticalTamers")}
             description={t("settings.groupIdenticalTamersDesc")}
             onChange={setTamerGroupingEnabled}
+          />
+        </div>
+        <div className="game-arena-settings__row">
+          <Switch
+            checked={groupIdenticalOptions}
+            label={t("settings.groupIdenticalOptions")}
+            description={t("settings.groupIdenticalOptionsDesc")}
+            onChange={setOptionGroupingEnabled}
           />
         </div>
         <div className="game-arena-settings__row">

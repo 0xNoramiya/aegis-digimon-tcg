@@ -1264,6 +1264,7 @@ function parsePreferences(value: unknown): AccountPreferences | undefined {
     autoHatch,
     skipNothingToDo,
     groupIdenticalTamers,
+    groupIdenticalOptions,
     darkMode,
     locale,
     sleeve,
@@ -1288,6 +1289,9 @@ function parsePreferences(value: unknown): AccountPreferences | undefined {
     return undefined;
   }
   if (groupIdenticalTamers !== undefined && typeof groupIdenticalTamers !== "boolean") {
+    return undefined;
+  }
+  if (groupIdenticalOptions !== undefined && typeof groupIdenticalOptions !== "boolean") {
     return undefined;
   }
   if (autoHatch !== undefined && typeof autoHatch !== "boolean") return undefined;
@@ -1325,6 +1329,7 @@ function parsePreferences(value: unknown): AccountPreferences | undefined {
     ...(autoHatch !== undefined && { autoHatch }),
     ...(skipNothingToDo !== undefined && { skipNothingToDo }),
     ...(groupIdenticalTamers !== undefined && { groupIdenticalTamers }),
+    ...(groupIdenticalOptions !== undefined && { groupIdenticalOptions }),
     ...(darkMode !== undefined && { darkMode }),
     ...(locale !== undefined && { locale: locale as string }),
     ...(sleeve !== undefined && { sleeve: sleeve as string }),

@@ -1083,6 +1083,8 @@ const interfaceMessages = {
   "settings.noticeSizeCompact": "紧凑",
   "settings.groupIdenticalTamers": "合并相同驯兽师",
   "settings.groupIdenticalTamersDesc": "在有序场地中合并显示相同驯兽师。关闭后分别显示每张卡。",
+  "settings.groupIdenticalOptions": "合并相同选项卡",
+  "settings.groupIdenticalOptionsDesc": "在有序场地中合并显示相同选项卡。关闭后分别显示每张卡。",
   "game.fieldReference": "场地编号 {reference}",
   "log.cardsMovedNamed": "将{cards}从{from}移至{to}",
   "log.returnedCardsInOrder": "将{cards}放回{to}。按从上到下的顺序列出",
