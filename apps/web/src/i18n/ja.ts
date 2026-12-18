@@ -369,6 +369,9 @@ const interfaceMessages = {
   "replay.hand.show": "表示",
   "replay.hand.hide": "隠す",
   "replay.flip": "盤面を反転",
+  "replay.playFromHere": "ここからプレイ",
+  "replay.playFromHereHint":
+    "表示中の側として、この盤面からボットと対戦します。ターンは最初からやり直しになり、非公開のカードはデッキリストから再シャッフルされ、継続効果はなくなります。この対戦は戦績に含まれません。",
   "replay.log": "行動履歴",
   "replay.copyLog": "行動履歴をコピー",
   "replay.copyLogFailed": "コピーできませんでした。もう一度お試しください。",

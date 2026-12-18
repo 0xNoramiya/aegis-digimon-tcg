@@ -372,6 +372,9 @@ const interfaceMessages = {
   "replay.hand.show": "Anzeigen",
   "replay.hand.hide": "Ausblenden",
   "replay.flip": "Spielfeld drehen",
+  "replay.playFromHere": "Ab hier spielen",
+  "replay.playFromHereHint":
+    "Spiele dieses Brett gegen den Bot als die angezeigte Seite. Der Zug beginnt von vorn, verdeckte Karten werden aus den Decklisten neu gemischt und andauernde Effekte entfallen. Das Spiel zählt nicht für deine Statistiken.",
   "replay.log": "Aktionsverlauf",
   "replay.copyLog": "Aktionsverlauf kopieren",
   "replay.copyLogFailed": "Kopieren fehlgeschlagen. Bitte erneut versuchen.",

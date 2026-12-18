@@ -1,4 +1,5 @@
 import { ConnectionSignal } from "@/design/ConnectionSignal";
+import type { ReplayPosition } from "@aegis/shared/replays/practice/ReplayPosition";
 import { enqueueDeckMutation } from "@/account/decks/enqueueDeckMutation";
 import { getDeletedDecks } from "@/account/decks/getDeletedDecks";
 import { getSyncedDeckIds } from "@/account/decks/getSyncedDeckIds";
@@ -662,6 +663,7 @@ function LoadedAegisClient({
   const [spectatedTournamentMatch, setSpectatedTournamentMatch] = useState<TournamentSpectateTarget>();
   const [storyBattleId, setStoryBattleId] = useState<string>();
   const [storyOwnDeck, setStoryOwnDeck] = useState(false);
+  const [replayPractice, setReplayPractice] = useState<ReplayPosition>();
   const [startMode, setStartMode] = useState<StartMode>("casual");
   const [editingDeck, setEditingDeck] = useState<DeckListing | null>(null);
   // A community deck picked to play with. It lives for this session only and is never saved.
@@ -803,6 +805,7 @@ function LoadedAegisClient({
     if (mode !== "private_host" && mode !== "private_guest") setPrivateRoom(undefined);
     setStoryBattleId(undefined);
     setStoryOwnDeck(false);
+    setReplayPractice(undefined);
     setStartMode(mode);
     setSpectatorFriendId(undefined);
     if (requestedGameMode) {
@@ -831,6 +834,12 @@ function LoadedAegisClient({
     setStartMode("casual");
     setMatchNumber((current) => current + 1);
     navigateScreen("game");
+  };
+
+  const playFromReplay = (position: ReplayPosition) => {
+    startMatch("bot");
+    setReplayPractice(position);
+    setMatchNumber((current) => current + 1);
   };
 
   const startLesson = (lessonId: string) => {
@@ -866,6 +875,7 @@ function LoadedAegisClient({
       storyBattleId,
       storyGuestToken: storyBattleId ? getStoryGuestToken() : undefined,
       ...(storyBattleId && storyOwnDeck ? { storyOwnDeck: true } : {}),
+      ...(startMode === "bot" && replayPractice ? { replayPractice } : {}),
       gameMode: effectiveGameMode,
       allowRollback: effectiveGameMode !== GameMode.MANUAL.value && allowRollback,
       ...(startMode === "private_host" && requireGuestApproval ? { requireApproval: true } : {}),
@@ -898,6 +908,7 @@ function LoadedAegisClient({
       tournamentGame,
       storyBattleId,
       storyOwnDeck,
+      replayPractice,
       startMode,
       effectivePlayer.name,
       effectivePlayer.avatarId,
@@ -1370,6 +1381,7 @@ function LoadedAegisClient({
                   key={route.replayId}
                   replayId={route.replayId}
                   onCopyDeck={(deck) => saveDeck(copyDeckPreset(deck, decks), false)}
+                  onPlayFromHere={playFromReplay}
                   tournamentReplay={route.tournamentReplay}
                   onCloseLink={() => {
                     navigate(replayCloseRoute);
@@ -1387,6 +1399,7 @@ function LoadedAegisClient({
               {screen === "settings" && route.profile && (
                 <ProfileScreen
                   onCopyDeck={(deck) => saveDeck(copyDeckPreset(deck, decks), false)}
+                  onPlayFromHere={playFromReplay}
                   account={account}
                   player={effectivePlayer}
                   onViewingChange={setReplayViewing}

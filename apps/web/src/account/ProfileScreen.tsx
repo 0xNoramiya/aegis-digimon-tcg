@@ -1,3 +1,4 @@
+import type { ReplayPosition } from "@aegis/shared/replays/practice/ReplayPosition";
 import { useProfileTrophiesShown } from "@/achievements/useProfileTrophiesShown";
 import { TrophyCabinet } from "@/achievements/TrophyCabinet";
 import { ProfileRankedSection } from "@/ranked/ProfileRankedSection";
@@ -27,9 +28,11 @@ export function ProfileScreen({
   onRefreshDiscordAvatar,
   onViewingChange,
   onCopyDeck,
+  onPlayFromHere,
   avatarMenuRequest,
 }: {
   onCopyDeck?: (deck: DeckListing) => void;
+  onPlayFromHere?: (position: ReplayPosition) => void;
   account: RemoteAccount | null | undefined;
   onAccountChange?: (account: RemoteAccount) => void;
   player: PlayerIdentity;
@@ -69,7 +72,10 @@ export function ProfileScreen({
     };
   }, [account?.id, summaryVersion]);
 
-  if (file.replay) return <ReplayViewer replay={file.replay} onClose={file.close} onCopyDeck={onCopyDeck} />;
+  if (file.replay)
+    return (
+      <ReplayViewer replay={file.replay} onClose={file.close} onCopyDeck={onCopyDeck} onPlayFromHere={onPlayFromHere} />
+    );
   const openError = file.error ? (`replay.error.${file.error}` as const) : undefined;
   return (
     <main className="profile-page">

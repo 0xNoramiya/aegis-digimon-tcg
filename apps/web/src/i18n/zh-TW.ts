@@ -355,6 +355,9 @@ const interfaceMessages = {
   "replay.hand.show": "顯示",
   "replay.hand.hide": "隱藏",
   "replay.flip": "翻轉場地",
+  "replay.playFromHere": "從這裡開始對戰",
+  "replay.playFromHereHint":
+    "以你正在查看的一方，從這個局面與機器人對戰。回合會從頭開始，隱藏的卡牌會依牌組清單重新洗牌，持續效果會被清除。這局不計入你的戰績。",
   "replay.log": "操作記錄",
   "replay.copyLog": "複製操作記錄",
   "replay.copyLogFailed": "複製失敗，請再試一次。",

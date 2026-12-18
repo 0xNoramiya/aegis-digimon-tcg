@@ -27,6 +27,8 @@ import { useReplayAnnotations } from "@/replays/annotations/useReplayAnnotations
 import { buildReplayAnnotationEntries } from "@/replays/annotations/buildReplayAnnotationEntries";
 import { ReplayLogCopyButton } from "@/replays/ReplayLogCopyButton";
 import type { DeckListing } from "@/game/decks";
+import type { ReplayPosition } from "@aegis/shared/replays/practice/ReplayPosition";
+import { buildReplayPosition } from "@/replays/practice/buildReplayPosition";
 
 const emptyDeck = { mainDeck: [], eggDeck: [] };
 const ANNOTATION_SHEET_QUERY = "(width < 600px)";
@@ -42,6 +44,7 @@ export function ReplayPlayer({
   initialIndex = 0,
   shareId,
   onCopyDeck,
+  onPlayFromHere,
 }: {
   replay: MatchReplay;
   onClose: () => void;
@@ -49,6 +52,7 @@ export function ReplayPlayer({
   initialIndex?: number;
   shareId?: string;
   onCopyDeck?: (deck: DeckListing) => void;
+  onPlayFromHere?: (position: ReplayPosition) => void;
 }) {
   const observer = useRef(devProbe);
   observer.current = devProbe;
@@ -695,6 +699,21 @@ export function ReplayPlayer({
                   >
                     {t("replay.flip")}
                   </Button>
+                  {onPlayFromHere && replay.decks?.every(Boolean) ? (
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      icon={Icons.Play}
+                      title={t("replay.playFromHereHint")}
+                      disabled={replay.frames[cursor.index]?.state.gameOver === true}
+                      onClick={() => {
+                        const position = buildReplayPosition({ replay, index: cursor.index, seat: viewerSeat });
+                        if (position) onPlayFromHere(position);
+                      }}
+                    >
+                      {t("replay.playFromHere")}
+                    </Button>
+                  ) : null}
                 </div>
                 {replay.decks?.some(Boolean) ? (
                   <div className="replay-player__decks">

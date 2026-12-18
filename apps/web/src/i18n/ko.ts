@@ -369,6 +369,9 @@ const interfaceMessages = {
   "replay.hand.show": "표시",
   "replay.hand.hide": "숨기기",
   "replay.flip": "보드 뒤집기",
+  "replay.playFromHere": "여기서부터 플레이",
+  "replay.playFromHereHint":
+    "보고 있는 쪽으로 이 보드에서 봇과 대전합니다. 턴은 처음부터 다시 시작하고, 비공개 카드는 덱 리스트에서 다시 섞이며, 지속 효과는 사라집니다. 이 게임은 전적에 포함되지 않습니다.",
   "replay.log": "행동 기록",
   "replay.copyLog": "행동 기록 복사",
   "replay.copyLogFailed": "복사하지 못했습니다. 다시 시도하세요.",

@@ -366,6 +366,9 @@ const interfaceMessages = {
   "replay.hand.show": "Tampilkan",
   "replay.hand.hide": "Sembunyikan",
   "replay.flip": "Balik board",
+  "replay.playFromHere": "Main dari sini",
+  "replay.playFromHereHint":
+    "Mainkan papan ini melawan bot sebagai sisi yang sedang kamu lihat. Giliran dimulai ulang dari awal, kartu tersembunyi dikocok ulang dari daftar deck, dan efek berkelanjutan dihapus. Permainan ini tidak dihitung dalam statistikmu.",
   "replay.log": "Riwayat aksi",
   "replay.copyLog": "Salin riwayat aksi",
   "replay.copyLogFailed": "Penyalinan gagal. Coba lagi.",

@@ -65,6 +65,9 @@ export const replayEn = {
   "replay.hand.show": "Show",
   "replay.hand.hide": "Hide",
   "replay.flip": "Flip board",
+  "replay.playFromHere": "Play from here",
+  "replay.playFromHereHint":
+    "Play this board against the bot as the side you are viewing. The turn restarts from its beginning, hidden cards are reshuffled from the decklists, and lasting effects are cleared. The game doesn't count toward your stats.",
   "replay.log": "Action history",
   "replay.copyLog": "Copy action history",
   "replay.copyLogFailed": "Copy failed. Try again.",
@@ -207,6 +210,9 @@ export const replayPtBR: Record<keyof typeof replayEn, string> = {
   "replay.hand.show": "Mostrar",
   "replay.hand.hide": "Ocultar",
   "replay.flip": "Inverter tabuleiro",
+  "replay.playFromHere": "Jogar daqui",
+  "replay.playFromHereHint":
+    "Jogue este tabuleiro contra o bot com o lado que você está vendo. O turno recomeça do início, as cartas ocultas são reembaralhadas a partir das listas e os efeitos duradouros são removidos. A partida não conta nas suas estatísticas.",
   "replay.log": "Histórico de jogadas",
   "replay.copyLog": "Copiar histórico de jogadas",
   "replay.copyLogFailed": "Não foi possível copiar. Tente novamente.",
@@ -351,6 +357,9 @@ export const replayEs: Record<keyof typeof replayEn, string> = {
   "replay.hand.show": "Mostrar",
   "replay.hand.hide": "Ocultar",
   "replay.flip": "Girar tablero",
+  "replay.playFromHere": "Jugar desde aquí",
+  "replay.playFromHereHint":
+    "Juega este tablero contra el bot con el lado que estás viendo. El turno empieza de nuevo, las cartas ocultas se vuelven a barajar desde las listas y los efectos duraderos se eliminan. La partida no cuenta para tus estadísticas.",
   "replay.log": "Historial de jugadas",
   "replay.copyLog": "Copiar historial de jugadas",
   "replay.copyLogFailed": "No se pudo copiar. Inténtalo de nuevo.",
@@ -497,6 +506,9 @@ export const replayIt: Record<keyof typeof replayEn, string> = {
   "replay.hand.show": "Mostra",
   "replay.hand.hide": "Nascondi",
   "replay.flip": "Ruota il tabellone",
+  "replay.playFromHere": "Gioca da qui",
+  "replay.playFromHereHint":
+    "Gioca questa plancia contro il bot con il lato che stai guardando. Il turno ricomincia dall'inizio, le carte nascoste vengono rimescolate dalle liste e gli effetti duraturi vengono rimossi. La partita non conta nelle tue statistiche.",
   "replay.log": "Cronologia azioni",
   "replay.copyLog": "Copia cronologia azioni",
   "replay.copyLogFailed": "Copia non riuscita. Riprova.",

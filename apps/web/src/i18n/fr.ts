@@ -371,6 +371,9 @@ const interfaceMessages = {
   "replay.hand.show": "Afficher",
   "replay.hand.hide": "Masquer",
   "replay.flip": "Retourner le plateau",
+  "replay.playFromHere": "Jouer à partir d'ici",
+  "replay.playFromHereHint":
+    "Jouez ce plateau contre le bot avec le camp affiché. Le tour recommence depuis son début, les cartes cachées sont remélangées depuis les listes et les effets durables sont retirés. La partie ne compte pas dans vos statistiques.",
   "replay.log": "Historique des actions",
   "replay.copyLog": "Copier l’historique des actions",
   "replay.copyLogFailed": "La copie a échoué. Réessayez.",

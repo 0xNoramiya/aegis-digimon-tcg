@@ -1,3 +1,4 @@
+import type { ReplayPosition } from "@aegis/shared/replays/practice/ReplayPosition";
 import { useEffect } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
@@ -184,7 +185,11 @@ it.each([
   },
 );
 
-function renderPlayer(replay: MatchReplay, onCopyDeck?: (deck: DeckListing) => void) {
+function renderPlayer(
+  replay: MatchReplay,
+  onCopyDeck?: (deck: DeckListing) => void,
+  onPlayFromHere?: (position: ReplayPosition) => void,
+) {
   Object.defineProperty(HTMLElement.prototype, "getAnimations", { configurable: true, value: () => [] });
   Object.defineProperty(HTMLElement.prototype, "scrollIntoView", { configurable: true, value: () => undefined });
   vi.stubGlobal(
@@ -196,7 +201,12 @@ function renderPlayer(replay: MatchReplay, onCopyDeck?: (deck: DeckListing) => v
   );
   render(
     <I18nProvider>
-      <ReplayPlayer replay={replay} onClose={vi.fn<() => void>()} onCopyDeck={onCopyDeck} />
+      <ReplayPlayer
+        replay={replay}
+        onClose={vi.fn<() => void>()}
+        onCopyDeck={onCopyDeck}
+        onPlayFromHere={onPlayFromHere}
+      />
     </I18nProvider>,
   );
 }
@@ -260,6 +270,18 @@ it("offers no deck copy when the replay is opened without a deck library", () =>
   renderPlayer({ ...buildReplay(), decks: [{ deckName: "Starter", mainDeck: ["BT1-010"], eggDeck: [] }, null] });
   fireEvent.click(screen.getByRole("button", { name: /Starter/ }));
   expect(screen.queryByRole("button", { name: "Copy to edit" })).toBeNull();
+});
+
+it("offers to play from the current position only when both decklists are known", () => {
+  const onPlayFromHere = vi.fn<(position: ReplayPosition) => void>();
+  const deck = { deckName: "Starter", mainDeck: ["BT1-010"], eggDeck: [] };
+  renderPlayer({ ...buildReplay(), decks: [deck, null] }, undefined, onPlayFromHere);
+  expect(screen.queryByRole("button", { name: "Play from here" })).toBeNull();
+  cleanup();
+
+  renderPlayer({ ...buildReplay(), decks: [deck, deck] }, undefined, onPlayFromHere);
+  fireEvent.click(screen.getByRole("button", { name: "Play from here" }));
+  expect(onPlayFromHere).toHaveBeenCalledWith(expect.objectContaining({ seats: expect.any(Array) }));
 });
 
 it("copies the action history as plain text", async () => {

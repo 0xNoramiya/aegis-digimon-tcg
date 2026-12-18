@@ -1,3 +1,4 @@
+import type { ReplayPosition } from "@aegis/shared/replays/practice/ReplayPosition";
 import type { GameMode } from "@aegis/shared/manual/GameMode";
 /**
  * Join payload sent to client.joinOrCreate(ROOM_TYPE, options). Mirrors
@@ -13,6 +14,7 @@ export interface AegisJoinOptions {
   gameMode?: GameMode;
   storyBattleId?: string;
   storyOwnDeck?: boolean;
+  replayPractice?: ReplayPosition;
   storyGuestToken?: string;
   allowRollback?: boolean;
   requireApproval?: boolean;
