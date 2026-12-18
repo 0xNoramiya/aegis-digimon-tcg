@@ -114634,6 +114634,131 @@
     "imageId": "EX14-072"
   },
   {
+    "cardId": "EX14-013",
+    "set": "EX14",
+    "rarity": "R",
+    "maxCountInDeck": 4,
+    "nameEn": "Gaomon",
+    "nameJp": "ガオモン",
+    "colors": ["Blue"],
+    "kinds": ["Digimon"],
+    "level": 3,
+    "playCost": 3,
+    "dp": 2000,
+    "evoCosts": [
+      {
+        "color": "Blue",
+        "level": 2,
+        "memoryCost": 0
+      }
+    ],
+    "forms": ["Rookie"],
+    "attributes": ["Data"],
+    "types": ["Beast", "TWIN", "TERMINAL"],
+    "effectText": "[Digivolve] Lv.2 w/[TERMINAL] trait: Cost 0\n[On Play] Reveal the top 3 cards of your deck. Add 1 card with the [TWIN] trait and 1 card with the [TERMINAL] trait among them to the hand. Return the rest to the bottom of the deck.",
+    "inheritedEffectText": "[When Attacking] [Once Per Turn] If your hand has 7 or fewer cards, ＜Draw 1＞.",
+    "imageId": "EX14-013"
+  },
+  {
+    "cardId": "EX14-015",
+    "set": "EX14",
+    "rarity": "C",
+    "maxCountInDeck": 4,
+    "nameEn": "Gaogamon",
+    "nameJp": "ガオガモン",
+    "colors": ["Blue"],
+    "kinds": ["Digimon"],
+    "level": 4,
+    "playCost": 5,
+    "dp": 5000,
+    "evoCosts": [
+      {
+        "color": "Blue",
+        "level": 3,
+        "memoryCost": 2
+      }
+    ],
+    "forms": ["Champion"],
+    "attributes": ["Data"],
+    "types": ["Beast", "TWIN", "TERMINAL"],
+    "effectText": "[Digivolve] Lv.3 w/[TERMINAL] trait: Cost 2\n＜Jamming＞\n[When Attacking] [Once Per Turn] You may play 1 card with the [TERMINAL] trait from your hand with the cost reduced by 2.",
+    "inheritedEffectText": "＜Jamming＞ (This Digimon can't be deleted in battles against Security Digimon.)",
+    "imageId": "EX14-015"
+  },
+  {
+    "cardId": "EX14-017",
+    "set": "EX14",
+    "rarity": "U",
+    "maxCountInDeck": 4,
+    "nameEn": "MachGaogamon",
+    "nameJp": "マッハガオガモン",
+    "colors": ["Blue"],
+    "kinds": ["Digimon"],
+    "level": 5,
+    "playCost": 7,
+    "dp": 7000,
+    "evoCosts": [
+      {
+        "color": "Blue",
+        "level": 4,
+        "memoryCost": 3
+      }
+    ],
+    "forms": ["Ultimate"],
+    "attributes": ["Data"],
+    "types": ["Cyborg", "TWIN", "TERMINAL"],
+    "effectText": "[Digivolve] Lv.4 w/[TERMINAL] trait: Cost 3\n[On Play] [When Digivolving] [When Attacking] Trash any 2 digivolution cards of 1 of your opponent's Digimon. Then, by trashing the bottom face-down card from under any of your Tamers, 1 of their Digimon with as many digivolution cards as this Digimon or fewer can't suspend until their turn ends.\n[All Turns] [Once Per Turn] When this Digimon would leave the battle area, by trashing the bottom face-down card from under any of your Tamers, it doesn't leave.\n＜Assembly -2＞ Lv.4 or lower card w/[Gaomon]/[Gaogamon] in name or w/[TERMINAL] trait",
+    "inheritedEffectText": "[All Turns] This [TERMINAL] trait Digimon gains ＜Guard＞. (When any of your other Digimon would leave the battle area by your opponent's effects, by deleting this Digimon, they don't leave.)",
+    "imageId": "EX14-017"
+  },
+  {
+    "cardId": "EX14-019",
+    "set": "EX14",
+    "rarity": "UR",
+    "maxCountInDeck": 4,
+    "nameEn": "ZeedGarurumon",
+    "nameJp": "ズィードガルルモン",
+    "colors": ["Blue"],
+    "kinds": ["Digimon", "Option"],
+    "level": 6,
+    "playCost": 7,
+    "dp": 12000,
+    "evoCosts": [
+      {
+        "color": "Blue",
+        "level": 5,
+        "memoryCost": 3
+      }
+    ],
+    "forms": ["Mega"],
+    "attributes": ["Data"],
+    "types": ["Cyborg", "TWIN", "TERMINAL"],
+    "dualEffect": "Zeed Cannon",
+    "effectText": "[Digivolve] Lv.5 w/[TERMINAL] trait: Cost 3\n＜Alliance＞ ＜Blocker＞\n[When Digivolving] [When Attacking] [Once Per Turn] 1 of your Digimon may unsuspend. Then, by trashing the bottom face-down card from under any of your Tamers, 1 of your opponent's Digimon or Tamers can't suspend until their turn ends.\n[Security] [On Deletion] You may use this card without paying the cost.\n[Rule] Name: Treated as including [Gaogamon].",
+    "securityEffectText": "[Security] You may use this card without paying the cost.",
+    "optionEffect": "Use Req. ＜[TERMINAL] trait＞\n[Main] Trash all digivolution cards of 1 of your opponent's Digimon. Then, return 1 of their Digimon with the fewest digivolution cards to the bottom of the deck.\n＜Arts Digivolve＞",
+    "imageId": "EX14-019",
+    "isDualCard": true,
+    "optionColorRequirements": ["Blue"]
+  },
+  {
+    "cardId": "EX14-067",
+    "set": "EX14",
+    "rarity": "R",
+    "maxCountInDeck": 4,
+    "nameEn": "Yu Inui",
+    "nameJp": "乾ユウ",
+    "colors": ["Blue"],
+    "kinds": ["Tamer"],
+    "playCost": 3,
+    "dp": 0,
+    "evoCosts": [],
+    "types": ["TWIN", "TERMINAL", "NEXT"],
+    "effectText": "[Start of Your Main Phase] [On Play] By placing 1 [TERMINAL] trait card from your hand face down under this Tamer, ＜Draw 1＞.\n[Your Turn] When effects trash cards from under this Tamer, by suspending it, 1 of your [TERMINAL] trait Digimon may digivolve into a [TERMINAL] trait Digimon card in the hand with the cost reduced by 2.",
+    "securityEffectText": "[Security] Play this card without paying the cost.",
+    "imageId": "EX14-067"
+  },
+  {
     "cardId": "BT28-039",
     "set": "BT28",
     "rarity": "SR",
