@@ -1,3 +1,4 @@
+import { HAND_VIEW_TAG } from "@aegis/shared/schema/viewTags";
 import { refreshIdentityVisibility } from "#api/engine/state/refreshIdentityVisibility";
 import { $changes, $refId, ArraySchema, type ChangeTree, type Metadata, StateView } from "@colyseus/schema";
 import { type VisibilityZone, isHiddenZone, isOwnerPrivateZone } from "./access.js";
@@ -294,7 +295,12 @@ function unlockInto(view: StateView, state: GameState, seat: Seat | undefined, f
     // delay zone) carry no tag — so repeating this walked the seat's entire subtree on every
     // patch, and threw outright if any card down there had a detached child list. The tag
     // only has to be granted once; the view never forgets it.
-    if (!view.hasTag(owner, PRIVATE_VIEW_TAG)) view.add(owner, PRIVATE_VIEW_TAG);
+    if (!view.hasTag(owner, PRIVATE_VIEW_TAG)) {
+      view.add(owner, PRIVATE_VIEW_TAG);
+    }
+    if (!view.hasTag(owner, HAND_VIEW_TAG)) {
+      view.add(owner, HAND_VIEW_TAG);
+    }
     // Only on a full snapshot. Mid-match, each private-zone card is exposed once as it
     // arrives (`exposeCardInZone`, driven by the mutation seam's VisibilityPort); walking
     // every deck/hand/security card again per patch would re-queue a forced ADD for every
@@ -319,6 +325,19 @@ function unlockInto(view: StateView, state: GameState, seat: Seat | undefined, f
   // a decision sat open re-sent the entire blob 20 times a second. Later edits to the payload
   // still reach the view through the normal tagged-change path; the forced ADD is only needed
   // to make the object visible in the first place, and a new decision is a new ChangeTree.
+  if (seat === undefined && state.spectatorsSeeHands) {
+    for (const player of state.players) {
+      if (!view.hasTag(player, HAND_VIEW_TAG)) {
+        view.add(player, HAND_VIEW_TAG);
+      }
+      if (fullSnapshot) {
+        for (const card of player.hand) {
+          exposeCard(view, card, true);
+          view.add(card, CARD_ID_VIEW_TAG);
+        }
+      }
+    }
+  }
   if (seat !== undefined && state.pendingDecision?.seat === seat && !view.has(state.pendingDecision)) {
     view.add(state.pendingDecision, PRIVATE_DECISION_VIEW_TAG);
   }
@@ -408,10 +427,11 @@ export function exposeCardInZone(
   ownerSeat: Seat,
   zone: VisibilityZone,
   card: CardInstance,
+  spectatorsSeeHands = false,
 ): void {
   repairDetachedCardSchema(card);
-  // A deck or egg deck is encoded for nobody, owner included; a hand or security for its owner only.
-  if (isHiddenZone(zone) || (isOwnerPrivateZone(zone) && viewerSeat !== ownerSeat)) {
+  const spectatorCanSeeHand = zone === Zone.Hand && viewerSeat === undefined && spectatorsSeeHands;
+  if (isHiddenZone(zone) || (isOwnerPrivateZone(zone) && viewerSeat !== ownerSeat && !spectatorCanSeeHand)) {
     rememberDeparture(view, card);
     return;
   }
@@ -506,8 +526,15 @@ function rememberDeparture(view: StateView, card: CardInstance): void {
  */
 function isWithheldFrom(state: GameState, viewerSeat: Seat | undefined, card: CardInstance): boolean {
   return state.players.some((player) => {
-    if (player.deck.includes(card) || player.eggDeck.includes(card)) return true;
-    if (player.seat === viewerSeat) return false;
+    if (player.deck.includes(card) || player.eggDeck.includes(card)) {
+      return true;
+    }
+    if (player.seat === viewerSeat) {
+      return false;
+    }
+    if (viewerSeat === undefined && state.spectatorsSeeHands && player.hand.includes(card)) {
+      return false;
+    }
     return player.hand.includes(card) || player.security.includes(card);
   });
 }

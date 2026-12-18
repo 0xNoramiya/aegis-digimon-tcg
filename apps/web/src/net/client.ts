@@ -589,6 +589,7 @@ export interface PrivateRoomRules {
   unlimited: boolean;
   format: DeckFormat;
   turnOrder: PrivateTurnOrder;
+  spectatorsSeeHands?: boolean;
 }
 
 function privateRoomRules(value: {
@@ -597,6 +598,7 @@ function privateRoomRules(value: {
   format?: DeckFormat;
   gameMode?: GameMode;
   turnOrder?: unknown;
+  spectatorsSeeHands?: boolean;
 }): PrivateRoomRules {
   return {
     roomId: value.roomId,
@@ -604,6 +606,7 @@ function privateRoomRules(value: {
     unlimited: value.unlimited === true,
     format: deckFormat(value.format, value.unlimited),
     turnOrder: getPrivateTurnOrderEntry({ turnOrder: value.turnOrder }).value,
+    ...(value.spectatorsSeeHands === true ? { spectatorsSeeHands: true } : {}),
   };
 }
 

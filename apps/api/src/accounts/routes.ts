@@ -266,7 +266,15 @@ export function installAccountRoutes(
     const renewed = session && (await store.renewSession(session));
     if (renewed) setSession(res, renewed);
     const account = session?.account;
-    res.json(account ? { ...account, discordLinked: Boolean(await store.discordUserId(account.id)) } : null);
+    res.json(
+      account
+        ? {
+            ...account,
+            discordLinked: Boolean(await store.discordUserId(account.id)),
+            matchmakingCooldownUntil: await store.getActiveMatchmakingCooldown(account.id),
+          }
+        : null,
+    );
   });
   // Every replica shares one Discord bot bucket of about 30 requests per window.
   const limitDiscordAvatarRefresh = tokenBucketLimiter(DISCORD_AVATAR_REFRESH_RATE_LIMIT);

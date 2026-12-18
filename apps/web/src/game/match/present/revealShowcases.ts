@@ -10,6 +10,7 @@ export interface RevealShowcaseCard {
   cardId: string;
   artId?: string;
   underTamer?: true;
+  placedUnder?: true;
   taken?: boolean;
 }
 
@@ -26,9 +27,11 @@ export interface RevealShowcase {
 }
 
 function takenCards(event: ServerEvent, viewerSeat: Seat): { seat: Seat; cards: RevealShowcaseCard[] } | undefined {
+  const isTrashPlacedUnder = event.kind === "cardsMoved" && event.from === "trash" && event.placedUnder !== undefined;
+  const isRevealedUnderTamer = event.kind === "cardsMoved" && Boolean(event.placedUnder?.revealedUnderTamer);
   if (
     event.kind !== "cardsMoved" ||
-    (event.to !== "hand" && !event.placedUnder?.revealedUnderTamer) ||
+    (event.to !== "hand" && !isRevealedUnderTamer && !isTrashPlacedUnder) ||
     event.handAddition === "staging" ||
     event.seat === undefined ||
     event.seat === viewerSeat ||
@@ -36,15 +39,17 @@ function takenCards(event: ServerEvent, viewerSeat: Seat): { seat: Seat; cards: 
     event.cardIds.length === 0 ||
     event.returnedPermanents !== undefined ||
     event.from === "security"
-  )
+  ) {
     return undefined;
+  }
   const cards = event.cardIds.map((cardId, index) => {
     const artId = event.artIds?.[index];
     return {
       cardId,
       ...(artId ? { artId } : {}),
       taken: true,
-      ...(event.placedUnder?.revealedUnderTamer ? { underTamer: true as const } : {}),
+      ...(isRevealedUnderTamer ? { underTamer: true as const } : {}),
+      ...(isTrashPlacedUnder && !isRevealedUnderTamer ? { placedUnder: true as const } : {}),
     };
   });
   return { seat: event.seat, cards };
@@ -80,6 +85,9 @@ function markTaken(
     match.taken = true;
     if (card.underTamer) {
       match.underTamer = true;
+    }
+    if (card.placedUnder) {
+      match.placedUnder = true;
     }
   }
   return marked;

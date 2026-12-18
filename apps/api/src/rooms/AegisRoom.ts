@@ -224,6 +224,7 @@ interface RoomCreateOptions extends Partial<SeriesContinuationOptions> {
   seed?: number;
   private?: boolean;
   requireApproval?: boolean;
+  spectatorsSeeHands?: boolean;
   turnOrder?: unknown;
   /** Reopens a private room under the code of the one that just finished. */
   roomCode?: unknown;
@@ -696,6 +697,16 @@ export class AegisRoom extends Room<{
     if ((this.isRankedRoom || this.isTournamentRoom) && !account) {
       return refuseJoin({ roomId: this.roomId, reason: ConnectionErrorCode.ACCOUNT_REQUIRED.value });
     }
+    if (
+      account &&
+      !this.isPrivate &&
+      !this.isBotRoom &&
+      !this.isTournamentRoom &&
+      !this.isRankedRoom &&
+      (await this.accounts().getActiveMatchmakingCooldown(account.id)) !== null
+    ) {
+      return refuseJoin({ roomId: this.roomId, reason: ConnectionErrorCode.MATCHMAKING_COOLDOWN.value });
+    }
     if (!this.isPrivate && this.state.gameMode !== (options.gameMode ?? GameMode.AUTOMATIC.value)) {
       return refuseJoin({ roomId: this.roomId, reason: ConnectionErrorCode.ROOM_SETTINGS_MISMATCH.value });
     }
@@ -1144,6 +1155,9 @@ export class AegisRoom extends Room<{
       this.autoDispose = true;
       if (options.requireApproval === true && !continuation) {
         this.guestApproval = this.createGuestApprovalGate();
+      }
+      if (!this.isBotRoom && !this.isRankedRoom && !this.isTournamentRoom) {
+        this.state.spectatorsSeeHands = options.spectatorsSeeHands === true;
       }
     }
     if (!this.isBotRoom && !this.isRankedRoom && !this.isTournamentRoom) {
@@ -2263,11 +2277,13 @@ export class AegisRoom extends Room<{
     format: DeckFormat;
     gameMode?: GameMode;
     turnOrder: PrivateTurnOrder;
+    spectatorsSeeHands?: boolean;
     hostAccountId?: string;
     waiting: boolean;
   } {
     return {
       turnOrder: this.turnOrder,
+      ...(this.state.spectatorsSeeHands ? { spectatorsSeeHands: true } : {}),
       hostAccountId: this.deckOwnerBySeat.get(0),
       waiting: !this.matchStartRequested && !this.state.gameOver && this.seatByClient.size === 1,
       unlimited: this.isUnlimitedRoom,
@@ -2661,7 +2677,12 @@ export class AegisRoom extends Room<{
       this.concede(seat);
       this.settleGuestApprovalDeparture(client.sessionId);
       this.releaseActiveMatch(accountId);
-      if (countsAsDodge && accountId) await this.accounts().recordRankedDodge(this.roomId, accountId);
+      if (countsAsDodge && accountId) {
+        await this.accounts().recordRankedDodge(this.roomId, accountId);
+        if (!this.seatsThatActed.has(seat)) {
+          await this.accounts().recordMatchAbandon(this.roomId, accountId, "ranked_dodge");
+        }
+      }
       this.accountByClient.delete(client.sessionId);
       await this.releaseAccountRoom(accountId);
       this.liveAvatarUrlByClient.delete(client.sessionId);
@@ -2757,10 +2778,25 @@ export class AegisRoom extends Room<{
       this.readyTimeout?.clear();
       this.readyTimeout = undefined;
       if (countsAsDodge && !this.seatsThatActed.has(seat)) this.rankedResultVoided = true;
+      const abandonEligible =
+        accountId !== undefined &&
+        this.matchStartRequested &&
+        !this.state.gameOver &&
+        !this.isBotRoom &&
+        !this.isPrivate &&
+        !this.isTournamentRoom &&
+        !this.state.practiceContinuation &&
+        this.incidentPausedAt === undefined &&
+        this.state.players[seat]?.reconnectGraceSeconds !== INCIDENT_RECONNECT_SECONDS;
       this.concede(seat);
       this.settleGuestApprovalDeparture(client.sessionId);
       this.releaseActiveMatch(accountId);
-      if (countsAsDodge && accountId) await this.accounts().recordRankedDodge(this.roomId, accountId);
+      if (countsAsDodge && accountId) {
+        await this.accounts().recordRankedDodge(this.roomId, accountId);
+      }
+      if (abandonEligible && accountId) {
+        await this.accounts().recordMatchAbandon(this.roomId, accountId, countsAsDodge ? "ranked_dodge" : "disconnect");
+      }
       this.accountByClient.delete(client.sessionId);
       await this.releaseAccountRoom(accountId);
       this.liveAvatarUrlByClient.delete(client.sessionId);
