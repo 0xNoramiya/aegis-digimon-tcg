@@ -1,4 +1,34 @@
 {
+  "releases.1.89.22-beta.summary": {
+    "en": "Private rooms can show both hands to spectators, cards taken from the trash are now shown, and leaving matches without surrendering now has a cooldown.",
+    "pt-BR": "Salas privadas podem mostrar as duas mãos aos espectadores, as cartas tiradas do lixo agora são mostradas, e sair de partidas sem se render agora gera um tempo de espera.",
+    "es": "Las salas privadas pueden mostrar ambas manos a los espectadores, ahora se muestran las cartas tomadas de la basura, y abandonar partidas sin rendirse ahora tiene un tiempo de espera.",
+    "it": "Le stanze private possono mostrare entrambe le mani agli spettatori, ora vengono mostrate le carte prese dagli scarti, e abbandonare le partite senza arrendersi ora comporta un’attesa."
+  },
+  "releases.1.89.22-beta.feature.spectatorHands": {
+    "en": "Private rooms have a new “Spectators can see hands” option. When the host turns it on, spectators see both players’ hands live, and the guest is told before joining. Public, ranked and tournament matches never show hands.",
+    "pt-BR": "Salas privadas têm a nova opção “Espectadores podem ver as mãos”. Quando o anfitrião a ativa, os espectadores veem as mãos dos dois jogadores ao vivo, e o convidado é avisado antes de entrar. Partidas públicas, ranqueadas e de torneio nunca mostram as mãos.",
+    "es": "Las salas privadas tienen la nueva opción «Los espectadores pueden ver las manos». Cuando el anfitrión la activa, los espectadores ven en vivo las manos de ambos jugadores, y se avisa al invitado antes de entrar. Las partidas públicas, clasificatorias y de torneo nunca muestran las manos.",
+    "it": "Le stanze private hanno la nuova opzione “Gli spettatori possono vedere le mani”. Quando l’host la attiva, gli spettatori vedono dal vivo le mani di entrambi i giocatori, e l’ospite viene avvisato prima di entrare. Le partite pubbliche, classificate e dei tornei non mostrano mai le mani."
+  },
+  "releases.1.89.22-beta.feature.abandonCooldown": {
+    "en": "Leaving a casual or ranked match without surrendering, and not reconnecting in time, now adds a matchmaking wait that grows with each abandon in 24 hours: 2, 5, 15, then 30 minutes. Surrendering, private rooms, bot matches and server problems never count.",
+    "pt-BR": "Sair de uma partida casual ou ranqueada sem se render, e não reconectar a tempo, agora gera uma espera para buscar partida que cresce a cada abandono em 24 horas: 2, 5, 15 e depois 30 minutos. Render-se, salas privadas, partidas contra bot e problemas no servidor nunca contam.",
+    "es": "Abandonar una partida casual o clasificatoria sin rendirse, y no reconectarse a tiempo, ahora añade una espera para buscar partida que crece con cada abandono en 24 horas: 2, 5, 15 y luego 30 minutos. Rendirse, las salas privadas, las partidas contra bots y los problemas del servidor nunca cuentan.",
+    "it": "Abbandonare una partita casual o classificata senza arrendersi, senza riconnettersi in tempo, ora aggiunge un’attesa per cercare partita che cresce a ogni abbandono nelle 24 ore: 2, 5, 15 e poi 30 minuti. Arrendersi, le stanze private, le partite contro i bot e i problemi del server non contano mai."
+  },
+  "releases.1.89.22-beta.fix.trashRecovery": {
+    "en": "When the opponent returns a card from the trash to their hand, or places one from the trash under a Digimon or Tamer, the card is now shown to you.",
+    "pt-BR": "Quando o oponente devolve uma carta do lixo para a mão, ou coloca uma carta do lixo embaixo de um Digimon ou Tamer, essa carta agora é mostrada para você.",
+    "es": "Cuando el oponente devuelve una carta de la basura a su mano, o coloca una de la basura debajo de un Digimon o Tamer, ahora se te muestra esa carta.",
+    "it": "Quando l’avversario riporta in mano una carta dagli scarti, o ne mette una dagli scarti sotto un Digimon o un Tamer, ora quella carta ti viene mostrata."
+  },
+  "releases.1.89.22-beta.fix.rollbackPlay": {
+    "en": "Playing a card after an undo no longer disconnects the match.",
+    "pt-BR": "Jogar uma carta depois de desfazer uma ação não desconecta mais a partida.",
+    "es": "Jugar una carta después de deshacer una acción ya no desconecta la partida.",
+    "it": "Giocare una carta dopo aver annullato un’azione non disconnette più la partita."
+  },
   "releases.1.89.21-beta.summary": {
     "en": "New EX14 Gaomon cards, and the opponent's reveals no longer hide the start of your turn.",
     "pt-BR": "Novas cartas de EX14 da linha Gaomon, e as revelações do oponente não escondem mais o início do seu turno.",
