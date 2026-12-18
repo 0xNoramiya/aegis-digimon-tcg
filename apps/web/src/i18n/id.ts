@@ -368,7 +368,7 @@ const interfaceMessages = {
   "replay.flip": "Balik board",
   "replay.playFromHere": "Main dari sini",
   "replay.playFromHereHint":
-    "Mainkan papan ini melawan bot sebagai sisi yang sedang kamu lihat. Giliran dimulai ulang dari awal, kartu tersembunyi dikocok ulang dari daftar deck, dan efek berkelanjutan dihapus. Permainan ini tidak dihitung dalam statistikmu.",
+    "Mainkan papan ini melawan bot sebagai sisi yang sedang Anda lihat. Giliran dimulai ulang dari awal, kartu tersembunyi dikocok ulang dari daftar deck, dan efek berkelanjutan dihapus. Permainan ini tidak dihitung dalam statistik Anda.",
   "replay.log": "Riwayat aksi",
   "replay.copyLog": "Salin riwayat aksi",
   "replay.copyLogFailed": "Penyalinan gagal. Coba lagi.",
@@ -2823,7 +2823,7 @@ const interfaceMessages = {
   "community.comments.signIn": "Masuk untuk ikut berdiskusi.",
   "community.comments.deletedPlayer": "Pemain dihapus",
   "community.comments.notAllowed": "Komentar ini berisi kata yang tidak diizinkan.",
-  "community.comments.tooMany": "Kamu berkomentar terlalu cepat. Tunggu sebentar lalu coba lagi.",
+  "community.comments.tooMany": "Anda berkomentar terlalu cepat. Tunggu sebentar lalu coba lagi.",
   "community.comments.error": "Komentar tidak dapat disimpan. Coba lagi.",
   "community.playerDecks": "Deck publik",
   "community.playerNoDecks": "Pemain ini belum punya deck publik.",
