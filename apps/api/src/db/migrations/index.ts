@@ -73,6 +73,7 @@ import { tournamentTiebreakValues } from "#api/db/migrations/054-tournament-tieb
 import { replayMarkers } from "#api/db/migrations/055-replay-markers";
 import { replayNotes } from "#api/db/migrations/056-replay-notes";
 import { matchAbandonCooldowns } from "#api/db/migrations/070-match-abandon-cooldowns";
+import { deckFolder } from "#api/db/migrations/071-deck-folder";
 
 export const migrations: readonly Migration[] = [
   initialSchema,
@@ -145,4 +146,5 @@ export const migrations: readonly Migration[] = [
   incidentEligibleDrops,
   voidOutageResults,
   matchAbandonCooldowns,
+  deckFolder,
 ];

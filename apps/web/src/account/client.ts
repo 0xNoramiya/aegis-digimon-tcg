@@ -167,6 +167,7 @@ export const accountApi = {
           coverCardId?: string;
           sleeveId?: string;
           eggSleeveId?: string;
+          folder?: string;
           format?: import("@aegis/shared").DeckFormat;
           updatedAt?: number;
         }>
@@ -188,6 +189,7 @@ export const accountApi = {
         coverCardId: deck.coverCardId,
         sleeveId: deck.sleeveId ?? null,
         eggSleeveId: deck.eggSleeveId ?? null,
+        folder: deck.folder ?? null,
         format: deck.format ?? "standard",
       }),
     }),

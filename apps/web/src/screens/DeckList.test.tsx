@@ -25,11 +25,17 @@ const deck = (id: string, name: string, cardId: string, updatedAt: number): Deck
   updatedAt,
 });
 
-function renderList() {
+function renderList(
+  decks: DeckListing[] = [
+    deck("a", "Beta", "BT1-027", 1),
+    deck("b", "Alpha", "BT1-009", 2),
+    deck("c", "Gamma", "BT1-009", 3),
+  ],
+) {
   render(
     <I18nProvider>
       <DeckList
-        decks={[deck("a", "Beta", "BT1-027", 1), deck("b", "Alpha", "BT1-009", 2), deck("c", "Gamma", "BT1-009", 3)]}
+        decks={decks}
         activeDeckId="a"
         onEdit={() => undefined}
         onNew={() => undefined}
@@ -66,6 +72,26 @@ describe("DeckList order and filter", () => {
     expect(names()).toEqual(["Gamma"]);
     fireEvent.change(search, { target: { value: "omega" } });
     expect(screen.getByRole("status").textContent).toBe("No deck name contains “omega”.");
+  });
+});
+
+describe("DeckList folders", () => {
+  it("hides the folder filter until a deck has a folder", () => {
+    renderList();
+    expect(screen.queryByRole("combobox", { name: en["deck.folder"] })).toBeNull();
+  });
+
+  it("shows only the decks in the chosen folder", () => {
+    renderList([
+      { ...deck("a", "Beta", "BT1-027", 1), folder: "Locals" },
+      deck("b", "Alpha", "BT1-009", 2),
+      { ...deck("c", "Gamma", "BT1-009", 3), folder: "Locals" },
+    ]);
+    const filter = screen.getByRole("combobox", { name: en["deck.folder"] });
+    fireEvent.change(filter, { target: { value: "Locals" } });
+    expect(names()).toEqual(["Gamma", "Beta"]);
+    fireEvent.change(filter, { target: { value: "" } });
+    expect(names()).toEqual(["Gamma", "Alpha", "Beta"]);
   });
 });
 

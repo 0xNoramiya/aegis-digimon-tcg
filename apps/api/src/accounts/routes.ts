@@ -124,6 +124,7 @@ import { canSpectateTournament } from "#api/tournaments/spectators/canSpectateTo
 import { TournamentSpectatorStore } from "#api/tournaments/spectators/TournamentSpectatorStore";
 
 const SESSION_COOKIE = "aegis_session";
+const MAX_DECK_FOLDER_LENGTH = 40;
 const DISPLAY_NAME_RATE_LIMIT: TokenBucketOptions = { capacity: 10, refillMs: 3_000 };
 const DISCORD_AVATAR_REFRESH_RATE_LIMIT: TokenBucketOptions = { capacity: 5, refillMs: 1_000 };
 /** Uploading writes a row-sized blob, so it is capped far below the display-name bucket. */
@@ -420,19 +421,31 @@ export function installAccountRoutes(
   put("/account/decks{/:id}", async (req, res) => {
     const session = await requireSession(req, res, store);
     if (!session) return;
-    const { name, mainDeck, eggDeck, sideDeck, mainDeckArts, eggDeckArts, coverCardId, sleeveId, eggSleeveId, format } =
-      req.body as {
-        name?: unknown;
-        mainDeck?: unknown;
-        eggDeck?: unknown;
-        sideDeck?: unknown;
-        mainDeckArts?: unknown;
-        eggDeckArts?: unknown;
-        coverCardId?: unknown;
-        sleeveId?: unknown;
-        eggSleeveId?: unknown;
-        format?: unknown;
-      };
+    const {
+      name,
+      mainDeck,
+      eggDeck,
+      sideDeck,
+      mainDeckArts,
+      eggDeckArts,
+      coverCardId,
+      sleeveId,
+      eggSleeveId,
+      folder,
+      format,
+    } = req.body as {
+      name?: unknown;
+      mainDeck?: unknown;
+      eggDeck?: unknown;
+      sideDeck?: unknown;
+      mainDeckArts?: unknown;
+      eggDeckArts?: unknown;
+      coverCardId?: unknown;
+      sleeveId?: unknown;
+      eggSleeveId?: unknown;
+      folder?: unknown;
+      format?: unknown;
+    };
     if (
       (format !== undefined && !isDeckFormat(format)) ||
       typeof name !== "string" ||
@@ -456,7 +469,10 @@ export function installAccountRoutes(
           !eggDeckArts.every((v) => typeof v === "string"))) ||
       (coverCardId !== undefined && coverCardId !== null && typeof coverCardId !== "string") ||
       (sleeveId !== undefined && sleeveId !== null && !isSleeveId(sleeveId)) ||
-      (eggSleeveId !== undefined && eggSleeveId !== null && !isSleeveId(eggSleeveId))
+      (eggSleeveId !== undefined && eggSleeveId !== null && !isSleeveId(eggSleeveId)) ||
+      (folder !== undefined &&
+        folder !== null &&
+        (typeof folder !== "string" || folder.length > MAX_DECK_FOLDER_LENGTH))
     ) {
       res.status(400).json({ error: "invalid deck" });
       return;
@@ -474,6 +490,7 @@ export function installAccountRoutes(
           coverCardId: (coverCardId as string | null | undefined) ?? undefined,
           sleeveId: (sleeveId as string | null | undefined) ?? undefined,
           eggSleeveId: (eggSleeveId as string | null | undefined) ?? undefined,
+          folder: folder === null ? "" : (folder as string | undefined),
           format: format as DeckFormat | undefined,
         }),
       );

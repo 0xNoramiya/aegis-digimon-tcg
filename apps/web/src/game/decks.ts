@@ -85,6 +85,7 @@ export interface DeckListing {
   sleeveId?: string;
   /** This deck's Digi-Egg sleeve; absent means the global egg sleeve from Settings. */
   eggSleeveId?: string;
+  folder?: string;
   format?: DeckFormat;
   community?: import("@aegis/shared/decks/UsedDeck").UsedDeck["community"];
 }

@@ -5,7 +5,7 @@ import { findCardArtForLanguage } from "@aegis/shared/cards/findCardArtForLangua
 /* The builder itself: a filterable pool on the left, the 50-main + 5-egg list on the
    right, and the legality counters that gate a save. */
 
-import { useMemo, useState, useEffect, useRef, type CSSProperties } from "react";
+import { useId, useMemo, useState, useEffect, useRef, type CSSProperties } from "react";
 import {
   formatPairViolations,
   formatCardViolation,
@@ -19,7 +19,7 @@ import {
   sharedCardNumberCount,
   sharedCardNumberGroups,
 } from "@aegis/shared";
-import { Button, type Screen } from "../design/primitives";
+import { Button, Field, type Screen } from "../design/primitives";
 import { CoverThumb } from "../design/cards";
 import { Icons } from "../design/icons";
 import { Panel, SectionHeading } from "../design/surfaces";
@@ -80,11 +80,13 @@ function artsByCard(deck: Pick<DeckListing, "mainDeck" | "eggDeck" | "mainDeckAr
 
 export function DeckEditor({
   deck,
+  folders = [],
   onSave,
   onClose,
   onNav,
 }: {
   deck: DeckListing;
+  folders?: readonly string[];
   onSave: (deck: DeckListing, setActive: boolean) => void;
   onClose: () => void;
   onNav: (s: Screen) => void;
@@ -110,6 +112,8 @@ export function DeckEditor({
   const [chosenArt, setChosenArt] = useState<Record<string, string>>({});
   const [artPickerCard, setArtPickerCard] = useState<string | null>(null);
   const [name, setName] = useState(deck.name);
+  const [folder, setFolder] = useState(deck.folder ?? "");
+  const folderListId = useId();
   const [coverCardId, setCoverCardId] = useState<string | undefined>(() => displayCoverCard(deck));
   const [sleeveId, setSleeveId] = useState<string | undefined>(deck.sleeveId);
   const [eggSleeveId, setEggSleeveId] = useState<string | undefined>(deck.eggSleeveId);
@@ -257,6 +261,7 @@ export function DeckEditor({
       coverCardId,
       sleeveId,
       eggSleeveId,
+      folder: folder.trim() || undefined,
       format,
       mainDeckArts: Object.entries(main).flatMap(([id, count]) =>
         Array.from({ length: count }, (_, i) => resolveCardArt(id, arts[id]?.[i]).artId),
@@ -273,7 +278,7 @@ export function DeckEditor({
 
   useEffect(() => {
     persist(false);
-  }, [main, egg, side, name, coverCardId, sleeveId, eggSleeveId, arts, format]);
+  }, [main, egg, side, name, folder, coverCardId, sleeveId, eggSleeveId, arts, format]);
 
   const play = () => {
     persist(true);
@@ -538,6 +543,20 @@ export function DeckEditor({
             </div>
 
             <div className="deck-current__footer">
+              <Field
+                className="deck-current__folder"
+                label={t("deck.folder")}
+                hint={t("deck.folderHint")}
+                list={folderListId}
+                maxLength={40}
+                value={folder}
+                onChange={(event) => setFolder(event.target.value)}
+              />
+              <datalist id={folderListId}>
+                {folders.map((option) => (
+                  <option key={option} value={option} />
+                ))}
+              </datalist>
               <DeckSleevePicker
                 sleeveIds={{ main: sleeveId, egg: eggSleeveId }}
                 onChange={(part, next) => (part === "main" ? setSleeveId : setEggSleeveId)(next)}

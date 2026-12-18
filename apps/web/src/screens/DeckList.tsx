@@ -37,6 +37,7 @@ import { setDeckFavorite } from "@/screens/favoriteDecks/setDeckFavorite";
 import { useFavoriteDeckIds } from "@/screens/favoriteDecks/useFavoriteDeckIds";
 import { deckHasBetaCards } from "@/screens/deckHasBetaCards";
 import "@/design/pageHeader.css";
+import { listDeckFolders } from "@/screens/deckFolders/listDeckFolders";
 import "@/screens/deckList.css";
 
 const SORT_LABELS: Record<DeckListSort, TranslationKey> = {
@@ -85,9 +86,13 @@ export function DeckList({
   const [deleting, setDeleting] = useState<DeckListing | null>(null);
   const [viewing, setViewing] = useState<DeckListing | null>(null);
   const [query, setQuery] = useState("");
+  const folders = listDeckFolders(decks);
+  const [chosenFolder, setChosenFolder] = useState("");
+  const folder = folders.includes(chosenFolder) ? chosenFolder : "";
   const sort = useDeckListSort();
   const favoriteDeckIds = useFavoriteDeckIds();
-  const shownDecks = placeFavoriteDecksFirst({ decks: orderDecks(decks, sort, query), favoriteDeckIds });
+  const folderDecks = folder ? decks.filter((deck) => deck.folder === folder) : decks;
+  const shownDecks = placeFavoriteDecksFirst({ decks: orderDecks(folderDecks, sort, query), favoriteDeckIds });
   const [publishing, setPublishing] = useState<{ deck: DeckListing; mode: PublishMode } | null>(null);
   const { publications, publish, requestReview, unpublish } = useCommunityPublications(signedIn);
 
@@ -205,6 +210,20 @@ export function DeckList({
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder={t("redesign.decks.list.searchPlaceholder")}
                   />
+                  {folders.length > 0 ? (
+                    <label className="deck-list-toolbar__sort">
+                      <span className="aegis-sr-only">{t("deck.folder")}</span>
+                      <select value={folder} onChange={(event) => setChosenFolder(event.target.value)}>
+                        <option value="">{t("deck.folderAll")}</option>
+                        {folders.map((option) => (
+                          <option key={option} value={option}>
+                            {option}
+                          </option>
+                        ))}
+                      </select>
+                      <Icons.ChevronDown className="deck-list-toolbar__chevron" size={16} />
+                    </label>
+                  ) : null}
                   <label className="deck-list-toolbar__sort">
                     <span className="aegis-sr-only">{t("redesign.decks.list.sort")}</span>
                     <select
