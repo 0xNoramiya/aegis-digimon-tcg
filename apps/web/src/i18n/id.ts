@@ -1158,6 +1158,8 @@ const interfaceMessages = {
   "settings.motionReduced": "Kurangi gerakan",
   "settings.finaleZoom": "Zoom serangan terakhir",
   "settings.finaleZoomDesc": "Memperbesar tampilan pada serangan yang mengakhiri pertandingan.",
+  "settings.cardShine": "Kilau kartu",
+  "settings.cardShineDesc": "Tampilkan kilau holografik kartu langka pada tampilan kartu yang diperbesar.",
   "settings.sound": "Efek suara",
   "settings.soundDesc": "Klik, pilihan, dan efek suara pertarungan",
   "settings.decisionPing": "Ping keputusan",

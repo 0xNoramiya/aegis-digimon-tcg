@@ -29,6 +29,7 @@ import { useHoverZoomPreference } from "@/design/useHoverZoomPreference";
 import { fieldScrollArrowsPreference } from "@/game/fieldScrollArrows/fieldScrollArrowsPreference";
 import { useFieldScrollArrows } from "@/game/fieldScrollArrows/useFieldScrollArrows";
 import { cardViewer3dPreference } from "@/game/overlay/viewer/cardViewer3d/cardViewer3dPreference";
+import { cardShinePreference } from "@/game/overlay/viewer/cardFoil/cardShinePreference";
 import { useCardViewer3dEnabled } from "@/game/overlay/viewer/cardViewer3d/useCardViewer3dEnabled";
 import { NOTICE_DURATION_LABELS, NOTICE_DURATIONS, setNoticeDuration, useNoticeDuration } from "../../noticeDuration";
 import { NoticeSize } from "@/game/noticeSize/NoticeSize";
@@ -54,6 +55,7 @@ export function ArenaBoardSettings() {
   const hoverZoom = useHoverZoomPreference();
   const fieldScrollArrows = useFieldScrollArrows();
   const cardViewer3d = useCardViewer3dEnabled();
+  const cardShineEnabled = cardShinePreference.useEnabled();
   const textScale = useTextScale();
   const handAutoSort = useHandAutoSort();
   const arenaInputEnabled = useArenaInputEnabled();
@@ -302,6 +304,14 @@ export function ArenaBoardSettings() {
             label={t("redesign.foundation.cardViewer3d.title")}
             description={t("redesign.foundation.cardViewer3d.description")}
             onChange={cardViewer3dPreference.setEnabled}
+          />
+        </div>
+        <div className="game-arena-settings__row">
+          <Switch
+            checked={cardShineEnabled}
+            label={t("settings.cardShine")}
+            description={t("settings.cardShineDesc")}
+            onChange={cardShinePreference.setEnabled}
           />
         </div>
       </div>

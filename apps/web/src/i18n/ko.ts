@@ -1149,6 +1149,8 @@ const interfaceMessages = {
   "settings.motionReduced": "동작 줄이기",
   "settings.finaleZoom": "마지막 공격 확대",
   "settings.finaleZoomDesc": "경기를 끝내는 공격을 확대해서 보여줍니다.",
+  "settings.cardShine": "카드 광택",
+  "settings.cardShineDesc": "확대한 카드 보기에서 레어 카드의 홀로그램 광택을 표시합니다.",
   "settings.sound": "음향 효과",
   "settings.soundDesc": "클릭, 선택, 배틀 효과음",
   "settings.decisionPing": "결정 알림음",

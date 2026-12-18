@@ -1061,6 +1061,8 @@ const interfaceMessages = {
   "settings.motionReduced": "Riduci il movimento",
   "settings.finaleZoom": "Zoom sull'attacco finale",
   "settings.finaleZoomDesc": "Ingrandisce l'attacco che chiude la partita.",
+  "settings.cardShine": "Riflessi delle carte",
+  "settings.cardShineDesc": "Mostra il riflesso olografico delle carte rare nella vista ingrandita.",
   "settings.sound": "Effetti sonori",
   "settings.soundDesc": "Clic, selezioni e suoni di combattimento",
   "settings.decisionPing": "Avviso di decisione",

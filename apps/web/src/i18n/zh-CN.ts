@@ -1102,6 +1102,8 @@ const interfaceMessages = {
   "settings.motionReduced": "减少动态效果",
   "settings.finaleZoom": "最终攻击放大",
   "settings.finaleZoomDesc": "放大显示结束对局的那次攻击。",
+  "settings.cardShine": "卡牌闪光",
+  "settings.cardShineDesc": "在放大的卡牌视图中显示稀有卡的镭射闪光。",
   "settings.sound": "音效",
   "settings.soundDesc": "点击、选择与战斗提示音",
   "settings.decisionPing": "决策提示音",

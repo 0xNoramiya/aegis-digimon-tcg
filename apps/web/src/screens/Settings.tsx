@@ -47,6 +47,7 @@ import { setPileCountsShown, usePileCountsShown } from "../design/pileCounts";
 import { hoverZoomPreference } from "@/design/hoverZoomPreference";
 import { useHoverZoomPreference } from "@/design/useHoverZoomPreference";
 import { cardViewer3dPreference } from "@/game/overlay/viewer/cardViewer3d/cardViewer3dPreference";
+import { cardShinePreference } from "@/game/overlay/viewer/cardFoil/cardShinePreference";
 import { useCardViewer3dEnabled } from "@/game/overlay/viewer/cardViewer3d/useCardViewer3dEnabled";
 import { setChatSoundEnabled, useChatSoundEnabled } from "../game/chat/chatSound";
 import { setMatchChatEnabled } from "@/game/chat/matchChatEnabled/setMatchChatEnabled";
@@ -316,6 +317,7 @@ export function Settings({
   const pileCountsShown = usePileCountsShown();
   const hoverZoom = useHoverZoomPreference();
   const cardViewer3d = useCardViewer3dEnabled();
+  const cardShineEnabled = cardShinePreference.useEnabled();
   const chatSoundEnabled = useChatSoundEnabled();
   const matchChatEnabled = useMatchChatEnabled();
   const handAutoSort = useHandAutoSort();
@@ -771,6 +773,14 @@ export function Settings({
                   label={t("redesign.foundation.cardViewer3d.title")}
                   description={t("redesign.foundation.cardViewer3d.description")}
                   onChange={cardViewer3dPreference.setEnabled}
+                />
+              </div>
+              <div className="settings-row">
+                <Switch
+                  checked={cardShineEnabled}
+                  label={t("settings.cardShine")}
+                  description={t("settings.cardShineDesc")}
+                  onChange={cardShinePreference.setEnabled}
                 />
               </div>
             </SettingsCard>

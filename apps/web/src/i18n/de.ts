@@ -1183,6 +1183,8 @@ const interfaceMessages = {
   "settings.motionReduced": "Bewegung reduzieren",
   "settings.finaleZoom": "Zoom beim letzten Angriff",
   "settings.finaleZoomDesc": "Zoomt auf den Angriff, der das Match beendet.",
+  "settings.cardShine": "Kartenglanz",
+  "settings.cardShineDesc": "Zeigt den holografischen Glanz seltener Karten in der vergrößerten Kartenansicht.",
   "settings.sound": "Soundeffekte",
   "settings.soundDesc": "Klicks, Auswahl und Kampfsignale",
   "settings.decisionPing": "Entscheidungs-Ping",

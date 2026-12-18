@@ -895,6 +895,8 @@ export const es: Record<keyof typeof en, string> = {
   "settings.motionReduced": "Reducir movimiento",
   "settings.finaleZoom": "Zoom en el ataque final",
   "settings.finaleZoomDesc": "Acerca la cámara en el ataque que termina la partida.",
+  "settings.cardShine": "Brillo de las cartas",
+  "settings.cardShineDesc": "Muestra el brillo holográfico de las cartas raras en la vista ampliada.",
   "settings.sound": "Efectos de sonido",
   "settings.soundDesc": "Clics, selecciones y señales de combate",
   "settings.decisionPing": "Aviso de decisión",

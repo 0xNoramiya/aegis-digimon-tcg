@@ -900,6 +900,8 @@ export const en = {
   "settings.motionReduced": "Reduce motion",
   "settings.finaleZoom": "Final attack zoom",
   "settings.finaleZoomDesc": "Zoom in on the attack that ends the match.",
+  "settings.cardShine": "Card shine",
+  "settings.cardShineDesc": "Show the holographic shine on rare cards in the enlarged card view.",
   "settings.sound": "Sound effects",
   "settings.soundDesc": "Clicks, selections and combat cues",
   "settings.decisionPing": "Decision ping",

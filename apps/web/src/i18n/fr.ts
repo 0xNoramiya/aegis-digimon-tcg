@@ -1177,6 +1177,8 @@ const interfaceMessages = {
   "settings.motionReduced": "Réduire les animations",
   "settings.finaleZoom": "Zoom sur l'attaque finale",
   "settings.finaleZoomDesc": "Zoome sur l'attaque qui termine la partie.",
+  "settings.cardShine": "Reflets des cartes",
+  "settings.cardShineDesc": "Affiche le reflet holographique des cartes rares dans la vue agrandie.",
   "settings.sound": "Effets sonores",
   "settings.soundDesc": "Clics, sélections et signaux de combat",
   "settings.decisionPing": "Alerte de décision",
