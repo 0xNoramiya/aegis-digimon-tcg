@@ -1,6 +1,7 @@
 import { randomInt, randomUUID } from "node:crypto";
 import type { DeckFormat } from "@aegis/shared/deckFormat";
 import type { CommunityRandomResult } from "@aegis/shared/decks/CommunityRandomResult";
+import { COMMUNITY_PLAYER_DECK_LIMIT, type CommunityPlayer } from "@aegis/shared/decks/CommunityPlayer";
 import { CommunitySearchScope } from "@aegis/shared/decks/CommunitySearchScope";
 import {
   CardColor,
@@ -269,6 +270,29 @@ export class CommunityDeckStore {
       page.map((row) => row.id),
     );
     return { decks: page.map((row) => toSummary(row, liked.has(row.id))), hasMore: rows.length > COMMUNITY_PAGE_SIZE };
+  }
+
+  async player(accountId: string, viewerId?: string): Promise<CommunityPlayer | undefined> {
+    if (!isUuid(accountId)) return undefined;
+    const account = await this.accounts.account(accountId);
+    if (!account) return undefined;
+    const rows = (
+      await this.accounts.pool.query<PublicDeckRow>(
+        `SELECT ${PUBLIC_DECK_COLUMNS} FROM public_decks p JOIN accounts a ON a.id=p.account_id WHERE p.account_id=$1 AND p.status='public' ORDER BY p.like_count DESC, p.published_at DESC, p.id LIMIT $2`,
+        [accountId, COMMUNITY_PLAYER_DECK_LIMIT],
+      )
+    ).rows;
+    const liked = await this.likedAmong(
+      viewerId,
+      rows.map((row) => row.id),
+    );
+    return {
+      id: account.id,
+      displayName: account.displayName,
+      avatarUrl: account.avatarUrl,
+      avatarId: account.avatarId,
+      decks: rows.map((row) => toSummary(row, liked.has(row.id))),
+    };
   }
 
   /** `includeHidden` is for moderators, who open a reported deck after it has been hidden. */

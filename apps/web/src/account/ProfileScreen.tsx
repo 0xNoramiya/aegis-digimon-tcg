@@ -16,6 +16,7 @@ import { ReplayViewer, useReplayFile } from "../replays/ReplayViewer";
 import { PlaytestPanel } from "./PlaytestPanel";
 import { DriveConnectCard } from "../replays/cloud/DriveOnboarding";
 import { CloudReplayLibrary } from "../replays/cloud/CloudReplayLibrary";
+import { CopyLinkButton } from "@/screens/CopyLinkButton";
 import "./profile.css";
 
 export function ProfileScreen({
@@ -91,6 +92,13 @@ export function ProfileScreen({
         <p role="status">{t("account.loading")}</p>
       ) : account ? (
         <>
+          <section className="profile-share" aria-labelledby="profile-share-title">
+            <div>
+              <h2 id="profile-share-title">{t("community.shareProfile")}</h2>
+              <p>{t("community.shareProfileHint")}</p>
+            </div>
+            <CopyLinkButton route={{ screen: "community", communityPlayerId: account.id }} size="sm" />
+          </section>
           <ProfileRankedSection key={account.id} />
           {trophiesShown ? <TrophyCabinet accountId={account.id} /> : null}
           <DriveConnectCard signedIn />

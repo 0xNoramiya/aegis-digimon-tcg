@@ -1,3 +1,4 @@
+import type { CommunityPlayer } from "@aegis/shared/decks/CommunityPlayer";
 import type { DeckFormat } from "@aegis/shared/deckFormat";
 import type { CommunityRandomResult } from "@aegis/shared/decks/CommunityRandomResult";
 import type { CommunitySearchScope } from "@aegis/shared/decks/CommunitySearchScope";
@@ -56,6 +57,7 @@ export const communityApi = {
     return request<CommunityDeckPage>(`/community/decks?${params}`);
   },
   deck: (id: string) => request<CommunityDeck>(`/community/decks/${encodeURIComponent(id)}`),
+  player: (accountId: string) => request<CommunityPlayer>(`/community/players/${encodeURIComponent(accountId)}`),
   updateGuide: (id: string, guide: string | null) =>
     request<{ guide: string | null }>(`/community/decks/${encodeURIComponent(id)}/guide`, {
       method: "PUT",

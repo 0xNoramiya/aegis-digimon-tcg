@@ -110,6 +110,16 @@ export function installCommunityDeckRoutes({
   );
 
   app.get(
+    "/community/players/:accountId",
+    route(async (req, res) => {
+      const viewer = await session(req);
+      const player = await store.player(req.params.accountId!, viewer?.account.id);
+      if (player) res.json(player);
+      else res.sendStatus(404);
+    }),
+  );
+
+  app.get(
     "/community/decks/:id",
     route(async (req, res) => {
       const viewer = await session(req);

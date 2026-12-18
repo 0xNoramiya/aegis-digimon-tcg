@@ -1248,12 +1248,14 @@ function LoadedAegisClient({
               {screen === "community" && (
                 <CommunityScreen
                   deckId={route.communityDeckId}
+                  playerId={route.communityPlayerId}
                   section={route.communityMeta ? CommunitySection.META.value : CommunitySection.DECKS.value}
                   metaAvailable={rankedConfig?.enabled}
                   signedIn={!!account}
                   accountId={account?.id}
                   isAdmin={account?.isAdmin === true}
                   onOpenDeck={(id) => navigate({ screen: "community", communityDeckId: id })}
+                  onOpenPlayer={(id) => navigate({ screen: "community", communityPlayerId: id })}
                   onBack={() => navigate({ screen: "community" })}
                   onSectionChange={(section) => navigate(getCommunitySectionRoute(section))}
                   onOpenRanked={() => navigateScreen("ranked")}

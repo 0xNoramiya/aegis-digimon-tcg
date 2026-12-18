@@ -1230,3 +1230,53 @@ button.community-report-link:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.community-player-page {
+  display: grid;
+  gap: var(--ds-space-4);
+}
+
+.community-player-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-4);
+}
+
+.community-player-hero .aegis-page-title {
+  flex: 1 1 12rem;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.community-player-page__title {
+  margin: 0 0 var(--ds-space-3);
+  color: var(--ds-text);
+  font: 600 var(--ds-text-lg) / 1.3 var(--ds-font-body);
+}
+
+.community-author-link {
+  justify-self: start;
+  max-width: 100%;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: var(--ds-line-strong);
+  text-underline-offset: 2px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.community-author-link:hover {
+  color: var(--ds-accent);
+}
+
+.community-author-link:focus-visible {
+  border-radius: var(--ds-radius-sm);
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}

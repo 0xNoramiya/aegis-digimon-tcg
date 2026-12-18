@@ -36,11 +36,19 @@ type CommunityBrowseParams = {
   signedIn: boolean;
   accountId: string | undefined;
   onOpenDeck: (id: string) => void;
+  onOpenPlayer?: (accountId: string) => void;
   onPlay: (id: string) => void;
   onCopy: (id: string) => void;
 };
 
-export function CommunityBrowse({ signedIn, accountId, onOpenDeck, onPlay, onCopy }: CommunityBrowseParams) {
+export function CommunityBrowse({
+  signedIn,
+  accountId,
+  onOpenDeck,
+  onOpenPlayer,
+  onPlay,
+  onCopy,
+}: CommunityBrowseParams) {
   const { t } = useTranslation();
   const [filters, setFilters] = useState(() => parseCommunityBrowseFilters(window.location.search));
   const [searchInput, setSearchInput] = useState(filters.search);
@@ -229,6 +237,7 @@ export function CommunityBrowse({ signedIn, accountId, onOpenDeck, onPlay, onCop
             signedIn={signedIn}
             accountId={accountId}
             onOpenDeck={onOpenDeck}
+            onOpenPlayer={onOpenPlayer}
             onPlay={onPlay}
             onCopy={onCopy}
             onRetry={() => setAttempt((value) => value + 1)}
@@ -254,6 +263,7 @@ function CommunityResults({
   signedIn,
   accountId,
   onOpenDeck,
+  onOpenPlayer,
   onPlay,
   onCopy,
   onRetry,
@@ -295,6 +305,7 @@ function CommunityResults({
             signedIn={signedIn}
             accountId={accountId}
             onOpen={() => onOpenDeck(deck.id)}
+            onOpenAuthor={onOpenPlayer ? () => onOpenPlayer(deck.author.id) : undefined}
             onCopy={() => onCopy(deck.id)}
             onPlay={() => onPlay(deck.id)}
           />

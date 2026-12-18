@@ -32,6 +32,7 @@ export function CommunityDeckPage({
   onPlay,
   onCopy,
   onNotice,
+  onOpenPlayer,
 }: {
   deckId: string;
   signedIn: boolean;
@@ -41,6 +42,7 @@ export function CommunityDeckPage({
   onPlay: (deck: CommunityDeck) => void;
   onCopy: (deck: CommunityDeck) => void;
   onNotice: (message: string) => void;
+  onOpenPlayer?: (accountId: string) => void;
 }) {
   const getCardName = useTranslatedCardName();
   const { t, locale } = useTranslation();
@@ -123,7 +125,14 @@ export function CommunityDeckPage({
           <div className="community-deck-hero__identity">
             <h2 className="aegis-page-title">{deck.name}</h2>
             <p className="community-deck-hero__meta">
-              {t("community.byAuthor", { name: deck.author.displayName })} · {t("community.updated", { date: updated })}
+              {onOpenPlayer ? (
+                <button type="button" className="community-author-link" onClick={() => onOpenPlayer(deck.author.id)}>
+                  {t("community.byAuthor", { name: deck.author.displayName })}
+                </button>
+              ) : (
+                t("community.byAuthor", { name: deck.author.displayName })
+              )}{" "}
+              · {t("community.updated", { date: updated })}
             </p>
             <div className="community-deck-hero__tags">
               <span className="community-tile__colors" aria-hidden="true">

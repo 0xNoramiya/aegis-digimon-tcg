@@ -12,11 +12,20 @@ type CommunityDeckTileParams = {
   signedIn: boolean;
   accountId: string | undefined;
   onOpen: () => void;
+  onOpenAuthor?: () => void;
   onCopy: () => void;
   onPlay: () => void;
 };
 
-export function CommunityDeckTile({ deck, signedIn, accountId, onOpen, onCopy, onPlay }: CommunityDeckTileParams) {
+export function CommunityDeckTile({
+  deck,
+  signedIn,
+  accountId,
+  onOpen,
+  onOpenAuthor,
+  onCopy,
+  onPlay,
+}: CommunityDeckTileParams) {
   const { t, locale } = useTranslation();
   const color = COLORS[colorKey(deck.colors[0])];
   return (
@@ -39,9 +48,15 @@ export function CommunityDeckTile({ deck, signedIn, accountId, onOpen, onCopy, o
             {deck.name}
           </button>
         </h3>
-        <span className="community-deck-tile__author">
-          {t("community.byAuthor", { name: deck.author.displayName })}
-        </span>
+        {onOpenAuthor ? (
+          <button type="button" className="community-deck-tile__author community-author-link" onClick={onOpenAuthor}>
+            {t("community.byAuthor", { name: deck.author.displayName })}
+          </button>
+        ) : (
+          <span className="community-deck-tile__author">
+            {t("community.byAuthor", { name: deck.author.displayName })}
+          </span>
+        )}
         <div className="community-deck-tile__stats">
           <span title={t("community.copies", { count: deck.copyCount })}>
             <Icons.Copy size={13} />
