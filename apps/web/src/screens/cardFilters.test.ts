@@ -41,6 +41,7 @@ it.each([
 it.each([
   ["ST23-13", "tb"],
   ["BT16-102", "night"],
+  ["EX12-019", "ts"],
 ])("ignores a trait query on %s that only matches inside a word (%s)", (cardId, query) => {
   const card = allCards().find((candidate) => candidate.cardId === cardId)!;
 
