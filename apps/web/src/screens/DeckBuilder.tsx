@@ -61,6 +61,7 @@ export function DeckBuilder({
       onDelete={onDeleteDeck}
       onPlay={() => onNav("lobby")}
       onTest={setTesting}
+      onMoveToFolder={(deck, folder) => onSaveDeck({ ...deck, folder }, false)}
       signedIn={signedIn}
     />
   );

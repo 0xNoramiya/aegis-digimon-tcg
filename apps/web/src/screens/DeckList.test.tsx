@@ -34,6 +34,7 @@ function renderList(
     deck("b", "Alpha", "BT1-009", 2),
     deck("c", "Gamma", "BT1-009", 3),
   ],
+  onMoveToFolder?: (deck: DeckListing, folder: string | undefined) => void,
 ) {
   render(
     <I18nProvider>
@@ -46,6 +47,7 @@ function renderList(
         onDelete={() => undefined}
         onPlay={() => undefined}
         onTest={() => undefined}
+        onMoveToFolder={onMoveToFolder}
       />
     </I18nProvider>,
   );
@@ -90,22 +92,38 @@ describe("DeckList layout", () => {
 });
 
 describe("DeckList folders", () => {
-  it("hides the folder filter until a deck has a folder", () => {
+  it("hides the folder tabs until a deck has a folder", () => {
     renderList();
-    expect(screen.queryByRole("combobox", { name: en["deck.folder"] })).toBeNull();
+    expect(screen.queryByRole("group", { name: en["deck.folder"] })).toBeNull();
   });
 
-  it("shows only the decks in the chosen folder", () => {
+  it("filters by folder tab, including decks without a folder", () => {
     renderList([
       { ...deck("a", "Beta", "BT1-027", 1), folder: "Locals" },
       deck("b", "Alpha", "BT1-009", 2),
       { ...deck("c", "Gamma", "BT1-009", 3), folder: "Locals" },
     ]);
-    const filter = screen.getByRole("combobox", { name: en["deck.folder"] });
-    fireEvent.change(filter, { target: { value: "Locals" } });
+    const tabs = within(screen.getByRole("group", { name: en["deck.folder"] }));
+    fireEvent.click(tabs.getByRole("button", { name: /^Locals/ }));
     expect(names()).toEqual(["Gamma", "Beta"]);
-    fireEvent.change(filter, { target: { value: "" } });
+    fireEvent.click(tabs.getByRole("button", { name: new RegExp(`^${en["deck.folderNone"]}`) }));
+    expect(names()).toEqual(["Alpha"]);
+    fireEvent.click(tabs.getByRole("button", { name: new RegExp(`^${en["deck.folderAll"]}`) }));
     expect(names()).toEqual(["Gamma", "Alpha", "Beta"]);
+  });
+
+  it("moves a deck into an existing folder from the list", () => {
+    const onMoveToFolder = vi.fn<(deck: DeckListing, folder: string | undefined) => void>();
+    renderList(
+      [{ ...deck("a", "Beta", "BT1-027", 1), folder: "Locals" }, deck("b", "Alpha", "BT1-009", 2)],
+      onMoveToFolder,
+    );
+    fireEvent.click(screen.getByRole("button", { name: en["deck.folderAdd"] }));
+    const dialog = within(screen.getByRole("dialog"));
+    fireEvent.click(dialog.getByRole("button", { name: "Locals" }));
+    fireEvent.click(dialog.getByRole("button", { name: en["common.save"] }));
+    expect(onMoveToFolder).toHaveBeenCalledWith(expect.objectContaining({ id: "b" }), "Locals");
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 });
 

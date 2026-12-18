@@ -38,6 +38,7 @@ import { useFavoriteDeckIds } from "@/screens/favoriteDecks/useFavoriteDeckIds";
 import { deckHasBetaCards } from "@/screens/deckHasBetaCards";
 import "@/design/pageHeader.css";
 import { listDeckFolders } from "@/screens/deckFolders/listDeckFolders";
+import { DeckFolderDialog } from "@/screens/deckFolders/DeckFolderDialog";
 import { DeckListLayout } from "@/screens/deckListLayout/DeckListLayout";
 import { setDeckListLayout } from "@/screens/deckListLayout/setDeckListLayout";
 import { useDeckListLayout } from "@/screens/deckListLayout/useDeckListLayout";
@@ -58,6 +59,7 @@ type DeckListParams = {
   onDelete: (id: string) => void;
   onPlay: () => void;
   onTest: (deck: DeckListing) => void;
+  onMoveToFolder?: (deck: DeckListing, folder: string | undefined) => void;
   signedIn?: boolean;
 };
 
@@ -82,6 +84,7 @@ export function DeckList({
   onDelete,
   onPlay,
   onTest,
+  onMoveToFolder,
   signedIn = false,
 }: DeckListParams) {
   const { t } = useTranslation();
@@ -90,12 +93,17 @@ export function DeckList({
   const [viewing, setViewing] = useState<DeckListing | null>(null);
   const [query, setQuery] = useState("");
   const folders = listDeckFolders(decks);
-  const [chosenFolder, setChosenFolder] = useState("");
-  const folder = folders.includes(chosenFolder) ? chosenFolder : "";
+  const unfiledCount = decks.filter((deck) => !deck.folder).length;
+  const [chosenFolder, setChosenFolder] = useState<string | null>();
+  const folder =
+    (chosenFolder === null && unfiledCount > 0) || (chosenFolder && folders.includes(chosenFolder))
+      ? chosenFolder
+      : undefined;
+  const [moving, setMoving] = useState<DeckListing | null>(null);
   const sort = useDeckListSort();
   const layout = useDeckListLayout();
   const favoriteDeckIds = useFavoriteDeckIds();
-  const folderDecks = folder ? decks.filter((deck) => deck.folder === folder) : decks;
+  const folderDecks = folder === undefined ? decks : decks.filter((deck) => (deck.folder ?? null) === folder);
   const shownDecks = placeFavoriteDecksFirst({ decks: orderDecks(folderDecks, sort, query), favoriteDeckIds });
   const [publishing, setPublishing] = useState<{ deck: DeckListing; mode: PublishMode } | null>(null);
   const { publications, publish, requestReview, unpublish } = useCommunityPublications(signedIn);
@@ -149,6 +157,17 @@ export function DeckList({
               setDeleting(null);
             }}
             onClose={() => setDeleting(null)}
+          />
+        ) : null}
+        {moving && onMoveToFolder ? (
+          <DeckFolderDialog
+            deck={moving}
+            folders={folders}
+            onMove={(next) => {
+              onMoveToFolder(moving, next);
+              setMoving(null);
+            }}
+            onClose={() => setMoving(null)}
           />
         ) : null}
         {viewing ? (
@@ -231,20 +250,6 @@ export function DeckList({
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder={t("redesign.decks.list.searchPlaceholder")}
                   />
-                  {folders.length > 0 ? (
-                    <label className="deck-list-toolbar__sort">
-                      <span className="aegis-sr-only">{t("deck.folder")}</span>
-                      <select value={folder} onChange={(event) => setChosenFolder(event.target.value)}>
-                        <option value="">{t("deck.folderAll")}</option>
-                        {folders.map((option) => (
-                          <option key={option} value={option}>
-                            {option}
-                          </option>
-                        ))}
-                      </select>
-                      <Icons.ChevronDown className="deck-list-toolbar__chevron" size={16} />
-                    </label>
-                  ) : null}
                   <label className="deck-list-toolbar__sort">
                     <span className="aegis-sr-only">{t("redesign.decks.list.sort")}</span>
                     <select
@@ -266,6 +271,45 @@ export function DeckList({
                 </div>
               ) : null}
             </div>
+            {folders.length > 0 ? (
+              <div className="deck-folder-tabs" role="group" aria-label={t("deck.folder")}>
+                <button
+                  type="button"
+                  className="deck-folder-chip"
+                  aria-pressed={folder === undefined}
+                  onClick={() => setChosenFolder(undefined)}
+                >
+                  {t("deck.folderAll")}
+                  <span className="deck-folder-chip__count">{decks.length}</span>
+                </button>
+                {folders.map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    className="deck-folder-chip"
+                    aria-pressed={folder === option}
+                    onClick={() => setChosenFolder(option)}
+                  >
+                    <Icons.Folder size={14} />
+                    {option}
+                    <span className="deck-folder-chip__count">
+                      {decks.filter((deck) => deck.folder === option).length}
+                    </span>
+                  </button>
+                ))}
+                {unfiledCount > 0 ? (
+                  <button
+                    type="button"
+                    className="deck-folder-chip"
+                    aria-pressed={folder === null}
+                    onClick={() => setChosenFolder(null)}
+                  >
+                    {t("deck.folderNone")}
+                    <span className="deck-folder-chip__count">{unfiledCount}</span>
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
             <DeckListContent
               decks={decks}
               shownDecks={shownDecks}
@@ -283,6 +327,7 @@ export function DeckList({
               onDelete={setDeleting}
               onPublishAction={(deck, mode) => setPublishing({ deck, mode })}
               onTest={onTest}
+              onMoveToFolder={onMoveToFolder ? setMoving : undefined}
             />
           </section>
         </div>
@@ -308,6 +353,7 @@ type DeckListContentParams = {
   onDelete: (deck: DeckListing) => void;
   onPublishAction: (deck: DeckListing, mode: PublishMode) => void;
   onTest: (deck: DeckListing) => void;
+  onMoveToFolder?: (deck: DeckListing) => void;
 };
 
 function DeckListContent({
@@ -327,6 +373,7 @@ function DeckListContent({
   onDelete,
   onPublishAction,
   onTest,
+  onMoveToFolder,
 }: DeckListContentParams) {
   const { t } = useTranslation();
   if (decks.length === 0) {
@@ -376,6 +423,8 @@ function DeckListContent({
             publication={publications.get(deck.id)}
             onPublishAction={(mode) => onPublishAction(deck, mode)}
             onTest={() => onTest(deck)}
+            onMoveToFolder={onMoveToFolder ? () => onMoveToFolder(deck) : undefined}
+            compact={layout === DeckListLayout.CARDS.value}
           />
         ))}
       </div>
@@ -396,6 +445,8 @@ type DeckListRowParams = {
   publication: CommunityPublication | undefined;
   onPublishAction: (mode: PublishMode) => void;
   onTest: () => void;
+  onMoveToFolder?: () => void;
+  compact: boolean;
 };
 
 function DeckListRow({
@@ -411,6 +462,8 @@ function DeckListRow({
   publication,
   onPublishAction,
   onTest,
+  onMoveToFolder,
+  compact,
 }: DeckListRowParams) {
   const getCardName = useTranslatedCardName();
   const { t } = useTranslation();
@@ -420,6 +473,7 @@ function DeckListRow({
   const moderation = publication?.status === "hidden" ? publication.moderation : undefined;
   const reviewPending = moderation?.reviewRequestedAt != null;
   const showFinishHint = !legal && banViolations.length === 0 && pairViolations.length === 0;
+  const label = (text: string) => (compact ? { "aria-label": text, title: text } : { children: text });
 
   return (
     <div className={`deck-list-table__row deck-list-row${active ? " is-active" : ""}`} role="row">
@@ -431,6 +485,7 @@ function DeckListRow({
             artId={displayCoverArt(deck)}
             sigilColor={deck.color}
             sigilSize={28}
+            objectPosition={compact ? "50% 18%" : undefined}
           />
         </span>
         <div className="deck-list-row__identity">
@@ -488,6 +543,24 @@ function DeckListRow({
             ) : signedIn ? (
               <Badge className="deck-list-row__visibility">{t("community.publish.private")}</Badge>
             ) : null}
+            {onMoveToFolder ? (
+              <button
+                type="button"
+                className="deck-list-row__folder"
+                data-empty={deck.folder ? undefined : ""}
+                title={t("deck.folderMove")}
+                aria-label={deck.folder ? `${t("deck.folderMove")}: ${deck.folder}` : t("deck.folderAdd")}
+                onClick={onMoveToFolder}
+              >
+                <Icons.Folder size={12} />
+                {deck.folder ?? t("deck.folderAdd")}
+              </button>
+            ) : deck.folder ? (
+              <Badge>
+                <Icons.Folder size={12} />
+                {deck.folder}
+              </Badge>
+            ) : null}
           </div>
           {publication?.status === "hidden" ? (
             <p className="deck-list-row__blurb">
@@ -537,9 +610,14 @@ function DeckListRow({
       </div>
       <div className="deck-list-row__actions" role="cell">
         {legal && !active ? (
-          <Button size="sm" variant="ghost" className="deck-list-row__activate" onClick={onSelect}>
-            {t("deck.setActive")}
-          </Button>
+          <Button
+            size="sm"
+            variant="ghost"
+            className="deck-list-row__activate"
+            icon={compact ? Icons.Check : undefined}
+            onClick={onSelect}
+            {...label(t("deck.setActive"))}
+          />
         ) : null}
         <Button
           size="sm"
@@ -549,11 +627,17 @@ function DeckListRow({
           title={t("lobby.viewList")}
           onClick={onView}
         />
-        <Button size="sm" variant={legal ? "secondary" : "primary"} icon={Icons.Pencil} onClick={onEdit}>
+        <Button
+          size="sm"
+          variant={legal ? "secondary" : "primary"}
+          className="deck-list-row__main-action"
+          icon={Icons.Pencil}
+          onClick={onEdit}
+        >
           {t("common.edit")}
         </Button>
         {legal ? (
-          <Button size="sm" icon={Icons.Swords} onClick={onPlay}>
+          <Button size="sm" className="deck-list-row__main-action" icon={Icons.Swords} onClick={onPlay}>
             {t("common.play")}
           </Button>
         ) : null}
@@ -563,12 +647,15 @@ function DeckListRow({
             variant="ghost"
             icon={Icons.Bot}
             aria-label={t("deckMatchup.openLabel", { name: deck.name })}
+            title={compact ? t("deckMatchup.open") : undefined}
             onClick={onTest}
           >
-            {t("deckMatchup.open")}
+            {compact ? null : t("deckMatchup.open")}
           </Button>
         ) : null}
-        {signedIn ? <DeckPublishActions deck={deck} publication={publication} onAction={onPublishAction} /> : null}
+        {signedIn ? (
+          <DeckPublishActions deck={deck} publication={publication} compact={compact} onAction={onPublishAction} />
+        ) : null}
         <DeckImageButton deck={deck} size="sm" variant="ghost" iconOnly label={t("common.export")} />
         <Button
           size="sm"
@@ -587,33 +674,47 @@ function DeckListRow({
 type DeckPublishActionsParams = {
   deck: DeckListing;
   publication: CommunityPublication | undefined;
+  compact: boolean;
   onAction: (mode: PublishMode) => void;
 };
 
-function DeckPublishActions({ deck, publication, onAction }: DeckPublishActionsParams) {
+function DeckPublishActions({ deck, publication, compact, onAction }: DeckPublishActionsParams) {
   const { t } = useTranslation();
+  const label = (text: string) => (compact ? { "aria-label": text, title: text } : { children: text });
   const legal = deckLegality(deck).legal;
   if (publication?.status === "hidden") {
     if (publication.moderation?.reviewRequestedAt != null || !legal) {
       return null;
     }
     return (
-      <Button size="sm" variant="ghost" icon={Icons.Send} onClick={() => onAction("review")}>
-        {t("community.review.action")}
-      </Button>
+      <Button
+        size="sm"
+        variant="ghost"
+        icon={Icons.Send}
+        onClick={() => onAction("review")}
+        {...label(t("community.review.action"))}
+      />
     );
   }
   if (publication) {
     return (
       <>
         {publication.outdated && legal ? (
-          <Button size="sm" variant="ghost" icon={Icons.Users} onClick={() => onAction("update")}>
-            {t("community.publish.update")}
-          </Button>
+          <Button
+            size="sm"
+            variant="ghost"
+            icon={Icons.Users}
+            onClick={() => onAction("update")}
+            {...label(t("community.publish.update"))}
+          />
         ) : null}
-        <Button size="sm" variant="ghost" onClick={() => onAction("unpublish")}>
-          {t("community.publish.unpublish")}
-        </Button>
+        <Button
+          size="sm"
+          variant="ghost"
+          icon={compact ? Icons.Lock : undefined}
+          onClick={() => onAction("unpublish")}
+          {...label(t("community.publish.unpublish"))}
+        />
       </>
     );
   }
@@ -621,8 +722,12 @@ function DeckPublishActions({ deck, publication, onAction }: DeckPublishActionsP
     return null;
   }
   return (
-    <Button size="sm" variant="ghost" icon={Icons.Users} onClick={() => onAction("publish")}>
-      {t("community.publish.action")}
-    </Button>
+    <Button
+      size="sm"
+      variant="ghost"
+      icon={Icons.Users}
+      onClick={() => onAction("publish")}
+      {...label(t("community.publish.action"))}
+    />
   );
 }
