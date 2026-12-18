@@ -10,6 +10,8 @@ import type { SecurityBranchScene, SecurityClashScene } from "../../securityClas
 import type { ZoneShowcase as ZoneShowcaseCue } from "../../showcases";
 import type { SecurityBreakCue } from "../../match/types";
 import { ParticleLightScope } from "../../ParticleLightScope";
+import { CardZoomPreview } from "@/design/CardZoomPreview";
+import { useLingeringRevealPreview } from "@/game/useLingeringRevealPreview";
 
 export function SecurityScenes({
   securityBreak,
@@ -35,6 +37,8 @@ export function SecurityScenes({
   compact: boolean;
   stowBranches?: boolean;
 }) {
+  const revealShowcaseOpen = revealShowcase !== null && securityClash === null;
+  const { lingeringPreview, setPreview } = useLingeringRevealPreview(revealShowcaseOpen);
   return (
     <ParticleLightScope>
       {securityBreak && securityBreak.phase === "break" ? (
@@ -63,12 +67,23 @@ export function SecurityScenes({
 
       {zoneShowcase && !securityClash ? <ZoneShowcase key={zoneShowcase.key} showcase={zoneShowcase} /> : null}
 
-      {revealShowcase && !securityClash ? (
+      {revealShowcase && revealShowcaseOpen ? (
         <RevealShowcase
           key={`reveal-${revealShowcase.key}`}
           showcase={revealShowcase}
           cardDetailOpen={cardDetailOpen}
           onHoldChange={onRevealShowcaseHold}
+          onPreviewChange={setPreview}
+        />
+      ) : null}
+
+      {lingeringPreview ? (
+        <CardZoomPreview
+          cardId={lingeringPreview.cardId}
+          artId={lingeringPreview.artId}
+          x={lingeringPreview.x}
+          y={lingeringPreview.y}
+          fallbackIndex={0}
         />
       ) : null}
     </ParticleLightScope>

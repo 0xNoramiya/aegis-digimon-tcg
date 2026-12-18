@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslatedCardName } from "@/i18n/useTranslatedCardName";
 import { CardZoomPreview } from "@/design/CardZoomPreview";
 import { useBoardHoverZoom } from "@/game/piece/useBoardHoverZoom";
+import type { RevealPreview } from "@/game/useLingeringRevealPreview";
 /* The row of cards an opponent's effect revealed, held centre-screen the way a played card
    is (ZoneShowcase). A deck card turned face-up never reaches the viewer's state, so this is
    the one place the viewer sees those cards before they move on. */
@@ -17,10 +18,12 @@ export function RevealShowcase({
   showcase,
   cardDetailOpen = false,
   onHoldChange,
+  onPreviewChange,
 }: {
   showcase: RevealShowcaseModel;
   cardDetailOpen?: boolean;
   onHoldChange?: (held: boolean) => void;
+  onPreviewChange?: (preview: RevealPreview | null) => void;
 }) {
   const getCardName = useTranslatedCardName();
   const { t } = useTranslation();
@@ -41,6 +44,15 @@ export function RevealShowcase({
   }, [held, onHoldChange]);
 
   useEffect(() => () => onHoldChange?.(false), [onHoldChange]);
+
+  const previewCard = hoveredIndex === null ? undefined : showcase.cards[hoveredIndex];
+  useEffect(() => {
+    onPreviewChange?.(
+      previewCard && zoomPoint
+        ? { cardId: previewCard.cardId, artId: previewCard.artId, x: zoomPoint.x, y: zoomPoint.y }
+        : null,
+    );
+  }, [previewCard, zoomPoint, onPreviewChange]);
 
   const source = showcase.sourceCardId === undefined ? undefined : getCardName(showcase.sourceCardId);
   const caption =
@@ -66,7 +78,6 @@ export function RevealShowcase({
     setOpenedDetail(true);
     openCard(card.cardId, card.artId);
   };
-  const hoveredCard = hoveredIndex === null ? undefined : showcase.cards[hoveredIndex];
   return (
     <div
       className="battle-showcase battle-showcase--reveal"
@@ -114,10 +125,10 @@ export function RevealShowcase({
         </ol>
         <figcaption className="battle-showcase__caption">{caption}</figcaption>
       </figure>
-      {hoveredCard && zoomPoint ? (
+      {previewCard && zoomPoint ? (
         <CardZoomPreview
-          cardId={hoveredCard.cardId}
-          artId={hoveredCard.artId}
+          cardId={previewCard.cardId}
+          artId={previewCard.artId}
           x={zoomPoint.x}
           y={zoomPoint.y}
           fallbackIndex={0}
