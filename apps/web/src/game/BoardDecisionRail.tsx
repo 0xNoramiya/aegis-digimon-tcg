@@ -44,6 +44,7 @@ export type BoardPromptVariant = "prompt" | "selection" | "field-selection";
 
 /** A small illustration cue; the full card remains available through its opener. */
 const BOARD_PROMPT_ART_WIDTH = 64;
+const BOARD_PROMPT_SUBJECT_WIDTH = 48;
 
 /**
  * The card asking the question. With the name gone from the rail, the art is the only
@@ -77,6 +78,7 @@ export function BoardPromptRail({
   label,
   art,
   artWidth = BOARD_PROMPT_ART_WIDTH,
+  subjectCardId,
   eyebrow,
   prompt,
   clause,
@@ -97,6 +99,7 @@ export function BoardPromptRail({
   /** The card asking the question. Its picture says which card this is, so the name does not have to. */
   art?: string;
   artWidth?: number;
+  subjectCardId?: string;
   eyebrow?: ReactNode;
   prompt: string;
   clause?: string;
@@ -182,9 +185,16 @@ export function BoardPromptRail({
           <PromptMoveHandle drag={drag} className="board-prompt__move-handle" tabIndex={-1} />
           {eyebrow ? <p className="board-prompt__eyebrow">{eyebrow}</p> : null}
           {/* Announce the action first; the printed clause supplies its context below. */}
-          <p className="board-prompt__text" aria-live="polite">
-            {prompt}
-          </p>
+          {subjectCardId ? (
+            <div className="board-prompt__text board-prompt__subject" aria-live="polite">
+              <CardMini cardId={subjectCardId} width={BOARD_PROMPT_SUBJECT_WIDTH} zoomOnHover={false} />
+              <span>{prompt}</span>
+            </div>
+          ) : (
+            <p className="board-prompt__text" aria-live="polite">
+              {prompt}
+            </p>
+          )}
           {clause && !modal && mobile ? (
             <button
               type="button"
@@ -225,6 +235,7 @@ export function BoardSelectionRail({
   fieldSelection = false,
   attackSelection = false,
   sourceCardId,
+  subjectCardId,
   prompt,
   clause,
   clauseEmphasis,
@@ -245,6 +256,7 @@ export function BoardSelectionRail({
   attackSelection?: boolean;
   /** The card asking for the selection, shown as the same art cue the optional rail uses. */
   sourceCardId?: string;
+  subjectCardId?: string;
   prompt: string;
   /** The printed clause that asked for the selection, so the rail carries the same context the dialog did. */
   clause?: string;
@@ -350,6 +362,7 @@ export function BoardSelectionRail({
       label={selectionLabel}
       eyebrow={selectionLabel}
       art={sourceCardId}
+      subjectCardId={subjectCardId}
       prompt={prompt}
       clause={clause}
       clauseEmphasis={clauseEmphasis}

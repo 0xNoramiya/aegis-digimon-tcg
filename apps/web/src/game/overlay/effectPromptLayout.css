@@ -1257,3 +1257,11 @@ body:has([data-prompt-surface="center"]:not([hidden] *), .mulligan-sheet) .game-
     border-radius: 0 0 var(--ds-radius-lg) var(--ds-radius-lg) !important;
   }
 }
+.board-prompt__subject {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+}
+.board-prompt__subject > div {
+  flex: none;
+}

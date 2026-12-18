@@ -236,8 +236,16 @@ export function DecisionPrompts({
           )}
           key={decision.decisionId}
           sourceCardId={sourceCardId}
+          subjectCardId={decision.options?.linkCard?.cardId}
           prompt={
             (decision.options?.promptKey === "digivolveHost" ? t("overlay.digivolveHostPrompt") : undefined) ??
+            (decision.options?.linkCard
+              ? t("overlay.linkRecipientPrompt", {
+                  card: getCardName(decision.options.linkCard.cardId),
+                  position: decision.options.linkCard.position,
+                  total: decision.options.linkCard.total,
+                })
+              : undefined) ??
             playerFacingPromptText(decision.promptText, decision.kind) ??
             (min === max
               ? t("overlay.selectCardsSubtitle", { count: max })
