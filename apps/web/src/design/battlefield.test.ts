@@ -9,11 +9,13 @@ import {
   battlefieldStyle,
   clearCustomBattlefield,
   getBattlefieldId,
+  getCustomBattlefieldPosition,
   getCustomBattlefieldSrc,
   randomBattlefieldFor,
   resolveBattlefield,
   setBattlefieldId,
   setCustomBattlefield,
+  setCustomBattlefieldPosition,
   useBattlefieldStyle,
 } from "./battlefield";
 
@@ -80,6 +82,19 @@ describe("custom battlefield", () => {
 
     expect(getBattlefieldId()).toBe("tropical");
     expect(getCustomBattlefieldSrc()).toBeUndefined();
+  });
+
+  it("paints the uploaded image at the chosen position and recenters a new upload", () => {
+    setCustomBattlefield(image);
+    setCustomBattlefieldPosition({ x: 20, y: 140 });
+
+    expect(getCustomBattlefieldPosition()).toEqual({ x: 20, y: 100 });
+    expect(localStorage.getItem("aegis.battlefield.custom-position")).toBe("20 100");
+    expect(battlefieldStyle(CUSTOM_BATTLEFIELD_ID).backgroundPosition).toBe("20% 100%");
+    expect(battlefieldStyle("tropical").backgroundPosition).toBe("center");
+
+    setCustomBattlefield(image);
+    expect(battlefieldStyle(CUSTOM_BATTLEFIELD_ID).backgroundPosition).toBe("50% 50%");
   });
 
   it("ignores a stored custom selection with no image behind it", () => {
