@@ -532,6 +532,7 @@ export class AegisRoom extends Room<{
   private liveListingStartedAt: number | undefined;
   private readonly protectedHolds = new Set<HeldReconnection>();
   private incidentPausedAt?: number;
+  private incidentProtectedDropSessions = new Set<string>();
   private matchClock: MatchClock | undefined;
   private matchClockInterval: Delayed | undefined;
   private matchLimitInterval: Delayed | undefined;
@@ -703,7 +704,7 @@ export class AegisRoom extends Room<{
       !this.isBotRoom &&
       !this.isTournamentRoom &&
       !this.isRankedRoom &&
-      (await this.accounts().getActiveMatchmakingCooldown(account.id)) !== null
+      ((await this.accounts().getActiveMatchmakingCooldown?.(account.id)) ?? null) !== null
     ) {
       return refuseJoin({ roomId: this.roomId, reason: ConnectionErrorCode.MATCHMAKING_COOLDOWN.value });
     }
@@ -2680,7 +2681,7 @@ export class AegisRoom extends Room<{
       if (countsAsDodge && accountId) {
         await this.accounts().recordRankedDodge(this.roomId, accountId);
         if (!this.seatsThatActed.has(seat)) {
-          await this.accounts().recordMatchAbandon(this.roomId, accountId, "ranked_dodge");
+          await this.accounts().recordMatchAbandon?.(this.roomId, accountId, "ranked_dodge");
         }
       }
       this.accountByClient.delete(client.sessionId);
@@ -2778,6 +2779,7 @@ export class AegisRoom extends Room<{
       this.readyTimeout?.clear();
       this.readyTimeout = undefined;
       if (countsAsDodge && !this.seatsThatActed.has(seat)) this.rankedResultVoided = true;
+      const incidentProtected = this.incidentProtectedDropSessions.delete(client.sessionId);
       const abandonEligible =
         accountId !== undefined &&
         this.matchStartRequested &&
@@ -2786,8 +2788,8 @@ export class AegisRoom extends Room<{
         !this.isPrivate &&
         !this.isTournamentRoom &&
         !this.state.practiceContinuation &&
-        this.incidentPausedAt === undefined &&
-        this.state.players[seat]?.reconnectGraceSeconds !== INCIDENT_RECONNECT_SECONDS;
+        !incidentProtected &&
+        this.incidentPausedAt === undefined;
       this.concede(seat);
       this.settleGuestApprovalDeparture(client.sessionId);
       this.releaseActiveMatch(accountId);
@@ -2795,7 +2797,11 @@ export class AegisRoom extends Room<{
         await this.accounts().recordRankedDodge(this.roomId, accountId);
       }
       if (abandonEligible && accountId) {
-        await this.accounts().recordMatchAbandon(this.roomId, accountId, countsAsDodge ? "ranked_dodge" : "disconnect");
+        await this.accounts().recordMatchAbandon?.(
+          this.roomId,
+          accountId,
+          countsAsDodge ? "ranked_dodge" : "disconnect",
+        );
       }
       this.accountByClient.delete(client.sessionId);
       await this.releaseAccountRoom(accountId);
@@ -2858,6 +2864,7 @@ export class AegisRoom extends Room<{
           hold.deadline.timer.clear();
           hold.deadline.expiresAt = expiresAt;
           hold.deadline.protectedByIncident = true;
+          this.incidentProtectedDropSessions.add(client.sessionId);
           hold.deadline.timer = this.clock.setTimeout(hold.deadline.expire, remaining);
           this.state.players[seat]!.reconnectGraceSeconds = Math.ceil(remaining / 1000);
           this.pauseForIncident(hold);
