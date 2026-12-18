@@ -248,7 +248,7 @@
   "releases.1.89.11-beta.feature.sourcePicker": {
     "en": "When an effect picks from the trash and digivolution cards, you now choose the trash or a Digimon on the board, then pick its cards.",
     "pt-BR": "Quando um efeito escolhe do lixo e de cartas de digievolução, agora você escolhe o lixo ou um Digimon no campo e depois as cartas dele.",
-    "es": "Cuando un efecto elige de la basura y de cartas de digievolución, ahora eliges la papelera o un Digimon en el tablero y luego sus cartas.",
+    "es": "Cuando un efecto elige de la papelera y de cartas de digievolución, ahora eliges la papelera o un Digimon en el tablero y luego sus cartas.",
     "it": "Quando un effetto sceglie dagli scarti e dalle carte digievoluzione, ora scegli gli scarti o un Digimon sul campo e poi le sue carte."
   },
   "releases.1.89.11-beta.fix.breeding": {
@@ -278,7 +278,7 @@
   "releases.1.89.10-beta.summary": {
     "en": "More reliable connections and match loading, and Ogudomon now plays its card from the trash.",
     "pt-BR": "Conexões e carregamento de partidas mais confiáveis, e Ogudomon agora joga a carta do lixo.",
-    "es": "Conexiones y carga de partidas más fiables, y Ogudomon ahora juega su carta desde la basura.",
+    "es": "Conexiones y carga de partidas más fiables, y Ogudomon ahora juega su carta desde la papelera.",
     "it": "Connessioni e caricamento delle partite più affidabili, e ora Ogudomon gioca la sua carta dagli scarti."
   },
   "releases.1.89.10-beta.fix.connection": {
@@ -524,7 +524,7 @@
   "releases.1.89.1-beta.fix.deletion": {
     "en": "A granted On Deletion effect no longer activates after the deleted card leaves the trash.",
     "pt-BR": "Um efeito concedido de Ao Ser Deletado não é mais ativado depois que a carta deletada sai do lixo.",
-    "es": "Un efecto de eliminación otorgado ya no se activa cuando la carta eliminada ha salido de la basura.",
+    "es": "Un efecto de eliminación otorgado ya no se activa cuando la carta eliminada ha salido de la papelera.",
     "it": "Un effetto conferito di eliminazione non si attiva più se la carta eliminata ha lasciato gli scarti."
   },
   "releases.1.89.1-beta.fix.weatherdramon": {
@@ -1118,7 +1118,7 @@
   "releases.1.84.0-beta.fix.pendingDeletionHost": {
     "en": "When an inherited or linked On Deletion effect is pending, the trash choice now marks the deleted Digimon, not the source card, as the card that cancels it if it leaves the trash.",
     "pt-BR": "Quando um efeito de On Deletion herdado ou de link está pendente, a escolha no lixo agora marca o Digimon deletado, e não a carta de origem, como a carta que o cancela se sair do lixo.",
-    "es": "Cuando un efecto On Deletion heredado o de enlace está pendiente, la elección en la papelera ahora marca al Digimon eliminado, no a la carta de origen, como la carta que lo cancela si sale de la basura.",
+    "es": "Cuando un efecto On Deletion heredado o de enlace está pendiente, la elección en la papelera ahora marca al Digimon eliminado, no a la carta de origen, como la carta que lo cancela si sale de la papelera.",
     "it": "Quando un effetto On Deletion ereditato o di collegamento è in sospeso, la scelta negli scarti ora indica il Digimon eliminato, non la carta di origine, come la carta che lo annulla se lascia gli scarti."
   },
   "releases.1.83.0-beta.summary": {
@@ -1209,7 +1209,7 @@
     "en": "Face-down cards under a Digimon or Tamer no longer match name, trait or color requirements, and KingSukamon (EX13-031) only counts cards under your Digimon.",
     "pt-BR": "Cartas viradas para baixo sob um Digimon ou Tamer não atendem mais a requisitos de nome, traço ou cor, e KingSukamon (EX13-031) só conta cartas sob seus Digimon.",
     "es": "Las cartas boca abajo debajo de un Digimon o Tamer ya no cumplen requisitos de nombre, rasgo o color, y KingSukamon (EX13-031) solo cuenta cartas debajo de tus Digimon.",
-    "it": "Le carte coperte sotto un Digimon o un Tamer non soddisfano più requisiti di nome, tratto o colore, e KingSukamon (EX13-031) conta solo le carte sotto i tuoi Digimon."
+    "it": "Le carte coperte sotto un Digimon o un Domatore non soddisfano più requisiti di nome, tratto o colore, e KingSukamon (EX13-031) conta solo le carte sotto i tuoi Digimon."
   },
   "releases.1.82.0-beta.fix.cards": {
     "en": "Shoutmon DX (BT21-027) counts as OmniShoutmon for DigiXros, RagnaLoardmon (ST13-06) unsuspends when either security stack loses a card, Jesmon GX (BT10-112) no longer places DUAL cards, Titamon (EX9-065) no longer has Megadramon's cost reduction, Biyomon (BT13-010) no longer digivolves without returning Kristy Damon, and Tapirmon (BT15-033) and Mantaraymon (BT16-022) effects are no longer inherited.",
@@ -1418,7 +1418,7 @@
   "releases.1.80.0-beta.fix.trashSourceCard": {
     "en": "A card that activates an effect from the trash now keeps its parallel art and can be zoomed by hovering it.",
     "pt-BR": "Uma carta que ativa um efeito a partir do descarte agora mantém a arte paralela e pode ser ampliada ao passar o mouse.",
-    "es": "Una carta que activa un efecto desde la basura ahora conserva su arte paralelo y se puede ampliar al pasar el ratón.",
+    "es": "Una carta que activa un efecto desde la papelera ahora conserva su arte paralelo y se puede ampliar al pasar el ratón.",
     "it": "Una carta che attiva un effetto dagli scarti ora mantiene la sua arte parallela e si può ingrandire passandoci sopra con il mouse."
   },
   "releases.1.79.0-beta.summary": {
@@ -2132,7 +2132,7 @@
   "releases.1.68.0-beta.fix.inheritedOnDeletion": {
     "en": "An inherited [On Deletion] still activates after you play its digivolution card from the trash with another [On Deletion], for example Crowmon under Ravemon (BT27-083).",
     "pt-BR": "Um [Ao Ser Apagado] herdado continua ativando depois que você joga a carta de digivolução dele do lixo com outro [Ao Ser Apagado], por exemplo Crowmon sob Ravemon (BT27-083).",
-    "es": "Un [Al Ser Eliminado] heredado sigue activándose después de jugar su carta de digievolución desde la basura con otro [Al Ser Eliminado], por ejemplo Crowmon bajo Ravemon (BT27-083).",
+    "es": "Un [Al Ser Eliminado] heredado sigue activándose después de jugar su carta de digievolución desde la papelera con otro [Al Ser Eliminado], por ejemplo Crowmon bajo Ravemon (BT27-083).",
     "it": "Un [Quando viene eliminato] ereditato si attiva ancora dopo che giochi la sua carta di digievoluzione dagli scarti con un altro [Quando viene eliminato], per esempio Crowmon sotto Ravemon (BT27-083)."
   },
   "releases.1.68.0-beta.fix.decisionWindows": {
@@ -2642,7 +2642,7 @@
   "releases.1.55.0-beta.fix.creepymonX": {
     "en": "When several BT24-078 Creepymon (X Antibody) trigger from the trash on one attack, only the copy that digivolves now trashes a security card.",
     "pt-BR": "Quando várias BT24-078 Creepymon (X Antibody) ativam do lixo no mesmo ataque, agora só a cópia que digivolve descarta uma carta de segurança.",
-    "es": "Cuando varias BT24-078 Creepymon (X Antibody) se activan desde la basura en un mismo ataque, ahora solo la copia que digievoluciona descarta una carta de seguridad.",
+    "es": "Cuando varias BT24-078 Creepymon (X Antibody) se activan desde la papelera en un mismo ataque, ahora solo la copia que digievoluciona descarta una carta de seguridad.",
     "it": "Quando più BT24-078 Creepymon (X Antibody) si attivano dagli scarti nello stesso attacco, ora solo la copia che digievolve scarta una carta di sicurezza."
   },
   "releases.1.54.0-beta.summary": {
@@ -3836,7 +3836,7 @@
   "releases.1.40.4-beta.fix.cards": {
     "en": "ZeigGreymon places Greymon and MailBirdramon under the same General Tamer, and inherited On Deletion effects still activate after their card leaves the trash, as the official rulings state.",
     "pt-BR": "ZeigGreymon coloca Greymon e MailBirdramon sob o mesmo Tamer General, e efeitos herdados de Ao Ser Deletado ainda ativam depois que sua carta sai do lixo, como determinam as regras oficiais.",
-    "es": "ZeigGreymon coloca a Greymon y MailBirdramon bajo el mismo Tamer General, y los efectos heredados Al Ser Eliminado siguen activándose después de que su carta salga de la basura, como indican las resoluciones oficiales.",
+    "es": "ZeigGreymon coloca a Greymon y MailBirdramon bajo el mismo Tamer General, y los efectos heredados Al Ser Eliminado siguen activándose después de que su carta salga de la papelera, como indican las resoluciones oficiales.",
     "it": "ZeigGreymon mette Greymon e MailBirdramon sotto lo stesso Domatore General, e gli effetti ereditati Alla Cancellazione si attivano ancora dopo che la loro carta lascia gli scarti, come stabiliscono le regole ufficiali."
   },
   "releases.1.40.4-beta.fix.connection": {
@@ -7406,7 +7406,7 @@
   "releases.1.21.0-beta.fix.table": {
     "en": "Fixed a security check that stayed on screen, battles that played before [When Attacking] effects, a freeze after Options used from the trash, and the Opponent field badge covering notices.",
     "pt-BR": "Corrigidos uma checagem de segurança que ficava na tela, batalhas exibidas antes dos efeitos [Ao Atacar], um travamento após Options usadas da lixeira e o selo de campo do oponente cobrindo avisos.",
-    "es": "Se corrigieron una revisión de seguridad que quedaba en pantalla, batallas mostradas antes de los efectos [Al Atacar], un bloqueo tras Options usadas desde la basura y la insignia de campo del oponente tapando avisos.",
+    "es": "Se corrigieron una revisión de seguridad que quedaba en pantalla, batallas mostradas antes de los efectos [Al Atacar], un bloqueo tras Options usadas desde la papelera y la insignia de campo del oponente tapando avisos.",
     "it": "Corretti un controllo di sicurezza che restava sullo schermo, battaglie mostrate prima degli effetti [Quando Attacca], un blocco dopo le Option usate dal cestino e il badge del campo avversario che copriva gli avvisi."
   },
   "releases.1.21.0-beta.fix.privacy": {
