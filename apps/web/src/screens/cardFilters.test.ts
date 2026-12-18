@@ -38,6 +38,15 @@ it.each([
   expect(matchesTraitOrAttributeFilter(card, "missing-trait")).toBe(false);
 });
 
+it.each([
+  ["ST23-13", "tb"],
+  ["BT16-102", "night"],
+])("ignores a trait query on %s that only matches inside a word (%s)", (cardId, query) => {
+  const card = allCards().find((candidate) => candidate.cardId === cardId)!;
+
+  expect(matchesTraitOrAttributeFilter(card, query)).toBe(false);
+});
+
 describe("card search box", () => {
   it("finds Makoto and other Glowing Dawn cards by traits absent from their effects", () => {
     const cards = allCards().filter(({ cardId }) => ["BT26-095", "ST23-14", "BT1-009"].includes(cardId));
