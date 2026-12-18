@@ -280,6 +280,23 @@ export function ReplayPlayer({
   }, [historyOpen]);
 
   useEffect(() => {
+    const shortcut = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (isTextEntry(event.target)) return;
+      if (event.code === "Space") {
+        if (activatesOnSpace(event.target)) return;
+        event.preventDefault();
+        togglePlay();
+      } else if (event.code === "KeyV") {
+        event.preventDefault();
+        setControlsVisible((visible) => !visible);
+      }
+    };
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  });
+
+  useEffect(() => {
     if (pendingJump.current === undefined) return;
     const timeout = setTimeout(() => {
       const start = pendingJump.current;
@@ -513,6 +530,7 @@ export function ReplayPlayer({
           title={t(controlsVisible ? "replay.controlsHide" : "replay.controlsShow")}
           aria-expanded={controlsVisible}
           aria-controls="replay-controls"
+          aria-keyshortcuts="V"
           onClick={() => setControlsVisible((visible) => !visible)}
         >
           <Icons.PlayCircle size={20} />
@@ -554,6 +572,7 @@ export function ReplayPlayer({
               className="replay-controls__icon replay-controls__play"
               onClick={togglePlay}
               aria-pressed={playing}
+              aria-keyshortcuts="Space"
               aria-label={t(playing ? "replay.pause" : "replay.play")}
               title={t(playing ? "replay.pause" : "replay.play")}
             >
@@ -700,5 +719,17 @@ export function ReplayPlayer({
         </div>
       </ReplayControls>
     </section>
+  );
+}
+
+function isTextEntry(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  return target.isContentEditable || target.closest("input, textarea, select") !== null;
+}
+
+function activatesOnSpace(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  return (
+    target.closest("button, summary, [role='button'], [role='switch'], [role='slider'], [role='checkbox']") !== null
   );
 }

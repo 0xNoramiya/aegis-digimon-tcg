@@ -295,3 +295,27 @@ it("accepts spectator replays with or without recorded hands", () => {
   expect(validateReplay({ ...spectator, visibleHandSeats: [0, 1] })).toBe(true);
   expect(validateReplay({ ...spectator, visibleHandSeats: [1, 1] })).toBe(false);
 });
+
+it("plays and pauses with Space and toggles the controls with V", () => {
+  renderPlayer(buildReplay());
+  fireEvent.keyDown(document.body, { key: " ", code: "Space" });
+  expect(screen.getByRole("button", { name: "Pause" }).getAttribute("aria-pressed")).toBe("true");
+  fireEvent.keyDown(document.body, { key: " ", code: "Space" });
+  expect(screen.getByRole("button", { name: "Play" }).getAttribute("aria-pressed")).toBe("false");
+  fireEvent.keyDown(document.body, { key: "v", code: "KeyV" });
+  expect(screen.queryByRole("button", { name: "Play" })).toBeNull();
+  fireEvent.keyDown(document.body, { key: "v", code: "KeyV" });
+  expect(screen.getByRole("button", { name: "Play" })).toBeTruthy();
+});
+
+it("leaves replay shortcuts to text fields and focused buttons", () => {
+  renderPlayer(buildReplay());
+  const field = document.createElement("input");
+  document.body.append(field);
+  fireEvent.keyDown(field, { key: "v", code: "KeyV" });
+  fireEvent.keyDown(field, { key: " ", code: "Space" });
+  expect(screen.getByRole("button", { name: "Play" }).getAttribute("aria-pressed")).toBe("false");
+  field.remove();
+  fireEvent.keyDown(screen.getByRole("button", { name: "Play" }), { key: " ", code: "Space" });
+  expect(screen.getByRole("button", { name: "Play" }).getAttribute("aria-pressed")).toBe("false");
+});
