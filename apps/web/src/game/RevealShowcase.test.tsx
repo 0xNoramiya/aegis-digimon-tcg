@@ -8,6 +8,7 @@ import { I18nProvider } from "../i18n";
 import { CardOpenerProvider } from "./cardLinks";
 import { RevealShowcase } from "./RevealShowcase";
 import type { RevealShowcase as RevealShowcaseModel } from "./match/present/revealShowcases";
+import type { RevealPreview } from "@/game/useLingeringRevealPreview";
 
 const showcase: RevealShowcaseModel = {
   key: 1,
@@ -20,17 +21,28 @@ const showcase: RevealShowcaseModel = {
 function renderRow({
   onOpenCard = vi.fn<(cardId: string, artId?: string) => void>(),
   onHoldChange = vi.fn<(held: boolean) => void>(),
+  onPreviewChange = vi.fn<(preview: RevealPreview | null) => void>(),
   cardDetailOpen = false,
 } = {}) {
   const view = (detailOpen: boolean) => (
     <I18nProvider>
       <CardOpenerProvider onOpenCard={onOpenCard}>
-        <RevealShowcase showcase={showcase} cardDetailOpen={detailOpen} onHoldChange={onHoldChange} />
+        <RevealShowcase
+          showcase={showcase}
+          cardDetailOpen={detailOpen}
+          onHoldChange={onHoldChange}
+          onPreviewChange={onPreviewChange}
+        />
       </CardOpenerProvider>
     </I18nProvider>
   );
   const rendered = render(view(cardDetailOpen));
-  return { onOpenCard, onHoldChange, rerender: (detailOpen: boolean) => rendered.rerender(view(detailOpen)) };
+  return {
+    onOpenCard,
+    onHoldChange,
+    onPreviewChange,
+    rerender: (detailOpen: boolean) => rendered.rerender(view(detailOpen)),
+  };
 }
 
 function revealedCards() {
@@ -82,19 +94,23 @@ describe("RevealShowcase", () => {
     expect(screen.queryByTestId("card-zoom-preview")).toBeNull();
   });
 
-  it("holds the row while hovered and lets it go when the pointer leaves", () => {
-    const { onHoldChange } = renderRow();
+  it("reports the hovered card's preview so it can outlive the row", () => {
+    const { onPreviewChange } = renderRow();
     fireEvent.pointerEnter(revealedCards()[0]!, { pointerType: "mouse" });
-    expect(onHoldChange).toHaveBeenLastCalledWith(true);
-    expect(screen.getByTestId("reveal-showcase").dataset.held).toBe("true");
+    act(() => {
+      window.dispatchEvent(Object.assign(new Event("pointermove"), { pointerType: "mouse", clientX: 40, clientY: 60 }));
+    });
+    expect(onPreviewChange).toHaveBeenLastCalledWith({ cardId: "BT1-009", artId: "BT1-009-P1", x: 40, y: 60 });
     fireEvent.pointerLeave(revealedCards()[0]!, { pointerType: "mouse" });
-    expect(onHoldChange).toHaveBeenLastCalledWith(false);
+    expect(onPreviewChange).toHaveBeenLastCalledWith(null);
   });
 
-  it("holds a row that mounted under a resting pointer once the pointer moves", () => {
+  it("keeps the match moving while the pointer rests on a card", () => {
     const { onHoldChange } = renderRow();
+    fireEvent.pointerEnter(revealedCards()[0]!, { pointerType: "mouse" });
     fireEvent.pointerMove(revealedCards()[0]!, { pointerType: "mouse" });
-    expect(onHoldChange).toHaveBeenLastCalledWith(true);
+    expect(onHoldChange).not.toHaveBeenCalledWith(true);
+    expect(screen.getByTestId("reveal-showcase").dataset.held).toBeUndefined();
   });
 
   it("holds the row while a card detail opened from it stays open", () => {

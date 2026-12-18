@@ -75,9 +75,18 @@ export function matchesTraitOrAttributeFilter(
   if (!normalizedQuery) return true;
   return (
     [...(card.forms ?? []), ...(card.types ?? []), ...(card.attributes ?? [])].some((value) =>
-      value.toLowerCase().includes(normalizedQuery),
+      containsAtWordStart(value.toLowerCase(), normalizedQuery),
     ) || isCardInQueriedFieldGroup({ card, query })
   );
+}
+
+const WORD_CHARACTER = /[\p{L}\p{N}]/u;
+
+function containsAtWordStart(value: string, query: string): boolean {
+  for (let index = value.indexOf(query); index !== -1; index = value.indexOf(query, index + 1)) {
+    if (index === 0 || !WORD_CHARACTER.test(value[index - 1]!)) return true;
+  }
+  return false;
 }
 
 export type CardSearchMatch = "name" | "text" | "none";
