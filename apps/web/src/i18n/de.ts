@@ -1701,6 +1701,7 @@ const interfaceMessages = {
   "overlay.activatePartitionPrompt": "Möchten Sie ＜Partition＞ aktivieren?",
   "overlay.activateBlitzPrompt": "Möchten Sie ＜Blitz＞ aktivieren?",
   "overlay.digivolveHostPrompt": "Wählen Sie die Karte, die digitieren soll.",
+  "overlay.linkRecipientPrompt": "Wählen Sie das Digimon, mit dem {card} verlinkt wird ({position} von {total}).",
   "overlay.armorPurgePrompt": "＜Armor Purge＞ einsetzen?",
   "overlay.attackAlreadyResolving": "Solange dieser Angriff abgehandelt wird, kann kein weiterer Angriff beginnen.",
   "overlay.deckTop": "Oben auf dem Deck",

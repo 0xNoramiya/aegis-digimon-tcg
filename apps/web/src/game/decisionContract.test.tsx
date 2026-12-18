@@ -81,6 +81,7 @@ const OPTION_CONSUMERS: Record<DecisionOptionKey, string | null> = {
   targetFate: "pendingFate.ts",
   affectedPermanentIds: "pendingFate.ts",
   promptKey: "overlay/choice/DecisionOverlay.tsx",
+  linkCard: "overlay/choice/DecisionOverlay.tsx",
   // Tells an automated seat that an empty selection forfeits the clause; the human UI
   // already offers the same No Selection answer for every min-0 prompt.
   purpose: "decisionPresentation.ts",

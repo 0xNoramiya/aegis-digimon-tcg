@@ -309,9 +309,15 @@ export function DecisionOverlay({
             ? t("overlay.activateBlitzPrompt")
             : request.options?.promptKey === "digivolveHost"
               ? t("overlay.digivolveHostPrompt")
-              : !specificPrompt || (sourceCardId && specificPrompt === getCardName(sourceCardId))
-                ? genericPrompt
-                : specificPrompt;
+              : request.options?.linkCard
+                ? t("overlay.linkRecipientPrompt", {
+                    card: getCardName(request.options.linkCard.cardId),
+                    position: request.options.linkCard.position,
+                    total: request.options.linkCard.total,
+                  })
+                : !specificPrompt || (sourceCardId && specificPrompt === getCardName(sourceCardId))
+                  ? genericPrompt
+                  : specificPrompt;
 
   // Older decisions may carry their only effect description in the question.
   // Keep that context in the body while all activations share the same heading.

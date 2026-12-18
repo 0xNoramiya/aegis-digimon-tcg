@@ -194,7 +194,8 @@ function buildSeatScopedApi(
         allowedTargetCombinations?: string[][];
         canReturnToConfirmation?: boolean;
         maxTotalDP?: number;
-        promptKey?: "digivolveHost";
+        promptKey?: "digivolveHost" | "linkRecipient";
+        linkCard?: { cardId: string; position: number; total: number };
       },
     ): Promise<string[]> {
       const min = pickMinimum(ctx, opts.min, opts.max);
@@ -220,6 +221,7 @@ function buildSeatScopedApi(
             : {}),
           ...(opts.maxTotalDP !== undefined ? { maxTotalDP: opts.maxTotalDP } : {}),
           ...(opts.promptKey !== undefined ? { promptKey: opts.promptKey } : {}),
+          ...(opts.linkCard !== undefined ? { linkCard: opts.linkCard } : {}),
           // What the running action will do to whatever is picked here, so the board
           // can badge a chosen target rather than parse the prompt's English.
           ...(ctx.activeTargetFate !== undefined ? { targetFate: ctx.activeTargetFate } : {}),
