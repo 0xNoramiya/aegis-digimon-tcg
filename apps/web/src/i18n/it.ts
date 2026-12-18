@@ -455,7 +455,7 @@ const interfaceMessages = {
   "game.leaveConfirmTitle": "Lasciare questa partita?",
   "game.leaveConfirmBody": "Se esci, la partita termina e conta come una sconfitta.",
   "game.leaveConfirmAbandonNote":
-    "Arrendersi chiude subito la partita; disconnettersi senza arrendersi comporta una pausa di matchmaking.",
+    "Arrendersi chiude subito la partita; chiudere la scheda o il browser senza arrendersi comporta una pausa di matchmaking.",
   "library.japaneseArt": "{label}, edizione giapponese",
   "library.koreanArt": "{label}, edizione coreana",
   "library.chineseArt": "{label}, edizione cinese",

@@ -1130,7 +1130,7 @@ export const en = {
   "game.leaveConfirmTitle": "Leave this match?",
   "game.leaveConfirmBody": "Leaving ends the match and counts as a loss.",
   "game.leaveConfirmAbandonNote":
-    "Surrendering cleanly ends the match immediately; disconnecting without surrendering incurs a matchmaking cooldown.",
+    "Surrendering cleanly ends the match immediately; closing the tab or browser without surrendering incurs a matchmaking cooldown.",
   "game.stats.turns": "Turns",
   "game.stats.duration": "Duration",
   "game.stats.oppBoard": "Opp. board",

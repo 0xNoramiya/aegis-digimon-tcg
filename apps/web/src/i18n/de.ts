@@ -1423,7 +1423,7 @@ const interfaceMessages = {
   "game.leaveConfirmTitle": "Dieses Match verlassen?",
   "game.leaveConfirmBody": "Das Verlassen beendet das Match und zählt als Niederlage.",
   "game.leaveConfirmAbandonNote":
-    "Aufgeben beendet das Match sofort; Trennen ohne Aufgabe führt zu einer Matchmaking-Sperre.",
+    "Aufgeben beendet das Match sofort; Schließen des Tabs oder Browsers ohne Aufgabe führt zu einer Matchmaking-Sperre.",
   "game.stats.turns": "Züge",
   "game.stats.duration": "Dauer",
   "game.stats.oppBoard": "Feld Gegner",

@@ -1121,7 +1121,7 @@ export const es: Record<keyof typeof en, string> = {
   "game.leaveConfirmTitle": "¿Salir de esta partida?",
   "game.leaveConfirmBody": "Salir termina la partida y cuenta como derrota.",
   "game.leaveConfirmAbandonNote":
-    "Rendirse termina la partida al instante; desconectarse sin rendirse aplica una espera de emparejamiento.",
+    "Rendirse termina la partida al instante; cerrar la pestaña o el navegador sin rendirse aplica una espera de emparejamiento.",
   "game.stats.turns": "Turnos",
   "game.stats.duration": "Duración",
   "game.stats.oppBoard": "Mesa rival",

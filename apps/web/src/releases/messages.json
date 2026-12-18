@@ -1,4 +1,16 @@
 {
+  "releases.1.89.23-beta.summary": {
+    "en": "The matchmaking wait for abandoning a match no longer applies when your connection drops.",
+    "pt-BR": "A espera de pareamento por abandonar uma partida não se aplica mais quando sua conexão cai.",
+    "es": "La espera de emparejamiento por abandonar una partida ya no se aplica cuando se cae tu conexión.",
+    "it": "L’attesa per cercare partita dopo un abbandono non si applica più quando cade la connessione."
+  },
+  "releases.1.89.23-beta.fix.abandonCooldown": {
+    "en": "The matchmaking wait for abandoning a match now applies only when you close the tab or browser without surrendering. If your internet drops and you don’t reconnect in time, you still lose the match, but you no longer have to wait to queue again.",
+    "pt-BR": "A espera de pareamento por abandonar uma partida agora só se aplica quando você fecha a aba ou o navegador sem se render. Se sua internet cair e você não reconectar a tempo, você ainda perde a partida, mas não precisa mais esperar para entrar na fila de novo.",
+    "es": "La espera de emparejamiento por abandonar una partida ahora solo se aplica cuando cierras la pestaña o el navegador sin rendirte. Si se cae tu internet y no te reconectas a tiempo, igual pierdes la partida, pero ya no tienes que esperar para volver a la cola.",
+    "it": "L’attesa per cercare partita dopo un abbandono ora si applica solo quando chiudi la scheda o il browser senza arrenderti. Se cade la connessione e non ti riconnetti in tempo, perdi comunque la partita, ma non devi più aspettare per rimetterti in coda."
+  },
   "releases.1.89.22-beta.summary": {
     "en": "Private rooms can show both hands to spectators, cards taken from the trash are now shown, and leaving matches without surrendering now has a cooldown.",
     "pt-BR": "Salas privadas podem mostrar as duas mãos aos espectadores, as cartas tiradas do lixo agora são mostradas, e sair de partidas sem se render agora gera um tempo de espera.",

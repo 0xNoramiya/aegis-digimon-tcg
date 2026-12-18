@@ -1133,7 +1133,7 @@ export const ptBR: Record<keyof typeof en, string> = {
   "game.leaveConfirmTitle": "Sair desta partida?",
   "game.leaveConfirmBody": "Sair encerra a partida e conta como derrota.",
   "game.leaveConfirmAbandonNote":
-    "Render-se encerra a partida na hora; desconectar sem se render aplica espera no pareamento.",
+    "Render-se encerra a partida na hora; fechar a aba ou o navegador sem se render aplica espera no pareamento.",
   "game.stats.turns": "Turnos",
   "game.stats.duration": "Duração",
   "game.stats.oppBoard": "Mesa do opon.",
