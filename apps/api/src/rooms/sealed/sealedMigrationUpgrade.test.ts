@@ -23,7 +23,7 @@ for (const missing of [null, "058-optional-ranked-region"]) {
     try {
       await admin.query(`CREATE SCHEMA ${schema}`);
       const privateRegistry = migrations.slice(0, -1).filter((migration) => migration.id !== missing);
-      expect(privateRegistry.at(-1)?.id).toBe("068-private-sealed-results");
+      expect(privateRegistry.at(-1)?.id).toBe("075-private-sealed-results");
       expect(await runMigrations(pool, privateRegistry)).toEqual(privateRegistry.map((migration) => migration.id));
       const seriesId = randomUUID();
       const gameId = randomUUID();

@@ -46,6 +46,7 @@ it("skips every database migration body before allocating a pool when its URL is
     "applies canonical sealed migrations on an upstream 060 upgrade",
     "applies canonical sealed migrations on an upstream 063 upgrade",
     "applies canonical sealed migrations on an upstream 066 upgrade",
+    "applies canonical sealed migrations on an upstream 073 upgrade",
   ]);
   const skipped = new Error("Skipped before allocation");
   for (const test of database) {
