@@ -50,7 +50,7 @@ export async function startTournament({
     };
   }
   if (tournament.sealedConfiguration) {
-    await expireSealedBuilding({ accounts, tournamentId, now });
+    await expireSealedBuilding({ accounts, participants, tournamentId, now });
   }
   const closed = await participants.closeCheckIn({ tournamentId, now });
   if (!closed.ok) {

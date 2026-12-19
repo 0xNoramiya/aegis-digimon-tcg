@@ -1,10 +1,11 @@
 import type { AccountStore } from "#api/accounts/AccountStore";
+import type { ParticipantStore } from "#api/tournaments/participants/ParticipantStore";
 import type { SwissProgram } from "#api/tournaments/swiss/SwissProgram";
 import { expireSealedBuilding } from "#api/tournaments/sealed/expireSealedBuilding";
 
-type Params = { accounts: AccountStore; swiss: SwissProgram; now: number };
+type Params = { accounts: AccountStore; participants: ParticipantStore; swiss: SwissProgram; now: number };
 
-export async function sweepSealedPreparation({ accounts, swiss, now }: Params): Promise<number> {
+export async function sweepSealedPreparation({ accounts, participants, swiss, now }: Params): Promise<number> {
   await accounts.ensureReady();
   let started = 0;
   let cursor: string | null = null;
@@ -16,7 +17,7 @@ export async function sweepSealedPreparation({ accounts, swiss, now }: Params): 
       )
     ).rows;
     for (const event of events) {
-      await expireSealedBuilding({ accounts, tournamentId: event.id, now });
+      await expireSealedBuilding({ accounts, participants, tournamentId: event.id, now });
       if (
         (await accounts.tournament(event.id))?.status === "check_in" &&
         (await swiss.startTournamentProgram(event.id, now)).ok

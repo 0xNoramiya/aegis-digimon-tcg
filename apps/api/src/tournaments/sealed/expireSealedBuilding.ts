@@ -1,9 +1,14 @@
+import { TournamentCancellationReason } from "@aegis/shared/tournaments/TournamentCancellationReason";
 import type { AccountStore } from "#api/accounts/AccountStore";
 import { appendTournamentEvent } from "#api/tournaments/audit/TournamentEventLog";
+import type { ParticipantStore } from "#api/tournaments/participants/ParticipantStore";
 
-type Params = { accounts: AccountStore; tournamentId: string; now: number };
+type Params = { accounts: AccountStore; participants: ParticipantStore; tournamentId: string; now: number };
 
-export async function expireSealedBuilding({ accounts, tournamentId, now }: Params): Promise<void> {
+const REASON = TournamentCancellationReason.BELOW_MINIMUM.value;
+
+export async function expireSealedBuilding({ accounts, participants, tournamentId, now }: Params): Promise<void> {
+  let belowMinimum = false;
   await accounts.ensureReady();
   const client = await accounts.pool.connect();
   try {
@@ -46,21 +51,7 @@ export async function expireSealedBuilding({ accounts, tournamentId, now }: Para
           )
         ).rows[0]!.count,
       );
-      if (count < 2) {
-        await client.query("UPDATE tournaments SET status='cancelled' WHERE id=$1", [tournamentId]);
-        await appendTournamentEvent(client, {
-          tournamentId,
-          actorKind: "system",
-          actorId: "system",
-          command: "cancel_tournament",
-          commandId: `sealed_below_minimum:${tournamentId}`,
-          reason: "Fewer than two legal ready entrants at the build deadline",
-          reasonCode: "below_minimum",
-          subjectKind: "tournament",
-          subjectId: tournamentId,
-          now,
-        });
-      }
+      belowMinimum = count < 2;
     }
     await client.query("COMMIT");
   } catch (error) {
@@ -69,4 +60,28 @@ export async function expireSealedBuilding({ accounts, tournamentId, now }: Para
   } finally {
     client.release();
   }
+  if (!belowMinimum) {
+    return;
+  }
+  await participants.cancelTournament({
+    tournamentId,
+    reason: REASON,
+    now,
+    audit: async (auditClient, before) => {
+      await appendTournamentEvent(auditClient, {
+        tournamentId,
+        actorKind: "system",
+        actorId: "system",
+        command: "cancel_tournament",
+        commandId: `sealed_below_minimum:${tournamentId}`,
+        reason: "Fewer than two legal ready entrants at the build deadline",
+        reasonCode: REASON,
+        subjectKind: "tournament",
+        subjectId: tournamentId,
+        before: { status: before.status },
+        after: { status: "cancelled" },
+        now,
+      });
+    },
+  });
 }

@@ -12,6 +12,7 @@ import express from "express";
 import type { AddressInfo } from "node:net";
 import { installAccountRoutes } from "#api/accounts/routes";
 import { sweepSealedPreparation } from "#api/tournaments/sealed/sweepSealedPreparation";
+import { expireUnstartedTournaments } from "#api/tournaments/lifecycle/expireUnstartedTournaments";
 import { randomUUID } from "node:crypto";
 import { Pool } from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -390,13 +391,36 @@ it("drops unready entrants on the durable build deadline and never creates a rep
     const owner = { tournamentId: event.id, accountId: player.id, now };
     expect((await sealed.ready({ ...owner, ...chooseDeck((await sealed.getOwnPool(owner))!) })).ok).toBe(true);
   }
-  await sweepSealedPreparation({ accounts, swiss, now: now + 1_800_000 });
+  await sweepSealedPreparation({ accounts, participants, swiss, now: now + 1_800_000 });
   const roster = await participants.participants(event.id);
   expect(roster.find((player) => player.accountId === players[2]!.id)).toMatchObject({
     status: "dropped",
     deckSnapshot: null,
   });
   expect((await accounts.tournament(event.id))!.status).toBe("in_progress");
+});
+
+it("cancels below the minimum at the build deadline through the standard cancellation", async () => {
+  const { event, players } = await buildEvent(2);
+  const owner = { tournamentId: event.id, accountId: players[0]!.id, now };
+  expect((await sealed.ready({ ...owner, ...chooseDeck((await sealed.getOwnPool(owner))!) })).ok).toBe(true);
+  await sweepSealedPreparation({ accounts, participants, swiss, now: now + 1_800_000 });
+  expect((await accounts.tournament(event.id))!.status).toBe("cancelled");
+  const roster = await participants.participants(event.id);
+  expect(roster.map((player) => player.status)).toEqual(["dropped", "dropped"]);
+  const audit = await pool.query<{ reason_code: string; before_state: unknown }>(
+    "SELECT reason_code,before_state FROM tournament_events WHERE tournament_id=$1 AND command='cancel_tournament'",
+    [event.id],
+  );
+  expect(audit.rows).toEqual([{ reason_code: "below_minimum", before_state: { status: "check_in" } }]);
+});
+
+it("leaves a Sealed event in deck building to its own deadline instead of the organizer no-show sweep", async () => {
+  const { event } = await buildEvent(2);
+  await pool.query("UPDATE tournaments SET auto_start=false WHERE id=$1", [event.id]);
+  const late = now + 3 * 24 * 60 * 60 * 1000;
+  await expireUnstartedTournaments({ accounts, participants, now: late });
+  expect((await accounts.tournament(event.id))!.status).toBe("check_in");
 });
 
 it("serializes sideboard ready with authorization and refuses midgame changes", async () => {
@@ -755,9 +779,9 @@ it("sweeps beyond twenty pending preparations without starving later ready or ex
     now + 2000000,
     [laterReady.event.id, laterExpired.event.id],
   ]);
-  await sweepSealedPreparation({ accounts, swiss, now });
+  await sweepSealedPreparation({ accounts, participants, swiss, now });
   expect((await accounts.tournament(laterReady.event.id))!.status).toBe("in_progress");
-  await sweepSealedPreparation({ accounts, swiss, now: now + 2000001 });
+  await sweepSealedPreparation({ accounts, participants, swiss, now: now + 2000001 });
   expect((await accounts.tournament(laterExpired.event.id))!.status).toBe("cancelled");
   for (const event of earlier) {
     expect((await accounts.tournament(event.event.id))!.status).toBe("cancelled");
