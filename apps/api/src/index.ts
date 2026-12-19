@@ -305,7 +305,11 @@ async function runSweeps(now: number): Promise<number> {
       "expire_unstarted",
       () => expireUnstartedTournaments({ accounts: accountStore, participants: participantStore, now }),
     ],
-    ["sealed_preparation", () => sweepSealedPreparation({ accounts: accountStore, participants: participantStore, swiss: swissProgram, now })],
+    [
+      "sealed_preparation",
+      () =>
+        sweepSealedPreparation({ accounts: accountStore, participants: participantStore, swiss: swissProgram, now }),
+    ],
     ["swiss", () => swissProgram.sweepOpenTournaments(now)],
     ["top_cut", () => topCutProgram.sweepFrozenSwissPhases(now)],
     ["bracket_rounds", () => eliminationStore.sweepAutomaticRounds(now)],
