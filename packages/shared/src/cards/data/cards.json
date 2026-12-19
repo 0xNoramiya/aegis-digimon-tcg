@@ -114759,6 +114759,75 @@
     "imageId": "EX14-067"
   },
   {
+    "cardId": "EX14-069",
+    "set": "EX14",
+    "rarity": "U",
+    "maxCountInDeck": 4,
+    "nameEn": "Ami Kitajima",
+    "nameJp": "北島アミ",
+    "colors": ["Yellow"],
+    "kinds": ["Tamer"],
+    "playCost": 3,
+    "dp": 0,
+    "evoCosts": [],
+    "types": ["TERMINAL", "NEXT"],
+    "effectText": "[On Play] Reveal the top 3 cards of your deck. Add 1 card with the [TERMINAL] trait among them to the hand. Return the rest to the bottom of the deck.\n[Main] By returning this Tamer to the bottom of the deck, you may play 1 [TERMINAL] trait card from your hand with the cost reduced by 2.",
+    "securityEffectText": "[Security] Play this card without paying the cost.",
+    "imageId": "EX14-069"
+  },
+  {
+    "cardId": "EX14-075",
+    "set": "EX14",
+    "rarity": "U",
+    "maxCountInDeck": 4,
+    "nameEn": "Norn Mikihara",
+    "nameJp": "美樹原ノルン",
+    "colors": ["White"],
+    "kinds": ["Tamer"],
+    "playCost": 4,
+    "dp": 0,
+    "evoCosts": [],
+    "types": ["TERMINAL", "NEXT"],
+    "effectText": "[Start of Your Turn] If you have 2 or less memory, set it to 3.\n[Your Turn] When any of your other [TERMINAL] trait Digimon or Tamers are played, by suspending this Tamer, you may play or use 1 [TERMINAL] trait Digimon card or Option card from your hand. Reduce this effect's cost by 1 for each color your [TERMINAL] trait Digimon and Tamers have.\n[Rule] Name: Also treated as [King Drasil_7D6].",
+    "securityEffectText": "[Security] Play this card without paying the cost.",
+    "imageId": "EX14-075"
+  },
+  {
+    "cardId": "EX14-076",
+    "set": "EX14",
+    "rarity": "SEC",
+    "maxCountInDeck": 4,
+    "nameEn": "ShineGreymon: Ruin Mode",
+    "nameJp": "シャイングレイモン：ルインモード",
+    "colors": ["Yellow", "Purple", "Red"],
+    "kinds": ["Digimon"],
+    "level": 7,
+    "playCost": 15,
+    "dp": 15000,
+    "evoCosts": [
+      {
+        "color": "Yellow",
+        "level": 6,
+        "memoryCost": 5
+      },
+      {
+        "color": "Purple",
+        "level": 6,
+        "memoryCost": 5
+      },
+      {
+        "color": "Red",
+        "level": 6,
+        "memoryCost": 5
+      }
+    ],
+    "forms": ["Mega"],
+    "attributes": ["Vaccine"],
+    "types": ["Light Dragon", "DATA SQUAD"],
+    "effectText": "[Digivolve] Lv.6 w/[DATA SQUAD] trait: Cost 5\n＜Rush＞ ＜Piercing＞ ＜Execute＞\n[On Play] [When Digivolving] 1 of your opponent's Digimon on the field gets -15000 DP until their turn ends.\n[On Deletion] You may hatch in your breeding area. Then, 1 of your Digimon in the breeding area may digivolve into a Digimon card with [Agumon] or [Greymon] in its name or the [DATA SQUAD] trait in the hand without paying the cost.\n＜Assembly -6＞ [ShineGreymon] × [RizeGreymon] × [GeoGreymon] × [Agumon]",
+    "imageId": "EX14-076"
+  },
+  {
     "cardId": "BT28-039",
     "set": "BT28",
     "rarity": "SR",
