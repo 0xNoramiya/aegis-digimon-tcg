@@ -1,4 +1,5 @@
 import { useTamerGrouping } from "@/design/tamerGrouping/useTamerGrouping";
+import { useOptionGrouping } from "@/design/optionGrouping/useOptionGrouping";
 import { ArenaInputRegion } from "@/game/input/ArenaInputRegion";
 /* The viewer's half of the battle area.
 
@@ -60,6 +61,7 @@ export function ViewerBattleRow({
   const fieldLayout = useFieldLayout();
   const arena3d = useContext(Arena3dFieldContext);
   const groupIdenticalTamers = useTamerGrouping();
+  const groupIdenticalOptions = useOptionGrouping();
   const isSuspended = (p: Permanent) => p.isSuspended || chrome.heldSuspendedIds.has(p.permanentId);
   const playOrder = new Map(permanents.map((permanent, index) => [permanent.permanentId, index]));
   const rowStyle: CSSProperties = {
@@ -152,6 +154,7 @@ export function ViewerBattleRow({
   const buildArrangement = () =>
     arrangeField(permanents, {
       groupIdenticalTamers,
+      groupIdenticalOptions,
       isSuspended,
       isSingledOut: (p) =>
         isSingledOut(p, chrome) ||

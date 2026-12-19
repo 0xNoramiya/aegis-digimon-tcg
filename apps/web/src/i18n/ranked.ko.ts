@@ -17,6 +17,12 @@ export const rankedKo = {
     "랭크 테스트 시즌입니다. Elo와 보상은 실제로 적용되며 시즌 1로 이어집니다. 규칙은 여러분의 피드백에 따라 바뀔 수 있습니다.",
   "ranked.season.leaderboard": "순위표",
   "ranked.season.matchups": "상성",
+  "ranked.personalMatchups.title": "내 상성",
+  "ranked.personalMatchups.hint":
+    "위에서 고른 출처와 기간 동안, 내 아키타입(행)별 상대 아키타입(열)에 대한 승률입니다.",
+  "ranked.personalMatchups.empty": "이 기간에는 아직 게임이 없습니다.",
+  "ranked.personalMatchups.corner": "내 덱",
+  "ranked.personalMatchups.record": "{wins}승 {losses}패 {draws}무",
   "ranked.season.rewards": "보상",
   "ranked.season.format": "포맷",
   "ranked.season.player": "플레이어",

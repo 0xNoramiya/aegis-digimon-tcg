@@ -18,6 +18,12 @@ export const rankedDe = {
     "Dies ist die Testsaison von Ranked. Ihr Elo und Ihre Belohnungen sind echt und bleiben in Saison 1 erhalten. Die Regeln können sich durch Ihr Feedback ändern.",
   "ranked.season.leaderboard": "Rangliste",
   "ranked.season.matchups": "Matchups",
+  "ranked.personalMatchups.title": "Ihre Matchups",
+  "ranked.personalMatchups.hint":
+    "Ihre Siegquote mit jedem Archetyp (Zeilen) gegen jeden gegnerischen Archetyp (Spalten) für Herkunft und Zeitraum oben.",
+  "ranked.personalMatchups.empty": "In diesem Zeitraum noch keine Spiele.",
+  "ranked.personalMatchups.corner": "Ihr Deck",
+  "ranked.personalMatchups.record": "{wins}S {losses}N {draws}U",
   "ranked.season.rewards": "Belohnungen",
   "ranked.season.format": "Format",
   "ranked.season.player": "Spieler",

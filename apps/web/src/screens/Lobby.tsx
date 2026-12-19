@@ -4,6 +4,9 @@ import type { BotSettings } from "@aegis/shared/bot/BotSettings";
 import { isBotDifficulty } from "@aegis/shared/bot/isBotDifficulty";
 import { isBotStyle } from "@aegis/shared/bot/isBotStyle";
 import { readBotSettings } from "@/bot/readBotSettings";
+import { withSecurityCount } from "@/bot/withSecurityCount";
+import { BOT_HANDICAP_MAX_SECURITY, BOT_HANDICAP_MIN_SECURITY } from "@aegis/shared/bot/BotHandicap";
+import { SECURITY_STACK_SIZE } from "@aegis/shared/rules/SECURITY_STACK_SIZE";
 import { readBotDeckPreference } from "@/bot/readBotDeckPreference";
 import { saveBotDeckPreference } from "@/bot/saveBotDeckPreference";
 import { GameModeSwitch } from "@/screens/GameModeSwitch";
@@ -25,7 +28,7 @@ import { communityDeckListing } from "@/community/communityDeckListing";
    chosen deck and the button that starts the chosen mode in reach while the
    player scrolls the deck picker. */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   allCards,
   MATCH_TIMER_REFILL_SECONDS,
@@ -147,6 +150,16 @@ interface LaunchAction {
 }
 
 const ACTIVE_DECK_CARD_GAP = 12;
+
+const SECURITY_SIDES = [
+  { key: "playerSecurity", label: "lobby.playerSecurity" },
+  { key: "botSecurity", label: "lobby.botSecurity" },
+] as const;
+
+const SECURITY_COUNTS = Array.from(
+  { length: BOT_HANDICAP_MAX_SECURITY - BOT_HANDICAP_MIN_SECURITY + 1 },
+  (_, index) => BOT_HANDICAP_MIN_SECURITY + index,
+);
 
 /* Scrolls only the lobby's own scroller: `scrollIntoView` would also move every
    scrollable ancestor, and the app stage around the lobby is one. The card is
@@ -1286,6 +1299,32 @@ export function Lobby({
                             </option>
                           ))}
                         </select>
+                        {SECURITY_SIDES.map((side) => (
+                          <Fragment key={side.key}>
+                            <label htmlFor={`lobby-${side.key}`}>{t(side.label)}</label>
+                            <select
+                              id={`lobby-${side.key}`}
+                              className="lobby-bot-deck-select"
+                              value={botSettings.handicap?.[side.key] ?? SECURITY_STACK_SIZE}
+                              onChange={(event) =>
+                                setBotSettings((current) => ({
+                                  ...current,
+                                  handicap: withSecurityCount({
+                                    handicap: current.handicap,
+                                    side: side.key,
+                                    count: Number(event.target.value),
+                                  }),
+                                }))
+                              }
+                            >
+                              {SECURITY_COUNTS.map((count) => (
+                                <option key={count} value={count}>
+                                  {count}
+                                </option>
+                              ))}
+                            </select>
+                          </Fragment>
+                        ))}
                         <label htmlFor="lobby-bot-deck">{t("lobby.botDeck")}</label>
                         <select
                           id="lobby-bot-deck"

@@ -27,7 +27,9 @@ function renderPage(accountId: string, guide: string | null, hidden = false, mai
   };
   vi.stubGlobal(
     "fetch",
-    vi.fn<typeof fetch>(async () => new Response(JSON.stringify(deck), { status: 200 })),
+    vi.fn<typeof fetch>(
+      async (input) => new Response(JSON.stringify(String(input).endsWith("/comments") ? [] : deck), { status: 200 }),
+    ),
   );
   render(
     <I18nProvider>
@@ -56,7 +58,7 @@ describe("guide ownership controls", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Add guide" }));
     expect(screen.getByRole("textbox", { name: "Guide" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
-    expect(screen.queryByRole("textbox")).toBeNull();
+    expect(screen.queryByRole("textbox", { name: "Guide" })).toBeNull();
   });
   it("shows visitors the guide without edit controls", async () => {
     renderPage("reader", "## Strategy");

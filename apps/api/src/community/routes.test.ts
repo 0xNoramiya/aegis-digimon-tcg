@@ -244,6 +244,40 @@ describe("browsing", () => {
     expect((await browse("?q=ag&scope=cards")).decks).toEqual([]);
     expect((await browse("?q=wargreymon&cards=yes")).decks).toEqual([]);
   });
+
+  it("finds decks that contain every card in a comma-separated card search", async () => {
+    const author = await signIn("Gotsumon");
+    await saveAndPublish(author, "one", "Jesmon Blitz", redList);
+    await saveAndPublish(author, "two", "Something else", otherList);
+    expect((await browse("?q=wargreymon,koromon&scope=cards")).decks.map((deck) => deck.name)).toEqual([
+      "Jesmon Blitz",
+    ]);
+    expect((await browse("?q=wargreymon,%20volcanicdramon&scope=cards")).decks).toEqual([]);
+    expect((await browse("?q=wargreymon,nosuchcard&scope=cards")).decks).toEqual([]);
+    expect((await browse("?q=wargreymon,%20ko&scope=cards")).decks.map((deck) => deck.name)).toEqual(["Jesmon Blitz"]);
+    expect((await browse("?q=wargreymon,koromon")).decks).toEqual([]);
+  });
+});
+
+describe("player profiles", () => {
+  it("shows a player's public decks to anyone with the link", async () => {
+    const author = await signIn("Gotsumon");
+    const other = await signIn("Other");
+    await saveAndPublish(author, "one", "Jesmon Blitz", redList);
+    await saveAndPublish(other, "two", "Someone else's", otherList);
+    await harness.store.saveDeck(author.id, { id: "private", name: "Secret", mainDeck: [], eggDeck: [] });
+
+    const response = await call(`/community/players/${author.id}`);
+    expect(response.status).toBe(200);
+    const player = (await response.json()) as { id: string; displayName: string; decks: CommunityDeck[] };
+    expect(player).toMatchObject({ id: author.id, displayName: "Gotsumon" });
+    expect(player.decks.map((deck) => deck.name)).toEqual(["Jesmon Blitz"]);
+  });
+
+  it("answers 404 for an unknown or malformed player", async () => {
+    expect((await call("/community/players/00000000-0000-4000-8000-000000000000")).status).toBe(404);
+    expect((await call("/community/players/not-an-id")).status).toBe(404);
+  });
 });
 
 describe("copies", () => {

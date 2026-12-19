@@ -3,20 +3,22 @@ import type { RankedMatchup } from "@aegis/shared/ranked/RankedContracts";
 import { useRankedRequest } from "@/ranked/useRankedRequest";
 import { useTranslation } from "@/i18n/useTranslation";
 import { Button } from "@/design/primitives";
+import { PersonalMatchupGrid } from "@/ranked/PersonalMatchupGrid";
 
-type Props = { format: string };
+type Props = { format: string; signedIn?: boolean };
 
-export function RankedMatchupsPanel({ format }: Props) {
+export function RankedMatchupsPanel({ format, signedIn = false }: Props) {
   const { t, locale } = useTranslation();
   const [origin, setOrigin] = useState("ranked");
   const [days, setDays] = useState(56);
   const [page, setPage] = useState(1);
   const [now] = useState(Date.now);
+  const from = now - days * 86_400_000;
   const query = new URLSearchParams({
     format,
     origin,
     page: String(page),
-    from: String(now - days * 86_400_000),
+    from: String(from),
     until: String(now),
   });
   const { data, error, refresh } = useRankedRequest<RankedMatchup[]>(`/ranked/matchups?${query}`);
@@ -53,6 +55,7 @@ export function RankedMatchupsPanel({ format }: Props) {
           </select>
         </label>
       </div>
+      {signedIn ? <PersonalMatchupGrid format={format} origin={origin} from={from} until={now} /> : null}
       <p className="ranked-muted">{t("ranked.season.sampleHelp")}</p>
       {error ? (
         <p role="alert">

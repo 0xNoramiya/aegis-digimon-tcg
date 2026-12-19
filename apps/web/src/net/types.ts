@@ -1,3 +1,4 @@
+import type { ReplayPosition } from "@aegis/shared/replays/practice/ReplayPosition";
 import type { GameMode } from "@aegis/shared/manual/GameMode";
 /**
  * Join payload sent to client.joinOrCreate(ROOM_TYPE, options). Mirrors
@@ -12,6 +13,8 @@ export interface AegisJoinOptions {
   tournamentGameToken?: string;
   gameMode?: GameMode;
   storyBattleId?: string;
+  storyOwnDeck?: boolean;
+  replayPractice?: ReplayPosition;
   storyGuestToken?: string;
   allowRollback?: boolean;
   requireApproval?: boolean;
@@ -38,6 +41,7 @@ export interface AegisJoinOptions {
   unlimited?: boolean;
   format?: import("@aegis/shared").DeckFormat;
   botDeck?: AegisJoinOptions["deck"];
+  botHandicap?: import("@aegis/shared/bot/BotHandicap").BotHandicap;
   authTicket?: string;
   /** How this client paces a chain of triggered effects; a bot opponent follows `sequential` pacing. */
   presentationPacing?: "current" | "sequential";

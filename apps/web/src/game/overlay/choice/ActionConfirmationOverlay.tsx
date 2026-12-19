@@ -1,5 +1,6 @@
 import { Button } from "../../../design/primitives";
-import { CardFull } from "../../../design/cards";
+import { CardFull, CardMini } from "../../../design/cards";
+import { Icons } from "@/design/icons";
 import { useTranslation } from "../../../i18n";
 import { useEffectPromptFocus } from "./useEffectPromptFocus";
 import { useBoardPreview } from "./useBoardPreview";
@@ -8,8 +9,11 @@ import { DecisionActionBar } from "@/game/overlay/choice/DecisionActionBar";
 import "../effectPromptFamily.css";
 import { useEffectPromptPosition } from "@/game/effectPromptPosition";
 
+const ROUTE_CARD_WIDTH = 56;
+
 export function ActionConfirmationOverlay({
   cardId,
+  baseCardId,
   title,
   detail,
   emphasis,
@@ -21,6 +25,7 @@ export function ActionConfirmationOverlay({
   onCancel,
 }: {
   cardId: string;
+  baseCardId?: string;
   title: string;
   detail: string;
   emphasis?: string;
@@ -70,9 +75,17 @@ export function ActionConfirmationOverlay({
       >
         {showSummary ? (
           <div className="action-confirmation__header">
-            <span className="mobile-prompt-art">
-              <CardFull cardId={cardId} width={72} zoomOnHover={false} />
-            </span>
+            {baseCardId ? (
+              <span className="action-confirmation__route" aria-hidden>
+                <CardMini cardId={baseCardId} width={ROUTE_CARD_WIDTH} zoomOnHover={false} />
+                <Icons.ArrowRight size={18} className="action-confirmation__route-arrow" />
+                <CardMini cardId={cardId} width={ROUTE_CARD_WIDTH} zoomOnHover={false} />
+              </span>
+            ) : (
+              <span className="mobile-prompt-art">
+                <CardFull cardId={cardId} width={72} zoomOnHover={false} />
+              </span>
+            )}
             <div className="action-confirmation__copy">
               <h2 className="action-confirmation__title">{title}</h2>
               <p className="action-confirmation__detail">

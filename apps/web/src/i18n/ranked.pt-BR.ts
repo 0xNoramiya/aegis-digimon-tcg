@@ -18,6 +18,12 @@ export const rankedPt = {
     "Esta é a temporada de testes do ranked. Seu Elo e suas recompensas são reais e continuam na Temporada 1. As regras podem mudar com o feedback de vocês.",
   "ranked.season.leaderboard": "Classificação",
   "ranked.season.matchups": "Confrontos",
+  "ranked.personalMatchups.title": "Seus confrontos",
+  "ranked.personalMatchups.hint":
+    "Sua taxa de vitória com cada arquétipo (linhas) contra cada arquétipo adversário (colunas), na origem e no período acima.",
+  "ranked.personalMatchups.empty": "Ainda não há partidas neste período.",
+  "ranked.personalMatchups.corner": "Seu deck",
+  "ranked.personalMatchups.record": "{wins}V {losses}D {draws}E",
   "ranked.season.rewards": "Recompensas",
   "ranked.season.format": "Formato",
   "ranked.season.player": "Jogador",

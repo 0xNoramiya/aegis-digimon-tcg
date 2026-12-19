@@ -148,7 +148,7 @@ export async function runMatch(engine: GameEngine): Promise<void> {
   await runMulliganWindow(engine, firstSeat);
   if (engine.state.gameOver) return; // a seat left during setup
 
-  finalizeSecurity(engine.state);
+  finalizeSecurity(engine.state, engine.hooks.securityStackSizes);
 
   if (engine.manual) {
     engine.manual.begin();

@@ -170,7 +170,9 @@ export function RankedScreen({ player, signedIn, canJudge = false, onPlay, onNav
               ) : null}
             </section>
           ) : null}
-          {tab === RankedTab.MATCHUPS.value ? <RankedMatchupsPanel key={format} format={format} /> : null}
+          {tab === RankedTab.MATCHUPS.value ? (
+            <RankedMatchupsPanel key={format} format={format} signedIn={signedIn} />
+          ) : null}
           {tab === RankedTab.META.value ? (
             <RankedMetaPanel key={`${format}:${selectedSeason?.id}`} season={selectedSeason} format={format} />
           ) : null}
