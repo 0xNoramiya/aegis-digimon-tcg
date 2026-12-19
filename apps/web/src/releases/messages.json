@@ -1,4 +1,16 @@
 {
+  "releases.1.89.24-beta.summary": {
+    "en": "Lobby decks that use starter and egg deck cards can now be selected.",
+    "pt-BR": "Decks do lobby que usam cartas de starter e egg deck agora podem ser selecionados.",
+    "es": "Los mazos del lobby que usan cartas de starter y egg deck ahora se pueden seleccionar.",
+    "it": "I mazzi della lobby che usano carte di starter ed egg deck ora si possono selezionare."
+  },
+  "releases.1.89.24-beta.fix.paddedCardCodes": {
+    "en": "Deck lists that write starter and egg deck codes with an extra zero, like SD01-002, now load correctly. Many BT27 lobby decks were treated as illegal, so Select did nothing. Pasting codes like SD01-02 into deck import works again too.",
+    "pt-BR": "Listas que escrevem códigos de starter e egg deck com um zero a mais, como SD01-002, agora carregam corretamente. Muitos decks de BT27 no lobby eram tratados como ilegais, então Selecionar não fazia nada. Colar códigos como SD01-02 na importação de deck também voltou a funcionar.",
+    "es": "Las listas que escriben códigos de starter y egg deck con un cero extra, como SD01-002, ahora cargan correctamente. Muchos mazos de BT27 en el lobby se trataban como ilegales, así que Seleccionar no hacía nada. Pegar códigos como SD01-02 en la importación de mazos también vuelve a funcionar.",
+    "it": "Le liste che scrivono i codici di starter ed egg deck con uno zero in più, come SD01-002, ora si caricano correttamente. Molti mazzi BT27 nella lobby risultavano illegali, quindi Seleziona non faceva nulla. Anche incollare codici come SD01-02 nell’importazione del mazzo funziona di nuovo."
+  },
   "releases.1.89.23-beta.summary": {
     "en": "The matchmaking wait for abandoning a match no longer applies when your connection drops.",
     "pt-BR": "A espera de pareamento por abandonar uma partida não se aplica mais quando sua conexão cai.",
