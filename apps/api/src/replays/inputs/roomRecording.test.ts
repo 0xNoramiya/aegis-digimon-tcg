@@ -142,6 +142,15 @@ describe("AegisRoom replay recording", () => {
     expect(internals(room).engine.hooks.securityStackSizes).toEqual([3, 8]);
   });
 
+  it("rebuilds each seat's security stack size from the extracted replay", async () => {
+    const room = makeRoom({ seed: 6 });
+    await startedMatch(room);
+    const record = extractReplay(lines, room.state.matchLogId);
+    record.rules.securityStackSizes = [3, 8];
+    const replay = await runReplay(record);
+    expect(replay.state.players.map((player) => player.security.length)).toEqual([3, 8]);
+  });
+
   it.each([
     { botHandicap: { playerSecurity: 3, botSecurity: 8 } },
     { private: true, botHandicap: { playerSecurity: 3, botSecurity: 8 } },
