@@ -1,5 +1,6 @@
 import { ConnectionSignal } from "@/design/ConnectionSignal";
 import type { ReplayPosition } from "@aegis/shared/replays/practice/ReplayPosition";
+import { deckLegality } from "@aegis/shared/decks/legality";
 import { enqueueDeckMutation } from "@/account/decks/enqueueDeckMutation";
 import { getDeletedDecks } from "@/account/decks/getDeletedDecks";
 import { getSyncedDeckIds } from "@/account/decks/getSyncedDeckIds";
@@ -1147,7 +1148,7 @@ function LoadedAegisClient({
                   key={account?.id ?? "guest"}
                   initialBattleId={storyBattleId}
                   signedIn={!!account}
-                  decks={decks}
+                  decks={decks.filter((deck) => deckLegality(deck).legal)}
                   onSignIn={() => navigateScreen("login")}
                   onStart={(battleId, deckId) => {
                     startMatch("bot", undefined, undefined, undefined, deckId);
