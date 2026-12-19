@@ -17,6 +17,12 @@ describe("parseDeckList formats", () => {
     expect(deck.trimmed).toBe(1);
   });
 
+  it("reads starter and egg deck codes with or without zero padding", () => {
+    const deck = parseDeckList("2 SD01-002\n1 SD01-03\n1 ED01-009\n1 ST01-02");
+    expect(deck.mainDeck).toEqual(["SD01-02", "SD01-02", "SD01-03", "ED01-09", "ST1-02"]);
+    expect(deck.skipped).toBe(0);
+  });
+
   it("reads a Digimon Meta Tabletop Simulator code, eggs by card type", () => {
     const deck = parseDeckList(DIGIMON_META_TABLETOP);
     expect(deck.eggDeck).toEqual(["BT26-005", "BT26-005", "BT26-005", "BT26-005"]);

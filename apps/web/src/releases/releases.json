@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.89.24-beta",
+    "releasedAt": "2026-12-18",
+    "summaryKey": "releases.1.89.24-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.24-beta.fix.paddedCardCodes"
+      }
+    ]
+  },
+  {
     "version": "1.89.23-beta",
     "releasedAt": "2026-12-18",
     "summaryKey": "releases.1.89.23-beta.summary",

@@ -6,6 +6,7 @@ import type {
   ProviderPage,
 } from "@aegis/shared/deckProviders/ProviderTypes";
 import { deckLegality } from "@aegis/shared/decks/legality";
+import { resolveCardCode } from "@aegis/shared/cards/resolveCardCode";
 import type { DeckFormat } from "@aegis/shared/deckFormat";
 
 type Row = Record<string, unknown>;
@@ -62,7 +63,7 @@ function getCards(value: unknown): string[] {
     if (!id || count === null || !Number.isInteger(count) || count < 1 || count > 50) {
       throw new ProviderError(502);
     }
-    return Array<string>(count).fill(id);
+    return Array<string>(count).fill(resolveCardCode(id) ?? id);
   });
 }
 function getExternalUrl(value: unknown): string | null {
