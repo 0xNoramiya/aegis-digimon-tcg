@@ -1026,6 +1026,23 @@ body:has([data-prompt-surface="center"]:not([hidden] *), .mulligan-sheet) .game-
   grid-area: art;
 }
 
+.game-modal__panel.effect-prompt-family[data-prompt-surface] .action-confirmation__header:has(.action-confirmation__route) {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "heading heading" "art clause";
+  align-items: center;
+  column-gap: var(--ds-space-3);
+}
+.action-confirmation__route {
+  display: flex;
+  grid-area: art;
+  align-items: center;
+  gap: var(--ds-space-1);
+}
+.action-confirmation__route-arrow {
+  flex: none;
+  color: var(--ds-accent);
+}
+
 /* Shared mouse, touch and keyboard handle for ordered cards and resolution plans. */
 .decision-reorder-handle {
   display: grid;
