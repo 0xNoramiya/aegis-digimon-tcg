@@ -20,6 +20,7 @@ export const PlayerLine = memo(function PlayerLine({
   actingLabel,
   maxLength,
   timer,
+  signal,
 }: {
   name: string;
   avatarId?: string;
@@ -30,6 +31,7 @@ export const PlayerLine = memo(function PlayerLine({
   actingLabel?: string;
   maxLength?: number;
   timer?: ReactNode;
+  signal?: ReactNode;
 }) {
   const { t } = useTranslation();
   const persona = botPersonaById(botPersonaId);
@@ -90,6 +92,7 @@ export const PlayerLine = memo(function PlayerLine({
           <span className="game-player-line__acting-text">{actingLabel}</span>
         </span>
       ) : null}
+      {signal}
       {timer}
       {open &&
         createPortal(

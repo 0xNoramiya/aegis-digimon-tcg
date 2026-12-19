@@ -434,3 +434,44 @@ describe("replay limit alert", () => {
     expect(alerts[0]).toContain(`[replays] match ${room.state.matchLogId} recording passed the replay limit`);
   });
 });
+
+describe("replay decisions", () => {
+  it("records an accepted decision answer with the question it answered", async () => {
+    const { room, players } = await start();
+    const recording = Reflect.get(room, "replayRecording") as { recordDecision: (decision: unknown) => void };
+    const recordDecision = vi.spyOn(recording, "recordDecision");
+    const decisions = Reflect.get(Reflect.get(room, "engine"), "decisions") as {
+      request: (spec: { seat: 0 | 1; kind: "optional"; promptText: string }) => Promise<unknown>;
+    };
+    const seat = room.state.pendingDecision?.seat ?? 0;
+    void decisions.request({ seat, kind: "optional", promptText: "Use the effect?" });
+    const decisionId = room.state.pendingDecision!.decisionId;
+    const answer = (accept: boolean, id = decisionId) =>
+      Reflect.get(room, "handleIntent").call(room, players[seat]!, {
+        type: "respondDecision",
+        decisionId: id,
+        response: { kind: "optional", accept },
+      });
+
+    answer(true, "stale-decision");
+    expect(recordDecision).not.toHaveBeenCalled();
+    answer(false);
+    expect(recordDecision).toHaveBeenCalledExactlyOnceWith({
+      request: expect.objectContaining({ decisionId, seat, promptText: "Use the effect?" }),
+      response: { kind: "optional", accept: false },
+    });
+  });
+
+  it("records an accepted mulligan answer for its seat", async () => {
+    const { room, players } = await start();
+    const recording = Reflect.get(room, "replayRecording") as { recordAction: (seat: number, answer: unknown) => void };
+    const recordAction = vi.spyOn(recording, "recordAction");
+    const seat = room.state.pendingDecision!.seat as 0 | 1;
+    expect(room.state.pendingDecision?.kind).toBe("mulligan");
+
+    Reflect.get(room, "handleIntent").call(room, players[1 - seat]!, { type: "mulligan", keep: true });
+    expect(recordAction).not.toHaveBeenCalled();
+    Reflect.get(room, "handleIntent").call(room, players[seat]!, { type: "mulligan", keep: false });
+    expect(recordAction).toHaveBeenCalledExactlyOnceWith(seat, { type: "mulligan", keep: false });
+  });
+});

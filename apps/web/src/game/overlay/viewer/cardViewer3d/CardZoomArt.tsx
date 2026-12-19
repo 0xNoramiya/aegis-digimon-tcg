@@ -17,6 +17,8 @@ import { useCardImageUrls } from "@/design/tokenArt/useCardImageUrls";
 import { createCardGrip } from "@/design/webglCard/createCardGrip";
 import { dragCardGrip } from "@/design/webglCard/dragCardGrip";
 import { isWebGlAvailable } from "@/game/arena3d/isWebGlAvailable";
+import { CardFinish } from "@/design/webglCard/CardFinish";
+import { cardShinePreference } from "@/game/overlay/viewer/cardFoil/cardShinePreference";
 import { getCardDetailFinish } from "@/game/overlay/viewer/cardFoil/getCardDetailFinish";
 import type { CardViewerPointer } from "@/game/overlay/viewer/cardViewer3d/CardViewerPointer";
 import { useCardViewer3dEnabled } from "@/game/overlay/viewer/cardViewer3d/useCardViewer3dEnabled";
@@ -56,7 +58,8 @@ function CardZoomArtStage({ cardId, artId, width }: Props) {
   const frontUrls = useCardImageUrls({ cardId, artId });
   const backUrl = useCardSleeve().src ?? DEFAULT_CARD_SLEEVE.src;
   const definition = getCardDefinition(cardId);
-  const finish = getCardDetailFinish({ cardId, artId });
+  const shineEnabled = cardShinePreference.useEnabled();
+  const finish = shineEnabled ? getCardDetailFinish({ cardId, artId }) : CardFinish.NONE;
   const grip = useMemo(createCardGrip, []);
   const pointer = useRef<CardViewerPointer>({ x: 0, y: 0, active: false });
   const frame = useRef<HTMLDivElement>(null);

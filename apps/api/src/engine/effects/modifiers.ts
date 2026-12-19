@@ -504,7 +504,7 @@ export class ModifierLedger {
     const held: FieldEffectView[] = [];
     for (const modifier of this.dpModifiers) {
       if (modifier.permanentId !== permanent.permanentId || modifier.delta === 0) continue;
-      if (!this.dpModifierIsSuppressed(state, modifier)) continue;
+      if (!permanent.inBreeding && !this.dpModifierIsSuppressed(state, modifier)) continue;
       held.push({
         kind: "dp",
         value: modifier.delta,

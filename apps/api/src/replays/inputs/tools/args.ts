@@ -29,7 +29,11 @@ const USAGE: Record<ReplayCommandName, string> = {
   Reads feedback_report_replays through the API's database configuration (DATABASE_URL, or the
   PG* variables). With --url, asks the API instead: GET <apiBase>/account/admin/feedback/<id>/replay
   with the admin session cookie from AEGIS_SESSION.
-  Default --out: <repo>/replays/report-<reportId>.json`,
+  When the report has no saved inputs, reads the replay file the player attached instead
+  (feedback_report_replay_files, database only). That is a playback recording of state frames:
+  it opens in the replay viewer, but replay run cannot use it.
+  Default --out: <repo>/replays/report-<reportId>.json, or report-<reportId>.playback.json for an
+  attached file`,
   extract: `pnpm replay extract <matchId> [--log-dir <dir>] [--out <file>]
 
   Build a replay from the API's JSONL logs (api-*.jsonl), for a match without a report.

@@ -299,7 +299,7 @@ describe("EX10-013 Lucemon", () => {
         },
         1: neutralSeat(),
       },
-      { autoSelectCards: true, preferInstanceIds: preferred },
+      { autoOrderCards: false, autoSelectCards: true, preferInstanceIds: preferred },
     );
     preferred.push(...["cost1", "cost2", "cost3", "cost4", "cost5"].map((alias) => s.inst(alias).instanceId));
     const chaosId = s.inst("chaos").instanceId;
@@ -307,13 +307,24 @@ describe("EX10-013 Lucemon", () => {
     const loop = s.engine.startTurnLoop();
     await advance(s.engine).waitForMainPhase(0);
     advance(s.engine).endMainPhaseIfOpen(0);
-    await answerOptionals(s, [true, false]);
+    await answerOptionals(s, [true]);
+    await settleAcrossTimers(() => s.state.pendingDecision?.kind === "orderCards");
+    const order = [...preferred].reverse();
+    expect(s.decisions.at(-1)?.req.kind).toBe("orderCards");
+    expect(
+      s.engine.applyIntent(0, {
+        type: "respondDecision",
+        decisionId: s.state.pendingDecision!.decisionId,
+        response: { kind: "orderCards", order },
+      }),
+    ).toEqual({ ok: true });
+    await answerOptionals(s, [false]);
     await advance(s.engine).waitForMainPhase(1);
 
     expect(s.perm("lucemon").topCard.cardId).toBe("EX10-013");
     expect(s.state.players[0]!.eggDeck.map(({ instanceId }) => instanceId)).toEqual([s.inst("cost5").instanceId]);
     expect(s.state.players[0]!.deck.slice(-4).map(({ instanceId }) => instanceId)).toEqual(
-      ["cost1", "cost2", "cost3", "cost4"].map((alias) => s.inst(alias).instanceId),
+      ["cost4", "cost3", "cost2", "cost1"].map((alias) => s.inst(alias).instanceId),
     );
     expect(s.state.players[0]!.trash.map(({ instanceId }) => instanceId)).toEqual([chaosId]);
 

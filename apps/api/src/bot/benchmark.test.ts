@@ -86,7 +86,7 @@ describe("bot benchmark", () => {
     "the aggressive and defensive profiles play measurably differently",
     async () => {
       const result = await runBotSeries({
-        games: GAMES,
+        games: Math.max(24, GAMES),
         baseSeed: 777_001,
         seats: [
           { profile: "aggressive", label: "aggressive" },

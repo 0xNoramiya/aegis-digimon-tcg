@@ -47,6 +47,9 @@ it("preserves every existing synchronized GameState field ordinal before appendi
       name: "matchTimer",
     },
     {
+      name: "spectatorsSeeHands",
+    },
+    {
       name: "timerStartSeconds",
     },
     {
@@ -141,6 +144,12 @@ it("preserves every existing synchronized GameState field ordinal before appendi
     },
     {
       name: "durationSeconds",
+    },
+    {
+      name: "continueVsBotSeat",
+    },
+    {
+      name: "practiceContinuation",
     },
     {
       name: "rulesPolicy",

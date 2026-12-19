@@ -68,7 +68,9 @@ export interface SubTriggerSubscription {
   /** Public text of a temporary effect granted to this watcher's permanent. */
   grantedEffectText?: string;
   /** Server-resolved standing badge exposed while this granted watcher remains installed. */
-  publicBadge?: "attackAtStartOfMainPhase";
+  publicBadge?: "attackAtStartOfMainPhase" | "deleteAtTurnEnd";
+  publicBadgeTurnEndSeat?: Seat;
+  publicBadgeTurnCount?: number;
   /** Effect provenance used to suppress the badge while its recipient is unaffected. */
   publicBadgeGrantingSeat?: Seat;
   publicBadgeSourceKinds?: ("Digimon" | "Option")[];
@@ -389,10 +391,6 @@ export interface ReplacementSubscriptionPrevent extends ReplacementSubscriptionB
   preventOneOf?: (ctx: EffectContext, candidatePermanentIds: readonly string[]) => Promise<string | undefined>;
   /** Prevents ALL matching permanents on one activation ("they don't leave"). */
   affectsAll?: boolean;
-  /**
-   * Not offered once an earlier reaction already prevented this leave: ＜Evade＞ asks only
-   * while the Digimon would still be deleted.
-   */
   yieldsToEarlierPrevention?: boolean;
   /**
    * A stable per-turn key gating a printed [Once Per Turn] prevention effect. The consult skips the reaction when this key has already

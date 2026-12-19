@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { gunzipSync } from "node:zlib";
+import { gunzipSync, gzipSync } from "node:zlib";
 import type { MatchReplay } from "@aegis/shared";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createMemoryPool } from "../../../db/memoryPool.fixture.js";
@@ -56,8 +56,8 @@ describe("inputs", () => {
     expect(await runCommand({ command: "inputs", file: "match.json" }, commandIo)).toBe(0);
 
     expect(out).toHaveLength(record.inputs.length);
-    expect(out[0]).toMatch(/^#0 +seat +seat 0 deck 50\+5 sv=0$/);
-    expect(out[2]).toMatch(/seat 1 deck 50\+5 bot sv=0$/);
+    expect(out[0]).toMatch(/^#0 +seat +seat 0 deck 50\+5 sv=0 t=\d+\.\ds$/);
+    expect(out[2]).toMatch(/seat 1 deck 50\+5 bot sv=0 t=\d+\.\ds$/);
     const digivolve = firstIndex((input) => input.kind === "intent" && input.intent.type === "digivolve");
     const input = record.inputs[digivolve] as IntentInput;
     if (input.intent.type !== "digivolve") throw new Error("unreachable");
@@ -84,6 +84,18 @@ describe("inputs", () => {
       "#7 expireCombatWindow sv=3 @batchClose",
     );
     expect(describeInput({ kind: "disconnect", seat: 0, final: true, stateVersion: 1 }, 1)).toContain("final");
+    expect(
+      describeInput(
+        {
+          kind: "expireMatchTimer",
+          seat: 1,
+          stateVersion: 40,
+          atMs: 754_321,
+          clock: { remainingMs: [245_000, 0], presentingMs: [0, 1_250], runningSeat: 1 },
+        },
+        86,
+      ),
+    ).toBe("#86 expireMatchTimer seat 1 sv=40 t=754.3s clock=245.0s/0.0s running=1 presenting=0.0s/1.3s");
   });
 });
 
@@ -285,6 +297,37 @@ describe("fetch", () => {
     const pool = await poolWith([{ id: 5, record, inputCount: record.inputs.length, createdAt: 1_000 }]);
     await expect(fetchReplayFromDb(pool, 5, 2_000)).rejects.toThrow("No replay is saved with report #5.");
     expect((await fetchReplayFromDb(pool, 5, 1_000)).record).toEqual(record);
+    await pool.end();
+  });
+
+  it("falls back to the replay file the player attached when no inputs were saved", async () => {
+    const pool = await poolWith([{ id: 3, record, inputCount: record.inputs.length }]);
+    await pool.query(
+      "CREATE TABLE feedback_report_replay_files (report_id integer PRIMARY KEY, archive bytea NOT NULL, byte_size integer NOT NULL, created_at bigint NOT NULL)",
+    );
+    const playback = { format: "aegis-replay", frames: [{ atMs: 0 }, { atMs: 5 }] };
+    const archive = gzipSync(JSON.stringify(playback));
+    for (const reportId of [3, 4])
+      await pool.query(
+        "INSERT INTO feedback_report_replay_files (report_id, archive, byte_size, created_at) VALUES ($1, decode($2,'base64'), $3, $4)",
+        [reportId, archive.toString("base64"), archive.length, Date.now()],
+      );
+    const connect = async () => ({ db: pool, close: async () => {} });
+
+    const attached = io({ env: { DATABASE_URL: "postgres://example/aegis" }, connect });
+    expect(await runCommand({ command: "fetch", reportId: 4, out: "attached.json" }, attached.io)).toBe(0);
+    expect(JSON.parse(readFileSync(join(dir, "attached.json"), "utf8"))).toEqual(playback);
+    expect(attached.out[0]).toContain("2 frames");
+    expect(attached.err[0]).toContain("No replay is saved with report #4.");
+
+    const inputs = io({ env: { DATABASE_URL: "postgres://example/aegis" }, connect });
+    expect(await runCommand({ command: "fetch", reportId: 3, out: "inputs.json" }, inputs.io)).toBe(0);
+    expect(readRecord(join(dir, "inputs.json"))).toEqual(record);
+
+    const missing = io({ env: { DATABASE_URL: "postgres://example/aegis" }, connect });
+    await expect(runCommand({ command: "fetch", reportId: 9 }, missing.io)).rejects.toThrow(
+      "No replay is saved with report #9.",
+    );
     await pool.end();
   });
 

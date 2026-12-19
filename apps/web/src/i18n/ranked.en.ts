@@ -17,6 +17,12 @@ export const rankedEn = {
     "This is the ranked test season. Your Elo and rewards are real and carry over to Season 1. Rules may change based on your feedback.",
   "ranked.season.leaderboard": "Leaderboard",
   "ranked.season.matchups": "Matchups",
+  "ranked.personalMatchups.title": "Your matchups",
+  "ranked.personalMatchups.hint":
+    "Your win rate with each archetype (rows) against each opponent archetype (columns), for the origin and period above.",
+  "ranked.personalMatchups.empty": "No games in this period yet.",
+  "ranked.personalMatchups.corner": "Your deck",
+  "ranked.personalMatchups.record": "{wins}W {losses}L {draws}D",
   "ranked.season.rewards": "Rewards",
   "ranked.season.format": "Format",
   "ranked.season.player": "Player",

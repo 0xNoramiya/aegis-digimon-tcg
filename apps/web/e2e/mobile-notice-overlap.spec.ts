@@ -21,10 +21,15 @@ for (const viewport of [
       if (timer) {
         // The opponent's decision opens no sheet, so the header clocks stay put.
         await expect(page.locator(".game-decision-clocks")).toHaveCount(0);
-        const bar = (await page.locator(".game-opponent-bar").boundingBox())!;
-        const clock = (await page.getByTestId("opponent-match-timer").boundingBox())!;
-        expect(clock.y).toBeGreaterThanOrEqual(bar.y - 1);
-        expect(clock.y + clock.height).toBeLessThanOrEqual(bar.y + bar.height + 1);
+        if (phone) {
+          const bar = (await page.locator(".game-opponent-bar").boundingBox())!;
+          const clock = (await page.getByTestId("opponent-match-timer").boundingBox())!;
+          expect(clock.y).toBeGreaterThanOrEqual(bar.y - 1);
+          expect(clock.y + clock.height).toBeLessThanOrEqual(bar.y + bar.height + 1);
+        } else {
+          await expect(page.getByTestId("opponent-match-timer")).toBeHidden();
+          await expect(page.getByTestId("docked-opponent-match-timer")).toBeVisible();
+        }
       }
 
       await page.getByRole("button", { name: "Show opponent effect", exact: true }).click();

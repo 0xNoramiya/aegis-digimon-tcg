@@ -37,6 +37,7 @@ import { isCardImageLanguage } from "@aegis/shared/cards/isCardImageLanguage";
 import { GAME_MESSAGE_LIMITS } from "@aegis/shared/protocol/gameMessageLimits";
 import { installStoryRoutes } from "#api/story/installStoryRoutes";
 import { StoryProgressStore } from "#api/story/StoryProgressStore";
+import { getCardDefinition } from "@aegis/shared/cards/registry";
 import { isDeckFormat, type DeckFormat } from "@aegis/shared";
 import { randomBytes } from "node:crypto";
 import { ReplayLibrary } from "../replays/ReplayLibrary.js";
@@ -85,6 +86,7 @@ import { CommunityDeckStore } from "../community/CommunityDeckStore.js";
 import type { DeckReportTracker } from "../community/deckReports.js";
 import { installCommunityDeckRoutes } from "../community/routes.js";
 import { DeckReportStore } from "../community/DeckReportStore.js";
+import { DeckCommentStore } from "#api/community/DeckCommentStore";
 import { TopCutProgram } from "../tournaments/topcut/index.js";
 import { tokenBucketLimiter, type TokenBucketOptions } from "../http/rateLimit.js";
 import { AvatarImageError, inspectAvatarImage } from "./avatarImage.js";
@@ -124,6 +126,7 @@ import { canSpectateTournament } from "#api/tournaments/spectators/canSpectateTo
 import { TournamentSpectatorStore } from "#api/tournaments/spectators/TournamentSpectatorStore";
 
 const SESSION_COOKIE = "aegis_session";
+const MAX_DECK_FOLDER_LENGTH = 40;
 const DISPLAY_NAME_RATE_LIMIT: TokenBucketOptions = { capacity: 10, refillMs: 3_000 };
 const DISCORD_AVATAR_REFRESH_RATE_LIMIT: TokenBucketOptions = { capacity: 5, refillMs: 1_000 };
 /** Uploading writes a row-sized blob, so it is capped far below the display-name bucket. */
@@ -203,7 +206,11 @@ export function installAccountRoutes(
     board: ForumBoard.BUGS.value,
     store: new ForumStore(store, ForumBoard.BUGS.value),
     session: sessionFromRequest,
-    replays: { load: (id) => feedback.replay(id), render: createForumReplayCache(renderForumReplay) },
+    replays: {
+      load: (id) => feedback.replay(id),
+      render: createForumReplayCache(renderForumReplay),
+      file: (id) => feedback.replayFile(id),
+    },
   });
   installForumRoutes({
     app,
@@ -234,6 +241,7 @@ export function installAccountRoutes(
     store: communityDecks,
     session: sessionFromRequest,
     reportStore: new DeckReportStore(store),
+    commentStore: new DeckCommentStore(store),
     reports: deckReports,
   });
   installTournamentReportRoutes({
@@ -263,7 +271,15 @@ export function installAccountRoutes(
     const renewed = session && (await store.renewSession(session));
     if (renewed) setSession(res, renewed);
     const account = session?.account;
-    res.json(account ? { ...account, discordLinked: Boolean(await store.discordUserId(account.id)) } : null);
+    res.json(
+      account
+        ? {
+            ...account,
+            discordLinked: Boolean(await store.discordUserId(account.id)),
+            matchmakingCooldownUntil: await store.getActiveMatchmakingCooldown(account.id),
+          }
+        : null,
+    );
   });
   // Every replica shares one Discord bot bucket of about 30 requests per window.
   const limitDiscordAvatarRefresh = tokenBucketLimiter(DISCORD_AVATAR_REFRESH_RATE_LIMIT);
@@ -409,21 +425,40 @@ export function installAccountRoutes(
   put("/account/decks{/:id}", async (req, res) => {
     const session = await requireSession(req, res, store);
     if (!session) return;
-    const { name, mainDeck, eggDeck, mainDeckArts, eggDeckArts, coverCardId, sleeveId, eggSleeveId, format } =
-      req.body as {
+    const {
+      name,
+      mainDeck,
+      eggDeck,
+      sideDeck,
+      mainDeckArts,
+      eggDeckArts,
+      coverCardId,
+      sleeveId,
+      eggSleeveId,
+      folder,
+      format,
+    } = req.body as {
         name?: unknown;
         mainDeck?: unknown;
         eggDeck?: unknown;
+      sideDeck?: unknown;
         mainDeckArts?: unknown;
         eggDeckArts?: unknown;
         coverCardId?: unknown;
         sleeveId?: unknown;
         eggSleeveId?: unknown;
+      folder?: unknown;
         format?: unknown;
       };
     if (
       (format !== undefined && !isDeckFormat(format)) ||
       typeof name !== "string" ||
+      (sideDeck !== undefined &&
+        (!Array.isArray(sideDeck) ||
+          !sideDeck.every((id) => {
+            const card = typeof id === "string" ? getCardDefinition(id) : undefined;
+            return card && !card.isToken && card.maxCountInDeck > 0;
+          }))) ||
       !Array.isArray(mainDeck) ||
       !Array.isArray(eggDeck) ||
       !mainDeck.every((v) => typeof v === "string") ||
@@ -438,7 +473,10 @@ export function installAccountRoutes(
           !eggDeckArts.every((v) => typeof v === "string"))) ||
       (coverCardId !== undefined && coverCardId !== null && typeof coverCardId !== "string") ||
       (sleeveId !== undefined && sleeveId !== null && !isSleeveId(sleeveId)) ||
-      (eggSleeveId !== undefined && eggSleeveId !== null && !isSleeveId(eggSleeveId))
+      (eggSleeveId !== undefined && eggSleeveId !== null && !isSleeveId(eggSleeveId)) ||
+      (folder !== undefined &&
+        folder !== null &&
+        (typeof folder !== "string" || folder.length > MAX_DECK_FOLDER_LENGTH))
     ) {
       res.status(400).json({ error: "invalid deck" });
       return;
@@ -450,11 +488,13 @@ export function installAccountRoutes(
           name,
           mainDeck,
           eggDeck,
+          sideDeck,
           mainDeckArts: mainDeckArts as string[] | undefined,
           eggDeckArts: eggDeckArts as string[] | undefined,
           coverCardId: (coverCardId as string | null | undefined) ?? undefined,
           sleeveId: (sleeveId as string | null | undefined) ?? undefined,
           eggSleeveId: (eggSleeveId as string | null | undefined) ?? undefined,
+          folder: folder === null ? "" : (folder as string | undefined),
           format: format as DeckFormat | undefined,
         }),
       );
@@ -1248,7 +1288,9 @@ function parsePreferences(value: unknown): AccountPreferences | undefined {
     autoHatch,
     skipNothingToDo,
     groupIdenticalTamers,
+    groupIdenticalOptions,
     darkMode,
+    followSystemTheme,
     locale,
     sleeve,
     eggSleeve,
@@ -1274,9 +1316,13 @@ function parsePreferences(value: unknown): AccountPreferences | undefined {
   if (groupIdenticalTamers !== undefined && typeof groupIdenticalTamers !== "boolean") {
     return undefined;
   }
+  if (groupIdenticalOptions !== undefined && typeof groupIdenticalOptions !== "boolean") {
+    return undefined;
+  }
   if (autoHatch !== undefined && typeof autoHatch !== "boolean") return undefined;
   if (skipNothingToDo !== undefined && typeof skipNothingToDo !== "boolean") return undefined;
   if (darkMode !== undefined && typeof darkMode !== "boolean") return undefined;
+  if (followSystemTheme !== undefined && typeof followSystemTheme !== "boolean") return undefined;
   if (locale !== undefined && !isShortText(locale)) return undefined;
   if (sleeve !== undefined && !isShortText(sleeve)) return undefined;
   if (eggSleeve !== undefined && !isShortText(eggSleeve)) return undefined;
@@ -1309,7 +1355,9 @@ function parsePreferences(value: unknown): AccountPreferences | undefined {
     ...(autoHatch !== undefined && { autoHatch }),
     ...(skipNothingToDo !== undefined && { skipNothingToDo }),
     ...(groupIdenticalTamers !== undefined && { groupIdenticalTamers }),
+    ...(groupIdenticalOptions !== undefined && { groupIdenticalOptions }),
     ...(darkMode !== undefined && { darkMode }),
+    ...(followSystemTheme !== undefined && { followSystemTheme }),
     ...(locale !== undefined && { locale: locale as string }),
     ...(sleeve !== undefined && { sleeve: sleeve as string }),
     ...(eggSleeve !== undefined && { eggSleeve: eggSleeve as string }),

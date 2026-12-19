@@ -167,6 +167,7 @@
     "Giant Bird": "巨鸟型",
     "Global": "全球信息",
     "Glowing Dawn": "光辉黎明",
+    "Gluttony": "暴食",
     "God Beast": "神兽型",
     "Gossip": "闲话八卦",
     "Gourmet": "美食",
@@ -344,9 +345,15 @@
     "-": "—",
     "Greed": "贪欲",
     "TERMINAL": "TERMINAL",
+    "NEXT": "NEXT",
     "TWIN": "TWIN",
     "Kurata's Army": "仓田军团",
     "Bio": "生化",
-    "Stegosaur": "剑龙型"
+    "Stegosaur": "剑龙型",
+    "Pride": "傲慢",
+    "Wrath": "愤怒",
+    "Envy": "嫉妒",
+    "Sloth": "懒惰",
+    "Lust": "色欲"
   }
 }

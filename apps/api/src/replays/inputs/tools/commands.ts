@@ -10,7 +10,8 @@ import type { ReplayCommand } from "#api/replays/inputs/tools/args";
 import { usageFor } from "#api/replays/inputs/tools/args";
 import { fetchReplayFromApi, fetchReplayFromDb, type FetchLike, type Queryable } from "#api/replays/inputs/tools/fetch";
 import { listInputs } from "#api/replays/inputs/tools/inputs";
-import { readRecord, writeJson } from "#api/replays/inputs/tools/records";
+import { fetchAttachedReplayFromDb } from "#api/replays/inputs/tools/fetchAttachedReplayFromDb";
+import { readRecord, ReplayRecordError, writeJson } from "#api/replays/inputs/tools/records";
 import { renderScaffold, writeScaffold } from "#api/replays/inputs/tools/scaffold";
 import { formatSummary, summarizeRun, type RunSummary } from "#api/replays/inputs/tools/summary";
 
@@ -61,8 +62,23 @@ export async function runCommand(command: ReplayCommand, io: CommandIo): Promise
           return 2;
         }
         const { db, close } = await (io.connect ?? connectPostgres)(io.env);
+        const notBefore = Date.now() - replayRetentionMs(io.env);
         try {
-          fetched = await fetchReplayFromDb(db, command.reportId, Date.now() - replayRetentionMs(io.env));
+          fetched = await fetchReplayFromDb(db, command.reportId, notBefore);
+        } catch (error) {
+          if (!(error instanceof ReplayRecordError)) throw error;
+          const attached = await fetchAttachedReplayFromDb(db, command.reportId, notBefore);
+          if (!attached) throw error;
+          const playbackOut = command.out
+            ? path(command.out)
+            : resolve(REPLAYS_DIR, `report-${command.reportId}.playback.json`);
+          mkdirSync(dirname(playbackOut), { recursive: true });
+          writeFileSync(playbackOut, attached.json);
+          io.err(`note: ${error.message} Using the replay file the player attached instead.`);
+          io.out(
+            `Wrote ${playbackOut} (replay file attached by the player, ${attached.frameCount ?? "unknown"} frames). It holds state frames, not inputs: open it in the replay viewer; replay run cannot use it.`,
+          );
+          return 0;
         } finally {
           await close();
         }

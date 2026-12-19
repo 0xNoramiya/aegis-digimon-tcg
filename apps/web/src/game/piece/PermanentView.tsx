@@ -9,7 +9,7 @@ import { useCardTranslations } from "@/i18n/useCardTranslations";
 import { formatFieldReference } from "@/design/fieldReference/formatFieldReference";
 import { useBoardFieldReferenceVisible } from "@/design/fieldReference/useBoardFieldReferenceVisible";
 import { getTranslatedCardName } from "@/i18n/getTranslatedCardName";
-import { getCardDefinition, type Permanent } from "@aegis/shared";
+import { CardKind, getCardDefinition, type Permanent } from "@aegis/shared";
 import { CardMini } from "../../design/cards";
 import { Icons } from "../../design/icons";
 import { useTranslation } from "../../i18n";
@@ -41,6 +41,8 @@ import { originalDP, permanentTransformation } from "../transformation";
 import type { DropAttrs } from "./types";
 import { usePermanentInspection } from "./usePermanentInspection";
 import { getTurnedCardInlineMargin } from "@/game/getTurnedCardInlineMargin";
+import { readFieldEffects } from "@/game/readFieldEffects";
+import { BadgeHint } from "./BadgeHint";
 import "./fieldBadges.css";
 
 function PermanentViewBody({
@@ -79,8 +81,10 @@ function PermanentViewBody({
   showInspect = false,
   reserveRowInlineSpace = true,
   useSelectedSleeve = true,
+  turnCount,
 }: {
   perm: Permanent;
+  turnCount?: number;
   /** Identical permanents drawn as this one card, itself included. */
   copies?: number;
   fieldReferenceIds?: readonly string[];
@@ -190,6 +194,7 @@ function PermanentViewBody({
   const def = topId ? getCardDefinition(topId) : undefined;
   const delta = perm.retainedDpDelta || perm.currentDP - originalDP(perm);
   const hasDpDelta = delta !== 0;
+  const breedingHeldDp = perm.inBreeding ? heldDpTotal(perm.heldDpEffectsJson) : 0;
   const activeKeywords = resolvePermanentKeywordEntries({ perm, keywordLabels });
   // Server truth (`Permanent.keywords`): the resolved keyword list already folds a
   // ＜Blocker＞ this Digimon only has because something granted it, so the shield is
@@ -213,6 +218,7 @@ function PermanentViewBody({
     label,
     description: t("manual.features.statusHint"),
   }));
+  const newOption = Boolean(def?.kinds.includes(CardKind.Option)) && perm.enterFieldTurnCount === turnCount;
   const activate = onKeyboardActivate ?? onClick;
   const interactive = !!activate || !!onPointerDown;
   return (
@@ -290,6 +296,7 @@ function PermanentViewBody({
       data-tap-target={candidate || highlight || !!onPointerDown || undefined}
       data-combat-impact={(shake && claw) || undefined}
       data-permanent-id={perm.permanentId}
+      data-new-option={newOption || undefined}
       data-inspectable={!!onInspect || undefined}
       data-inspect-shown={(!!onInspect && showInspect) || undefined}
       style={{
@@ -415,6 +422,22 @@ function PermanentViewBody({
       {topId && zoomPoint ? (
         <CardZoomPreview cardId={topId} artId={perm.topCard.artId} x={zoomPoint.x} y={zoomPoint.y} fallbackIndex={0} />
       ) : null}
+      {newOption ? (
+        <span className="game-permanent__new-option" title={t("field.newOptionHint")}>
+          {t("field.newOption")}
+        </span>
+      ) : null}
+      {breedingHeldDp ? (
+        <BadgeHint
+          className="game-permanent__held-dp"
+          data-held-dp={breedingHeldDp}
+          data-tone={breedingHeldDp < 0 ? "down" : "up"}
+          hint={{ title: t("field.breedingHeldDpTitle"), description: t("field.breedingHeldDpHint") }}
+        >
+          <Icons.Clock size={10} />
+          {`${breedingHeldDp > 0 ? "+" : "−"}${Math.abs(breedingHeldDp).toLocaleString()} DP`}
+        </BadgeHint>
+      ) : null}
       <CardAceBadge cardId={topId} />
       {sources ? <PermanentSourceBadge sources={sources} /> : null}
       {copies > 1 ? <PermanentCopiesBadge copies={copies} /> : null}
@@ -469,6 +492,13 @@ function sameEntries(previous: unknown, next: unknown): boolean {
   return (
     previousKeys.length === Object.keys(next).length &&
     previousKeys.every((key) => Reflect.get(previous, key) === Reflect.get(next, key))
+  );
+}
+
+function heldDpTotal(json: string): number {
+  return readFieldEffects(json).reduce(
+    (total, effect) => (effect.kind === "dp" ? total + Number(effect.value) : total),
+    0,
   );
 }
 

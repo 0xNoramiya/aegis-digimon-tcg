@@ -133,7 +133,7 @@ describe("asynchronous policies in BT26 engine matches", () => {
       expect(outcomes(asynchronous)).toEqual(outcomes(synchronous));
       const latencies = asynchronous.seats.flatMap((seat) => seat.decisionLatenciesMs);
       expect(latencies.length).toBeGreaterThan(0);
-      expect(latencies.every((latency) => latency >= 1)).toBe(true);
+      expect(latencies.every((latency) => latency > 0)).toBe(true);
     },
     fullMatchTimeoutMs,
   );

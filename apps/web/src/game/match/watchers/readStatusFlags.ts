@@ -17,6 +17,7 @@ export function readStatusFlags(permanent: Permanent): FreezeFlags {
   const buffs =
     (permanent.grantedKeywords?.length ?? 0) +
     countTrue([
+      permanent.attackTargetLocked,
       permanent.immuneToOpponentDigimonEffects,
       permanent.immuneToOpponentOptionEffects,
       permanent.immuneToOpponentTamerEffects,

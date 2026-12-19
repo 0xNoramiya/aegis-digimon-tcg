@@ -359,6 +359,7 @@ describe("EX6-073 activation-local distinct-name contracts", () => {
     const names: Record<string, string> = { A: "Belphemon", B: "Leviamon", C: "Lilithmon", D: "Belphemon" };
     const ctx = {
       source: { ownerSeat: 0, instanceId: "ogudomon-top", permanent: () => self },
+      fx: {},
       game: {
         player: (seat: number) => ({
           hand: [],
@@ -369,6 +370,8 @@ describe("EX6-073 activation-local distinct-name contracts", () => {
           breeding: undefined,
         }),
         opponentOf: () => 1,
+        permanentById: (permanentId: string) =>
+          [self, unrelated].find((permanent) => permanent.permanentId === permanentId),
         definitionOf: ({ cardId }: { cardId: string }) => ({
           cardId,
           nameEn: names[cardId] ?? cardId,

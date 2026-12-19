@@ -39,6 +39,7 @@ function view(overrides: Partial<BotView> = {}): BotView {
     opponentSeat: 0 as Seat,
     phase: Phase.Main,
     turnSeat: 1 as Seat,
+    turnCount: 1,
     gameOver: false,
     memory: 3,
     maxAffordable: 13,

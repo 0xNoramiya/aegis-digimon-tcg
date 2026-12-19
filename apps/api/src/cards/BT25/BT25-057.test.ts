@@ -1,4 +1,5 @@
-import { digivolutionRequirementsFor, getCardDefinition } from "@aegis/shared";
+import "#api/cards/BT27/BT27-052";
+import { EffectTiming, digivolutionRequirementsFor, getCardDefinition } from "@aegis/shared";
 import { irNode } from "../../engine/testkit/irNode.js";
 import { advance } from "../../engine/testkit/advance.js";
 import { describe, expect, it } from "vitest";
@@ -10,6 +11,49 @@ import "./BT25-041.js";
 const CARD_ID = "BT25-057";
 
 describe("BT25-057 Monarchlizamon / Final Judgment", () => {
+  it("refreshes De-Digivolve when Atratusmon uses a spent source for Arts on another Digimon", async () => {
+    const preferred: string[] = [];
+    const s = setupEngine(
+      {
+        0: {
+          battleArea: [
+            { card: "BT27-052", as: "holder", under: [{ card: CARD_ID, as: "dual" }] },
+            { card: "BT25-049", as: "base" },
+            {
+              card: "ST23-13",
+              as: "tamer",
+              under: Array.from({ length: 3 }, () => ({ card: "BT1-009", faceUp: false })),
+            },
+          ],
+          deck: ["BT1-009", "BT1-009"],
+        },
+        1: {
+          battleArea: [{ card: "BT24-017", as: "target", under: ["BT1-020"] }],
+          security: ["BT1-001", "BT1-001", "BT1-001"],
+        },
+      },
+      {
+        autoSelectCards: true,
+        autoAcceptOptional: true,
+        autoOrderTriggers: true,
+        preferOptionIndex: 1,
+        preferInstanceIds: preferred,
+        declinePrompts: ["Battle", "Pay the cost to reduce"],
+      },
+    );
+    await s.ready();
+    const dual = s.inst("dual").instanceId;
+    preferred.push(dual, s.inst("base").instanceId);
+    const key = `${CARD_ID}/ir-shared-0`;
+    s.engine.tracker.register(dual, key);
+    await advance(s.engine).fire(EffectTiming.WhenDigivolving, s.perm("holder"));
+    await settle();
+    expect(s.perm("base").topCard.instanceId).toBe(dual);
+    expect(s.perm("target").topCard.cardId).toBe("BT1-020");
+    expect(s.perm("tamer").stack).toHaveLength(0);
+    expect(s.engine.tracker.count(dual, key)).toBe(1);
+  });
+
   it.each(["hand", "BT25-041"] as const)("offers Arts Digivolve onto a Lv.4 after Option use via %s", async (route) => {
     const preferred: string[] = [];
     const s = setupEngine(

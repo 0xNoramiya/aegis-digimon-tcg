@@ -5,6 +5,7 @@ import { formatResolvedKeyword } from "@/game/keywordDisplay";
 import type { CardInspectionDetail } from "@/game/permanentDetail";
 import type { RestrictionBadge } from "@/game/fieldBadges";
 import { useTranslation } from "@/i18n/useTranslation";
+import { BadgeHint } from "@/game/piece/BadgeHint";
 
 type Params = { detail: CardInspectionDetail };
 
@@ -13,6 +14,7 @@ const restrictionIcons = {
   digimon: Icons.DigimonEffect,
   option: Icons.OptionEffect,
   tamer: Icons.TamerEffect,
+  targetLock: Icons.Lock,
   attackOff: Icons.AttackOff,
   blockOff: Icons.BlockOff,
   suspendOff: Icons.SuspendOff,
@@ -23,6 +25,7 @@ const restrictionIcons = {
   deDigivolveShield: Icons.DeDigivolveShield,
   deleteShield: Icons.DeleteShield,
   returnShield: Icons.ReturnShield,
+  pendingDeletion: Icons.Trash,
 } satisfies Record<NonNullable<RestrictionBadge["icon"]>, typeof Icons.Shield>;
 
 const keywordPresentations: Readonly<Record<string, { icon: typeof Icons.Shield; tone: string }>> = {
@@ -99,11 +102,21 @@ export function InspectorActiveBadges({ detail }: Params) {
           <i aria-hidden="true">
             <Icons.Clock size={14} />
           </i>
-          {t("overlay.heldDp", {
+          {t(held.inBreeding ? "overlay.heldDpBreeding" : "overlay.heldDp", {
             delta: `${held.delta > 0 ? "+" : "−"}${Math.abs(held.delta).toLocaleString()}`,
           })}
           {" · "}
           {t(held.expiryKey)}
+          {held.inBreeding ? (
+            <BadgeHint
+              className="arena-inspector-badge__info"
+              data-breeding-held-dp-info
+              title={t("field.breedingHeldDpHint")}
+              hint={{ title: t("field.breedingHeldDpTitle"), description: t("field.breedingHeldDpHint") }}
+            >
+              <Icons.Info size={14} />
+            </BadgeHint>
+          ) : null}
         </span>
       ))}
     </>

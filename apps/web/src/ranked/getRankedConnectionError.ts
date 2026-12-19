@@ -6,6 +6,7 @@ const messages: Record<string, TranslationKey> = {
   ranked_invalid_deck: "ranked.season.invalidDeck",
   ranked_invalid_queue: "ranked.season.unsupportedFormat",
   ranked_already_playing: "ranked.season.alreadyPlaying",
+  ranked_matchmaking_cooldown: "game.matchmakingCooldown",
   ranked_queue_expired: "ranked.season.queueExpired",
   ranked_search_moved: "ranked.season.searchMoved",
 };

@@ -1,4 +1,10 @@
-import { assemblyRequirementFor, digivolutionRequirementsFor, EffectTiming, getCardDefinition } from "@aegis/shared";
+import {
+  assemblyRequirementFor,
+  type DecisionRequest,
+  digivolutionRequirementsFor,
+  EffectTiming,
+  getCardDefinition,
+} from "@aegis/shared";
 import { describe, expect, it } from "vitest";
 import { advance } from "../../engine/testkit/advance.js";
 import { assertNoLoudGap, settle, setupEngine } from "../../engine/testkit/harness.js";
@@ -582,6 +588,56 @@ describe("EX13-060 Alphamon", () => {
     expect(observe(s.engine).isRestrictedByEffect(s.perm("grademon"), "beAffected", "Digimon")).toBe(true);
     expect(s.perm("victim").currentDP).toBe(8000);
     expect(s.state.players[1]!.security).toHaveLength(1);
+  });
+
+  it("lets the player pass when choosing which Digimon attacks", async () => {
+    const s = setupEngine(
+      {
+        0: {
+          battleArea: [{ card: CARD_ID, as: "alphamon", under: ["BT1-010"], dp: 13_000 }],
+          hand: [{ card: CHRONICLE_LV3, as: "dorumon" }],
+          deck: ["BT1-011", "BT1-012"],
+          security: ["BT1-013"],
+        },
+        1: {
+          deck: ["BT1-013"],
+          security: ["BT1-014", "BT1-013"],
+        },
+      },
+      { autoAcceptOptional: true, autoChooseOption: true, autoOrderCards: true, preferTriggerKeys: [CARD_ID] },
+    );
+    s.state.memory = 8;
+    await s.ready();
+    const pendingPick = (predicate: (req: DecisionRequest) => boolean) =>
+      s.decisions.find(({ req }) => predicate(req))?.req;
+
+    const firing = advance(s.engine).fire(EffectTiming.EndOfYourTurn, s.perm("alphamon"));
+    await settle(() => pendingPick((req) => req.kind === "selectCards") !== undefined);
+    const playPick = pendingPick((req) => req.kind === "selectCards")!;
+    s.engine.applyIntent(0, {
+      type: "respondDecision",
+      decisionId: playPick.decisionId,
+      response: { kind: "selectCards", instanceIds: [s.inst("dorumon").instanceId] },
+    });
+    const isAttackerPick = (req: DecisionRequest) =>
+      req.kind === "chooseTargets" && req.options?.selectionContext === "attackSource";
+    await settle(() => pendingPick(isAttackerPick) !== undefined);
+    const attackerPick = pendingPick(isAttackerPick)!;
+    expect(attackerPick.options).toMatchObject({ min: 0, max: 1 });
+
+    expect(
+      s.engine.applyIntent(0, {
+        type: "respondDecision",
+        decisionId: attackerPick.decisionId,
+        response: { kind: "chooseTargets", instanceIds: [] },
+      }),
+    ).toEqual({ ok: true });
+    await settle(() => s.state.pendingDecision === undefined);
+    await firing;
+
+    expect(s.events.some((event) => event.kind === "attackDeclared")).toBe(false);
+    expect(s.perm("dorumon").isSuspended).toBe(false);
+    expect(s.state.players[1]!.security).toHaveLength(2);
   });
 
   it.each(["BT20-053", "EX13-057"])(

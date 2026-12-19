@@ -70,6 +70,53 @@ describe("BT14-095", () => {
     await opponentTurn;
   });
 
+  it("makes each separately granted watcher cost 2 memory on the same suspension", async () => {
+    const s = setupEngine(
+      {
+        0: {
+          battleArea: [{ card: "BT14-085", as: "mimi" }],
+          hand: [
+            { card: "BT14-095", as: "firstOption" },
+            { card: "BT14-095", as: "secondOption" },
+          ],
+          deck: ["BT1-010"],
+          security: ["BT1-085"],
+        },
+        1: { battleArea: [{ card: "BT14-058", as: "target" }], deck: ["BT1-010"] },
+      },
+      { autoAcceptOptional: true, autoSelectCards: true },
+    );
+    s.state.memory = 10;
+    const turn = s.engine.runOneTurn();
+    await advance(s.engine).waitForMainPhase(0);
+    for (const [index, alias] of ["firstOption", "secondOption"].entries()) {
+      expect(s.engine.applyIntent(0, { type: "playCard", instanceId: s.inst(alias).instanceId })).toEqual({
+        ok: true,
+      });
+      await settle(() => observe(s.engine).customEffectGrants(s.perm("target")).length === index + 1);
+    }
+    advance(s.engine).endMainPhaseIfOpen(0);
+    await turn;
+
+    s.state.turnSeat = 1;
+    s.state.memory = 5;
+    const opponentTurn = s.engine.runOneTurn();
+    await advance(s.engine).waitForMainPhase(1);
+    const memoryBeforeAttack = s.state.memory;
+    expect(
+      s.engine.applyIntent(1, {
+        type: "attack",
+        attackerPermanentId: s.perm("target").permanentId,
+        target: { kind: "player" },
+      }),
+    ).toEqual({ ok: true });
+    await settle();
+
+    expect(s.state.memory).toBe(memoryBeforeAttack - 4);
+    advance(s.engine).endMainPhaseIfOpen(1);
+    await opponentTurn;
+  });
+
   it("naturally grants the watcher from a Security check and applies it on a later suspension", async () => {
     const s = setupEngine(
       {

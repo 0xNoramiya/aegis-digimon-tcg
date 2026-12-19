@@ -106,14 +106,17 @@ it("anchors multiple indicators outside the battle grid and keeps their collapse
   const zones = view.container.querySelector(".game-battle-zones")!;
   expect(zones.children).toHaveLength(3);
   const summary = screen.getByLabelText("Your field: 2 active effects");
-  expect(summary.textContent).toBe("2");
+  expect(summary.querySelector(".game-field-effects__label")?.textContent).toBe("2 active effects");
+  expect(summary.querySelector(".game-field-effects__count")?.textContent).toBe("2");
   expect(summary.closest("details")?.parentElement).toBe(document.body);
   fireEvent.click(summary);
   expect(summary.closest("details")).toHaveProperty("open", true);
   expect(screen.getByText("DP −4,000")).toBeTruthy();
   expect(screen.getByText("DP −2,000")).toBeTruthy();
   view.rerender(indicator([reduction]));
-  expect(screen.getByLabelText("Your field: DP −4,000").textContent).toBe("1");
+  const single = screen.getByLabelText("Your field: DP −4,000");
+  expect(single.querySelector(".game-field-effects__label")?.textContent).toBe("DP −4,000");
+  expect(single.querySelector(".game-field-effects__count")?.textContent).toBe("1");
 });
 
 it("names the next opponent turn when the current boundary must be skipped", () => {

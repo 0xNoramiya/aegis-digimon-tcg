@@ -183,6 +183,8 @@ export function createReturnsVerbs(pc: PrimitivesContext) {
         const fieldReturns = returnedPermanents.filter((returned) =>
           cards.some((card) => card.instanceId === returned.instanceId),
         );
+        const exposeIdentities =
+          opts?.publicIdentities === true || (origin.from === Zone.Trash && opts?.silent !== true);
         engine.emit({
           kind: "cardsMoved",
           instanceIds: cards.map((card) => card.instanceId),
@@ -191,7 +193,7 @@ export function createReturnsVerbs(pc: PrimitivesContext) {
           handAddition: opts?.silent === true ? "staging" : "transfer",
           seat,
           ...(fieldReturns.length ? { returnedPermanents: fieldReturns } : {}),
-          ...(opts?.publicIdentities === true
+          ...(exposeIdentities
             ? { cardIds: cards.map((card) => card.cardId), ...(artIds.some((artId) => artId !== "") ? { artIds } : {}) }
             : {}),
         });
@@ -432,6 +434,7 @@ export function createReturnsVerbs(pc: PrimitivesContext) {
           deckReturnOrder: true,
           seat,
           ...(named ? { cardIds: joined.map((card) => card.cardId) } : {}),
+          ...(!named && origin.from === Zone.Hand ? { ownerOnlyCardIds: joined.map((card) => card.cardId) } : {}),
           ...(named && joined.every((card) => card.artId !== "") ? { artIds: joined.map((card) => card.artId) } : {}),
           ...(joinedFromField.length > 0 ? { returnedPermanents: joinedFromField } : {}),
         });

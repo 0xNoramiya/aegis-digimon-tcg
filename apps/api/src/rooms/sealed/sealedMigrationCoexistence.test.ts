@@ -15,16 +15,26 @@ const upstreamIds = [
   "065-tournament-game-replays",
   "066-feedback-withdrawn-status",
 ];
-const sealedIds = ["067-private-sealed", "068-private-sealed-results", "069-sealed-tournaments"];
+const developIds = [
+  "067-deck-side-deck",
+  "068-incident-eligible-drops",
+  "069-void-outage-results",
+  "070-match-abandon-cooldowns",
+  "071-deck-folder",
+  "072-community-deck-comments",
+  "073-personal-matchup-index",
+];
+const sealedIds = ["074-private-sealed", "075-private-sealed-results", "076-sealed-tournaments"];
 
 it("appends canonical sealed migrations after the complete upstream registry", () => {
-  expect(migrations.slice(-13).map((migration) => migration.id)).toEqual([
+  expect(migrations.slice(-20).map((migration) => migration.id)).toEqual([
     "057-deck-matchup-results",
     "058-optional-ranked-region",
     "059-competitive-archetypes",
     "060-tournament-beta-cards",
     ...forumIds,
     ...upstreamIds,
+    ...developIds,
     ...sealedIds,
   ]);
   const ids = migrations.map((migration) => migration.id);
@@ -32,7 +42,7 @@ it("appends canonical sealed migrations after the complete upstream registry", (
   expect(ids).toEqual([...ids].sort());
 });
 
-for (const through of [null, "056", "057", "060", "063", "066"]) {
+for (const through of [null, "056", "057", "060", "063", "066", "073"]) {
   const upgrade = through !== null;
   it(`applies canonical sealed migrations on ${upgrade ? `an upstream ${through} upgrade` : "a fresh installation"}`, async ({
     skip,
@@ -56,7 +66,7 @@ for (const through of [null, "056", "057", "060", "063", "066"]) {
           ["00000000-0000-0000-0000-0000000000bb", "00000000-0000-0000-0000-0000000000aa"],
         );
       }
-      if (through === "060" || through === "063" || through === "066") {
+      if (through === "060" || through === "063" || through === "066" || through === "073") {
         await pool.query("UPDATE tournaments SET allow_beta_cards=true");
       }
       const ledger = upgrade ? (await pool.query("SELECT * FROM schema_migrations ORDER BY id")).rows : [];
@@ -69,13 +79,16 @@ for (const through of [null, "056", "057", "060", "063", "066"]) {
           "060-tournament-beta-cards",
           ...forumIds,
           ...upstreamIds,
+          ...developIds,
           ...sealedIds,
         ];
       } else if (through === "060") {
-        expectedApplied = [...forumIds, ...upstreamIds, ...sealedIds];
+        expectedApplied = [...forumIds, ...upstreamIds, ...developIds, ...sealedIds];
       } else if (through === "063") {
-        expectedApplied = [...upstreamIds, ...sealedIds];
+        expectedApplied = [...upstreamIds, ...developIds, ...sealedIds];
       } else if (through === "066") {
+        expectedApplied = [...developIds, ...sealedIds];
+      } else if (through === "073") {
         expectedApplied = sealedIds;
       }
       expect(await runMigrations(pool, migrations)).toEqual(expectedApplied);
@@ -92,7 +105,7 @@ for (const through of [null, "056", "057", "060", "063", "066"]) {
         ).toEqual(ledger);
       }
       expect((await pool.query("SELECT allow_beta_cards FROM tournaments")).rows).toEqual(
-        upgrade ? [{ allow_beta_cards: through === "060" || through === "063" || through === "066" }] : [],
+        upgrade ? [{ allow_beta_cards: through === "060" || through === "063" || through === "066" || through === "073" }] : [],
       );
       expect(await runMigrations(pool, migrations)).toEqual([]);
       expect((await pool.query("SELECT count(*) FROM private_sealed_results")).rows[0].count).toBe("0");

@@ -3,6 +3,7 @@ import type { StatefulRng } from "#api/engine/random/StatefulRng";
 import { createHash, createHmac } from "node:crypto";
 import { CardInstance, PlayerState, Zone, type GameState, type Seat } from "@aegis/shared";
 import { resolveCardArt } from "@aegis/shared";
+import { chooseLevel3Opening } from "#api/engine/random/chooseLevel3Opening";
 import { OPENING_HAND_SIZE } from "@aegis/shared/rules/OPENING_HAND_SIZE";
 import { SECURITY_STACK_SIZE } from "@aegis/shared/rules/SECURITY_STACK_SIZE";
 import { clearBattleArea, clearZone, fillZone, insertCard, setBreeding, takeTop } from "./state/access.js";
@@ -169,6 +170,28 @@ export function shuffleDecks(player: PlayerState, rng: Rng, onShuffled?: (deck: 
   onShuffled?.("eggDeck");
 }
 
+type SmoothOpeningParams = { deck: PlayerState["deck"]; rng: Rng };
+
+function smoothLevel3Opening({ deck, rng }: SmoothOpeningParams): void {
+  const opening = chooseLevel3Opening({
+    deck,
+    handSize: OPENING_HAND_SIZE,
+    getCardId: (card) => card.cardId,
+    shuffle: (cards) => shuffleInPlace(cards, rng),
+  });
+  if (opening === deck) {
+    return;
+  }
+
+  deck.move((cards) => {
+    for (const [index, card] of opening.entries()) {
+      if (cards[index] !== card) {
+        cards[index] = card;
+      }
+    }
+  });
+}
+
 /**
  * Draw the opening hand: move the top {@link OPENING_HAND_SIZE} cards from the deck to
  * the hand (Comprehensive Rules §5-2-1-4). The hand is private; cards stay face-down
@@ -237,9 +260,9 @@ export function mulliganRedraw(player: PlayerState, rng: Rng, onShuffled?: (deck
  * pushed in reverse: the first card off the deck ends up last (bottom), the fifth
  * card off the deck ends up at index 0 (top).
  */
-export function setSecurityStack(player: PlayerState): void {
+export function setSecurityStack(player: PlayerState, size = SECURITY_STACK_SIZE): void {
   const taken: CardInstance[] = [];
-  for (let i = 0; i < SECURITY_STACK_SIZE; i += 1) {
+  for (let i = 0; i < size; i += 1) {
     const top = takeTop(player, Zone.Deck);
     if (top === undefined) break;
     taken.push(top);
@@ -252,6 +275,7 @@ export function setSecurityStack(player: PlayerState): void {
 
 /** Inputs the full setup needs once both seats are seated. */
 export interface SetupInput {
+  smoothLevel3Opening?: boolean;
   /** Per-seat session id, display name, and decklist (index === seat). */
   seats: readonly { sessionId: string; displayName: string; deck: Decklist }[];
   /** The first player (Comprehensive Rules §5-2-1-3; here chosen by the engine). */
@@ -295,6 +319,9 @@ export function runSetup(state: GameState, input: SetupInput): SetupResult {
     const rng = makeRng(seatSeed(input.seed, seat), input.randomKey);
     rngs[seat] = rng;
     shuffleDecks(player, rng, (deck) => input.onShuffled?.(seat, deck));
+    if (input.smoothLevel3Opening) {
+      smoothLevel3Opening({ deck: player.deck, rng });
+    }
     dealOpeningHand(player);
   }
 
@@ -313,9 +340,9 @@ export function runSetup(state: GameState, input: SetupInput): SetupResult {
  * of its (post-mulligan) deck (§5-2-1-6). Call once both seats have decided their
  * mulligan. Separated from {@link runSetup} so a redraw can occur in between.
  */
-export function finalizeSecurity(state: GameState): void {
+export function finalizeSecurity(state: GameState, securityStackSizes?: readonly [number, number]): void {
   for (const seat of [0, 1] as const) {
     const player = state.players[seat];
-    if (player !== undefined) setSecurityStack(player);
+    if (player !== undefined) setSecurityStack(player, securityStackSizes?.[seat]);
   }
 }

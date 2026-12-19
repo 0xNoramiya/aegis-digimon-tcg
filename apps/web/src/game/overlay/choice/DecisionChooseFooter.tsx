@@ -1,6 +1,7 @@
 import type { DecisionRequest, DecisionResponse } from "@aegis/shared";
 import { Button } from "../../../design/primitives";
 import { useTranslation } from "../../../i18n";
+import { DecisionActionBar } from "@/game/overlay/choice/DecisionActionBar";
 import { choiceLabel } from "./decisionChoiceLabels";
 import { DecisionViewBoardButton } from "./DecisionViewBoardButton";
 
@@ -20,32 +21,41 @@ export function DecisionChooseFooter({
 }) {
   const { t } = useTranslation();
   const hasDecline = declineIndex !== undefined && declineIndex >= 0 && declineIndex < choices.length;
+  const options = choices.map((label, i) =>
+    hasDecline && i === declineIndex ? null : (
+      <Button
+        key={i}
+        full
+        size="lg"
+        variant={i === 0 ? "primary" : "secondary"}
+        onClick={() => onRespond({ kind: "chooseOption", optionIndex: i })}
+      >
+        {choiceLabel({ choice: label, t, topBottomZone })}
+      </Button>
+    ),
+  );
+  const decline = hasDecline ? (
+    <Button
+      full
+      size="lg"
+      variant="ghost"
+      onClick={() => onRespond({ kind: "chooseOption", optionIndex: declineIndex })}
+    >
+      {t("overlay.notUse")}
+    </Button>
+  ) : null;
   return (
-    <div className="decision-overlay__footer decision-overlay__choices">
-      {choices.map((label, i) =>
-        hasDecline && i === declineIndex ? null : (
-          <Button
-            key={i}
-            full
-            size="lg"
-            variant={i === 0 ? "primary" : "secondary"}
-            onClick={() => onRespond({ kind: "chooseOption", optionIndex: i })}
-          >
-            {choiceLabel({ choice: label, t, topBottomZone })}
-          </Button>
-        ),
-      )}
-      {hasDecline ? (
-        <Button
-          full
-          size="lg"
-          variant="ghost"
-          onClick={() => onRespond({ kind: "chooseOption", optionIndex: declineIndex })}
-        >
-          {t("overlay.notUse")}
-        </Button>
-      ) : null}
-      <DecisionViewBoardButton onOpenBoard={onOpenBoard} />
-    </div>
+    <DecisionActionBar
+      onOpenBoard={onOpenBoard}
+      options={options}
+      secondary={decline}
+      desktop={
+        <div className="decision-overlay__footer decision-overlay__choices">
+          {options}
+          {decline}
+          <DecisionViewBoardButton onOpenBoard={onOpenBoard} />
+        </div>
+      }
+    />
   );
 }

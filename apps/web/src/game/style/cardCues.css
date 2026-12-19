@@ -810,7 +810,27 @@
   list-style: none;
 }
 
-.battle-showcase--reveal .battle-showcase__art > div {
+.battle-showcase__card {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.battle-showcase__card:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 3px;
+}
+
+.battle-showcase--reveal[data-held] {
+  animation-play-state: paused;
+}
+
+.battle-showcase--reveal .battle-showcase__card > div {
   width: min(200px, 28vw, 24dvh) !important;
   height: auto !important;
   aspect-ratio: 5 / 7;
@@ -829,7 +849,7 @@
     0 0 28px color-mix(in srgb, var(--arena-opponent, #b892ff) 70%, transparent);
 }
 
-.battle-showcase__art[data-taken="false"] > div {
+.battle-showcase__art[data-taken="false"] .battle-showcase__card > div {
   opacity: 0.4;
   filter: grayscale(0.85) brightness(0.85);
 }
@@ -1490,6 +1510,20 @@
     0 0 0 1px var(--target-keyline),
     inset 0 0 0 1px var(--target-keyline),
     0 0 14px 2px color-mix(in srgb, var(--target-accent) 55%, transparent);
+}
+
+.game-pile--decision-source > .game-pile::before {
+  content: "";
+  position: absolute;
+  inset: -0.2rem;
+  z-index: 4;
+  pointer-events: none;
+  border: 2px solid rgb(245 250 255 / 92%);
+  border-radius: 0.65rem;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ds-game-sheet, #102536) 72%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--ds-game-sheet, #102536) 72%, transparent),
+    0 0 10px rgb(245 250 255 / 35%);
 }
 
 .game-permanent__picked-mark {

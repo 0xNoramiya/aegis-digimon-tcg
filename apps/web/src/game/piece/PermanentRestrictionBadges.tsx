@@ -6,6 +6,10 @@ import { useTranslatedCardName } from "@/i18n/useTranslatedCardName";
 
 function BadgeIcon({ restriction }: { restriction: RestrictionBadge }) {
   if (restriction.action) return <Icons.Swords size={12} />;
+  if (restriction.icon === "pendingDeletion") return <Icons.Trash size={12} />;
+  if (restriction.icon === "targetLock") {
+    return <Icons.Lock size={12} />;
+  }
   if (restriction.protection) return <Icons.ShieldCheck size={12} />;
   if (restriction.icon === "digimon") return <Icons.DigimonEffect size={12} />;
   if (restriction.icon === "option") return <Icons.OptionEffect size={12} />;

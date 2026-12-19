@@ -88,3 +88,43 @@ it("follows the pointer without re-rendering the board on every move", () => {
   expect(renders).toBe(afterStart);
   expect(result.current.dragPointer.get()).toEqual({ x: 120, y: 240 });
 });
+
+it("preserves a touch drag toward raising when the finger turns sideways", () => {
+  const { result } = renderHook(useDragPlumbing);
+  const origin = document.createElement("div");
+  const handleDrop = vi.fn<(drag: NonNullable<typeof result.current.drag>, x: number, y: number) => void>();
+  result.current.canDragRef.current = () => true;
+  result.current.handleDropRef.current = handleDrop;
+  act(() => {
+    result.current.startHandDrag(
+      0,
+      {
+        instanceId: "rookie",
+        cardId: "BT1-009",
+        activatableEffectsJson: "[]",
+        playableFromHand: true,
+        projectedPlayCost: 3,
+        digivolveTargetPermanentIds: ["raising"],
+        linkTargetPermanentIds: [],
+      },
+      { pointerType: "touch", clientX: 200, clientY: 300 } as ReactPointerEvent,
+      origin,
+    );
+  });
+  const touchMove = () => {
+    const event = new Event("touchmove", { cancelable: true });
+    window.dispatchEvent(event);
+    return event;
+  };
+  expect(touchMove().defaultPrevented).toBe(false);
+  act(() => {
+    window.dispatchEvent(new MouseEvent("pointermove", { clientX: 200, clientY: 275 }));
+  });
+  expect(result.current.drag?.started).toBe(true);
+  expect(touchMove().defaultPrevented).toBe(true);
+  act(() => {
+    window.dispatchEvent(new MouseEvent("pointerup", { clientX: 50, clientY: 275 }));
+  });
+  expect(handleDrop).toHaveBeenCalledWith(expect.objectContaining({ instanceId: "rookie" }), 50, 275);
+  expect(touchMove().defaultPrevented).toBe(false);
+});

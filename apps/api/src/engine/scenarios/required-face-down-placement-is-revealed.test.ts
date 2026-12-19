@@ -44,6 +44,10 @@ describe("required face-down placement is revealed", () => {
         (event) => event.kind === "cardsMoved" && event.placedUnder?.permanentId === s.perm("tamer").permanentId,
       );
       expect(revealIndex).toBeLessThan(placementIndex);
+      expect(s.events[placementIndex]).toMatchObject({
+        cardIds: ["BT26-044"],
+        placedUnder: { revealedUnderTamer: true },
+      });
     } finally {
       s.engine.applyIntent(0, { type: "surrender" });
       await loop;
@@ -75,6 +79,9 @@ describe("required face-down placement is revealed", () => {
     await settle(() => s.perm("tamer").stack.length === 2 && s.state.pendingDecision === undefined);
     expect(s.perm("tamer").stack.some((card) => card.instanceId === s.inst("payment").instanceId)).toBe(true);
     expect(s.inst("payment").faceUp).toBe(false);
+    const placement = s.events.find((event) => event.kind === "cardsMoved" && event.placedUnder);
+    expect(placement).toBeDefined();
+    expect(placement).not.toHaveProperty("cardIds");
     expect(s.events.filter((event) => event.kind === "cardRevealed")).toEqual([]);
   });
 

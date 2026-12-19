@@ -943,3 +943,13 @@
     column-gap: 0.875rem;
   }
 }
+
+.arena-inspector-badge__info {
+  display: inline-flex;
+  margin-left: 0.25rem;
+  opacity: 0.8;
+  cursor: help;
+}
+.arena-inspector-badge__info:hover {
+  opacity: 1;
+}

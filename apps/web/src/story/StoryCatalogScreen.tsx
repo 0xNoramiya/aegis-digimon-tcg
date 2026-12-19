@@ -12,11 +12,19 @@ import { getStoryGuestToken } from "@/story/getStoryGuestToken";
 import { getStoryCampaignBattleIds } from "@/story/getStoryCampaignBattleIds";
 import { useStoryCampaignBattles } from "@/story/useStoryCampaignBattles";
 
-type Params = { campaignId: string; signedIn: boolean; onStart: (battleId: string) => void };
+type StoryDeckOption = { id: string; name: string };
 
-export function StoryCatalogScreen({ campaignId, signedIn, onStart }: Params) {
+type Params = {
+  campaignId: string;
+  signedIn: boolean;
+  decks: readonly StoryDeckOption[];
+  onStart: (battleId: string, deckId?: string) => void;
+};
+
+export function StoryCatalogScreen({ campaignId, signedIn, decks, onStart }: Params) {
   const { locale, t } = useTranslation();
   const text = (value: string) => getTranslatedStoryText({ text: value, locale });
+  const [deckId, setDeckId] = useState("");
   const [progress, setProgress] = useState<StoryCampaignProgress>();
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -59,6 +67,19 @@ export function StoryCatalogScreen({ campaignId, signedIn, onStart }: Params) {
       {!loaded && <p role="status">{t("common.loading")}</p>}
       {progress?.milestones?.includes(`story:${campaignId}`) && <p role="status">{text("Campaign completed")}</p>}
       <p className="story-catalog-list__location">{text("Five-card opening hand · no mulligan")}</p>
+      {decks.length > 0 && (
+        <div className="story-deck-choice">
+          <label htmlFor="story-deck-choice">{t("story.playWith")}</label>
+          <select id="story-deck-choice" value={deckId} onChange={(event) => setDeckId(event.target.value)}>
+            <option value="">{t("story.storyDeck")}</option>
+            {decks.map((deck) => (
+              <option key={deck.id} value={deck.id}>
+                {deck.name}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
       <ol className="story-catalog-list">
         {battles?.map((battle, index) => {
           const won = progress?.completed.includes(battle.id) === true;
@@ -79,7 +100,7 @@ export function StoryCatalogScreen({ campaignId, signedIn, onStart }: Params) {
               </div>
               <div className="story-catalog-list__action">
                 <span>{unlocked ? t(won ? "story.completed" : "story.ready") : t("story.locked")}</span>
-                <Button disabled={!loaded || !unlocked} onClick={() => onStart(battle.id)}>
+                <Button disabled={!loaded || !unlocked} onClick={() => onStart(battle.id, deckId || undefined)}>
                   {won ? t("story.replay") : t("story.start")}
                 </Button>
               </div>

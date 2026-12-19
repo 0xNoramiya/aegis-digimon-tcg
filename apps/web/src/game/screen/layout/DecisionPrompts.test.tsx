@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { CardInstance, Permanent, type DecisionResponse } from "@aegis/shared";
 import { I18nProvider } from "../../../i18n";
@@ -254,7 +254,6 @@ it("asks for a source host on the board, filters its cards, and returns without 
     host.currentDP = 6000;
     return host;
   });
-  const onChooseHost = vi.fn<(permanentId: string) => void>();
   const onChangeHost = vi.fn<() => void>();
   const onRespond = vi.fn<(response: DecisionResponse) => void>();
   const props = {
@@ -284,8 +283,8 @@ it("asks for a source host on the board, filters its cards, and returns without 
     sourceHost: {
       picking: true,
       cardIds: undefined as ReadonlySet<string> | undefined,
-      hostPermanentIds: ["first", "second"],
-      onChooseHost,
+      sourceIds: ["first", "second"],
+      includesTrash: false,
       onChangeHost,
     },
   };
@@ -302,7 +301,6 @@ it("asks for a source host on the board, filters its cards, and returns without 
   fireEvent.click(screen.getByRole("button", { name: "Return to decision" }));
   fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
   expect(onRespond).toHaveBeenCalledExactlyOnceWith({ kind: "selectCards", instanceIds: [] });
-  expect(onChooseHost).not.toHaveBeenCalled();
   onRespond.mockClear();
   view.rerender(
     <I18nProvider>
@@ -314,6 +312,63 @@ it("asks for a source host on the board, filters its cards, and returns without 
   fireEvent.click(screen.getByRole("button", { name: /choose.*digimon|change.*digimon/i }));
   expect(onChangeHost).toHaveBeenCalledOnce();
   expect(onRespond).not.toHaveBeenCalled();
+});
+
+it("offers the trash as a source beside the Digimon and titles its step after the trash", () => {
+  const host = new Permanent();
+  host.permanentId = "host";
+  host.topCard = new CardInstance();
+  host.topCard.cardId = "ST1-07";
+  const onChangeHost = vi.fn<() => void>();
+  const props = {
+    decision: {
+      decisionId: "trash-or-source",
+      seat: 0 as const,
+      kind: "selectCards" as const,
+      promptText: "Play 1 card from your opponent's digivolution cards or trash.",
+      options: { candidateInstanceIds: ["under", "trashed"], min: 0, max: 1 },
+    },
+    answerOnBoard: false,
+    permanents: [host],
+    sourceCardId: undefined,
+    candidates: [
+      { instanceId: "under", cardId: "ST1-03", zone: "opponentDigivolutionCards" as const },
+      { instanceId: "trashed", cardId: "ST1-09", zone: "opponentTrash" as const },
+    ],
+    allowsPick: () => true,
+    picks: [],
+    min: 0,
+    max: 1,
+    triggerDetails: [],
+    opponentSecurityCount: 5,
+    onTogglePick: vi.fn<(instanceId: string) => void>(),
+    onRespond: vi.fn<(response: DecisionResponse) => void>(),
+    onOpenDialog: vi.fn<() => void>(),
+    sourceHost: {
+      picking: true,
+      cardIds: undefined as ReadonlySet<string> | undefined,
+      sourceIds: ["host", "opponentTrash"],
+      includesTrash: true,
+      onChangeHost,
+    },
+  };
+  const view = render(
+    <I18nProvider>
+      <DecisionPrompts {...props} />
+    </I18nProvider>,
+  );
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(screen.getByRole("region", { name: "Choose where to look" })).toBeTruthy();
+  view.rerender(
+    <I18nProvider>
+      <DecisionPrompts {...props} sourceHost={{ ...props.sourceHost, picking: false, cardIds: new Set(["trashed"]) }} />
+    </I18nProvider>,
+  );
+  const dialog = screen.getByRole("dialog");
+  expect(within(dialog).getByRole("heading", { name: "Opponent's trash" })).toBeTruthy();
+  expect(within(dialog).queryByRole("button", { name: /^Agumon/ })).toBeNull();
+  fireEvent.click(within(dialog).getByRole("button", { name: "Choose another source" }));
+  expect(onChangeHost).toHaveBeenCalledOnce();
 });
 
 it("retains pending physical-source provenance through the shared gallery adapter", () => {

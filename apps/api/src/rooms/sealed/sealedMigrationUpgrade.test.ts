@@ -60,7 +60,7 @@ for (const missing of [null, "058-optional-ranked-region"]) {
         expect(table.count).toEqual([{ count: "1" }]);
       }
       expect(await runMigrations(pool, migrations)).toEqual(
-        missing ? ["058-optional-ranked-region", "069-sealed-tournaments"] : ["069-sealed-tournaments"],
+        missing ? ["058-optional-ranked-region", "076-sealed-tournaments"] : ["076-sealed-tournaments"],
       );
       expect(
         (

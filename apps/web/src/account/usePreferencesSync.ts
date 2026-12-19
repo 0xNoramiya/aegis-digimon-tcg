@@ -2,6 +2,9 @@ import { useProfileTrophiesShown } from "@/achievements/useProfileTrophiesShown"
 import { setProfileTrophiesShown } from "@/achievements/setProfileTrophiesShown";
 import { useTamerGrouping } from "@/design/tamerGrouping/useTamerGrouping";
 import { setTamerGroupingEnabled } from "@/design/tamerGrouping/setTamerGroupingEnabled";
+import { systemTheme } from "@/design/darkMode";
+import { useOptionGrouping } from "@/design/optionGrouping/useOptionGrouping";
+import { setOptionGroupingEnabled } from "@/design/optionGrouping/setOptionGroupingEnabled";
 import { useCardImageLanguage } from "@/screens/cardLanguage/useCardImageLanguage";
 import { setCardImageLanguage } from "@/screens/cardLanguage/setCardImageLanguage";
 import { isCardImageLanguage } from "@aegis/shared/cards/isCardImageLanguage";
@@ -50,6 +53,8 @@ export function usePreferencesSync({
   const autoHatch = useAutoHatch();
   const skipNothingToDo = useSkipNothingToDo();
   const groupIdenticalTamers = useTamerGrouping();
+  const followSystemTheme = systemTheme.useFollowing();
+  const groupIdenticalOptions = useOptionGrouping();
   const profileStats = useProfileStatsShown();
   const profileTrophies = useProfileTrophiesShown();
   const sleeve = useSyncExternalStore(subscribeCardSleeve, getCardSleeveId, () => DEFAULT_CARD_SLEEVE.id);
@@ -68,6 +73,7 @@ export function usePreferencesSync({
       .then((preferences) => {
         if (cancelled) return;
         if (typeof preferences.darkMode === "boolean") setDark(preferences.darkMode);
+        if (typeof preferences.followSystemTheme === "boolean") systemTheme.setFollowing(preferences.followSystemTheme);
         if (isCardImageLanguage(preferences.cardImageLanguage)) {
           setCardImageLanguage(preferences.cardImageLanguage);
         }
@@ -79,6 +85,9 @@ export function usePreferencesSync({
         if (typeof preferences.skipNothingToDo === "boolean") setSkipNothingToDoEnabled(preferences.skipNothingToDo);
         if (typeof preferences.groupIdenticalTamers === "boolean") {
           setTamerGroupingEnabled(preferences.groupIdenticalTamers);
+        }
+        if (typeof preferences.groupIdenticalOptions === "boolean") {
+          setOptionGroupingEnabled(preferences.groupIdenticalOptions);
         }
         setProfileStatsShown(preferences.profileStats !== false);
         setProfileTrophiesShown(preferences.profileTrophies !== false);
@@ -102,7 +111,9 @@ export function usePreferencesSync({
       ...(!profileStats || stored.profileStats !== undefined ? { profileStats } : {}),
       ...(!profileTrophies || stored.profileTrophies !== undefined ? { profileTrophies } : {}),
       ...(!groupIdenticalTamers || stored.groupIdenticalTamers !== undefined ? { groupIdenticalTamers } : {}),
+      ...(!groupIdenticalOptions || stored.groupIdenticalOptions !== undefined ? { groupIdenticalOptions } : {}),
       darkMode: dark,
+      ...(followSystemTheme || stored.followSystemTheme !== undefined ? { followSystemTheme } : {}),
       locale,
       ...(sleeve !== CUSTOM_CARD_SLEEVE_ID && { sleeve }),
       // Unlike the older keys, the default egg sleeve is not backfilled, so existing accounts see no write.
@@ -131,6 +142,8 @@ export function usePreferencesSync({
     autoHatch,
     skipNothingToDo,
     groupIdenticalTamers,
+    groupIdenticalOptions,
+    followSystemTheme,
     profileStats,
     profileTrophies,
     dark,

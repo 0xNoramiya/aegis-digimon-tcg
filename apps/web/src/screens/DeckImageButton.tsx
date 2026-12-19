@@ -12,6 +12,7 @@ type ExportState = "idle" | "rendering" | "failed";
 
 export function DeckImageButton({
   deck,
+  includeSideDeck,
   subtitle,
   variant = "secondary",
   size = "md",
@@ -20,6 +21,7 @@ export function DeckImageButton({
   className,
 }: {
   deck: DeckListing;
+  includeSideDeck?: boolean;
   subtitle?: string;
   variant?: ButtonVariant;
   size?: ButtonSize;
@@ -35,7 +37,7 @@ export function DeckImageButton({
   const exportImage = async () => {
     setState("rendering");
     try {
-      await downloadDeckImage({ deck, t, subtitle });
+      await downloadDeckImage({ deck, t, subtitle, includeSideDeck });
       setState("idle");
     } catch {
       setState("failed");

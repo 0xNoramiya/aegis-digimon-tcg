@@ -16,6 +16,7 @@ import { CardArt } from "../CardArt";
 import { useEffectPromptFocus } from "./useEffectPromptFocus";
 import { useBoardPreview } from "./useBoardPreview";
 import { DecisionViewBoardButton } from "./DecisionViewBoardButton";
+import { DecisionActionBar } from "@/game/overlay/choice/DecisionActionBar";
 import "../effectPromptFamily.css";
 
 /**
@@ -154,6 +155,38 @@ export function DigiXrosMaterialOverlay({
       />
     );
   }
+  const skip = (
+    <Button full variant="secondary" onClick={onSkip}>
+      {t("overlay.xrosPlayWithout")}
+    </Button>
+  );
+  const cancel = onCancel ? (
+    <Button full variant="ghost" data-arena-cancel onClick={onCancel}>
+      {t("common.cancel")}
+    </Button>
+  ) : null;
+  const confirm = (
+    <Button
+      full
+      icon={Icons.Sparkles}
+      disabled={picks.length === 0}
+      onClick={() => onConfirm(picks, chosenExpanderPermanentIds)}
+    >
+      {picks.length === 1 ? t("overlay.xrosConfirmOne") : t("overlay.xrosConfirm", { count: picks.length })}
+    </Button>
+  );
+  const changeTamerEffects =
+    eligibleExpanders.length > 0 ? (
+      <Button
+        variant="ghost"
+        onClick={() => {
+          setChosenExpanderPermanentIds([]);
+          setAnsweredExpanderPermanentIds([]);
+        }}
+      >
+        {t("overlay.xrosChangeTamerEffects")}
+      </Button>
+    ) : null;
   return (
     <Scrim className="game-modal effect-prompt-layer">
       <div
@@ -228,38 +261,30 @@ export function DigiXrosMaterialOverlay({
           </div>
         </div>
         <div className="material-prompt__footer">
-          <div className="game-actions-row">
-            <Button full variant="secondary" onClick={onSkip}>
-              {t("overlay.xrosPlayWithout")}
-            </Button>
-            {onCancel ? (
-              <Button full variant="ghost" data-arena-cancel onClick={onCancel}>
-                {t("common.cancel")}
-              </Button>
-            ) : null}
-            <Button
-              full
-              icon={Icons.Sparkles}
-              disabled={picks.length === 0}
-              onClick={() => onConfirm(picks, chosenExpanderPermanentIds)}
-            >
-              {picks.length === 1 ? t("overlay.xrosConfirmOne") : t("overlay.xrosConfirm", { count: picks.length })}
-            </Button>
-          </div>
-          {eligibleExpanders.length > 0 ? (
-            <Button
-              variant="ghost"
-              onClick={() => {
-                setChosenExpanderPermanentIds([]);
-                setAnsweredExpanderPermanentIds([]);
-              }}
-            >
-              {t("overlay.xrosChangeTamerEffects")}
-            </Button>
-          ) : null}
-          <div className="effect-prompt-family__board-action">
-            <DecisionViewBoardButton onOpenBoard={openBoard} />
-          </div>
+          <DecisionActionBar
+            onOpenBoard={openBoard}
+            options={changeTamerEffects}
+            secondary={
+              <>
+                {skip}
+                {cancel}
+              </>
+            }
+            primary={confirm}
+            desktop={
+              <>
+                <div className="game-actions-row">
+                  {skip}
+                  {cancel}
+                  {confirm}
+                </div>
+                {changeTamerEffects}
+                <div className="effect-prompt-family__board-action">
+                  <DecisionViewBoardButton onOpenBoard={openBoard} />
+                </div>
+              </>
+            }
+          />
         </div>
       </div>
     </Scrim>

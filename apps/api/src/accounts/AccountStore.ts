@@ -20,6 +20,8 @@ import type { DeckHistoryDetails } from "@aegis/shared/decks/DeckHistoryDetails"
 import { getDeckRecentResults } from "#api/accounts/getDeckRecentResults";
 import { getDeckMatchWinRate } from "#api/accounts/getDeckMatchWinRate";
 import { buildDeckCompositionKey } from "#api/accounts/buildDeckCompositionKey";
+import { ABANDON_COOLDOWN_WINDOW_MS } from "@aegis/shared/account/abandonCooldownWindowMs";
+import { getAbandonCooldownMs } from "@aegis/shared/account/getAbandonCooldownMs";
 import type { SpectatorAccess } from "@aegis/shared/account/SpectatorAccess";
 import type { AccountRole } from "@aegis/shared/account/AccountRole";
 import { isAccountRole } from "@aegis/shared/account/isAccountRole";
@@ -66,6 +68,7 @@ export type Deck = {
   name: string;
   mainDeck: string[];
   eggDeck: string[];
+  sideDeck?: string[];
   mainDeckArts?: string[];
   eggDeckArts?: string[];
   coverCardId?: string;
@@ -73,6 +76,7 @@ export type Deck = {
   sleeveId?: string;
   /** The Digi-Egg deck's sleeve id, stored the same way as `sleeveId`. */
   eggSleeveId?: string;
+  folder?: string;
   format?: import("@aegis/shared").DeckFormat;
   revision: number;
   updatedAt: number;
@@ -82,7 +86,9 @@ export type AccountPreferences = {
   autoHatch?: boolean;
   skipNothingToDo?: boolean;
   groupIdenticalTamers?: boolean;
+  groupIdenticalOptions?: boolean;
   darkMode?: boolean;
+  followSystemTheme?: boolean;
   locale?: string;
   sleeve?: string;
   eggSleeve?: string;
@@ -754,16 +760,18 @@ export class AccountStore {
       name: string;
       main_deck: string[];
       egg_deck: string[];
+      side_deck: string[];
       revision: number;
       main_deck_arts: string[];
       egg_deck_arts: string[];
       cover_card_id: string | null;
       sleeve_id: string | null;
       egg_sleeve_id: string | null;
+      folder: string | null;
       format: import("@aegis/shared").DeckFormat;
       updated_at: string | number;
     }>(
-      "SELECT id,name,main_deck,egg_deck,main_deck_arts,egg_deck_arts,cover_card_id,sleeve_id,egg_sleeve_id,format,revision,updated_at FROM saved_decks WHERE account_id=$1 ORDER BY updated_at DESC",
+      "SELECT id,name,main_deck,egg_deck,side_deck,main_deck_arts,egg_deck_arts,cover_card_id,sleeve_id,egg_sleeve_id,folder,format,revision,updated_at FROM saved_decks WHERE account_id=$1 ORDER BY updated_at DESC",
       [accountId],
     );
     return result.rows.map((row) => ({
@@ -771,11 +779,13 @@ export class AccountStore {
       name: row.name,
       mainDeck: row.main_deck,
       eggDeck: row.egg_deck,
+      sideDeck: row.side_deck,
       mainDeckArts: row.main_deck_arts,
       eggDeckArts: row.egg_deck_arts,
       coverCardId: row.cover_card_id ?? undefined,
       sleeveId: row.sleeve_id ?? undefined,
       eggSleeveId: row.egg_sleeve_id ?? undefined,
+      folder: row.folder ?? undefined,
       format: row.format,
       revision: row.revision,
       updatedAt: Number(row.updated_at),
@@ -796,15 +806,24 @@ export class AccountStore {
     return this.transaction(async (client) => {
       await client.query("SELECT 1 FROM accounts WHERE id=$1 FOR UPDATE", [accountId]);
       const id = input.id ?? randomUUID();
-      const current = await client.query<{ revision: number; main_deck: string[]; egg_deck: string[]; format: string }>(
-        "SELECT revision,main_deck,egg_deck,format FROM saved_decks WHERE account_id=$1 AND id=$2 FOR UPDATE",
+      const current = await client.query<{
+        revision: number;
+        main_deck: string[];
+        egg_deck: string[];
+        side_deck: string[];
+        folder: string | null;
+        format: string;
+      }>(
+        "SELECT revision,main_deck,egg_deck,side_deck,folder,format FROM saved_decks WHERE account_id=$1 AND id=$2 FOR UPDATE",
         [accountId, id],
       );
+      const sideDeck = input.sideDeck ?? current.rows[0]?.side_deck ?? [];
+      const folder = input.folder === undefined ? (current.rows[0]?.folder ?? null) : input.folder.trim() || null;
       const revision = (current.rows[0]?.revision ?? 0) + 1;
       const updatedAt = Date.now();
       if (current.rows[0])
         await client.query(
-          "UPDATE saved_decks SET name=$1,main_deck=$2,egg_deck=$3,revision=$4,updated_at=$5,main_deck_arts=$8,egg_deck_arts=$9,cover_card_id=$10,sleeve_id=$11,egg_sleeve_id=$12,format=$13 WHERE account_id=$6 AND id=$7",
+          "UPDATE saved_decks SET name=$1,main_deck=$2,egg_deck=$3,revision=$4,updated_at=$5,main_deck_arts=$8,egg_deck_arts=$9,cover_card_id=$10,sleeve_id=$11,egg_sleeve_id=$12,format=$13,side_deck=$14,folder=$15 WHERE account_id=$6 AND id=$7",
           [
             input.name,
             JSON.stringify(input.mainDeck),
@@ -819,6 +838,8 @@ export class AccountStore {
             input.sleeveId ?? null,
             input.eggSleeveId ?? null,
             input.format ?? "standard",
+            JSON.stringify(sideDeck),
+            folder,
           ],
         );
       else {
@@ -829,7 +850,7 @@ export class AccountStore {
         if (Number(count.rows[0]?.count) >= MAX_SAVED_DECKS)
           throw new DeckLimitError(`accounts may save at most ${MAX_SAVED_DECKS} decks`);
         await client.query(
-          "INSERT INTO saved_decks (id,account_id,name,main_deck,egg_deck,revision,updated_at,main_deck_arts,egg_deck_arts,cover_card_id,sleeve_id,egg_sleeve_id,format) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)",
+          "INSERT INTO saved_decks (id,account_id,name,main_deck,egg_deck,revision,updated_at,main_deck_arts,egg_deck_arts,cover_card_id,sleeve_id,egg_sleeve_id,format,side_deck,folder) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)",
           [
             id,
             accountId,
@@ -844,6 +865,8 @@ export class AccountStore {
             input.sleeveId ?? null,
             input.eggSleeveId ?? null,
             input.format ?? "standard",
+            JSON.stringify(sideDeck),
+            folder,
           ],
         );
       }
@@ -867,11 +890,13 @@ export class AccountStore {
         name: input.name,
         mainDeck: input.mainDeck,
         eggDeck: input.eggDeck,
+        sideDeck,
         mainDeckArts,
         eggDeckArts,
         coverCardId,
         sleeveId: input.sleeveId,
         eggSleeveId: input.eggSleeveId,
+        folder: folder ?? undefined,
         format: input.format ?? "standard",
         revision,
         updatedAt,
@@ -1050,6 +1075,51 @@ export class AccountStore {
       );
       return true;
     });
+  }
+
+  async recordMatchAbandon(
+    roomId: string,
+    accountId: string,
+    kind: "disconnect" | "ranked_dodge",
+    now = Date.now(),
+  ): Promise<number | null> {
+    return this.transaction(async (client) => {
+      const existing = await client.query("SELECT 1 FROM match_abandon_records WHERE room_id=$1 AND account_id=$2", [
+        roomId,
+        accountId,
+      ]);
+      if (existing.rowCount) {
+        return null;
+      }
+      const recent = await client.query<{ total: string }>(
+        "SELECT COUNT(*)::text AS total FROM match_abandon_records WHERE account_id=$1 AND created_at>=$2",
+        [accountId, now - ABANDON_COOLDOWN_WINDOW_MS],
+      );
+      const recentCount = Number(recent.rows[0]?.total ?? 0) + 1;
+      const cooldownUntil = now + getAbandonCooldownMs({ recentCount });
+      const inserted = await client.query<{ cooldown_until: string }>(
+        "INSERT INTO match_abandon_records (room_id,account_id,kind,created_at,cooldown_until) VALUES ($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING RETURNING cooldown_until",
+        [roomId, accountId, kind, now, cooldownUntil],
+      );
+      if (!inserted.rows[0]) {
+        return null;
+      }
+      return Number(inserted.rows[0].cooldown_until);
+    });
+  }
+
+  async getActiveMatchmakingCooldown(accountId: string, now = Date.now()): Promise<number | null> {
+    await this.ensureReady();
+    const result = await this.pool.query<{ until: string | null }>(
+      "SELECT MAX(cooldown_until)::text AS until FROM match_abandon_records WHERE account_id=$1 AND cooldown_until>$2",
+      [accountId, now],
+    );
+    const raw = result.rows[0]?.until;
+    if (!raw) {
+      return null;
+    }
+    const until = Number(raw);
+    return Number.isFinite(until) && until > now ? until : null;
   }
 
   /**

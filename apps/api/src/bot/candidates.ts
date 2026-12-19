@@ -101,19 +101,27 @@ function digivolveCandidates(view: BotView): Candidate[] {
     if (!isDigimonCard(card.definition)) continue;
     for (const base of bases) {
       if (base.cardId === undefined || base.cannotDigivolve) continue;
+      const route = card.digivolveRoutes?.[base.permanentId];
       const cost =
-        card.digivolveCosts === undefined
+        card.digivolveRoutes === undefined
           ? digivolveCost(card.cardId, base.cardId, {
               rulesPolicy: view.rulesPolicy,
               inBreeding: base === view.breeding,
               controlledUnits: view.board,
             })
-          : card.digivolveCosts[base.permanentId];
+          : route?.cost;
       if (cost === undefined || cost > view.maxAffordable) continue;
       candidates.push({
         kind: "digivolve",
         key: `digivolve:${card.instanceId}:${base.permanentId}`,
-        intent: { type: "digivolve", permanentId: base.permanentId, instanceId: card.instanceId },
+        intent: {
+          type: "digivolve",
+          permanentId: base.permanentId,
+          instanceId: card.instanceId,
+          ...(route?.alternateRequirementIndex === undefined
+            ? {}
+            : { alternateRequirementIndex: route.alternateRequirementIndex }),
+        },
         cost,
         base,
         definition: card.definition,

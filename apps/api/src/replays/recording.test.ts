@@ -292,3 +292,67 @@ describe("recorded frame state", () => {
     expect(recorded.memory).toBe(full.memory);
   });
 });
+
+describe("replay decisions", () => {
+  const decision = (seat: 0 | 1) => ({
+    request: { decisionId: `d${seat}`, seat, kind: "optional" as const, promptText: `prompt-${seat}` },
+    response: { kind: "optional" as const, accept: true },
+  });
+  function recordingWithDecisions(): ReplayRecording {
+    const recording = new ReplayRecording(100);
+    const game = state();
+    recording.capture(game, [event("matchStarted", 1)], 100);
+    recording.recordDecision(decision(0));
+    recording.recordDecision(decision(1));
+    game.stateVersion = 2;
+    game.gameOver = true;
+    game.winnerSeat = 0;
+    recording.capture(game, [event("gameOver", 2)], 200);
+    return recording;
+  }
+
+  it("keeps each answered decision with the frame its answer closed", () => {
+    const replay = readFile(recordingWithDecisions().participantFile("casual", 0, 200)!.json);
+    expect(replay.frames[0]!.decisions).toBeUndefined();
+    expect(replay.frames[1]!.decisions).toEqual([decision(0), decision(1)]);
+  });
+
+  it("drops the decisions of a spectator file's closed seats", () => {
+    const deck = { deckName: "Shared", mainDeck: [], eggDeck: [] };
+    const file = recordingWithDecisions().spectatorFile({
+      mode: "casual",
+      hiddenIdentities: [false, false],
+      decks: [deck, null],
+      finishedAt: 200,
+    })!;
+    expect(readFile(file.json).frames[1]!.decisions).toEqual([decision(0)]);
+    expect(file.json).not.toContain("prompt-1");
+  });
+
+  it("pairs a combat answer with the prompt that asked it, and a mulligan with no prompt", () => {
+    const recording = new ReplayRecording(100);
+    const game = state();
+    const blockWindow: SequencedServerEvent = {
+      kind: "blockWindowOpened",
+      attackerPermanentId: "attacker",
+      eligibleBlockerIds: ["blocker"],
+      seq: 2,
+      batch: "b2",
+      stateVersion: 2,
+    };
+    recording.capture(game, [event("matchStarted", 1)], 100);
+    recording.recordAction(1, { type: "mulligan", keep: true });
+    recording.capture(game, [blockWindow], 150);
+    recording.recordAction(1, { type: "declareBlock", blockerPermanentId: "blocker" });
+    recording.recordAction(1, { type: "declineBlock" });
+    game.gameOver = true;
+    recording.capture(game, [event("gameOver", 3)], 200);
+
+    const frames = readFile(recording.participantFile("casual", 0, 200)!.json).frames;
+    expect(frames[1]!.decisions).toEqual([{ seat: 1, answer: { type: "mulligan", keep: true } }]);
+    expect(frames[2]!.decisions).toEqual([
+      { seat: 1, answer: { type: "declareBlock", blockerPermanentId: "blocker" }, prompt: blockWindow },
+      { seat: 1, answer: { type: "declineBlock" } },
+    ]);
+  });
+});

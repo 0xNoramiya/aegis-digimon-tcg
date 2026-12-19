@@ -12,7 +12,17 @@ export function formatMatchTime(seconds: number): string {
 }
 
 /** Reads live authoritative state, never the board's held animation snapshot. */
-export function MatchTimer({ state, seat, opponent = false }: { state: GameState; seat: Seat; opponent?: boolean }) {
+export function MatchTimer({
+  state,
+  seat,
+  opponent = false,
+  docked = false,
+}: {
+  state: GameState;
+  seat: Seat;
+  opponent?: boolean;
+  docked?: boolean;
+}) {
   const { t } = useTranslation();
   if (!state.matchTimer) return null;
   const mulligan = state.pendingDecision?.kind === "mulligan" && state.pendingDecision.seat === seat;
@@ -43,10 +53,18 @@ export function MatchTimer({ state, seat, opponent = false }: { state: GameState
       title={warning || decisionInfo || undefined}
       data-decision-budget={hasDecisionBudget || undefined}
       data-side={opponent ? "opponent" : "player"}
-      data-testid={opponent ? "opponent-match-timer" : "viewer-match-timer"}
+      data-docked={docked || undefined}
+      data-testid={
+        docked && opponent ? "docked-opponent-match-timer" : opponent ? "opponent-match-timer" : "viewer-match-timer"
+      }
       role="timer"
       aria-label={`${label}: ${formatMatchTime(remaining)}. ${t(active ? "game.playing" : "game.timer.paused")}${decisionInfo ? `. ${decisionInfo}` : ""}${warning ? ` ${warning}` : ""}`}
     >
+      {opponent || docked ? (
+        <span className="match-timer__owner" aria-hidden="true">
+          {owner}
+        </span>
+      ) : null}
       {mulligan ? (
         <span className="match-timer__budget" data-budget="mulligan" data-low={low || undefined} aria-hidden="true">
           <span className="match-timer__caption">{t("game.timer.mulligan")}</span>

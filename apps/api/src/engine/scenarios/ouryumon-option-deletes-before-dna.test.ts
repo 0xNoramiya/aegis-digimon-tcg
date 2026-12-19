@@ -40,14 +40,43 @@ async function resolveMandatoryOptionDeletion({
   await drainMicrotasks();
 }
 
+async function confirmDnaAfterNavigation(s: ReturnType<typeof setupScenario>, goBack: boolean) {
+  const dna = s.decisions.find(({ req }) => req.decisionId === s.state.pendingDecision?.decisionId)!.req;
+  if (!goBack) return dna;
+  expect(
+    s.engine.applyIntent(0, {
+      type: "respondDecision",
+      decisionId: dna.decisionId,
+      response: { kind: "optional", accept: true },
+    }),
+  ).toEqual({ ok: true });
+  await settle(() => s.state.pendingDecision?.kind === "chooseTargets");
+  const pair = s.decisions.at(-1)!.req;
+  expect(pair.options).toMatchObject({ min: 2, max: 2, canReturnToConfirmation: true });
+  expect(
+    s.engine.applyIntent(0, {
+      type: "respondDecision",
+      decisionId: pair.decisionId,
+      response: { kind: "chooseTargets", instanceIds: [] },
+    }),
+  ).toEqual({ ok: true });
+  await settle(() => s.state.pendingDecision?.kind === "optional");
+  const repeated = s.decisions.at(-1)!.req;
+  expect(repeated.decisionId).not.toBe(dna.decisionId);
+  expect(repeated.promptText).toBe(dna.promptText);
+  return repeated;
+}
+
 it.each([
-  [false, false, 2],
-  [true, false, 2],
-  [false, true, 2],
-  [false, true, 1],
+  [false, false, 2, false],
+  [false, true, 2, true],
+  [true, false, 2, true],
+  [true, false, 2, false],
+  [false, true, 2, false],
+  [false, true, 1, false],
 ])(
-  "Ouryumon deletes before independent optional DNA (DNA=%s acceptedPlan=%s enemies=%s)",
-  async (acceptDna, acceptedPlan, enemyCount) => {
+  "Ouryumon deletes before independent optional DNA (DNA=%s acceptedPlan=%s enemies=%s back=%s)",
+  async (acceptDna, acceptedPlan, enemyCount, goBack) => {
     const selectedFixture = acceptedPlan ? acceptedFixture : fixture;
     const s = setupScenario(
       {
@@ -114,7 +143,7 @@ it.each([
         await resolveMandatoryOptionDeletion({ s, usedOptionId });
       }
       expect(s.state.pendingDecision?.kind).toBe("optional");
-      const dna = s.decisions.find(({ req }) => req.decisionId === s.state.pendingDecision?.decisionId)!.req;
+      const dna = await confirmDnaAfterNavigation(s, goBack);
       expect(dna.kind).toBe("optional");
       expect(dna.sourceCardId).toBe("BT27-103");
       expect(dna.options?.effectTextPart).toBe("Then, 2 of your Digimon may DNA digivolve into this card.");

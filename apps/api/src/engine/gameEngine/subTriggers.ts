@@ -5,7 +5,7 @@ import { buildSubTriggerEffectKey } from "#api/engine/gameEngine/buildSubTrigger
 import { currentCausingEffectBody } from "#api/engine/gameEngine/currentCausingEffectBody";
 import { withCausingEffectBody } from "#api/engine/gameEngine/withCausingEffectBody";
 import { observeEffectActivation } from "../effects/activationPresentation.js";
-import { EffectTiming, KEYWORDS, type Seat } from "@aegis/shared";
+import { EffectTiming, getCardDefinition, KEYWORDS, type Seat } from "@aegis/shared";
 import { rootZoneOfLooseInstance } from "../effects/primitives.js";
 import { type SubTriggerSubscription, type SubTriggerTurnLedger } from "../effects/subtriggers.js";
 import { permanentIdentityOf } from "../effects/index.js";
@@ -236,6 +236,43 @@ export async function fireSubTrigger(
   // have had a chance to fire; recomputing here would remove a source card that has already
   // moved and erase its exact-card watcher before the canonical event (P-167/BT10-006).
   if (event !== "onDigivolutionCardsDiscardedBatch") await engine.recomputeContinuousEffects();
+}
+
+export type SimultaneousSubTrigger = { event: SubTriggerEventName; payload: TriggerInfo };
+
+export async function fireSimultaneousSubTriggers(
+  engine: GameEngine,
+  occurrences: readonly SimultaneousSubTrigger[],
+): Promise<void> {
+  const firesImmediately =
+    !(engine.ruleProcessing && !engine.resolvingBarrierSecurityCost) &&
+    engine.digivolveCostSubTriggers === undefined &&
+    !(shouldDeferNestedTiming(engine) && !engine.resolvingBarrierSecurityCost);
+  if (!firesImmediately) {
+    for (const { event, payload } of occurrences) await fireSubTrigger(engine, event, payload);
+    return;
+  }
+  const causingEffectBody = currentCausingEffectBody(engine);
+  const pools = occurrences.map(({ event, payload }) => {
+    const numberedPayload =
+      isDigivolutionTrashEvent(event) && payload.digivolutionTrashEventId === undefined
+        ? { ...payload, digivolutionTrashEventId: ++engine.digivolutionTrashEventSeq }
+        : payload;
+    return {
+      payload: withCausingEffectBody(numberedPayload, causingEffectBody),
+      subscriptions: [...engine.subTriggers.subscriptionsFor(event)],
+    };
+  });
+  await withTriggeredMutations(engine, async () => {
+    const armed = pools.flatMap(({ subscriptions, payload }) => armedSubTriggers(engine, subscriptions, payload));
+    if (engine.activeWindowToken === undefined && armed.length > 0) {
+      await runPendingTimingWindow(engine, armedAsPendingCollected(engine, armed));
+      for (const { subscriptions, payload } of pools) await fireContextlessSubTriggers(engine, subscriptions, payload);
+    } else if (armed.length > 0) {
+      await runSubTriggersInChosenOrder(engine, armed);
+    }
+  });
+  await engine.recomputeContinuousEffects();
 }
 
 /**
@@ -520,10 +557,21 @@ export function armedSubTriggers(
     if (sub.matches !== undefined && !sub.matches(ctx)) continue;
     if (sub.canFire !== undefined && !sub.canFire(ctx)) continue;
     const selfTrashedInstanceId = selfTrashedSourceInstanceId(sub, payload);
+    const deletedHost =
+      sub.event === "onDeletionOf" &&
+      payload.deletedPermanentId !== undefined &&
+      sub.sourcePermanentId === payload.deletedPermanentId
+        ? engine.access.permanentById(payload.deletedPermanentId)?.topCard
+        : undefined;
+    const deletedHostInstanceId =
+      deletedHost === undefined || getCardDefinition(deletedHost.cardId)?.isToken === true
+        ? undefined
+        : deletedHost.instanceId;
     armed.push({
       sub,
       ctx,
       occurrence,
+      ...(deletedHostInstanceId === undefined ? {} : { deletedHostInstanceId }),
       ...(selfTrashedInstanceId === undefined
         ? {}
         : { sourceTrashArrival: trashArrivalOf(engine.state, selfTrashedInstanceId) }),
@@ -546,8 +594,22 @@ export function subTriggerTurnLedger(engine: GameEngine): SubTriggerTurnLedger {
   return {
     hasFired: (key) => engine.tracker.count(key, "subtrigger") > 0,
     markFired: (key) => engine.tracker.register(key, "subtrigger"),
-    unmarkFired: (key) => engine.tracker.unregister(key, "subtrigger"),
+    unmarkFired: (key) => {
+      engine.tracker.unregister(key, "subtrigger");
+      forgetOncePerTurnAnnouncements({ engine, oncePerTurnKey: key });
+    },
   };
+}
+
+type ForgetOncePerTurnAnnouncementsParams = { engine: GameEngine; oncePerTurnKey: string };
+
+function forgetOncePerTurnAnnouncements({ engine, oncePerTurnKey }: ForgetOncePerTurnAnnouncementsParams): void {
+  const prefix = `${engine.state.turnCount}:subtrigger/opt/${oncePerTurnKey}/`;
+  for (const announcementKey of engine.announcedSubTriggerEffectKeys) {
+    if (announcementKey.startsWith(prefix)) {
+      engine.announcedSubTriggerEffectKeys.delete(announcementKey);
+    }
+  }
 }
 
 /**
@@ -607,11 +669,12 @@ export async function runSubTriggersInChosenOrder(
       remaining.splice(remaining.indexOf(chosen), 1);
       const olderWatchers = new Set(engine.pendingWindowSubTriggers);
       const olderNested = new Set(engine.pendingNestedTimingEffects);
+      const olderSecurityRemovals = new Set(engine.deferredSecurityRemovalTriggers);
       await fireOneSubTrigger(engine, chosen, {
         drainCurrentTimingWindow: drainRemaining,
         presetOptionalAnswer: plan.presetFor(plan.keyFor(offered[chosenIndex]!)),
       });
-      await resolveDerivedDuringAttackStep({ engine, olderWatchers, olderNested });
+      await resolveDerivedDuringAttackStep({ engine, olderWatchers, olderNested, olderSecurityRemovals });
     }
   };
   await resolveRemaining();
@@ -674,6 +737,10 @@ export function armedAsPendingCollected(engine: GameEngine, items: readonly Arme
         ...collected.effect,
         canActivate: () => stillPending() && subTriggerHasLegalOutcome(item),
         lacksLegalOutcome: () => stillPending() && !subTriggerHasLegalOutcome(item),
+        retirePending: () => {
+          engine.parkedEntrySubTriggers = engine.parkedEntrySubTriggers.filter((entry) => entry !== item);
+          engine.pendingWindowSubTriggers = engine.pendingWindowSubTriggers.filter((entry) => entry !== item);
+        },
         resolve: async (resolverCtx: EffectContext) => {
           // Retire the pending trigger before its body can open another window, mirroring
           // `resolutionDeps.onResolving` for the printed half of the same pool.
@@ -698,7 +765,15 @@ function pendingWatcherSourceStillResident(engine: GameEngine, item: ArmedSubTri
   // A deferred hand-trash watcher cannot activate after its battlefield host
   // leaves in the same rule-check fixpoint (BT25-084/Q6399). Self deletion
   // grants deliberately activate from their deleted host (BT15-039).
-  if (sub.event === "onDeletionOf" && sub.sourcePermanentId === item.ctx.trigger.deletedPermanentId) return true;
+  if (sub.event === "onDeletionOf" && sub.sourcePermanentId === item.ctx.trigger.deletedPermanentId) {
+    const host = item.deletedHostInstanceId;
+    return (
+      host === undefined ||
+      (sub.sourcePermanentId !== undefined &&
+        engine.access.permanentById(sub.sourcePermanentId)?.topCard?.instanceId === host) ||
+      trashArrivalOf(engine.state, host) !== undefined
+    );
+  }
   // "When this card is trashed from ..." activates from the trash. A card that left the trash
   // before activation can't activate it, even if it came back: a used Option is in no area
   // until it is trashed again (Q5160, Q6383, Q6396).

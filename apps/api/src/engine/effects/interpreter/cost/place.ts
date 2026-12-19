@@ -7,8 +7,9 @@ import { isSelfFromFieldPlaceCost, selfFromFieldPlaceHosts } from "./candidates.
 import { relocateByEffect } from "./relocate.js";
 import { payRoutedPlaceCost } from "./placeRouted.js";
 import { payPlaceOwnTopAtStackBottomCost, rotatesChosenStack, selfRestackHost } from "./stacks.js";
-import { CardKind } from "@aegis/shared";
 import type { Cost, Filter, Target, ZoneRef } from "@aegis/shared";
+
+const OWN_DIGIMON_HOST: Filter = { controller: "mine", kind: ["Digimon"] };
 
 /**
  * Pay a `place` cost: put cards under a permanent, or route them elsewhere.
@@ -100,7 +101,10 @@ export async function payPlaceCost(ctx: EffectContext, cost: Cost, out?: { paidC
   // Older compiled records place the destination selector on the cost target,
   // while newer hand-authored IR uses the cost-level field. Both encode the
   // same printed "under this Digimon or one of your Tamers" destination.
-  const underFilter = cost.underFilter ?? (cost.target as Target & { underFilter?: Filter }).underFilter;
+  const underFilter =
+    cost.underFilter ??
+    (cost.target as Target & { underFilter?: Filter }).underFilter ??
+    (cost.raw && /as 1 of your Digimon's/i.test(cost.raw) ? OWN_DIGIMON_HOST : undefined);
   if (underFilter) {
     const destTarget: Target = { filter: underFilter, count: 1 };
     const destIds = await resolvePermanentTargets(ctx, destTarget);
@@ -113,20 +117,8 @@ export async function payPlaceCost(ctx: EffectContext, cost: Cost, out?: { paidC
     const inBattleArea =
       self !== undefined &&
       Array.from(ctx.game.player(ctx.source.ownerSeat).battleArea).some((p) => p.permanentId === self.permanentId);
-    if (cost.raw && /as 1 of your Digimon's/i.test(cost.raw)) {
-      const destIds = ctx.game
-        .player(ctx.source.ownerSeat)
-        .battleArea.filter((permanent) => ctx.game.definitionOf(permanent.topCard).kinds.includes(CardKind.Digimon))
-        .map((permanent) => permanent.permanentId);
-      if (destIds.length === 0) return false;
-      hostId =
-        destIds.length === 1
-          ? destIds[0]
-          : (await ctx.ask.chooseTargets(ctx, { candidates: destIds, min: 1, max: 1 }))[0];
-    } else {
-      if (self === undefined || !inBattleArea) return false;
-      hostId = self.permanentId;
-    }
+    if (self === undefined || !inBattleArea) return false;
+    hostId = self.permanentId;
   }
   if (hostId === undefined) return false;
   const orderedChosen = await orderForStackEnd(

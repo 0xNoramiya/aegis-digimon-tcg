@@ -71,12 +71,16 @@ export async function placeAtStackEnd(
   hostId: string,
   instanceIds: string[],
   visibleCards: VisibleCard[],
-  placement: { atTop: boolean; faceUp: boolean },
+  placement: { atTop: boolean; faceUp: boolean; revealedIds?: readonly string[] },
 ): Promise<CardInstance[]> {
   const ordered = await orderForStackEnd(ctx, instanceIds, visibleCards, placement.atTop);
   // The primitive inserts one card at a time at that end, so the last card it inserts
   // lands nearest the end.
-  return ctx.fx.placeUnder(hostId, [...ordered].reverse(), { belowTop: placement.atTop, faceUp: placement.faceUp });
+  return ctx.fx.placeUnder(hostId, [...ordered].reverse(), {
+    belowTop: placement.atTop,
+    faceUp: placement.faceUp,
+    revealedIds: placement.revealedIds,
+  });
 }
 
 /**
@@ -89,7 +93,8 @@ export async function placeAtChosenStackEnd(
   instanceIds: string[],
   visibleCards: VisibleCard[],
   faceUp: boolean,
+  revealedIds?: readonly string[],
 ): Promise<CardInstance[]> {
   const atTop = (await ctx.ask.chooseOption(ctx, ["top", "bottom"], { topBottomZone: "digivolutionCards" })) === 0;
-  return placeAtStackEnd(ctx, hostId, instanceIds, visibleCards, { atTop, faceUp });
+  return placeAtStackEnd(ctx, hostId, instanceIds, visibleCards, { atTop, faceUp, revealedIds });
 }

@@ -8,13 +8,14 @@ import { describeRegionalSync, hasCwebp, syncRegionalCardImages } from "./region
 import { FIXED_SLOTS, isDeploymentSlot, readManifest, validateManifest, assertEmptySlot } from "./shared.mjs";
 import {
   API_CPU_CORES,
+  API_CPU_SHARES,
   API_MEMORY_MIB,
   REDIS_MEMORY_MIB,
   sampleHostCapacity,
   waitForHostCapacity,
 } from "./resources.mjs";
 import { retainArtifacts } from "./retention.mjs";
-import { relocateSourceMaps } from "./sourcemaps.mjs";
+import { relocateSourceMaps, sentrySourceMapUpload } from "./sourcemaps.mjs";
 
 // Reserve the new services' full limits plus headroom for builds and host services.
 const OVERFLOW_REQUIRED_KIB = (3 * API_MEMORY_MIB + REDIS_MEMORY_MIB + 2048) * 1024;
@@ -32,9 +33,12 @@ export function assertOverflowCapacity(meminfo, requiredKiB = OVERFLOW_REQUIRED_
   }
 }
 
-function run(program, args, { capture = false } = {}) {
+function run(program, args, { capture = false, environment } = {}) {
   return new Promise((resolveResult, reject) => {
-    const process = spawn(program, args, { stdio: capture ? ["ignore", "pipe", "pipe"] : "inherit" });
+    const process = spawn(program, args, {
+      stdio: capture ? ["ignore", "pipe", "pipe"] : "inherit",
+      ...(environment ? { env: { ...globalThis.process.env, ...environment } } : {}),
+    });
     let output = "";
     if (capture) process.stdout.on("data", (bytes) => (output += bytes));
     // Captured Compose config and Docker arguments can contain secrets; never print them on failure.
@@ -83,6 +87,7 @@ export function buildSlotCompose({ slot, revision, apiEnvironment, network, stat
         "noeviction",
       ],
       cpus: 0.5,
+      cpu_shares: API_CPU_SHARES,
       mem_limit: `${REDIS_MEMORY_MIB}m`,
       volumes: ["redis_data:/data"],
       networks: { default: { aliases: [`aegis-${slot}-redis`] } },
@@ -102,6 +107,7 @@ export function buildSlotCompose({ slot, revision, apiEnvironment, network, stat
       image: `aegis-api:${revision}`,
       restart: "unless-stopped",
       cpus: API_CPU_CORES,
+      cpu_shares: API_CPU_SHARES,
       mem_limit: `${API_MEMORY_MIB}m`,
       stop_grace_period: "60s",
       environment: Object.fromEntries(
@@ -115,7 +121,8 @@ export function buildSlotCompose({ slot, revision, apiEnvironment, network, stat
           AEGIS_DEPLOYMENT_START_DRAINING: "false",
           AEGIS_LOG_DIR: "/logs",
           AEGIS_LOG_MAX_BYTES: String(256 * 1024 * 1024),
-          NODE_OPTIONS: "--max-old-space-size=1100 --report-on-fatalerror --report-directory=/logs",
+          NODE_OPTIONS:
+            "--max-old-space-size=1100 --max-semi-space-size=32 --report-on-fatalerror --report-directory=/logs",
         }).map(([key, value]) => [key, typeof value === "string" ? value.replaceAll("$", () => "$$") : value]),
       ),
       volumes: [`${state}/routing:/deployment:ro`, `${state}/logs:/logs`],
@@ -283,6 +290,10 @@ export async function controller({
         "--build-arg",
         `VITE_AEGIS_REVISION=${webRevision}`,
         "--build-arg",
+        `VITE_SENTRY_DSN=${config.services.web?.build?.args?.VITE_SENTRY_DSN ?? ""}`,
+        "--build-arg",
+        `VITE_SENTRY_ENVIRONMENT=${config.services.web?.build?.args?.VITE_SENTRY_ENVIRONMENT ?? "production"}`,
+        "--build-arg",
         `VITE_AEGIS_PUBLIC_VERSION=${publicVersion ?? "development"}`,
         "--build-arg",
         "VITE_AEGIS_DEPLOYMENT_MODE=slots",
@@ -303,6 +314,20 @@ export async function controller({
         mkdirSync(`${release}/web`, { recursive: true, mode: 0o755 });
         await run("docker", ["cp", `${extractor}:/usr/share/caddy/.`, `${release}/web`]);
         if (!existsSync(`${release}/web/index.html`)) throw new Error("Static web extraction failed");
+        const upload = sentrySourceMapUpload({
+          settings: config["x-sentry-source-maps"],
+          assetsDirectory: `${release}/web/assets`,
+          release: webRevision,
+        });
+        if (upload) {
+          try {
+            await run("sentry-cli", upload.args, { environment: upload.environment });
+          } catch (error) {
+            console.warn(`[aegis/deploy] Sentry source map upload failed: ${error.message}`);
+          }
+        } else {
+          console.log("Sentry source map upload skipped: SENTRY_AUTH_TOKEN, SENTRY_ORG or SENTRY_WEB_PROJECT is unset");
+        }
         const sourceMaps = relocateSourceMaps({
           webDirectory: `${release}/web`,
           destination: `${state}/sourcemaps/${webRevision}`,

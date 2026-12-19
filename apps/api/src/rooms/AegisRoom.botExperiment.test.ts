@@ -31,7 +31,7 @@ function experimentEnvironment(arms: Record<string, number>) {
   return { AEGIS_BOT_EXPERIMENT: JSON.stringify({ id: "bot-ab-test", arms }) };
 }
 
-async function seatBot(environment: NodeJS.ProcessEnv = {}) {
+async function seatBot(environment: NodeJS.ProcessEnv = {}, options: Parameters<AegisRoom["onCreate"]>[0] = {}) {
   await startBotInference(environment);
   const created = new AegisRoom();
   room = created;
@@ -50,7 +50,7 @@ async function seatBot(environment: NodeJS.ProcessEnv = {}) {
   const recordRecentMatch = vi.fn<AccountStore["recordRecentMatch"]>(async () => {});
   Reflect.set(created, "accounts", () => ({ recordRecentMatch }));
   Reflect.set(created, "replays", () => ({ record: vi.fn<ReplayLibrary["record"]>(async () => "index-id") }));
-  created.onCreate({ botRoom: true, seed: 2 });
+  created.onCreate({ botRoom: true, seed: 2, ...options });
   const human = { sessionId: "human", send: vi.fn<() => void>() } as unknown as Client;
   created.clients.push(human);
   created.onJoin(human, { displayName: "Human", deck: trainingDeck(TRAINING_DECK_VERSIONS[0]).deck });
@@ -63,7 +63,7 @@ async function seatBot(environment: NodeJS.ProcessEnv = {}) {
     await vi.waitFor(() => expect(recordRecentMatch).toHaveBeenCalledOnce());
     return recordRecentMatch.mock.calls[0]![2];
   };
-  return { room: created, human, bot, events, surrender };
+  return { room: created, human, bot, events, surrender, recordRecentMatch };
 }
 
 describe("bot A/B experiment in practice rooms", () => {
@@ -122,6 +122,22 @@ describe("bot A/B experiment in practice rooms", () => {
     const { bot, surrender } = await seatBot(experimentEnvironment({ certified: 100 }));
     expect(bot.policyName).toMatch(/^(certified|validated-pilot):/);
     expect(await surrender()).toMatchObject({ botArm: "certified" });
+  });
+
+  it("records neither an arm nor a result for a match with a security handicap", async () => {
+    const {
+      room: seated,
+      human,
+      bot,
+      recordRecentMatch,
+    } = await seatBot(experimentEnvironment({ certified: 100 }), {
+      botHandicap: { playerSecurity: 8, botSecurity: 3 },
+    });
+    expect(bot.policyName).toMatch(/^level:standard:[a-z]+:evaluation:/);
+    Reflect.get(seated, "handleIntent").call(seated, human, { type: "surrender" } satisfies Intent);
+    await vi.waitFor(() => expect(seated.state.gameOver).toBe(true));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(recordRecentMatch).not.toHaveBeenCalled();
   });
 
   it("records that the candidate fell back to the legacy bot after a rejected action", async () => {

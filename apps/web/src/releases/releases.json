@@ -1,5 +1,703 @@
 [
   {
+    "version": "1.90.0-beta",
+    "releasedAt": "2026-12-19",
+    "summaryKey": "releases.1.90.0-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.90.0-beta.feature.ex14Cards"
+      },
+      {
+        "textKey": "releases.1.90.0-beta.feature.deckFolders"
+      },
+      {
+        "textKey": "releases.1.90.0-beta.feature.community"
+      },
+      {
+        "textKey": "releases.1.90.0-beta.feature.botPractice"
+      },
+      {
+        "textKey": "releases.1.90.0-beta.feature.matchups"
+      },
+      {
+        "textKey": "releases.1.90.0-beta.feature.settings"
+      },
+      {
+        "textKey": "releases.1.90.0-beta.feature.board"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.90.0-beta.fix.effectOrder"
+      },
+      {
+        "textKey": "releases.1.90.0-beta.fix.rollback"
+      },
+      {
+        "textKey": "releases.1.90.0-beta.fix.misc"
+      }
+    ]
+  },
+  {
+    "version": "1.89.24-beta",
+    "releasedAt": "2026-12-18",
+    "summaryKey": "releases.1.89.24-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.24-beta.fix.paddedCardCodes"
+      }
+    ]
+  },
+  {
+    "version": "1.89.23-beta",
+    "releasedAt": "2026-12-18",
+    "summaryKey": "releases.1.89.23-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.23-beta.fix.abandonCooldown"
+      }
+    ]
+  },
+  {
+    "version": "1.89.22-beta",
+    "releasedAt": "2026-12-18",
+    "summaryKey": "releases.1.89.22-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.89.22-beta.feature.spectatorHands"
+      },
+      {
+        "textKey": "releases.1.89.22-beta.feature.abandonCooldown"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.22-beta.fix.trashRecovery"
+      },
+      {
+        "textKey": "releases.1.89.22-beta.fix.rollbackPlay"
+      }
+    ]
+  },
+  {
+    "version": "1.89.21-beta",
+    "releasedAt": "2026-12-18",
+    "summaryKey": "releases.1.89.21-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.89.21-beta.feature.gaomonLine"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.21-beta.fix.revealRow"
+      },
+      {
+        "textKey": "releases.1.89.21-beta.fix.revealPanels"
+      },
+      {
+        "textKey": "releases.1.89.21-beta.fix.traitSearch"
+      },
+      {
+        "textKey": "releases.1.89.21-beta.fix.kurisarimon"
+      }
+    ]
+  },
+  {
+    "version": "1.89.20-beta",
+    "releasedAt": "2026-12-17",
+    "summaryKey": "releases.1.89.20-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.20-beta.fix.vulcanusmonLink"
+      }
+    ]
+  },
+  {
+    "version": "1.89.19-beta",
+    "releasedAt": "2026-12-17",
+    "summaryKey": "releases.1.89.19-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.19-beta.fix.cardRarities"
+      }
+    ]
+  },
+  {
+    "version": "1.89.18-beta",
+    "releasedAt": "2026-12-17",
+    "summaryKey": "releases.1.89.18-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.89.18-beta.feature.connectionSignal"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.18-beta.fix.pingTolerance"
+      }
+    ]
+  },
+  {
+    "version": "1.89.17-beta",
+    "releasedAt": "2026-12-17",
+    "summaryKey": "releases.1.89.17-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.17-beta.fix.batchSourceTrash"
+      }
+    ]
+  },
+  {
+    "version": "1.89.16-beta",
+    "releasedAt": "2026-12-17",
+    "summaryKey": "releases.1.89.16-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.16-beta.fix.mayAttackPass"
+      },
+      {
+        "textKey": "releases.1.89.16-beta.fix.mobilePrompts"
+      },
+      {
+        "textKey": "releases.1.89.16-beta.fix.revealHover"
+      },
+      {
+        "textKey": "releases.1.89.16-beta.fix.reducerPrompt"
+      }
+    ]
+  },
+  {
+    "version": "1.89.15-beta",
+    "releasedAt": "2026-12-17",
+    "summaryKey": "releases.1.89.15-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.89.15-beta.feature.replayDecisions"
+      },
+      {
+        "textKey": "releases.1.89.15-beta.feature.replayClock"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.15-beta.fix.deckTexts"
+      }
+    ]
+  },
+  {
+    "version": "1.89.14-beta",
+    "releasedAt": "2026-12-16",
+    "summaryKey": "releases.1.89.14-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.14-beta.fix.rankedSearch"
+      }
+    ]
+  },
+  {
+    "version": "1.89.13-beta",
+    "releasedAt": "2026-12-16",
+    "summaryKey": "releases.1.89.13-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.89.13-beta.feature.turnEndDeletion"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.13-beta.fix.ascension"
+      },
+      {
+        "textKey": "releases.1.89.13-beta.fix.stackPicks"
+      },
+      {
+        "textKey": "releases.1.89.13-beta.fix.invitation"
+      },
+      {
+        "textKey": "releases.1.89.13-beta.fix.examonChinese"
+      }
+    ]
+  },
+  {
+    "version": "1.89.12-beta",
+    "releasedAt": "2026-12-16",
+    "summaryKey": "releases.1.89.12-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.12-beta.fix.sourceShade"
+      }
+    ]
+  },
+  {
+    "version": "1.89.11-beta",
+    "releasedAt": "2026-12-16",
+    "summaryKey": "releases.1.89.11-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.89.11-beta.feature.terminal"
+      },
+      {
+        "textKey": "releases.1.89.11-beta.feature.sourcePicker"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.11-beta.fix.breeding"
+      },
+      {
+        "textKey": "releases.1.89.11-beta.fix.returnLog"
+      },
+      {
+        "textKey": "releases.1.89.11-beta.fix.endOfTurn"
+      },
+      {
+        "textKey": "releases.1.89.11-beta.fix.reconnect"
+      }
+    ]
+  },
+  {
+    "version": "1.89.10-beta",
+    "releasedAt": "2026-12-16",
+    "summaryKey": "releases.1.89.10-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.10-beta.fix.connection"
+      },
+      {
+        "textKey": "releases.1.89.10-beta.fix.loading"
+      },
+      {
+        "textKey": "releases.1.89.10-beta.fix.ogudomon"
+      },
+      {
+        "textKey": "releases.1.89.10-beta.fix.replays"
+      }
+    ]
+  },
+  {
+    "version": "1.89.9-beta",
+    "releasedAt": "2026-12-15",
+    "summaryKey": "releases.1.89.9-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.89.9-beta.feature.ogudomon"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.9-beta.fix.opening"
+      },
+      {
+        "textKey": "releases.1.89.9-beta.fix.colors"
+      }
+    ]
+  },
+  {
+    "version": "1.89.8-beta",
+    "releasedAt": "2026-12-15",
+    "summaryKey": "releases.1.89.8-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.89.8-beta.feature.opening"
+      },
+      {
+        "textKey": "releases.1.89.8-beta.feature.ex14"
+      }
+    ],
+    "fixes": []
+  },
+  {
+    "version": "1.89.7-beta",
+    "releasedAt": "2026-12-14",
+    "summaryKey": "releases.1.89.7-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.89.7-beta.feature.connection"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.7-beta.fix.results"
+      },
+      {
+        "textKey": "releases.1.89.7-beta.fix.triggers"
+      },
+      {
+        "textKey": "releases.1.89.7-beta.fix.conditions"
+      }
+    ]
+  },
+  {
+    "version": "1.89.6-beta",
+    "releasedAt": "2026-12-14",
+    "summaryKey": "releases.1.89.6-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.6-beta.fix.continuation"
+      }
+    ]
+  },
+  {
+    "version": "1.89.5-beta",
+    "releasedAt": "2026-12-14",
+    "summaryKey": "releases.1.89.5-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.89.5-beta.feature.deck"
+      },
+      {
+        "textKey": "releases.1.89.5-beta.feature.cards"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.5-beta.fix.reconnect"
+      }
+    ]
+  },
+  {
+    "version": "1.89.4-beta",
+    "releasedAt": "2026-12-14",
+    "summaryKey": "releases.1.89.4-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.4-beta.fix.tamer"
+      }
+    ]
+  },
+  {
+    "version": "1.89.3-beta",
+    "releasedAt": "2026-12-14",
+    "summaryKey": "releases.1.89.3-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.3-beta.fix.rematch"
+      },
+      {
+        "textKey": "releases.1.89.3-beta.fix.assembly"
+      },
+      {
+        "textKey": "releases.1.89.3-beta.fix.target"
+      },
+      {
+        "textKey": "releases.1.89.3-beta.fix.tamer"
+      }
+    ]
+  },
+  {
+    "version": "1.89.2-beta",
+    "releasedAt": "2026-12-14",
+    "summaryKey": "releases.1.89.2-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.89.2-beta.feature.cards"
+      },
+      {
+        "textKey": "releases.1.89.2-beta.feature.counter"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.2-beta.fix.dna"
+      },
+      {
+        "textKey": "releases.1.89.2-beta.fix.lucemon"
+      },
+      {
+        "textKey": "releases.1.89.2-beta.fix.evade"
+      },
+      {
+        "textKey": "releases.1.89.2-beta.fix.board"
+      }
+    ]
+  },
+  {
+    "version": "1.89.1-beta",
+    "releasedAt": "2026-12-13",
+    "summaryKey": "releases.1.89.1-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.1-beta.fix.hybrids"
+      },
+      {
+        "textKey": "releases.1.89.1-beta.fix.ancientGarurumon"
+      },
+      {
+        "textKey": "releases.1.89.1-beta.fix.sekkamon"
+      },
+      {
+        "textKey": "releases.1.89.1-beta.fix.deletion"
+      },
+      {
+        "textKey": "releases.1.89.1-beta.fix.weatherdramon"
+      },
+      {
+        "textKey": "releases.1.89.1-beta.fix.lucemon"
+      }
+    ]
+  },
+  {
+    "version": "1.89.0-beta",
+    "releasedAt": "2026-12-12",
+    "summaryKey": "releases.1.89.0-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.89.0-beta.feature.cards"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.89.0-beta.fix.artsAlternateDigivolve"
+      }
+    ]
+  },
+  {
+    "version": "1.88.7-beta",
+    "releasedAt": "2026-12-12",
+    "summaryKey": "releases.1.88.7-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.88.7-beta.fix.derivedSecurityTrigger"
+      },
+      {
+        "textKey": "releases.1.88.7-beta.fix.barrierDigivolveOrder"
+      },
+      {
+        "textKey": "releases.1.88.7-beta.fix.rankedSurrenderLeave"
+      },
+      {
+        "textKey": "releases.1.88.7-beta.fix.deckOverFifty"
+      }
+    ]
+  },
+  {
+    "version": "1.88.6-beta",
+    "releasedAt": "2026-12-10",
+    "summaryKey": "releases.1.88.6-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.88.6-beta.fix.optionalOncePerTurn"
+      },
+      {
+        "textKey": "releases.1.88.6-beta.fix.tamerDeckPlacement"
+      },
+      {
+        "textKey": "releases.1.88.6-beta.fix.ariemonUnsuspend"
+      },
+      {
+        "textKey": "releases.1.88.6-beta.fix.rematchFocus"
+      },
+      {
+        "textKey": "releases.1.88.6-beta.fix.deckImageArt"
+      },
+      {
+        "textKey": "releases.1.88.6-beta.fix.revealRow"
+      },
+      {
+        "textKey": "releases.1.88.6-beta.fix.settingsPanel"
+      }
+    ]
+  },
+  {
+    "version": "1.88.5-beta",
+    "releasedAt": "2026-12-09",
+    "summaryKey": "releases.1.88.5-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.88.5-beta.fix.serverLoad"
+      }
+    ]
+  },
+  {
+    "version": "1.88.4-beta",
+    "releasedAt": "2026-12-09",
+    "summaryKey": "releases.1.88.4-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.88.4-beta.fix.executeDecline"
+      },
+      {
+        "textKey": "releases.1.88.4-beta.fix.chaosmonDecline"
+      },
+      {
+        "textKey": "releases.1.88.4-beta.fix.fieldReference"
+      }
+    ]
+  },
+  {
+    "version": "1.88.3-beta",
+    "releasedAt": "2026-12-08",
+    "summaryKey": "releases.1.88.3-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.88.3-beta.feature.beelzemon"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.88.3-beta.fix.selectionBudget"
+      },
+      {
+        "textKey": "releases.1.88.3-beta.fix.battleOnlyDeletion"
+      },
+      {
+        "textKey": "releases.1.88.3-beta.fix.traditionalChinese"
+      },
+      {
+        "textKey": "releases.1.88.3-beta.fix.alysionAppOnly"
+      },
+      {
+        "textKey": "releases.1.88.3-beta.fix.breedingCostIncrease"
+      },
+      {
+        "textKey": "releases.1.88.3-beta.fix.alphamonReactivate"
+      },
+      {
+        "textKey": "releases.1.88.3-beta.fix.laterEntrantDuration"
+      },
+      {
+        "textKey": "releases.1.88.3-beta.fix.pinnedLog"
+      },
+      {
+        "textKey": "releases.1.88.3-beta.fix.redirectSingleTarget"
+      }
+    ]
+  },
+  {
+    "version": "1.88.2-beta",
+    "releasedAt": "2026-12-07",
+    "summaryKey": "releases.1.88.2-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.88.2-beta.fix.revealPanels"
+      },
+      {
+        "textKey": "releases.1.88.2-beta.fix.undo"
+      },
+      {
+        "textKey": "releases.1.88.2-beta.fix.redirect"
+      },
+      {
+        "textKey": "releases.1.88.2-beta.fix.digiEggHost"
+      },
+      {
+        "textKey": "releases.1.88.2-beta.fix.breedingLink"
+      },
+      {
+        "textKey": "releases.1.88.2-beta.fix.keywords"
+      },
+      {
+        "textKey": "releases.1.88.2-beta.fix.botOpening"
+      },
+      {
+        "textKey": "releases.1.88.2-beta.fix.forumReplays"
+      }
+    ]
+  },
+  {
+    "version": "1.88.1-beta",
+    "releasedAt": "2026-12-04",
+    "summaryKey": "releases.1.88.1-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.88.1-beta.fix.clocks"
+      },
+      {
+        "textKey": "releases.1.88.1-beta.fix.touchDrag"
+      },
+      {
+        "textKey": "releases.1.88.1-beta.fix.attackTiming"
+      }
+    ]
+  },
+  {
+    "version": "1.88.0-beta",
+    "releasedAt": "2026-12-04",
+    "summaryKey": "releases.1.88.0-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.88.0-beta.feature.bothClocks"
+      },
+      {
+        "textKey": "releases.1.88.0-beta.feature.newOptionMark"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.88.0-beta.fix.layout"
+      },
+      {
+        "textKey": "releases.1.88.0-beta.fix.rules"
+      },
+      {
+        "textKey": "releases.1.88.0-beta.fix.bt27Format"
+      }
+    ]
+  },
+  {
+    "version": "1.87.2-beta",
+    "releasedAt": "2026-12-02",
+    "summaryKey": "releases.1.87.2-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.87.2-beta.fix.onPlayConditions"
+      }
+    ]
+  },
+  {
+    "version": "1.87.1-beta",
+    "releasedAt": "2026-12-02",
+    "summaryKey": "releases.1.87.1-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.87.1-beta.fix.continuation"
+      }
+    ]
+  },
+  {
+    "version": "1.87.0-beta",
+    "releasedAt": "2026-12-01",
+    "summaryKey": "releases.1.87.0-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.87.0-beta.feature.continueVsBot"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.87.0-beta.fix.board"
+      },
+      {
+        "textKey": "releases.1.87.0-beta.fix.poolCard"
+      },
+      {
+        "textKey": "releases.1.87.0-beta.fix.onPlayTriggers"
+      }
+    ]
+  },
+  {
     "version": "1.86.0-beta",
     "releasedAt": "2026-11-30",
     "summaryKey": "releases.1.86.0-beta.summary",

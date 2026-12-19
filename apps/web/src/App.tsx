@@ -1,4 +1,7 @@
 import type { PrivateSealedGameTicket } from "@aegis/shared/sealed/private/PrivateSealedContracts";
+import { ConnectionSignal } from "@/design/ConnectionSignal";
+import type { ReplayPosition } from "@aegis/shared/replays/practice/ReplayPosition";
+import { deckLegality } from "@aegis/shared/decks/legality";
 import { enqueueDeckMutation } from "@/account/decks/enqueueDeckMutation";
 import { getDeletedDecks } from "@/account/decks/getDeletedDecks";
 import { getSyncedDeckIds } from "@/account/decks/getSyncedDeckIds";
@@ -52,7 +55,7 @@ import type { PrivateRoom, StartMode } from "./screens/Lobby";
 import { loadMatchFormatPreference } from "./screens/matchFormatPreference";
 import { loadIdentity, saveIdentity, loadDecks, saveDecks, loadActiveDeckId, saveActiveDeckId } from "./identity";
 import { accentForAvatar } from "./guest";
-import { applyDarkMode, setDarkMode, useDarkMode } from "./design/darkMode";
+import { applyDarkMode, setDarkMode, systemTheme, useDarkMode } from "./design/darkMode";
 import { setDeckEggSleeveId, setDeckSleeveId } from "./design/sleeve";
 import { applyTextScale } from "./design/textScale";
 import { I18nProvider, useTranslation } from "./i18n";
@@ -470,7 +473,12 @@ function LoadedAppShell({ famousDecks }: { famousDecks: readonly DeckListing[] }
   useEffect(applyDarkMode, []);
   useEffect(applyTextScale, []);
 
-  const preferencesReady = usePreferencesSync({ accountId: account?.id, dark, setDark });
+  const manualDark = systemTheme.useManualDark();
+  const preferencesReady = usePreferencesSync({
+    accountId: account?.id,
+    dark: manualDark,
+    setDark: systemTheme.restoreManualDark,
+  });
 
   const saveDeck = (deck: DeckListing, setActive: boolean) => {
     const filtered = { ...filterDeckToKnownCards(deck), updatedAt: Date.now() };
@@ -650,6 +658,7 @@ function LoadedAegisClient({
   const [gameMode, setGameMode] = useState<GameMode>(GameMode.AUTOMATIC.value);
   const [allowRollback, setAllowRollback] = useState(false);
   const [requireGuestApproval, setRequireGuestApproval] = useState(false);
+  const [spectatorsSeeHands, setSpectatorsSeeHands] = useState(false);
   const [turnOrder, setTurnOrder] = useState<PrivateTurnOrder>(PrivateTurnOrder.RANDOM.value);
   const [bestOf, setBestOf] = useState(loadMatchFormatPreference);
   /** Set between the games of a best-of-three: the next GameScreen takes this seat. */
@@ -659,6 +668,8 @@ function LoadedAegisClient({
   const [privateSealedGame, setPrivateSealedGame] = useState<PrivateSealedGameTicket>();
   const [spectatedTournamentMatch, setSpectatedTournamentMatch] = useState<TournamentSpectateTarget>();
   const [storyBattleId, setStoryBattleId] = useState<string>();
+  const [storyOwnDeck, setStoryOwnDeck] = useState(false);
+  const [replayPractice, setReplayPractice] = useState<ReplayPosition>();
   const [startMode, setStartMode] = useState<StartMode>("casual");
   const [editingDeck, setEditingDeck] = useState<DeckListing | null>(null);
   // A community deck picked to play with. It lives for this session only and is never saved.
@@ -803,6 +814,8 @@ function LoadedAegisClient({
     setSpectatedTournamentMatch(undefined);
     if (mode !== "private_host" && mode !== "private_guest") setPrivateRoom(undefined);
     setStoryBattleId(undefined);
+    setStoryOwnDeck(false);
+    setReplayPractice(undefined);
     setStartMode(mode);
     setSpectatorFriendId(undefined);
     if (requestedGameMode) {
@@ -831,6 +844,12 @@ function LoadedAegisClient({
     setStartMode("casual");
     setMatchNumber((current) => current + 1);
     navigateScreen("game");
+  };
+
+  const playFromReplay = (position: ReplayPosition) => {
+    startMatch("bot");
+    setReplayPractice(position);
+    setMatchNumber((current) => current + 1);
   };
 
   const startLesson = (lessonId: string) => {
@@ -868,9 +887,12 @@ function LoadedAegisClient({
       ...(effectiveGameMode === GameMode.MANUAL.value ? { matchTimer: false } : {}),
       storyBattleId,
       storyGuestToken: storyBattleId ? getStoryGuestToken() : undefined,
+      ...(storyBattleId && storyOwnDeck ? { storyOwnDeck: true } : {}),
+      ...(startMode === "bot" && replayPractice ? { replayPractice } : {}),
       gameMode: effectiveGameMode,
       allowRollback: effectiveGameMode !== GameMode.MANUAL.value && allowRollback,
       ...(startMode === "private_host" && requireGuestApproval ? { requireApproval: true } : {}),
+      ...(startMode === "private_host" && spectatorsSeeHands ? { spectatorsSeeHands: true } : {}),
       ...(startMode === "private_host" && effectiveGameMode !== GameMode.MANUAL.value ? { turnOrder } : {}),
       bestOf: effectiveGameMode === GameMode.MANUAL.value ? 1 : bestOf,
       format: deckFormat,
@@ -879,6 +901,7 @@ function LoadedAegisClient({
       deckId: matchDeck?.id,
       deckName: matchDeck?.name,
       community: matchDeck?.community,
+      ...(startMode === "bot" && botSettings?.handicap ? { botHandicap: botSettings.handicap } : {}),
       botDeck: customBotDeck
         ? {
             mainDeck: customBotDeck.mainDeck,
@@ -898,6 +921,8 @@ function LoadedAegisClient({
       tournamentGame,
       privateSealedGame,
       storyBattleId,
+      storyOwnDeck,
+      replayPractice,
       startMode,
       effectivePlayer.name,
       effectivePlayer.avatarId,
@@ -905,9 +930,11 @@ function LoadedAegisClient({
       timerOptions,
       bestOf,
       customBotDeck,
+      botSettings,
       deckFormat,
       allowRollback,
       requireGuestApproval,
+      spectatorsSeeHands,
       turnOrder,
       effectiveGameMode,
     ],
@@ -998,6 +1025,11 @@ function LoadedAegisClient({
                   navigate({ screen: "settings", settingsSectionId: SOUND_SETTINGS_SECTION_ID })
                 }
               />
+            }
+            connection={
+              account && social.latency ? (
+                <ConnectionSignal connected={social.connected} latency={social.latency} />
+              ) : undefined
             }
             friends={account ? <FriendsDrawerButton /> : undefined}
             notifications={
@@ -1129,10 +1161,12 @@ function LoadedAegisClient({
                   key={account?.id ?? "guest"}
                   initialBattleId={storyBattleId}
                   signedIn={!!account}
+                  decks={decks.filter((deck) => deckLegality(deck).legal)}
                   onSignIn={() => navigateScreen("login")}
-                  onStart={(battleId) => {
-                    startMatch("bot");
+                  onStart={(battleId, deckId) => {
+                    startMatch("bot", undefined, undefined, undefined, deckId);
                     setStoryBattleId(battleId);
+                    setStoryOwnDeck(deckId !== undefined);
                   }}
                 />
               )}
@@ -1179,6 +1213,9 @@ function LoadedAegisClient({
                   onAllowRollbackChange={setAllowRollback}
                   requireGuestApproval={requireGuestApproval}
                   onRequireGuestApprovalChange={setRequireGuestApproval}
+                  spectatorsSeeHands={spectatorsSeeHands}
+                  onSpectatorsSeeHandsChange={setSpectatorsSeeHands}
+                  matchmakingCooldownUntil={account?.matchmakingCooldownUntil ?? null}
                   turnOrder={turnOrder}
                   onTurnOrderChange={setTurnOrder}
                   bestOf={bestOf}
@@ -1260,12 +1297,14 @@ function LoadedAegisClient({
               {screen === "community" && (
                 <CommunityScreen
                   deckId={route.communityDeckId}
+                  playerId={route.communityPlayerId}
                   section={route.communityMeta ? CommunitySection.META.value : CommunitySection.DECKS.value}
                   metaAvailable={rankedConfig?.enabled}
                   signedIn={!!account}
                   accountId={account?.id}
                   isAdmin={account?.isAdmin === true}
                   onOpenDeck={(id) => navigate({ screen: "community", communityDeckId: id })}
+                  onOpenPlayer={(id) => navigate({ screen: "community", communityPlayerId: id })}
                   onBack={() => navigate({ screen: "community" })}
                   onSectionChange={(section) => navigate(getCommunitySectionRoute(section))}
                   onOpenRanked={() => navigateScreen("ranked")}
@@ -1374,6 +1413,7 @@ function LoadedAegisClient({
                   key={route.replayId}
                   replayId={route.replayId}
                   onCopyDeck={(deck) => saveDeck(copyDeckPreset(deck, decks), false)}
+                  onPlayFromHere={playFromReplay}
                   tournamentReplay={route.tournamentReplay}
                   onCloseLink={() => {
                     navigate(replayCloseRoute);
@@ -1391,6 +1431,7 @@ function LoadedAegisClient({
               {screen === "settings" && route.profile && (
                 <ProfileScreen
                   onCopyDeck={(deck) => saveDeck(copyDeckPreset(deck, decks), false)}
+                  onPlayFromHere={playFromReplay}
                   account={account}
                   player={effectivePlayer}
                   onViewingChange={setReplayViewing}
@@ -1510,7 +1551,7 @@ function LoadedAegisClient({
                       .then(({ getMatchExitScreen }) => navigateScreen(getMatchExitScreen({ storyBattleId, next })))
                       .catch(() => navigateScreen(next));
                   }}
-                  onRematch={(privateRoomCode, roomUnlimited, roomHost, roomFormat, roomGameMode, seatedBotDeckId) => {
+                  onRematch={(privateRoomCode, roomUnlimited, roomHost, roomFormat, roomGameMode) => {
                     if (privateSealedGame) {
                       setPrivateSealedGame(undefined);
                       sessionStorage.removeItem("aegis:private-sealed-playing");
@@ -1541,7 +1582,6 @@ function LoadedAegisClient({
                       navigateScreen("lobby");
                       return;
                     }
-                    if (seatedBotDeckId) setBotDeckId(seatedBotDeckId);
                     setMatchNumber((current) => current + 1);
                   }}
                 />

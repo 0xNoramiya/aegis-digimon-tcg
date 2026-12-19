@@ -202,7 +202,9 @@ export function sidePanelFromEvent(
   id: string,
   nowMs: number,
   showcasePlays = true,
+  spectating = false,
 ): SidePanel | null {
+  const ownSeat = spectating ? undefined : viewerSeat;
   switch (event.kind) {
     case "cardsMoved": {
       // A used Option is presented in the resolving-effect dock until its Main body
@@ -221,8 +223,7 @@ export function sidePanelFromEvent(
       // A draw already has a deck-to-hand flight. Showing the private drawn card
       // in a narration panel duplicates that motion (and, for effect draws, the
       // effect notice itself). Digivolution draws are never separate effects.
-      const opponentTookPublicCards =
-        event.cardIds !== undefined && event.seat !== undefined && event.seat !== viewerSeat;
+      const opponentTookPublicCards = event.cardIds !== undefined && event.seat !== undefined && event.seat !== ownSeat;
       if (event.from === "deck" && event.to === "hand" && !opponentTookPublicCards) return null;
       const titleKey = event.strippedStackTops
         ? event.strippedStackTops.reason === "deDigivolve"
@@ -255,11 +256,11 @@ export function sidePanelFromEvent(
     case "cardRevealed":
       // A reveal exists to inform the other player; the revealer's own client
       // already shows the card through the zone it came from or moves to.
-      if (event.seat === viewerSeat) return null;
+      if (event.seat === ownSeat) return null;
       return {
         id,
         titleKey: "panel.revealedCards",
-        side: Side.Opponent,
+        side: sideOf(event.seat, viewerSeat),
         cards: numbered([{ cardId: event.cardId, ...(event.artId ? { artId: event.artId } : {}) }]),
         // A reveal is shown in the order it came off the deck, so it is numbered
         // from the first card even before a second one joins it.
@@ -268,13 +269,13 @@ export function sidePanelFromEvent(
       };
     case "cardPlayed":
       // Only the opponent's play needs announcing; the viewer just made theirs.
-      if (event.seat === viewerSeat) return null;
+      if (event.seat === ownSeat) return null;
       // The showcase, when it plays, already holds this card up centre-screen.
       if (showcasePlays) return null;
       return {
         id,
         titleKey: "panel.playedCard",
-        side: Side.Opponent,
+        side: sideOf(event.seat, viewerSeat),
         cards: numbered([{ cardId: event.cardId, ...(event.artId ? { artId: event.artId } : {}) }]),
         ordered: false,
         createdAt: nowMs,

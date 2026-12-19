@@ -17,6 +17,12 @@ export const rankedJa = {
     "ランクのテストシーズンです。Eloと報酬は本物で、シーズン1に引き継がれます。ルールは皆さんのフィードバックで変わる場合があります。",
   "ranked.season.leaderboard": "ランキング",
   "ranked.season.matchups": "マッチアップ",
+  "ranked.personalMatchups.title": "あなたのマッチアップ",
+  "ranked.personalMatchups.hint":
+    "上で選んだ対象と期間で、あなたの各アーキタイプ（行）と相手の各アーキタイプ（列）の勝率です。",
+  "ranked.personalMatchups.empty": "この期間の対戦はまだありません。",
+  "ranked.personalMatchups.corner": "あなたのデッキ",
+  "ranked.personalMatchups.record": "{wins}勝 {losses}敗 {draws}分",
   "ranked.season.rewards": "報酬",
   "ranked.season.format": "フォーマット",
   "ranked.season.player": "プレイヤー",

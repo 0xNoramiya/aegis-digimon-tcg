@@ -103,3 +103,18 @@ describe("connection drop history", () => {
     expect(await readDrop(accounts, recentId)).toMatchObject({ outcome: "pending" });
   });
 });
+
+it("loads only eligible recent drops across independent readers with resolved durations", async () => {
+  const { accounts, drops } = createStore();
+  const reader = new ConnectionDropStore(accounts);
+  await drops.recordDrop(drop);
+  await drops.recordDrop({ ...drop, incidentEligible: true, droppedAt: drop.droppedAt - 1 });
+  const id = await drops.recordDrop({ ...drop, incidentEligible: true });
+  expect(await reader.readIncidentDrops(drop.droppedAt)).toEqual([
+    { roomId: drop.roomId, droppedAt: drop.droppedAt, offlineMs: null },
+  ]);
+  await drops.resolveDrop({ id, outcome: "reconnected", resolvedAt: drop.droppedAt + 5150 });
+  expect(await reader.readIncidentDrops(drop.droppedAt)).toEqual([
+    { roomId: drop.roomId, droppedAt: drop.droppedAt, offlineMs: 5150 },
+  ]);
+});

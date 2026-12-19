@@ -716,6 +716,19 @@
     transform var(--ds-motion-fast) var(--ds-ease-standard),
     background var(--ds-motion-fast) var(--ds-ease-standard);
 }
+.replay-timeline__marker[data-kind="decision"] {
+  width: 12px;
+  height: 12px;
+  bottom: 4px;
+}
+.replay-timeline__marker[data-kind="decision"]::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: var(--ds-radius-pill);
+  background: currentColor;
+  opacity: 0.75;
+}
 .replay-timeline__marker small {
   position: absolute;
   top: -4px;

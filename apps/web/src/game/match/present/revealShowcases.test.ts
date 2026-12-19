@@ -37,7 +37,11 @@ function liveContext(overrides: Partial<AnimationStepContext> = {}): AnimationSt
   };
 }
 
-function enqueued(showcases: readonly RevealShowcase[], gate = createPresentationGate()) {
+function enqueued(
+  showcases: readonly RevealShowcase[],
+  gate = createPresentationGate(),
+  clearRevealShowcase?: (key: number) => void,
+) {
   const steps: AnimationStep[] = [];
   const shown: (RevealShowcase | null)[] = [];
   let current: RevealShowcase | null = null;
@@ -51,6 +55,7 @@ function enqueued(showcases: readonly RevealShowcase[], gate = createPresentatio
       shown.push(current);
     },
     enqueue: (step) => steps.push(step),
+    clearRevealShowcase,
   });
   return { steps, shown, queue };
 }
@@ -122,7 +127,7 @@ describe("revealShowcasesFromEvents", () => {
     expect(recentReveals.get(OPPONENT)?.outcome).toBe(true);
   });
 
-  it("covers the rest going to the deck bottom in a later batch with no new row", () => {
+  it("forgets the outcome row when the rest goes to the deck bottom in a later batch", () => {
     const recentReveals = new Map();
     const nextKey = keys();
     const take: ServerEvent = {
@@ -134,9 +139,7 @@ describe("revealShowcasesFromEvents", () => {
       seat: OPPONENT,
       cardIds: ["BT17-077"],
     };
-    const firstCovered = new Set<number>();
-    revealShowcasesFromEvents([...opponentReveal, take], VIEWER, nextKey, recentReveals, firstCovered);
-    const laterCovered = new Set<number>();
+    revealShowcasesFromEvents([...opponentReveal, take], VIEWER, nextKey, recentReveals);
     const later = revealShowcasesFromEvents(
       [
         { kind: "phaseChanged", phase: "main", turnSeat: OPPONENT } as ServerEvent,
@@ -152,12 +155,9 @@ describe("revealShowcasesFromEvents", () => {
       VIEWER,
       nextKey,
       recentReveals,
-      laterCovered,
     );
 
-    expect([...firstCovered]).toEqual([0, 1, 2]);
     expect(later).toEqual([]);
-    expect([...laterCovered]).toEqual([1]);
     expect(recentReveals.size).toBe(0);
   });
 
@@ -234,6 +234,52 @@ describe("revealShowcasesFromEvents", () => {
     ]);
   });
 
+  it("shows a deck card a security effect added to hand, but not the checked security card itself", () => {
+    const fresh: ServerEvent[] = [
+      {
+        kind: "cardsMoved",
+        instanceIds: ["checked"],
+        from: "security",
+        to: "hand",
+        handAddition: "transfer",
+        seat: OPPONENT,
+        cardIds: ["BT1-009"],
+        fromSecurityCheck: true,
+      },
+      ...opponentReveal,
+      {
+        kind: "cardsMoved",
+        instanceIds: ["searched"],
+        from: "deck",
+        to: "hand",
+        handAddition: "transfer",
+        seat: OPPONENT,
+        cardIds: ["BT4-109"],
+      },
+    ];
+    expect(
+      revealShowcasesFromEvents(fresh, VIEWER, keys(), new Map()).map((showcase) => [
+        showcase.outcome ?? false,
+        showcase.cards.map((card) => [card.cardId, card.taken]),
+      ]),
+    ).toEqual([
+      [
+        false,
+        [
+          ["BT4-109", undefined],
+          ["BT17-077", undefined],
+        ],
+      ],
+      [
+        true,
+        [
+          ["BT4-109", true],
+          ["BT17-077", false],
+        ],
+      ],
+    ]);
+  });
+
   it("leaves private hand additions, the viewer's own and field bounces out of the taken showcase", () => {
     const fresh: ServerEvent[] = [
       { kind: "cardsMoved", instanceIds: ["draw"], from: "deck", to: "hand", handAddition: "draw", seat: OPPONENT },
@@ -284,6 +330,21 @@ describe("enqueueRevealShowcases", () => {
     expect(shown.at(-1)).toBeNull();
   });
 
+  it("hands the row's clear to its owner on schedule instead of waiting for the viewer", async () => {
+    const [showcase] = revealShowcasesFromEvents(opponentReveal, VIEWER, keys());
+    const gate = createPresentationGate();
+    gate.release();
+    const cleared: number[] = [];
+    const { steps, shown } = enqueued([showcase!], gate, (key) => cleared.push(key));
+    const context = liveContext({ wait: (ms) => new Promise((resolve) => setTimeout(resolve, ms)) });
+    const running = steps[0]!.run(context);
+
+    await vi.advanceTimersByTimeAsync(REVEAL_SHOWCASE_TOTAL_MS + 16);
+    await running;
+    expect(shown.at(-1)).toEqual(showcase);
+    expect(cleared).toContain(showcase!.key);
+  });
+
   it.each([
     ["a replay", { mode: "replay" as const }],
     ["a drained queue", { mode: "drain" as const }],
@@ -299,6 +360,7 @@ describe("enqueueRevealShowcases", () => {
 function announce(
   fresh: readonly ServerEvent[],
   discardedSourceResolution?: (event: ServerEvent) => string | undefined,
+  showcasedEventIndices?: ReadonlySet<number>,
 ) {
   const flights: { side: Side; card?: DrawFlightCard }[] = [];
   const result = collectBatchAnnouncements({
@@ -308,6 +370,7 @@ function announce(
     state: undefined,
     now: 0,
     showcasePlays: true,
+    ...(showcasedEventIndices ? { showcasedEventIndices } : {}),
     attackLeadInMs: 0,
     securityReveal: undefined,
     revealOnStageRef: { current: null },
@@ -328,11 +391,27 @@ function announce(
 }
 
 describe("collectBatchAnnouncements: reveals and public hand additions", () => {
-  it("still lists the opponent's reveals in the narration panel", () => {
+  it("lists the opponent's reveals in the narration panel when no centre row shows them", () => {
     expect(announce(opponentReveal).panels.map((panel) => panel.titleKey)).toEqual([
       "panel.revealedCards",
       "panel.revealedCards",
     ]);
+  });
+
+  it("leaves the reveal and the card taken from it to the centre row", () => {
+    const taken: ServerEvent = {
+      kind: "cardsMoved",
+      instanceIds: ["s1-27"],
+      from: "various",
+      to: "hand",
+      cardIds: ["BT17-077"],
+      artIds: ["BT17-077"],
+      seat: OPPONENT,
+    };
+    const fresh = [...opponentReveal, taken];
+    const showcased = new Set(revealShowcasesFromEvents(fresh, VIEWER, keys()).flatMap((row) => row.eventIndices));
+    expect(announce(fresh).panels.length).toBeGreaterThan(0);
+    expect(announce(fresh, undefined, showcased).panels).toEqual([]);
   });
 
   it("flies a card taken from a reveal into the opponent's hand face-up", () => {
@@ -444,4 +523,72 @@ it("assigns separate discarded-source ownership to effects sharing a server batc
   );
   expect(result.panels).toHaveLength(2);
   expect(result.panels[0]?.resolutionId).not.toBe(result.panels[1]?.resolutionId);
+});
+
+it("marks a revealed Tamer material independently from a hand pick across batches", () => {
+  const recent = new Map<0 | 1, RevealShowcase>();
+  const next = keys();
+  revealShowcasesFromEvents(
+    [
+      ...opponentReveal,
+      { kind: "cardsMoved", seat: OPPONENT, from: "deck", to: "hand", cardIds: ["BT4-109"], instanceIds: ["hand"] },
+    ],
+    VIEWER,
+    next,
+    recent,
+  );
+  const move = {
+    kind: "cardsMoved",
+    from: "deck",
+    to: "battleArea",
+    seat: OPPONENT,
+    instanceIds: ["material"],
+    placedUnder: { permanentId: "tamer" },
+  } as const;
+  expect(revealShowcasesFromEvents([{ ...move, instanceIds: ["private"] }], VIEWER, next, recent)).toEqual([]);
+  const rows = revealShowcasesFromEvents(
+    [
+      {
+        ...move,
+        instanceIds: ["material"],
+        cardIds: ["BT17-077"],
+        placedUnder: { permanentId: "tamer", revealedUnderTamer: true },
+      },
+    ],
+    VIEWER,
+    next,
+    recent,
+  );
+  expect(rows[0]?.cards).toMatchObject([
+    { cardId: "BT4-109", taken: true },
+    { cardId: "BT17-077", taken: true, underTamer: true },
+  ]);
+});
+
+it("shows opponent cards selected from trash and placed under a permanent", () => {
+  const rows = revealShowcasesFromEvents(
+    [
+      {
+        kind: "cardsMoved",
+        from: "trash",
+        to: "battleArea",
+        seat: OPPONENT,
+        instanceIds: ["from-trash"],
+        cardIds: ["ST23-06"],
+        placedUnder: { permanentId: "tamer-1" },
+      },
+    ],
+    VIEWER,
+    keys(),
+    new Map(),
+  );
+  expect(rows).toEqual([
+    {
+      key: 1,
+      seat: OPPONENT,
+      cards: [{ cardId: "ST23-06", taken: true, placedUnder: true }],
+      eventIndices: [0],
+      outcome: true,
+    },
+  ]);
 });

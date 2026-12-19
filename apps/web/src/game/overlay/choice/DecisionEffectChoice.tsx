@@ -6,7 +6,7 @@ import { CardFull } from "../../../design/cards";
 import { Icons } from "../../../design/icons";
 import { useTranslation } from "../../../i18n";
 import { playerFacingEffectClause, printedTimingLabel } from "../effectText";
-
+import { DecisionActionBar } from "@/game/overlay/choice/DecisionActionBar";
 import { DecisionViewBoardButton } from "./DecisionViewBoardButton";
 
 export interface EffectChoice {
@@ -91,10 +91,15 @@ export function DecisionEffectChoice({
           );
         })}
       </ol>
-      <div className="trigger-chooser__footer">
-        <span />
-        <DecisionViewBoardButton onOpenBoard={onOpenBoard} />
-      </div>
+      <DecisionActionBar
+        onOpenBoard={onOpenBoard}
+        desktop={
+          <div className="trigger-chooser__footer">
+            <span />
+            <DecisionViewBoardButton onOpenBoard={onOpenBoard} />
+          </div>
+        }
+      />
     </div>
   );
 }

@@ -15,6 +15,8 @@ import type { AssemblyCandidate } from "../types";
 import { useEffectPromptFocus } from "./useEffectPromptFocus";
 import { useBoardPreview } from "./useBoardPreview";
 import { DecisionViewBoardButton } from "./DecisionViewBoardButton";
+import { DecisionActionBar } from "@/game/overlay/choice/DecisionActionBar";
+import { PHONE_PROMPT_QUERY, useMediaQuery } from "@/design/useMediaQuery";
 import { DecisionCardNumber } from "@/game/overlay/choice/DecisionCardNumber";
 import "../effectPromptFamily.css";
 
@@ -31,6 +33,9 @@ function assemblySlotLabel(slot: AssemblyRequirement["materials"][number], t: Tr
   if (slot.level !== undefined) parts.push(`Lv.${slot.level}`);
   else if (slot.levelMin !== undefined || slot.levelMax !== undefined)
     parts.push(`Lv.${slot.levelMin ?? "?"}–${slot.levelMax ?? "?"}`);
+  if (slot.dpMax !== undefined) {
+    parts.push(`≤ ${slot.dpMax} DP`);
+  }
   if (slot.differentNames) parts.push(t("overlay.xrosDifferentNames"));
   if (slot.differentLevels) parts.push(t("overlay.assemblyDifferentLevels"));
   if (slot.differentColors) parts.push(t("overlay.assemblyDifferentColors"));
@@ -68,6 +73,7 @@ export function AssemblyMaterialOverlay({
   const { t } = useTranslation();
   const titleId = useId();
   const { isViewingBoard, openBoard, boardReturn } = useBoardPreview();
+  const phone = useMediaQuery(PHONE_PROMPT_QUERY);
   const focusProps = useEffectPromptFocus(isViewingBoard);
   const [picks, setPicks] = useState<string[]>([]);
   const candidateDefinitions = candidates.flatMap((candidate) => {
@@ -89,11 +95,21 @@ export function AssemblyMaterialOverlay({
   };
 
   if (isViewingBoard) return boardReturn;
+  const skip = (
+    <Button variant="secondary" onClick={onSkip}>
+      {t("overlay.assemblyPlayWithout")}
+    </Button>
+  );
+  const confirm = (
+    <Button icon={Icons.Sparkles} disabled={completed === undefined} onClick={() => onConfirm(picks)}>
+      {t(needed === 1 ? "overlay.assemblyConfirmOne" : "overlay.assemblyConfirm", { count: needed })}
+    </Button>
+  );
   return (
     <Scrim className="game-modal effect-prompt-layer">
       <div
         {...focusProps}
-        className="game-modal__panel effect-prompt-family material-prompt"
+        className="game-modal__panel effect-prompt-family material-prompt assembly-prompt"
         data-prompt-surface="center"
         role="dialog"
         aria-modal="true"
@@ -125,11 +141,13 @@ export function AssemblyMaterialOverlay({
             </div>
             <div style={{ fontSize: 12.5, color: "var(--ds-text-3)", marginTop: 2 }}>
               {t("overlay.assemblyDetail", { reduction, cost: reducedCost })}
+            </div>
+            <div className="assembly-prompt__recipe">
               {recipeLabels.length > 0 ? t("overlay.xrosAccepted", { slots: recipeLabels.join(" / ") }) : null}
             </div>
           </div>
           <div className="material-prompt__header-actions">
-            <DecisionViewBoardButton size="sm" onOpenBoard={openBoard} />
+            {phone ? null : <DecisionViewBoardButton size="sm" onOpenBoard={openBoard} />}
             {onCancel ? (
               <IconButton
                 variant="ghost"
@@ -205,14 +223,17 @@ export function AssemblyMaterialOverlay({
           </span>
         </div>
         <div className="material-prompt__footer material-prompt__footer--status">
-          <div className="game-actions-row">
-            <Button variant="secondary" onClick={onSkip}>
-              {t("overlay.assemblyPlayWithout")}
-            </Button>
-            <Button icon={Icons.Sparkles} disabled={completed === undefined} onClick={() => onConfirm(picks)}>
-              {t("overlay.assemblyConfirm", { count: needed })}
-            </Button>
-          </div>
+          <DecisionActionBar
+            onOpenBoard={openBoard}
+            secondary={skip}
+            primary={confirm}
+            desktop={
+              <div className="game-actions-row">
+                {skip}
+                {confirm}
+              </div>
+            }
+          />
         </div>
       </div>
     </Scrim>

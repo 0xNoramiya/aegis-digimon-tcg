@@ -199,6 +199,7 @@ export function createOptionEffectsVerbs(pc: PrimitivesContext) {
         hostOfLinkedInstance(state, usedInstanceId) !== undefined;
       resolvingCard = removeLooseInstance(state, usedInstanceId, true);
       if (resolvingCard === undefined) return [];
+      if (wasUnderCard) engine.forgetCardUses?.([usedInstanceId]);
       setResolvingOption(usedOwner, resolvingCard);
       // This is the authoritative commit point: legality and payment passed, and the exact
       // physical Option has left its source zone for the no-area resolving slot. Callers use

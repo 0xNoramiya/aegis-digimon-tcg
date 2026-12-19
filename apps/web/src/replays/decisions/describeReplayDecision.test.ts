@@ -1,0 +1,141 @@
+import { expect, it } from "vitest";
+import type { ReplayDecision } from "@aegis/shared/replays/ReplayDecision";
+import type { Translate } from "@/i18n/translationTypes";
+import { describeReplayDecision } from "@/replays/decisions/describeReplayDecision";
+
+const t: Translate = (key, params) => (params ? `${key} ${JSON.stringify(params)}` : key);
+const getCardName = (cardId: string) => `name:${cardId}`;
+
+function optionalDecision(promptText: string, accept: boolean, options?: object): ReplayDecision {
+  return {
+    request: { decisionId: "d", seat: 0, kind: "optional", promptText, sourceCardId: "EX13-018", options },
+    response: { kind: "optional", accept },
+  } as unknown as ReplayDecision;
+}
+
+it("names the card that asks a short optional question", () => {
+  const description = describeReplayDecision({
+    decision: optionalDecision("Digivolve", false),
+    states: [],
+    getCardName,
+    t,
+  });
+
+  expect(description).toEqual({
+    question: "name:EX13-018 — Digivolve",
+    answer: "replay.decision.no",
+    cardIds: ["EX13-018"],
+  });
+});
+
+it("shows the whole effect for an optional question", () => {
+  const description = describeReplayDecision({
+    decision: optionalDecision("Digivolve", true, { effectText: "[Your Turn]\n This Digimon may digivolve." }),
+    states: [],
+    getCardName,
+    t,
+  });
+
+  expect(description.question).toBe("name:EX13-018 — [Your Turn] This Digimon may digivolve");
+});
+
+it("prefers the asking sentence over the whole effect", () => {
+  const description = describeReplayDecision({
+    decision: optionalDecision("Digivolve", true, {
+      effectText: "[Main] Draw 1. Then, you may digivolve.",
+      effectTextEmphasis: "Then, you may digivolve.",
+    }),
+    states: [],
+    getCardName,
+    t,
+  });
+
+  expect(description.question).toBe("name:EX13-018 — Then, you may digivolve");
+});
+
+it("names the Assembly card when no materials were chosen", () => {
+  const decision = {
+    request: {
+      decisionId: "d",
+      seat: 0,
+      kind: "selectCards",
+      promptText: "Examon",
+      sourceCardId: "EX13-045",
+      options: { assemblyCardId: "EX13-044" },
+    },
+    response: { kind: "selectCards", instanceIds: [] },
+  } as unknown as ReplayDecision;
+
+  expect(describeReplayDecision({ decision, states: [], getCardName, t })).toEqual({
+    question: 'overlay.assemblyTitle {"name":"name:EX13-044"}',
+    answer: "overlay.assemblyPlayWithout",
+    cardIds: [],
+  });
+});
+
+it("shows the effect when a selection prompt only names its card", () => {
+  const decision = {
+    request: {
+      decisionId: "d",
+      seat: 0,
+      kind: "selectCards",
+      promptText: "name:EX13-045",
+      sourceCardId: "EX13-045",
+      options: { effectText: "[Your Turn] Choose 1 card." },
+    },
+    response: { kind: "selectCards", instanceIds: [] },
+  } as unknown as ReplayDecision;
+
+  expect(describeReplayDecision({ decision, states: [], getCardName, t }).question).toBe(
+    "name:EX13-045 — [Your Turn] Choose 1 card",
+  );
+});
+
+it("lists ordered cards one per row", () => {
+  const decision = {
+    request: {
+      decisionId: "d",
+      seat: 0,
+      kind: "orderCards",
+      promptText: "Choose the card order",
+      options: {
+        visibleCards: [
+          { instanceId: "a", cardId: "LM-029" },
+          { instanceId: "b", cardId: "ST22-04" },
+        ],
+      },
+    },
+    response: { kind: "orderCards", order: ["b", "a"] },
+  } as unknown as ReplayDecision;
+
+  expect(describeReplayDecision({ decision, states: [], getCardName, t })).toEqual({
+    question: "Choose the card order",
+    answer: "",
+    cardIds: ["ST22-04", "LM-029"],
+    list: {
+      ordered: true,
+      items: [
+        { cardId: "ST22-04", text: "name:ST22-04" },
+        { cardId: "LM-029", text: "name:LM-029" },
+      ],
+    },
+  });
+});
+
+it("keeps a single selected card inline", () => {
+  const decision = {
+    request: {
+      decisionId: "d",
+      seat: 0,
+      kind: "selectCards",
+      promptText: "Choose 1 card",
+      options: { visibleCards: [{ instanceId: "a", cardId: "ST22-03" }] },
+    },
+    response: { kind: "selectCards", instanceIds: ["a"] },
+  } as unknown as ReplayDecision;
+
+  const description = describeReplayDecision({ decision, states: [], getCardName, t });
+
+  expect(description.answer).toBe("name:ST22-03");
+  expect(description.list).toBeUndefined();
+});

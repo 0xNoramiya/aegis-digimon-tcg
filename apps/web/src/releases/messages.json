@@ -1,4 +1,1000 @@
 {
+  "releases.1.90.0-beta.summary": {
+    "en": "Deck folders, public player profiles, deck comments, playing against the bot from a replay, new EX14 cards and many new settings.",
+    "pt-BR": "Pastas de decks, perfis públicos de jogador, comentários em decks, jogar contra o bot a partir de um replay, novas cartas de EX14 e várias novas configurações.",
+    "es": "Carpetas de mazos, perfiles públicos de jugador, comentarios en mazos, jugar contra el bot desde una repetición, nuevas cartas de EX14 y muchos ajustes nuevos.",
+    "it": "Cartelle dei mazzi, profili pubblici dei giocatori, commenti ai mazzi, giocare contro il bot da un replay, nuove carte EX14 e molte nuove impostazioni."
+  },
+  "releases.1.90.0-beta.feature.ex14Cards": {
+    "en": "New EX14 cards: Ami Kitajima, Norn Mikihara and ShineGreymon: Ruin Mode, with its alternate art. A Digimon in the breeding area now shows a pill when a DP change is on hold, and the card details explain that it isn't deleted at 0 DP.",
+    "pt-BR": "Novas cartas de EX14: Ami Kitajima, Norn Mikihara e ShineGreymon: Ruin Mode, com sua arte alternativa. Um Digimon na área de criação agora mostra uma etiqueta quando uma alteração de DP está em espera, e os detalhes da carta explicam que ele não é deletado com 0 DP.",
+    "es": "Nuevas cartas de EX14: Ami Kitajima, Norn Mikihara y ShineGreymon: Ruin Mode, con su arte alternativo. Un Digimon en el área de crianza ahora muestra una etiqueta cuando un cambio de DP está en espera, y los detalles de la carta explican que no se elimina con 0 DP.",
+    "it": "Nuove carte EX14: Ami Kitajima, Norn Mikihara e ShineGreymon: Ruin Mode, con la sua arte alternativa. Un Digimon nell'area di allevamento ora mostra un'etichetta quando una modifica DP è in sospeso, e i dettagli della carta spiegano che non viene eliminato a 0 DP."
+  },
+  "releases.1.90.0-beta.feature.deckFolders": {
+    "en": "Organize your decks in folders, and switch the deck list to a large card layout.",
+    "pt-BR": "Organize seus decks em pastas, e mude a lista de decks para um layout com cartas grandes.",
+    "es": "Organiza tus mazos en carpetas y cambia la lista de mazos a una vista con cartas grandes.",
+    "it": "Organizza i tuoi mazzi in cartelle e passa l'elenco dei mazzi a una vista con carte grandi."
+  },
+  "releases.1.90.0-beta.feature.community": {
+    "en": "Community decks have comments, and you can search them by several cards at once. Every player has a public profile with their public decks and a link to share it.",
+    "pt-BR": "Decks da comunidade têm comentários, e você pode buscá-los por várias cartas ao mesmo tempo. Cada jogador tem um perfil público com seus decks públicos e um link para compartilhá-lo.",
+    "es": "Los mazos de la comunidad tienen comentarios, y puedes buscarlos por varias cartas a la vez. Cada jugador tiene un perfil público con sus mazos públicos y un enlace para compartirlo.",
+    "it": "I mazzi della community hanno i commenti, e puoi cercarli per più carte insieme. Ogni giocatore ha un profilo pubblico con i suoi mazzi pubblici e un link per condividerlo."
+  },
+  "releases.1.90.0-beta.feature.botPractice": {
+    "en": "Play against the bot from any point of a replay. Bot matches can set a starting security count for you and the bot, and story campaigns let you play with your own deck.",
+    "pt-BR": "Jogue contra o bot a partir de qualquer ponto de um replay. Partidas contra o bot podem definir a quantidade inicial de segurança para você e para o bot, e as campanhas de história deixam você jogar com seu próprio deck.",
+    "es": "Juega contra el bot desde cualquier punto de una repetición. Las partidas contra el bot pueden fijar la seguridad inicial tuya y del bot, y las campañas de historia te dejan jugar con tu propio mazo.",
+    "it": "Gioca contro il bot da qualsiasi punto di un replay. Le partite contro il bot possono impostare la sicurezza iniziale tua e del bot, e le campagne della storia ti permettono di giocare con il tuo mazzo."
+  },
+  "releases.1.90.0-beta.feature.matchups": {
+    "en": "Ranked has a personal matchup grid with your own win rate for each archetype against each opponent archetype.",
+    "pt-BR": "O ranqueado tem uma tabela pessoal de confrontos com sua taxa de vitória para cada arquétipo contra cada arquétipo do oponente.",
+    "es": "La clasificatoria tiene una tabla personal de enfrentamientos con tu porcentaje de victorias de cada arquetipo contra cada arquetipo rival.",
+    "it": "La classificata ha una griglia personale degli scontri con la tua percentuale di vittorie per ogni archetipo contro ogni archetipo avversario."
+  },
+  "releases.1.90.0-beta.feature.settings": {
+    "en": "New settings: the theme can follow your system, you can position a custom playmat, turn off card shine, and show identical Options separately.",
+    "pt-BR": "Novas configurações: o tema pode seguir o sistema, você pode posicionar um playmat personalizado, desligar o brilho das cartas e mostrar Options idênticas separadas.",
+    "es": "Nuevos ajustes: el tema puede seguir al sistema, puedes colocar un tapete personalizado, desactivar el brillo de las cartas y mostrar las Opciones idénticas por separado.",
+    "it": "Nuove impostazioni: il tema può seguire il sistema, puoi posizionare un tappetino personalizzato, disattivare la brillantezza delle carte e mostrare le Opzioni identiche separate."
+  },
+  "releases.1.90.0-beta.feature.board": {
+    "en": "Replays have keyboard shortcuts, the confirm prompt shows the digivolve route, trash picks are sorted by level, and the field effects badge is easier to see.",
+    "pt-BR": "Replays têm atalhos de teclado, a confirmação mostra a rota de digievolução, as escolhas no lixo são ordenadas por nível, e o selo de efeitos de campo ficou mais fácil de ver.",
+    "es": "Las repeticiones tienen atajos de teclado, la confirmación muestra la ruta de digievolución, las elecciones en la basura se ordenan por nivel, y la insignia de efectos de campo se ve mejor.",
+    "it": "I replay hanno scorciatoie da tastiera, la conferma mostra il percorso di digievoluzione, le scelte dagli scarti sono ordinate per livello, e il badge degli effetti di campo si vede meglio."
+  },
+  "releases.1.90.0-beta.fix.effectOrder": {
+    "en": "After you resolve the top pending effect without picking an order, you are asked again for the next one.",
+    "pt-BR": "Depois de resolver o efeito pendente do topo sem escolher uma ordem, você é perguntado de novo sobre o próximo.",
+    "es": "Después de resolver el efecto pendiente superior sin elegir un orden, se te vuelve a preguntar por el siguiente.",
+    "it": "Dopo aver risolto l'effetto in attesa in cima senza scegliere un ordine, ti viene chiesto di nuovo per il successivo."
+  },
+  "releases.1.90.0-beta.fix.rollback": {
+    "en": "Undo now works in private rooms where spectators can see hands.",
+    "pt-BR": "Desfazer agora funciona em salas privadas onde os espectadores podem ver as mãos.",
+    "es": "Deshacer ahora funciona en salas privadas donde los espectadores pueden ver las manos.",
+    "it": "Annulla ora funziona nelle stanze private dove gli spettatori possono vedere le mani."
+  },
+  "releases.1.90.0-beta.fix.misc": {
+    "en": "Smaller fixes: the story picker offers only legal decks, multi-card search ignores very short terms, handicap games stay out of bot stats, confirm buttons stack on phones, and the board refreshes when you move the playmat.",
+    "pt-BR": "Correções menores: a escolha de deck da história mostra só decks válidos, a busca por várias cartas ignora termos muito curtos, partidas com handicap ficam fora das estatísticas do bot, os botões de confirmação se empilham no celular, e o tabuleiro atualiza quando você move o playmat.",
+    "es": "Correcciones menores: el selector de la historia ofrece solo mazos legales, la búsqueda por varias cartas ignora términos muy cortos, las partidas con hándicap quedan fuera de las estadísticas del bot, los botones de confirmación se apilan en el móvil, y el tablero se actualiza al mover el tapete.",
+    "it": "Correzioni minori: la scelta del mazzo nella storia mostra solo mazzi validi, la ricerca per più carte ignora i termini molto corti, le partite con handicap restano fuori dalle statistiche del bot, i pulsanti di conferma si impilano sul telefono, e il campo si aggiorna quando sposti il tappetino."
+  },
+  "releases.1.89.24-beta.summary": {
+    "en": "Lobby decks that use starter and egg deck cards can now be selected.",
+    "pt-BR": "Decks do lobby que usam cartas de starter e egg deck agora podem ser selecionados.",
+    "es": "Los mazos del lobby que usan cartas de starter y egg deck ahora se pueden seleccionar.",
+    "it": "I mazzi della lobby che usano carte di starter ed egg deck ora si possono selezionare."
+  },
+  "releases.1.89.24-beta.fix.paddedCardCodes": {
+    "en": "Deck lists that write starter and egg deck codes with an extra zero, like SD01-002, now load correctly. Many BT27 lobby decks were treated as illegal, so Select did nothing. Pasting codes like SD01-02 into deck import works again too.",
+    "pt-BR": "Listas que escrevem códigos de starter e egg deck com um zero a mais, como SD01-002, agora carregam corretamente. Muitos decks de BT27 no lobby eram tratados como ilegais, então Selecionar não fazia nada. Colar códigos como SD01-02 na importação de deck também voltou a funcionar.",
+    "es": "Las listas que escriben códigos de starter y egg deck con un cero extra, como SD01-002, ahora cargan correctamente. Muchos mazos de BT27 en el lobby se trataban como ilegales, así que Seleccionar no hacía nada. Pegar códigos como SD01-02 en la importación de mazos también vuelve a funcionar.",
+    "it": "Le liste che scrivono i codici di starter ed egg deck con uno zero in più, come SD01-002, ora si caricano correttamente. Molti mazzi BT27 nella lobby risultavano illegali, quindi Seleziona non faceva nulla. Anche incollare codici come SD01-02 nell’importazione del mazzo funziona di nuovo."
+  },
+  "releases.1.89.23-beta.summary": {
+    "en": "The matchmaking wait for abandoning a match no longer applies when your connection drops.",
+    "pt-BR": "A espera de pareamento por abandonar uma partida não se aplica mais quando sua conexão cai.",
+    "es": "La espera de emparejamiento por abandonar una partida ya no se aplica cuando se cae tu conexión.",
+    "it": "L’attesa per cercare partita dopo un abbandono non si applica più quando cade la connessione."
+  },
+  "releases.1.89.23-beta.fix.abandonCooldown": {
+    "en": "The matchmaking wait for abandoning a match now applies only when you close the tab or browser without surrendering. If your internet drops and you don’t reconnect in time, you still lose the match, but you no longer have to wait to queue again.",
+    "pt-BR": "A espera de pareamento por abandonar uma partida agora só se aplica quando você fecha a aba ou o navegador sem se render. Se sua internet cair e você não reconectar a tempo, você ainda perde a partida, mas não precisa mais esperar para entrar na fila de novo.",
+    "es": "La espera de emparejamiento por abandonar una partida ahora solo se aplica cuando cierras la pestaña o el navegador sin rendirte. Si se cae tu internet y no te reconectas a tiempo, igual pierdes la partida, pero ya no tienes que esperar para volver a la cola.",
+    "it": "L’attesa per cercare partita dopo un abbandono ora si applica solo quando chiudi la scheda o il browser senza arrenderti. Se cade la connessione e non ti riconnetti in tempo, perdi comunque la partita, ma non devi più aspettare per rimetterti in coda."
+  },
+  "releases.1.89.22-beta.summary": {
+    "en": "Private rooms can show both hands to spectators, cards taken from the trash are now shown, and leaving matches without surrendering now has a cooldown.",
+    "pt-BR": "Salas privadas podem mostrar as duas mãos aos espectadores, as cartas tiradas do lixo agora são mostradas, e sair de partidas sem se render agora gera um tempo de espera.",
+    "es": "Las salas privadas pueden mostrar ambas manos a los espectadores, ahora se muestran las cartas tomadas de la basura, y abandonar partidas sin rendirse ahora tiene un tiempo de espera.",
+    "it": "Le stanze private possono mostrare entrambe le mani agli spettatori, ora vengono mostrate le carte prese dagli scarti, e abbandonare le partite senza arrendersi ora comporta un’attesa."
+  },
+  "releases.1.89.22-beta.feature.spectatorHands": {
+    "en": "Private rooms have a new “Spectators can see hands” option. When the host turns it on, spectators see both players’ hands live, and the guest is told before joining. Public, ranked and tournament matches never show hands.",
+    "pt-BR": "Salas privadas têm a nova opção “Espectadores podem ver as mãos”. Quando o anfitrião a ativa, os espectadores veem as mãos dos dois jogadores ao vivo, e o convidado é avisado antes de entrar. Partidas públicas, ranqueadas e de torneio nunca mostram as mãos.",
+    "es": "Las salas privadas tienen la nueva opción «Los espectadores pueden ver las manos». Cuando el anfitrión la activa, los espectadores ven en vivo las manos de ambos jugadores, y se avisa al invitado antes de entrar. Las partidas públicas, clasificatorias y de torneo nunca muestran las manos.",
+    "it": "Le stanze private hanno la nuova opzione “Gli spettatori possono vedere le mani”. Quando l’host la attiva, gli spettatori vedono dal vivo le mani di entrambi i giocatori, e l’ospite viene avvisato prima di entrare. Le partite pubbliche, classificate e dei tornei non mostrano mai le mani."
+  },
+  "releases.1.89.22-beta.feature.abandonCooldown": {
+    "en": "Leaving a casual or ranked match without surrendering, and not reconnecting in time, now adds a matchmaking wait that grows with each abandon in 24 hours: 2, 5, 15, then 30 minutes. Surrendering, private rooms, bot matches and server problems never count.",
+    "pt-BR": "Sair de uma partida casual ou ranqueada sem se render, e não reconectar a tempo, agora gera uma espera para buscar partida que cresce a cada abandono em 24 horas: 2, 5, 15 e depois 30 minutos. Render-se, salas privadas, partidas contra bot e problemas no servidor nunca contam.",
+    "es": "Abandonar una partida casual o clasificatoria sin rendirse, y no reconectarse a tiempo, ahora añade una espera para buscar partida que crece con cada abandono en 24 horas: 2, 5, 15 y luego 30 minutos. Rendirse, las salas privadas, las partidas contra bots y los problemas del servidor nunca cuentan.",
+    "it": "Abbandonare una partita casual o classificata senza arrendersi, senza riconnettersi in tempo, ora aggiunge un’attesa per cercare partita che cresce a ogni abbandono nelle 24 ore: 2, 5, 15 e poi 30 minuti. Arrendersi, le stanze private, le partite contro i bot e i problemi del server non contano mai."
+  },
+  "releases.1.89.22-beta.fix.trashRecovery": {
+    "en": "When the opponent returns a card from the trash to their hand, or places one from the trash under a Digimon or Tamer, the card is now shown to you.",
+    "pt-BR": "Quando o oponente devolve uma carta do lixo para a mão, ou coloca uma carta do lixo embaixo de um Digimon ou Tamer, essa carta agora é mostrada para você.",
+    "es": "Cuando el oponente devuelve una carta de la basura a su mano, o coloca una de la basura debajo de un Digimon o Tamer, ahora se te muestra esa carta.",
+    "it": "Quando l’avversario riporta in mano una carta dagli scarti, o ne mette una dagli scarti sotto un Digimon o un Tamer, ora quella carta ti viene mostrata."
+  },
+  "releases.1.89.22-beta.fix.rollbackPlay": {
+    "en": "Playing a card after an undo no longer disconnects the match.",
+    "pt-BR": "Jogar uma carta depois de desfazer uma ação não desconecta mais a partida.",
+    "es": "Jugar una carta después de deshacer una acción ya no desconecta la partida.",
+    "it": "Giocare una carta dopo aver annullato un’azione non disconnette più la partita."
+  },
+  "releases.1.89.21-beta.summary": {
+    "en": "New EX14 Gaomon cards, and the opponent's reveals no longer hide the start of your turn.",
+    "pt-BR": "Novas cartas de EX14 da linha Gaomon, e as revelações do oponente não escondem mais o início do seu turno.",
+    "es": "Nuevas cartas de EX14 de la línea Gaomon, y las revelaciones del oponente ya no ocultan el inicio de tu turno.",
+    "it": "Nuove carte EX14 della linea Gaomon, e le rivelazioni dell’avversario non nascondono più l’inizio del tuo turno."
+  },
+  "releases.1.89.21-beta.feature.gaomonLine": {
+    "en": "New cards: Gaomon (EX14-013), Gaogamon (EX14-015), MachGaogamon (EX14-017), ZeedGarurumon (EX14-019) and Yu Inui (EX14-067), with English and Japanese artwork.",
+    "pt-BR": "Novas cartas: Gaomon (EX14-013), Gaogamon (EX14-015), MachGaogamon (EX14-017), ZeedGarurumon (EX14-019) e Yu Inui (EX14-067), com artes em inglês e japonês.",
+    "es": "Nuevas cartas: Gaomon (EX14-013), Gaogamon (EX14-015), MachGaogamon (EX14-017), ZeedGarurumon (EX14-019) y Yu Inui (EX14-067), con ilustraciones en inglés y japonés.",
+    "it": "Nuove carte: Gaomon (EX14-013), Gaogamon (EX14-015), MachGaogamon (EX14-017), ZeedGarurumon (EX14-019) e Yu Inui (EX14-067), con illustrazioni in inglese e giapponese."
+  },
+  "releases.1.89.21-beta.fix.revealRow": {
+    "en": "Cards the opponent reveals no longer stay on screen while your cursor rests on them, so they no longer hide that your turn has started. The card under your cursor stays enlarged until you move the mouse, and the turn banner shows above it.",
+    "pt-BR": "As cartas reveladas pelo oponente não ficam mais na tela enquanto o cursor está parado sobre elas, então não escondem mais que seu turno começou. A carta sob o cursor continua ampliada até você mover o mouse, e o aviso de turno aparece por cima dela.",
+    "es": "Las cartas que revela el oponente ya no se quedan en pantalla mientras el cursor descansa sobre ellas, así que ya no ocultan que tu turno empezó. La carta bajo el cursor sigue ampliada hasta que muevas el ratón, y el aviso de turno aparece encima.",
+    "it": "Le carte rivelate dall’avversario non restano più sullo schermo mentre il cursore è fermo su di esse, quindi non nascondono più l’inizio del tuo turno. La carta sotto il cursore resta ingrandita finché non muovi il mouse, e l’avviso del turno appare sopra di essa."
+  },
+  "releases.1.89.21-beta.fix.revealPanels": {
+    "en": "The panels on the right no longer repeat the cards the opponent revealed and the card they took. The reveal row in the centre already shows them.",
+    "pt-BR": "Os painéis à direita não repetem mais as cartas reveladas pelo oponente e a carta que ele pegou. A fileira de revelação no centro já mostra essas cartas.",
+    "es": "Los paneles de la derecha ya no repiten las cartas que reveló el oponente ni la carta que tomó. La fila de revelación del centro ya las muestra.",
+    "it": "I pannelli a destra non ripetono più le carte rivelate dall’avversario e la carta che ha preso. La fila delle rivelazioni al centro le mostra già."
+  },
+  "releases.1.89.21-beta.fix.traitSearch": {
+    "en": "Trait search in the deck builder now matches from the start of a word, so “TS” no longer finds Saneiketsu. The trait search box now sits right under the name search.",
+    "pt-BR": "A busca por traço no montador de decks agora compara pelo início das palavras, então “TS” não encontra mais Saneiketsu. A caixa de busca por traço agora fica logo abaixo da busca por nome.",
+    "es": "La búsqueda por rasgo en el editor de mazos ahora compara desde el inicio de cada palabra, así que “TS” ya no encuentra Saneiketsu. El cuadro de búsqueda por rasgo ahora está justo debajo de la búsqueda por nombre.",
+    "it": "La ricerca per tratto nel costruttore di mazzi ora confronta dall’inizio di ogni parola, quindi “TS” non trova più Saneiketsu. La casella di ricerca per tratto ora si trova subito sotto la ricerca per nome."
+  },
+  "releases.1.89.21-beta.fix.kurisarimon": {
+    "en": "Kurisarimon (BT2-059) now compares a Digimon's current name. A Digimon renamed by KingSukamon no longer gains memory from it under its printed name.",
+    "pt-BR": "Kurisarimon (BT2-059) agora compara o nome atual do Digimon. Um Digimon renomeado por KingSukamon não ganha mais memória com ele pelo nome impresso.",
+    "es": "Kurisarimon (BT2-059) ahora compara el nombre actual del Digimon. Un Digimon renombrado por KingSukamon ya no gana memoria con él por su nombre impreso.",
+    "it": "Kurisarimon (BT2-059) ora confronta il nome attuale del Digimon. Un Digimon rinominato da KingSukamon non guadagna più memoria con esso in base al nome stampato."
+  },
+  "releases.1.89.20-beta.summary": {
+    "en": "Vulcanusmon can now link each card to a different Digimon.",
+    "pt-BR": "Vulcanusmon agora pode linkar cada carta a um Digimon diferente.",
+    "es": "Vulcanusmon ahora puede vincular cada carta a un Digimon distinto.",
+    "it": "Vulcanusmon ora può collegare ogni carta a un Digimon diverso."
+  },
+  "releases.1.89.20-beta.fix.vulcanusmonLink": {
+    "en": "Vulcanusmon (BT25-075) linked every chosen card to the same Digimon. You now choose a Digimon for each card, and the prompt shows which card you are placing.",
+    "pt-BR": "Vulcanusmon (BT25-075) linkava todas as cartas escolhidas ao mesmo Digimon. Agora você escolhe um Digimon para cada carta, e o aviso mostra qual carta está sendo colocada.",
+    "es": "Vulcanusmon (BT25-075) vinculaba todas las cartas elegidas al mismo Digimon. Ahora eliges un Digimon para cada carta, y el aviso muestra qué carta estás colocando.",
+    "it": "Vulcanusmon (BT25-075) collegava tutte le carte scelte allo stesso Digimon. Ora scegli un Digimon per ogni carta, e il messaggio mostra quale carta stai collocando."
+  },
+  "releases.1.89.19-beta.summary": {
+    "en": "Corrected card rarities in the deck editor.",
+    "pt-BR": "Raridades de cartas corrigidas no editor de deck.",
+    "es": "Rarezas de cartas corregidas en el editor de mazos.",
+    "it": "Rarità delle carte corrette nell'editor dei mazzi."
+  },
+  "releases.1.89.19-beta.fix.cardRarities": {
+    "en": "Six cards had the wrong rarity, so the rarity filter showed them in the wrong place. VictoryGreymon (EX14-012) and MirageGaogamon: Burst Mode (BT27-035) are now UR, Warudamon (EX10-019) is SR, Yoshino Fujieda (BT26-091) and Suzune Kazuki (EX11-057) are R, and Yaamon (EX11-005) is C.",
+    "pt-BR": "Seis cartas estavam com a raridade errada, e o filtro de raridade as mostrava no lugar errado. VictoryGreymon (EX14-012) e MirageGaogamon: Burst Mode (BT27-035) agora são UR, Warudamon (EX10-019) é SR, Yoshino Fujieda (BT26-091) e Suzune Kazuki (EX11-057) são R, e Yaamon (EX11-005) é C.",
+    "es": "Seis cartas tenían la rareza equivocada, así que el filtro de rareza las mostraba en el lugar incorrecto. VictoryGreymon (EX14-012) y MirageGaogamon: Burst Mode (BT27-035) ahora son UR, Warudamon (EX10-019) es SR, Yoshino Fujieda (BT26-091) y Suzune Kazuki (EX11-057) son R, y Yaamon (EX11-005) es C.",
+    "it": "Sei carte avevano la rarità sbagliata, quindi il filtro per rarità le mostrava nel posto sbagliato. VictoryGreymon (EX14-012) e MirageGaogamon: Burst Mode (BT27-035) ora sono UR, Warudamon (EX10-019) è SR, Yoshino Fujieda (BT26-091) e Suzune Kazuki (EX11-057) sono R, e Yaamon (EX11-005) è C."
+  },
+  "releases.1.89.18-beta.summary": {
+    "en": "Connection signal in matches and the lobby, and fewer disconnects on slow connections.",
+    "pt-BR": "Sinal de conexão nas partidas e no lobby, e menos desconexões em conexões lentas.",
+    "es": "Señal de conexión en las partidas y en el lobby, y menos desconexiones en conexiones lentas.",
+    "it": "Segnale di connessione nelle partite e nella lobby, e meno disconnessioni con connessioni lente."
+  },
+  "releases.1.89.18-beta.feature.connectionSignal": {
+    "en": "A signal next to your name in matches and in the top bar shows your connection quality. Hover or tap it to see your ping in ms.",
+    "pt-BR": "Um sinal ao lado do seu nome nas partidas e na barra superior mostra a qualidade da sua conexão. Passe o mouse ou toque nele para ver seu ping em ms.",
+    "es": "Una señal junto a tu nombre en las partidas y en la barra superior muestra la calidad de tu conexión. Pasa el cursor o tócala para ver tu ping en ms.",
+    "it": "Un segnale accanto al tuo nome nelle partite e nella barra in alto mostra la qualità della tua connessione. Passa il cursore o toccalo per vedere il tuo ping in ms."
+  },
+  "releases.1.89.18-beta.fix.pingTolerance": {
+    "en": "The server now waits longer for slow connections before closing them, so short lag spikes no longer drop you from a match.",
+    "pt-BR": "O servidor agora espera mais por conexões lentas antes de encerrá-las, então picos curtos de lag não derrubam mais você da partida.",
+    "es": "El servidor ahora espera más a las conexiones lentas antes de cerrarlas, así que los picos cortos de lag ya no te sacan de la partida.",
+    "it": "Il server ora attende più a lungo le connessioni lente prima di chiuderle, quindi brevi picchi di lag non ti fanno più uscire dalla partita."
+  },
+  "releases.1.89.17-beta.summary": {
+    "en": "Fix for effects that trigger when several digivolution cards are trashed at once.",
+    "pt-BR": "Correção para efeitos que ativam quando várias cartas de digievolução vão para o lixo ao mesmo tempo.",
+    "es": "Corrección para efectos que se activan cuando varias cartas de digievolución van a la papelera a la vez.",
+    "it": "Correzione per gli effetti che si attivano quando più carte di digievoluzione vengono scartate insieme."
+  },
+  "releases.1.89.17-beta.fix.batchSourceTrash": {
+    "en": "When one effect trashes several digivolution cards at once, each card's trash effect now triggers. For example, two Hurricane Screw Shot cards trashed together each give 1 memory.",
+    "pt-BR": "Quando um efeito manda várias cartas de digievolução para o lixo de uma vez, o efeito de cada carta agora ativa. Por exemplo, duas Hurricane Screw Shot descartadas juntas dão 1 de memória cada.",
+    "es": "Cuando un efecto envía varias cartas de digievolución a la papelera a la vez, ahora se activa el efecto de cada carta. Por ejemplo, dos Hurricane Screw Shot descartadas juntas dan 1 de memoria cada una.",
+    "it": "Quando un effetto scarta più carte di digievoluzione insieme, ora si attiva l'effetto di ciascuna carta. Ad esempio, due Hurricane Screw Shot scartate insieme danno 1 memoria ciascuna."
+  },
+  "releases.1.89.16-beta.summary": {
+    "en": "Fixes for attack effects, mobile prompts, card reveals and cost reducer prompts.",
+    "pt-BR": "Correções para efeitos de ataque, prompts no celular, revelação de cartas e prompts de redução de custo.",
+    "es": "Correcciones para efectos de ataque, avisos en el móvil, revelación de cartas y avisos de reducción de coste.",
+    "it": "Correzioni per effetti di attacco, richieste su mobile, carte rivelate e richieste di riduzione del costo."
+  },
+  "releases.1.89.16-beta.fix.mayAttackPass": {
+    "en": "After you answer Yes to an optional attack effect, such as Alphamon's [Your Turn], you can now still pass instead of picking an attacker.",
+    "pt-BR": "Depois de responder Sim a um efeito de ataque opcional, como o [Your Turn] do Alphamon, agora você ainda pode passar em vez de escolher um atacante.",
+    "es": "Después de responder Sí a un efecto de ataque opcional, como el [Your Turn] de Alphamon, ahora todavía puedes pasar en lugar de elegir un atacante.",
+    "it": "Dopo aver risposto Sì a un effetto di attacco opzionale, come il [Your Turn] di Alphamon, ora puoi ancora passare invece di scegliere un attaccante."
+  },
+  "releases.1.89.16-beta.fix.mobilePrompts": {
+    "en": "On phones, every prompt now uses the same button layout: the main action on top, then the board and secondary buttons on one row.",
+    "pt-BR": "No celular, todos os prompts agora usam o mesmo layout de botões: a ação principal em cima, depois os botões do campo e secundário na mesma linha.",
+    "es": "En el móvil, todos los avisos ahora usan la misma disposición de botones: la acción principal arriba y luego los botones del tablero y secundario en una fila.",
+    "it": "Su telefono, tutte le richieste ora usano la stessa disposizione dei pulsanti: l'azione principale in alto, poi i pulsanti del campo e secondario su una riga."
+  },
+  "releases.1.89.16-beta.fix.revealHover": {
+    "en": "Hovering a revealed card no longer pauses the match. The card stays on screen while the game keeps moving.",
+    "pt-BR": "Passar o mouse sobre uma carta revelada não pausa mais a partida. A carta fica na tela enquanto o jogo continua.",
+    "es": "Pasar el cursor sobre una carta revelada ya no pausa la partida. La carta sigue en pantalla mientras el juego avanza.",
+    "it": "Passare il mouse su una carta rivelata non mette più in pausa la partita. La carta resta sullo schermo mentre il gioco continua."
+  },
+  "releases.1.89.16-beta.fix.reducerPrompt": {
+    "en": "Cost reducer prompts now show only the reducer's text instead of the whole card.",
+    "pt-BR": "Os prompts de redução de custo agora mostram só o texto do redutor, e não a carta inteira.",
+    "es": "Los avisos de reducción de coste ahora muestran solo el texto del reductor en lugar de toda la carta.",
+    "it": "Le richieste di riduzione del costo ora mostrano solo il testo del riduttore invece dell'intera carta."
+  },
+  "releases.1.89.15-beta.summary": {
+    "en": "Replays now show every choice each player made, and the match clock runs during playback.",
+    "pt-BR": "Os replays agora mostram cada escolha de cada jogador, e o relógio da partida corre durante a reprodução.",
+    "es": "Las repeticiones ahora muestran cada elección de cada jugador, y el reloj de la partida corre durante la reproducción.",
+    "it": "I replay ora mostrano ogni scelta di ciascun giocatore, e l'orologio della partita scorre durante la riproduzione."
+  },
+  "releases.1.89.15-beta.feature.replayDecisions": {
+    "en": "The replay log shows each choice a player made: the question, the card that asked, and the answer, such as a mulligan, a block, a target or an effect order. Answers with several cards are listed one per row. Dots on the timeline mark where players made choices. This works for replays recorded from this version on.",
+    "pt-BR": "O log do replay mostra cada escolha que um jogador fez: a pergunta, a carta que perguntou e a resposta, como um mulligan, um bloqueio, um alvo ou uma ordem de efeitos. Respostas com várias cartas aparecem uma por linha. Pontos na linha do tempo marcam onde os jogadores fizeram escolhas. Funciona para replays gravados a partir desta versão.",
+    "es": "El registro de la repetición muestra cada elección de un jugador: la pregunta, la carta que preguntó y la respuesta, como un mulligan, un bloqueo, un objetivo o un orden de efectos. Las respuestas con varias cartas aparecen una por fila. Puntos en la línea de tiempo marcan dónde los jugadores eligieron. Funciona con repeticiones grabadas desde esta versión.",
+    "it": "Il registro del replay mostra ogni scelta di un giocatore: la domanda, la carta che l'ha posta e la risposta, come un mulligan, un blocco, un bersaglio o un ordine degli effetti. Le risposte con più carte sono elencate una per riga. Dei punti sulla linea temporale segnano dove i giocatori hanno scelto. Funziona con i replay registrati da questa versione in poi."
+  },
+  "releases.1.89.15-beta.feature.replayClock": {
+    "en": "In replays of timed matches, the running match clock now counts down while the replay plays, instead of jumping between moves.",
+    "pt-BR": "Em replays de partidas com relógio, o relógio da partida agora conta para baixo enquanto o replay toca, em vez de pular entre as jogadas.",
+    "es": "En repeticiones de partidas con reloj, el reloj de la partida ahora cuenta hacia atrás mientras se reproduce, en lugar de saltar entre jugadas.",
+    "it": "Nei replay delle partite a tempo, l'orologio della partita ora scorre mentre il replay è in riproduzione, invece di saltare tra una mossa e l'altra."
+  },
+  "releases.1.89.15-beta.fix.deckTexts": {
+    "en": "Deck texts in German, Indonesian and Traditional Chinese now use the formal address and the correct word for deck.",
+    "pt-BR": "Os textos de deck em alemão, indonésio e chinês tradicional agora usam o tratamento formal e a palavra correta para deck.",
+    "es": "Los textos de mazo en alemán, indonesio y chino tradicional ahora usan el trato formal y la palabra correcta para mazo.",
+    "it": "I testi del mazzo in tedesco, indonesiano e cinese tradizionale ora usano la forma di cortesia e la parola corretta per mazzo."
+  },
+  "releases.1.89.14-beta.summary": {
+    "en": "Ranked search finds opponents faster.",
+    "pt-BR": "A busca ranqueada encontra oponentes mais rápido.",
+    "es": "La búsqueda clasificatoria encuentra rivales más rápido.",
+    "it": "La ricerca classificata trova avversari più in fretta."
+  },
+  "releases.1.89.14-beta.fix.rankedSearch": {
+    "en": "Ranked search now widens as you wait, even when your opponent just joined. Players with a rating far from the average no longer wait indefinitely, and the search reaches its full range after one minute.",
+    "pt-BR": "A busca ranqueada agora se amplia enquanto você espera, mesmo quando o oponente acabou de entrar. Jogadores com rating distante da média não esperam mais indefinidamente, e a busca atinge o alcance máximo após um minuto.",
+    "es": "La búsqueda clasificatoria ahora se amplía mientras esperas, incluso cuando tu rival acaba de entrar. Los jugadores con un rating lejano a la media ya no esperan indefinidamente, y la búsqueda alcanza su rango máximo tras un minuto.",
+    "it": "La ricerca classificata ora si amplia mentre aspetti, anche quando l'avversario è appena entrato. I giocatori con un rating lontano dalla media non aspettano più all'infinito, e la ricerca raggiunge l'ampiezza massima dopo un minuto."
+  },
+  "releases.1.89.13-beta.summary": {
+    "en": "Digimon that will be deleted at the end of the turn now show a marker, plus four rules and text fixes.",
+    "pt-BR": "Digimon que serão deletados no fim do turno agora mostram um marcador, além de quatro correções de regras e texto.",
+    "es": "Los Digimon que se eliminarán al final del turno ahora muestran un marcador, además de cuatro correcciones de reglas y texto.",
+    "it": "I Digimon che verranno eliminati alla fine del turno ora mostrano un indicatore, più quattro correzioni di regole e testo."
+  },
+  "releases.1.89.13-beta.feature.turnEndDeletion": {
+    "en": "A Digimon that an effect will delete at the end of this turn or the next one now shows a trash marker on the board and in the card details.",
+    "pt-BR": "Um Digimon que um efeito vai deletar no fim deste turno ou do próximo agora mostra um marcador de lixeira no campo e nos detalhes da carta.",
+    "es": "Un Digimon que un efecto eliminará al final de este turno o del siguiente ahora muestra un marcador de papelera en el tablero y en los detalles de la carta.",
+    "it": "Un Digimon che un effetto eliminerà alla fine di questo turno o del prossimo ora mostra un indicatore a forma di cestino sul campo e nei dettagli della carta."
+  },
+  "releases.1.89.13-beta.fix.ascension": {
+    "en": "Ascension can no longer be used while an effect stops cards from being added to security.",
+    "pt-BR": "Ascensão não pode mais ser usada enquanto um efeito impede adicionar cartas à segurança.",
+    "es": "Ascensión ya no se puede usar mientras un efecto impide añadir cartas a la seguridad.",
+    "it": "Ascensione non può più essere usata mentre un effetto impedisce di aggiungere carte alla sicurezza."
+  },
+  "releases.1.89.13-beta.fix.stackPicks": {
+    "en": "Choices from digivolution cards no longer offer cards under a Digimon the effect can't affect.",
+    "pt-BR": "Escolhas de cartas de digievolução não oferecem mais cartas sob um Digimon que o efeito não pode afetar.",
+    "es": "Las elecciones de cartas de digievolución ya no ofrecen cartas bajo un Digimon al que el efecto no puede afectar.",
+    "it": "Le scelte tra carte di digievoluzione non offrono più carte sotto un Digimon che l'effetto non può influenzare."
+  },
+  "releases.1.89.13-beta.fix.invitation": {
+    "en": "BT28-101 now flips only when it actually redirects an attack.",
+    "pt-BR": "BT28-101 agora só vira quando realmente redireciona um ataque.",
+    "es": "BT28-101 ahora solo se voltea cuando realmente redirige un ataque.",
+    "it": "BT28-101 ora si gira solo quando reindirizza davvero un attacco."
+  },
+  "releases.1.89.13-beta.fix.examonChinese": {
+    "en": "Examon X's Chinese text now matches its effect: it can suspend any card.",
+    "pt-BR": "O texto em chinês de Examon X agora corresponde ao efeito: ele pode suspender qualquer carta.",
+    "es": "El texto en chino de Examon X ahora coincide con su efecto: puede suspender cualquier carta.",
+    "it": "Il testo cinese di Examon X ora corrisponde al suo effetto: può sospendere qualsiasi carta."
+  },
+  "releases.1.89.12-beta.summary": {
+    "en": "On phones, the Digimon you can choose from stay lit while you pick where to look.",
+    "pt-BR": "No celular, os Digimon que você pode escolher ficam destacados enquanto você escolhe onde procurar.",
+    "es": "En el móvil, los Digimon que puedes elegir quedan iluminados mientras eliges dónde buscar.",
+    "it": "Sul telefono, i Digimon che puoi scegliere restano illuminati mentre scegli dove cercare."
+  },
+  "releases.1.89.12-beta.fix.sourceShade": {
+    "en": "On phones in portrait, the board shade no longer covers the opponent's Digimon you can pick from. They stay lit, like on desktop.",
+    "pt-BR": "No celular em modo retrato, o escurecimento do campo não cobre mais os Digimon do oponente que você pode escolher. Eles ficam destacados, como no computador.",
+    "es": "En el móvil en vertical, el oscurecimiento del tablero ya no cubre los Digimon del rival que puedes elegir. Quedan iluminados, como en el ordenador.",
+    "it": "Sul telefono in verticale, l'oscuramento del campo non copre più i Digimon dell'avversario da cui puoi scegliere. Restano illuminati, come sul computer."
+  },
+  "releases.1.89.11-beta.summary": {
+    "en": "Five new EX14 TERMINAL cards, a board picker for trash and digivolution card choices, and several rules and reconnection fixes.",
+    "pt-BR": "Cinco novas cartas TERMINAL de EX14, escolha de lixo e cartas de digievolução direto no campo, e várias correções de regras e reconexão.",
+    "es": "Cinco nuevas cartas TERMINAL de EX14, elección de papelera y cartas de digievolución desde el tablero, y varias correcciones de reglas y reconexión.",
+    "it": "Cinque nuove carte TERMINAL di EX14, scelta tra scarti e carte digievoluzione direttamente sul campo, e varie correzioni di regole e riconnessione."
+  },
+  "releases.1.89.11-beta.feature.terminal": {
+    "en": "New cards: Falcomon (EX14-041), Peckmon (EX14-046), Crowmon (EX14-050), Ravemon (EX14-060) and Sho Kahara (EX14-072), with English and Japanese artwork.",
+    "pt-BR": "Novas cartas: Falcomon (EX14-041), Peckmon (EX14-046), Crowmon (EX14-050), Ravemon (EX14-060) e Sho Kahara (EX14-072), com artes em inglês e japonês.",
+    "es": "Nuevas cartas: Falcomon (EX14-041), Peckmon (EX14-046), Crowmon (EX14-050), Ravemon (EX14-060) y Sho Kahara (EX14-072), con ilustraciones en inglés y japonés.",
+    "it": "Nuove carte: Falcomon (EX14-041), Peckmon (EX14-046), Crowmon (EX14-050), Ravemon (EX14-060) e Sho Kahara (EX14-072), con illustrazioni in inglese e giapponese."
+  },
+  "releases.1.89.11-beta.feature.sourcePicker": {
+    "en": "When an effect picks from the trash and digivolution cards, you now choose the trash or a Digimon on the board, then pick its cards.",
+    "pt-BR": "Quando um efeito escolhe do lixo e de cartas de digievolução, agora você escolhe o lixo ou um Digimon no campo e depois as cartas dele.",
+    "es": "Cuando un efecto elige de la papelera y de cartas de digievolución, ahora eliges la papelera o un Digimon en el tablero y luego sus cartas.",
+    "it": "Quando un effetto sceglie dagli scarti e dalle carte digievoluzione, ora scegli gli scarti o un Digimon sul campo e poi le sue carte."
+  },
+  "releases.1.89.11-beta.fix.breeding": {
+    "en": "Effects that use digivolution cards, like WaruSeadramon (EX14-018), no longer take cards from under a Digimon in the breeding area unless the card says so.",
+    "pt-BR": "Efeitos que usam cartas de digievolução, como WaruSeadramon (EX14-018), não pegam mais cartas de baixo de um Digimon na área de criação, a menos que a carta diga isso.",
+    "es": "Los efectos que usan cartas de digievolución, como WaruSeadramon (EX14-018), ya no toman cartas de debajo de un Digimon en la zona de crianza, salvo que la carta lo indique.",
+    "it": "Gli effetti che usano carte digievoluzione, come WaruSeadramon (EX14-018), non prendono più carte da sotto un Digimon nell'area di allevamento, a meno che la carta lo dica."
+  },
+  "releases.1.89.11-beta.fix.returnLog": {
+    "en": "The match log now shows you which of your hand cards an effect returned to your deck.",
+    "pt-BR": "O registro da partida agora mostra quais cartas da sua mão um efeito devolveu ao seu deck.",
+    "es": "El registro de la partida ahora te muestra qué cartas de tu mano devolvió un efecto a tu mazo.",
+    "it": "Il registro della partita ora ti mostra quali carte della tua mano un effetto ha rimesso nel mazzo."
+  },
+  "releases.1.89.11-beta.fix.endOfTurn": {
+    "en": "An end-of-turn trigger with no target no longer comes back later and deletes a Digimon the opponent just played.",
+    "pt-BR": "Um efeito de fim de turno sem alvo não volta mais depois para deletar um Digimon que o oponente acabou de jogar.",
+    "es": "Un efecto de fin de turno sin objetivo ya no vuelve más tarde para eliminar un Digimon que el rival acaba de jugar.",
+    "it": "Un effetto di fine turno senza bersaglio non torna più dopo a eliminare un Digimon appena giocato dall'avversario."
+  },
+  "releases.1.89.11-beta.fix.reconnect": {
+    "en": "Fewer false disconnects: rejoining after a bot takeover no longer shows an old result or a sync error, and matches that already ended no longer record a drop.",
+    "pt-BR": "Menos quedas falsas: voltar após o bot assumir não mostra mais um resultado antigo nem erro de sincronização, e partidas já encerradas não registram mais queda.",
+    "es": "Menos desconexiones falsas: volver tras el control del bot ya no muestra un resultado antiguo ni un error de sincronización, y las partidas terminadas ya no registran caídas.",
+    "it": "Meno disconnessioni false: rientrare dopo che il bot ha preso il posto non mostra più un vecchio risultato né un errore di sincronizzazione, e le partite già finite non registrano più cadute."
+  },
+  "releases.1.89.10-beta.summary": {
+    "en": "More reliable connections and match loading, and Ogudomon now plays its card from the trash.",
+    "pt-BR": "Conexões e carregamento de partidas mais confiáveis, e Ogudomon agora joga a carta do lixo.",
+    "es": "Conexiones y carga de partidas más fiables, y Ogudomon ahora juega su carta desde la papelera.",
+    "it": "Connessioni e caricamento delle partite più affidabili, e ora Ogudomon gioca la sua carta dagli scarti."
+  },
+  "releases.1.89.10-beta.fix.connection": {
+    "en": "Matches survive slow networks better. The game waits longer before dropping a slow connection or a slow join, resyncs the match after a bad update, sends the match result again when you reconnect, and retries a bot match that does not start.",
+    "pt-BR": "As partidas aguentam melhor redes lentas. O jogo espera mais antes de derrubar uma conexão ou entrada lenta, ressincroniza a partida após uma atualização com erro, reenvia o resultado ao reconectar e tenta de novo uma partida contra o bot que não começa.",
+    "es": "Las partidas resisten mejor las redes lentas. El juego espera más antes de cortar una conexión o una entrada lenta, resincroniza la partida tras una actualización con error, reenvía el resultado al reconectarte y reintenta una partida contra el bot que no empieza.",
+    "it": "Le partite reggono meglio le reti lente. Il gioco aspetta di più prima di chiudere una connessione o un ingresso lento, risincronizza la partita dopo un aggiornamento errato, invia di nuovo il risultato quando ti riconnetti e riprova una partita contro il bot che non parte."
+  },
+  "releases.1.89.10-beta.fix.loading": {
+    "en": "Screens that fail to download now retry on their own, and the menu background no longer redraws when nothing changed.",
+    "pt-BR": "Telas que falham ao baixar agora tentam de novo sozinhas, e o fundo do menu não é mais redesenhado quando nada mudou.",
+    "es": "Las pantallas que no se descargan ahora se reintentan solas, y el fondo del menú ya no se redibuja cuando nada cambió.",
+    "it": "Le schermate che non si scaricano ora riprovano da sole, e lo sfondo del menu non viene più ridisegnato quando non cambia nulla."
+  },
+  "releases.1.89.10-beta.fix.ogudomon": {
+    "en": "When Ogudomon (EX14-077) is deleted, it now plays or uses a Seven Great Demon Lords card from your trash, as printed, instead of your hand.",
+    "pt-BR": "Quando Ogudomon (EX14-077) é deletado, ele agora joga ou usa uma carta de Seven Great Demon Lords do seu lixo, como está na carta, e não da mão.",
+    "es": "Cuando se elimina a Ogudomon (EX14-077), ahora juega o usa una carta de Seven Great Demon Lords de tu papelera, como dice la carta, y no de tu mano.",
+    "it": "Quando Ogudomon (EX14-077) viene eliminato, ora gioca o usa una carta Seven Great Demon Lords dai tuoi scarti, come stampato, invece che dalla mano."
+  },
+  "releases.1.89.10-beta.fix.replays": {
+    "en": "Replays shared in the forum no longer show a deck name that contains a player's name.",
+    "pt-BR": "Replays compartilhados no fórum não mostram mais um nome de deck que contenha o nome de um jogador.",
+    "es": "Las repeticiones compartidas en el foro ya no muestran un nombre de mazo que contenga el nombre de un jugador.",
+    "it": "I replay condivisi nel forum non mostrano più un nome di mazzo che contiene il nome di un giocatore."
+  },
+  "releases.1.89.9-beta.summary": {
+    "en": "More consistent opening hands in every match mode and a new card, Ogudomon (EX14-077).",
+    "pt-BR": "Mãos iniciais mais consistentes em todos os modos e uma nova carta, Ogudomon (EX14-077).",
+    "es": "Manos iniciales más consistentes en todos los modos y una nueva carta, Ogudomon (EX14-077).",
+    "it": "Mani iniziali più equilibrate in tutte le modalità e una nuova carta, Ogudomon (EX14-077)."
+  },
+  "releases.1.89.9-beta.feature.ogudomon": {
+    "en": "You can now play Ogudomon for 9 memory using Assembly with seven eligible cards with different names. When Ogudomon is deleted, you can play or use a Seven Great Demon Lords card from your hand for free.",
+    "pt-BR": "Agora dá para jogar Ogudomon por 9 de memória usando Assembly com sete cartas válidas de nomes diferentes. Quando Ogudomon é deletado, você pode jogar ou usar uma carta de Seven Great Demon Lords da mão sem pagar o custo.",
+    "es": "Ahora puedes jugar a Ogudomon por 9 de memoria con Assembly usando siete cartas válidas de nombres distintos. Cuando se elimina a Ogudomon, puedes jugar o usar gratis una carta de Seven Great Demon Lords de tu mano.",
+    "it": "Ora puoi giocare Ogudomon per 9 punti memoria con Assembly usando sette carte valide con nomi diversi. Quando Ogudomon viene eliminato, puoi giocare o usare gratis una carta Seven Great Demon Lords dalla mano."
+  },
+  "releases.1.89.9-beta.fix.opening": {
+    "en": "All modes now favor an opening hand with a Lv.3 Digimon, including ranked matches, tournaments and manual games. You can still start without one. Mulligans and scripted hands are unchanged.",
+    "pt-BR": "Agora todos os modos dão preferência a uma mão inicial com Digimon de Nv.3, inclusive ranqueadas, torneios e partidas manuais. Ainda dá para começar sem nenhum. O mulligan e as mãos predefinidas continuam iguais.",
+    "es": "Ahora todos los modos favorecen una mano inicial con un Digimon de Nv.3, incluidas las clasificatorias, los torneos y las partidas manuales. Aún puedes empezar sin ninguno. El mulligan y las manos predefinidas siguen igual.",
+    "it": "Ora tutte le modalità favoriscono una mano iniziale con un Digimon di Lv.3, comprese le partite classificate, i tornei e le partite manuali. Puoi comunque iniziare senza. Il mulligan e le mani predefinite restano invariati."
+  },
+  "releases.1.89.9-beta.fix.colors": {
+    "en": "Face-down digivolution cards no longer count toward effects that check their colors.",
+    "pt-BR": "Cartas de digievolução viradas para baixo deixaram de contar para efeitos que verificam suas cores.",
+    "es": "Las cartas de digievolución boca abajo ya no cuentan para los efectos que comprueban sus colores.",
+    "it": "Le carte digievoluzione a faccia in giù non contano più per gli effetti che ne verificano i colori."
+  },
+  "releases.1.89.8-beta.summary": {
+    "en": "More consistent opening hands in casual games and 15 new EX14 cards.",
+    "pt-BR": "Mãos iniciais mais consistentes em partidas casuais e 15 novas cartas de EX14.",
+    "es": "Manos iniciales más consistentes en partidas casuales y 15 cartas nuevas de EX14.",
+    "it": "Mani iniziali più equilibrate nelle partite amichevoli e 15 nuove carte di EX14."
+  },
+  "releases.1.89.8-beta.feature.opening": {
+    "en": "In automatic casual games and matches against bots, Aegis compares two shuffles for each player and favors an opening hand with a Lv.3 Digimon. You can still miss. Mulligans, ranked games and tournaments keep the usual shuffle.",
+    "pt-BR": "Nas partidas casuais automáticas e contra bots, o Aegis compara dois embaralhamentos por jogador e dá preferência a uma mão inicial com Digimon de Nv.3. Ainda é possível começar sem nenhum. O embaralhamento continua igual no mulligan, nas ranqueadas e nos torneios.",
+    "es": "En partidas casuales automáticas y contra bots, Aegis compara dos barajados por jugador y da preferencia a una mano inicial con un Digimon de Nv.3. Aún puedes empezar sin ninguno. El mulligan, las clasificatorias y los torneos mantienen el barajado habitual.",
+    "it": "Nelle partite amichevoli automatiche e contro i bot, Aegis mescola il mazzo due volte per ogni giocatore e preferisce la mano iniziale con un Digimon di Lv.3. Puoi comunque iniziare senza. Il mulligan, le partite classificate e i tornei mantengono il mescolamento abituale."
+  },
+  "releases.1.89.8-beta.feature.ex14": {
+    "en": "Build decks with 15 new EX14 cards for Wrath, Envy and Gluttony, including Creepymon, Leviamon and Baalmon.",
+    "pt-BR": "Monte decks com 15 novas cartas de EX14 para Wrath, Envy e Gluttony, incluindo Creepymon, Leviamon e Baalmon.",
+    "es": "Crea mazos con 15 nuevas cartas de EX14 para Wrath, Envy y Gluttony, entre ellas Creepymon, Leviamon y Baalmon.",
+    "it": "Crea mazzi con 15 nuove carte di EX14 per Wrath, Envy e Gluttony, tra cui Creepymon, Leviamon e Baalmon."
+  },
+  "releases.1.89.7-beta.summary": {
+    "en": "Protection during widespread connection failures and four card fixes.",
+    "pt-BR": "Proteção contra quedas coletivas e correções de quatro efeitos de cartas.",
+    "es": "Protección ante desconexiones masivas y cuatro correcciones de cartas.",
+    "it": "Protezione dalle disconnessioni di massa e quattro correzioni alle carte."
+  },
+  "releases.1.89.7-beta.feature.connection": {
+    "en": "When a widespread outage is detected, affected matches pause their clocks and allow up to three minutes to reconnect. We also improved error reporting.",
+    "pt-BR": "Ao detectar uma queda coletiva, as partidas afetadas pausam os relógios e permitem até três minutos para reconectar. Também melhoramos o diagnóstico de erros.",
+    "es": "Al detectar una caída generalizada, las partidas afectadas pausan los relojes y permiten hasta tres minutos para reconectarse. También mejoramos el diagnóstico de errores.",
+    "it": "Quando rileviamo una disconnessione di massa, i timer delle partite coinvolte si fermano e hai fino a tre minuti per riconnetterti. Abbiamo anche migliorato la diagnostica degli errori."
+  },
+  "releases.1.89.7-beta.fix.results": {
+    "en": "We removed 32 results affected by the December 14 outage and reversed the rating changes for six ranked matches.",
+    "pt-BR": "Removemos 32 resultados afetados pela queda de 14 de dezembro e revertemos os pontos de seis partidas ranqueadas.",
+    "es": "Eliminamos 32 resultados afectados por la caída del 14 de diciembre y revertimos los cambios de puntuación de seis partidas clasificatorias.",
+    "it": "Abbiamo annullato 32 risultati dovuti alla disconnessione del 14 dicembre e ripristinato i punti di sei partite classificate."
+  },
+  "releases.1.89.7-beta.fix.triggers": {
+    "en": "Monarchlizamon can pay for De-Digivolve after Arts Digivolution. Ascension can trigger again if the same card is deleted a second time.",
+    "pt-BR": "Monarchlizamon pode pagar por De-Digivolve após Arts Digivolution. Ascension pode ativar novamente se a mesma carta for deletada pela segunda vez.",
+    "es": "Monarchlizamon puede pagar por De-Digivolve tras Arts Digivolution. Ascension puede volver a activarse si la misma carta se elimina por segunda vez.",
+    "it": "Monarchlizamon può pagare per De-Digivolve dopo Arts Digivolution. Ascension può riattivarsi se la stessa carta viene eliminata una seconda volta."
+  },
+  "releases.1.89.7-beta.fix.conditions": {
+    "en": "P-205 requires a valid deletion to play Millenniummon at a discount. Witchmon no longer deletes on a later attack because of an earlier play.",
+    "pt-BR": "P-205 exige uma deleção válida para jogar Millenniummon com desconto. Witchmon não deleta mais em um ataque posterior por causa de uma jogada anterior.",
+    "es": "P-205 requiere una eliminación válida para jugar a Millenniummon con descuento. Witchmon ya no elimina en un ataque posterior por una jugada anterior.",
+    "it": "P-205 richiede un’eliminazione valida per giocare Millenniummon a costo ridotto. Witchmon non elimina più durante un attacco successivo a causa di una giocata precedente."
+  },
+  "releases.1.89.6-beta.summary": {
+    "en": "Continue against a bot after your opponent leaves.",
+    "pt-BR": "Continue contra um bot após a saída do oponente.",
+    "es": "Continúa contra un bot cuando tu rival se vaya.",
+    "it": "Continua contro un bot quando il tuo avversario lascia la partita."
+  },
+  "releases.1.89.6-beta.fix.continuation": {
+    "en": "If your opponent closes the page and the reconnection window expires, you can now resume the same match as practice against a bot.",
+    "pt-BR": "Se o oponente fechar a página e o prazo de reconexão expirar, agora você pode retomar a mesma partida como treino contra um bot.",
+    "es": "Si tu rival cierra la página y se agota el plazo de reconexión, ahora puedes retomar la misma partida como práctica contra un bot.",
+    "it": "Se il tuo avversario chiude la pagina e scade il tempo per riconnettersi, ora puoi riprendere la stessa partita come allenamento contro un bot."
+  },
+  "releases.1.89.5-beta.summary": {
+    "en": "Side decks, quicker reconnect decisions and two new EX14 cards.",
+    "pt-BR": "Side decks, menos espera na reconexão e duas novas cartas EX14.",
+    "es": "Side decks, menos espera al reconectar y dos nuevas cartas EX14.",
+    "it": "Side deck, attese più brevi per la riconnessione e due nuove carte EX14."
+  },
+  "releases.1.89.5-beta.feature.deck": {
+    "en": "Keep spare cards in a side deck while building, and import lists over 50 cards to trim later. Only the main deck and Digi-Egg deck enter matches.",
+    "pt-BR": "Guarde opções no side deck durante a montagem e importe listas com mais de 50 cartas para ajustar depois. Só o deck principal e o de Digi-Ovos entram nas partidas.",
+    "es": "Guarda alternativas en el side deck e importa listas de más de 50 cartas para ajustarlas después. Solo el mazo principal y el de Digi-Huevos entran en la partida.",
+    "it": "Conserva le alternative nel side deck e importa liste con più di 50 carte da rifinire in seguito. Solo il mazzo principale e quello delle Digi-Uova entrano in partita."
+  },
+  "releases.1.89.5-beta.feature.cards": {
+    "en": "Play RizeGreymon (EX14-011) and Tsurugi Tatsuno (EX14-066), including Tsurugi’s alternate art.",
+    "pt-BR": "Jogue com RizeGreymon (EX14-011) e Tsurugi Tatsuno (EX14-066), também disponível com arte alternativa.",
+    "es": "Juega con RizeGreymon (EX14-011) y Tsurugi Tatsuno (EX14-066), también disponible con arte alternativa.",
+    "it": "Gioca con RizeGreymon (EX14-011) e Tsurugi Tatsuno (EX14-066), disponibile anche con illustrazione alternativa."
+  },
+  "releases.1.89.5-beta.fix.reconnect": {
+    "en": "When the browser signals a page exit during a PvP match, the player has 15 seconds to return. Connection drops without that signal keep the usual time. The countdown explains the possible cause.",
+    "pt-BR": "Quando o navegador sinaliza a saída da página em uma partida PvP, o jogador tem 15 segundos para voltar. Quedas de conexão sem esse aviso mantêm o prazo normal. A contagem explica a possível causa.",
+    "es": "Si el navegador indica que se salió de la página en una partida PvP, hay 15 segundos para volver. Las desconexiones sin ese aviso conservan el plazo habitual. La cuenta atrás explica la posible causa.",
+    "it": "Se il browser segnala l’uscita dalla pagina durante una partita PvP, si hanno 15 secondi per tornare. Le disconnessioni senza questo segnale mantengono il tempo abituale. Il conto alla rovescia indica la possibile causa."
+  },
+  "releases.1.89.4-beta.summary": {
+    "en": "A clearer label for revealed cards.",
+    "pt-BR": "Rótulo mais claro para cartas reveladas.",
+    "es": "Una etiqueta más clara para las cartas reveladas.",
+    "it": "Un’etichetta più chiara per le carte rivelate."
+  },
+  "releases.1.89.4-beta.fix.tamer": {
+    "en": "The “Under Tamer” label now starts with a capital letter, like the other reveal results.",
+    "pt-BR": "O rótulo “Sob Tamer” agora começa com maiúscula, como os demais resultados da revelação.",
+    "es": "La etiqueta “Debajo de Tamer” ahora empieza con mayúscula, como los demás resultados de la revelación.",
+    "it": "L’etichetta “Sotto un Tamer” ora inizia con la maiuscola, come gli altri risultati della rivelazione."
+  },
+  "releases.1.89.3-beta.summary": {
+    "en": "Random AI rematches, clearer Assembly choices and more visible card effects.",
+    "pt-BR": "Revanche com IA aleatória, seleção mais clara no Assembly e efeitos mais visíveis.",
+    "es": "Revanchas contra la IA aleatoria, opciones de Assembly más claras y efectos más visibles.",
+    "it": "Rivincite contro l’IA casuale, scelte più chiare per Assembly ed effetti più visibili."
+  },
+  "releases.1.89.3-beta.fix.rematch": {
+    "en": "Choose Random to draw a new AI deck for each rematch. A specific deck stays selected.",
+    "pt-BR": "Escolha Aleatório para sortear o deck da IA a cada revanche. Um deck específico continua selecionado.",
+    "es": "Elige Aleatorio para sortear el mazo de la IA en cada revancha. Si eliges un mazo concreto, se mantiene.",
+    "it": "Scegli Casuale per sorteggiare il mazzo dell’IA a ogni rivincita. Se scegli un mazzo specifico, la selezione resta invariata."
+  },
+  "releases.1.89.3-beta.fix.assembly": {
+    "en": "Assembly for Lucemon: Chaos Mode now shows and enforces the 10,000 DP limit. On short landscape screens, actions sit beside the cards.",
+    "pt-BR": "O Assembly de Lucemon: Chaos Mode agora mostra e aplica o limite de 10.000 DP. Em telas baixas na horizontal, os botões ficam ao lado das cartas.",
+    "es": "El Assembly de Lucemon: Chaos Mode ahora muestra y aplica el límite de 10.000 DP. En pantallas horizontales de poca altura, los botones aparecen junto a las cartas.",
+    "it": "Assembly di Lucemon: Chaos Mode ora mostra e applica il limite di 10.000 DP. Sugli schermi orizzontali più bassi, i pulsanti appaiono accanto alle carte."
+  },
+  "releases.1.89.3-beta.fix.target": {
+    "en": "The field and card details now show when an effect like Gekomon’s locks the attack target.",
+    "pt-BR": "O campo e os detalhes da carta agora indicam quando um efeito como o de Gekomon impede a troca do alvo do ataque.",
+    "es": "El campo y los detalles de la carta ahora indican cuándo un efecto como el de Gekomon impide cambiar el objetivo del ataque.",
+    "it": "Il campo e i dettagli della carta ora indicano quando un effetto come quello di Gekomon impedisce di cambiare il bersaglio dell’attacco."
+  },
+  "releases.1.89.3-beta.fix.tamer": {
+    "en": "The reveal panel and match log now identify which publicly revealed cards went under a Tamer. Hidden cards stay private.",
+    "pt-BR": "O painel de revelação e o histórico da partida agora identificam quais cartas reveladas publicamente foram colocadas sob um Tamer. Cartas ocultas continuam em segredo.",
+    "es": "El panel de revelación y el historial de la partida ahora indican qué cartas reveladas públicamente se colocaron debajo de un Tamer. Las cartas ocultas siguen en secreto.",
+    "it": "Il pannello e il registro della partita ora indicano quali carte rivelate pubblicamente sono finite sotto un Tamer. Le carte nascoste restano segrete."
+  },
+  "releases.1.89.2-beta.summary": {
+    "en": "Four EX14 cards, direct Counter selection and more control over card effects.",
+    "pt-BR": "Quatro cartas EX14, seleção direta de Counter e mais controle sobre os efeitos das cartas.",
+    "es": "Cuatro cartas EX14, selección directa de Counter y más control sobre los efectos de las cartas.",
+    "it": "Quattro carte EX14, selezione diretta di Counter e più controllo sugli effetti delle carte."
+  },
+  "releases.1.89.2-beta.feature.cards": {
+    "en": "Play Nyaromon, Agumon, GeoGreymon and Burpmon from EX14. We also trimmed white margins from EX14 artwork.",
+    "pt-BR": "Jogue com Nyaromon, Agumon, GeoGreymon e Burpmon de EX14. Também removemos as margens brancas das artes de EX14.",
+    "es": "Juega con Nyaromon, Agumon, GeoGreymon y Burpmon de EX14. También recortamos los márgenes blancos de las ilustraciones de EX14.",
+    "it": "Gioca con Nyaromon, Agumon, GeoGreymon e Burpmon di EX14. Abbiamo anche rimosso i margini bianchi dalle illustrazioni di EX14."
+  },
+  "releases.1.89.2-beta.feature.counter": {
+    "en": "Select a highlighted Counter directly on the field or in your hand, even with two identical ACE cards. Drag the compact prompt out of the way or tap Pass.",
+    "pt-BR": "Escolha o Counter destacado no campo ou na mão, mesmo com duas ACE iguais. Arraste o aviso compacto para liberar a visão ou toque em Passar.",
+    "es": "Elige el Counter resaltado en el campo o en tu mano, incluso con dos ACE idénticas. Mueve el aviso compacto o pulsa Pasar.",
+    "it": "Scegli il Counter evidenziato sul campo o nella mano, anche con due ACE identiche. Sposta il riquadro compatto o tocca Passa."
+  },
+  "releases.1.89.2-beta.fix.dna": {
+    "en": "When choosing materials for Alphamon: Ouryuken, go back to decline DNA Digivolution without undoing the deletion.",
+    "pt-BR": "Ao escolher os materiais de Alphamon: Ouryuken, volte para recusar a digievolução DNA sem desfazer a exclusão.",
+    "es": "Al elegir materiales para Alphamon: Ouryuken, vuelve atrás para rechazar la digievolución DNA sin deshacer la eliminación.",
+    "it": "Quando scegli i materiali per Alphamon: Ouryuken, torna indietro per rifiutare la digievoluzione DNA senza annullare l’eliminazione."
+  },
+  "releases.1.89.2-beta.fix.lucemon": {
+    "en": "Choose the order of the five cards Lucemon (EX10-013) returns to the bottom of the deck.",
+    "pt-BR": "Escolha a ordem das cinco cartas que Lucemon (EX10-013) devolve ao fundo do deck.",
+    "es": "Elige el orden de las cinco cartas que Lucemon (EX10-013) devuelve al fondo del mazo.",
+    "it": "Scegli l’ordine delle cinque carte che Lucemon (EX10-013) rimette in fondo al mazzo."
+  },
+  "releases.1.89.2-beta.fix.evade": {
+    "en": "You can still choose Evade after MachGaogamon protects your Digimon. MetalGarurumon (BT15-101) offers Evade only once per deletion.",
+    "pt-BR": "Você ainda pode usar Evade após a proteção de MachGaogamon. MetalGarurumon (BT15-101) oferece Evade uma vez por tentativa de exclusão.",
+    "es": "Puedes usar Evade tras la protección de MachGaogamon. MetalGarurumon (BT15-101) ofrece Evade una sola vez por intento de eliminación.",
+    "it": "Puoi usare Evade dopo la protezione di MachGaogamon. MetalGarurumon (BT15-101) propone Evade una sola volta per tentativo di eliminazione."
+  },
+  "releases.1.89.2-beta.fix.board": {
+    "en": "Zone counters no longer overlap the timer in landscape mode. De-Digivolve appears in effect text without an extra active badge.",
+    "pt-BR": "Os contadores de zona não se sobrepõem mais ao relógio no modo paisagem. De-Digivolve aparece no texto do efeito sem um indicador extra de efeito ativo.",
+    "es": "Los contadores de zona ya no se superponen al reloj en horizontal. De-Digivolve aparece en el texto del efecto sin un indicador adicional de efecto activo.",
+    "it": "I contatori delle zone non si sovrappongono più al timer in orizzontale. De-Digivolve appare nel testo dell’effetto senza un indicatore aggiuntivo di effetto attivo."
+  },
+  "releases.1.89.1-beta.summary": {
+    "en": "Hybrid digivolution choices and card effect fixes.",
+    "pt-BR": "Escolhas de digievolução dos Híbridos e correções de efeitos de cartas.",
+    "es": "Opciones de digievolución de los Híbridos y correcciones de efectos de cartas.",
+    "it": "Scelte di digievoluzione degli Ibridi e correzioni agli effetti delle carte."
+  },
+  "releases.1.89.1-beta.fix.hybrids": {
+    "en": "When both Hybrid routes are available, choose the cost directly. Evolving by Tamer name no longer triggers Bacchusmon.",
+    "pt-BR": "Quando as duas rotas de um Híbrido estiverem disponíveis, escolha o custo diretamente. Evoluir pelo nome do Domador não ativa mais Bacchusmon.",
+    "es": "Cuando ambas rutas de un Híbrido estén disponibles, elige el coste directamente. Evolucionar por el nombre del Domador ya no activa a Bacchusmon.",
+    "it": "Quando entrambe le opzioni di un Ibrido sono disponibili, scegli direttamente il costo. Evolvere usando il nome del Domatore non attiva più Bacchusmon."
+  },
+  "releases.1.89.1-beta.fix.ancientGarurumon": {
+    "en": "AncientGarurumon now returns the Tamer and Hybrid to your hand with a single prompt.",
+    "pt-BR": "AncientGarurumon agora devolve o Domador e o Híbrido à sua mão com uma única confirmação.",
+    "es": "AncientGarurumon ahora devuelve el Domador y el Híbrido a tu mano con una sola confirmación.",
+    "it": "AncientGarurumon ora riprende in mano il Domatore e l’Ibrido con una sola conferma."
+  },
+  "releases.1.89.1-beta.fix.sekkamon": {
+    "en": "Sekkamon can now unsuspend your Digimon when protection prevents trashing the opposing digivolution cards.",
+    "pt-BR": "Sekkamon agora pode reativar seu Digimon quando uma proteção impede o descarte das cartas de digievolução do oponente.",
+    "es": "Sekkamon ahora puede reactivar a tu Digimon cuando una protección impide descartar las cartas de digievolución del rival.",
+    "it": "Sekkamon ora può riattivare il tuo Digimon quando una protezione impedisce di scartare le carte digievoluzione avversarie."
+  },
+  "releases.1.89.1-beta.fix.deletion": {
+    "en": "A granted On Deletion effect no longer activates after the deleted card leaves the trash.",
+    "pt-BR": "Um efeito concedido de Ao Ser Deletado não é mais ativado depois que a carta deletada sai do lixo.",
+    "es": "Un efecto de eliminación otorgado ya no se activa cuando la carta eliminada ha salido de la papelera.",
+    "it": "Un effetto conferito di eliminazione non si attiva più se la carta eliminata ha lasciato gli scarti."
+  },
+  "releases.1.89.1-beta.fix.weatherdramon": {
+    "en": "Weatherdramon offers another battle when linked again to the same Digimon.",
+    "pt-BR": "Weatherdramon oferece outra batalha ao ser vinculado novamente ao mesmo Digimon.",
+    "es": "Weatherdramon ofrece otra batalla al volver a vincularse al mismo Digimon.",
+    "it": "Weatherdramon propone una nuova battaglia quando viene collegato di nuovo allo stesso Digimon."
+  },
+  "releases.1.89.1-beta.fix.lucemon": {
+    "en": "After Lucemon: Chaos Mode (EX14-051) pays its cost, the opponent now decides whether to delete one of their Digimon or Tamers.",
+    "pt-BR": "Após o pagamento do custo de Lucemon: Chaos Mode (EX14-051), o oponente agora decide se deleta um de seus Digimon ou Domadores.",
+    "es": "Tras pagar el coste de Lucemon: Chaos Mode (EX14-051), el rival decide si elimina uno de sus Digimon o Domadores.",
+    "it": "Dopo il pagamento del costo di Lucemon: Chaos Mode (EX14-051), l’avversario decide se eliminare uno dei propri Digimon o Domatori."
+  },
+  "releases.1.89.0-beta.summary": {
+    "en": "New EX14 and BT28 cards.",
+    "pt-BR": "Novas cartas de EX14 e BT28.",
+    "es": "Nuevas cartas de EX14 y BT28.",
+    "it": "Nuove carte EX14 e BT28."
+  },
+  "releases.1.89.0-beta.feature.cards": {
+    "en": "New cards: EX14-051 Lucemon: Chaos Mode, BT28-039 Magnamon (X Antibody) and BT28-101 Invitation to the Underworld.",
+    "pt-BR": "Novas cartas: EX14-051 Lucemon: Chaos Mode, BT28-039 Magnamon (X Antibody) e BT28-101 Invitation to the Underworld.",
+    "es": "Nuevas cartas: EX14-051 Lucemon: Chaos Mode, BT28-039 Magnamon (X Antibody) y BT28-101 Invitation to the Underworld.",
+    "it": "Nuove carte: EX14-051 Lucemon: Chaos Mode, BT28-039 Magnamon (X Antibody) e BT28-101 Invitation to the Underworld."
+  },
+  "releases.1.89.0-beta.fix.artsAlternateDigivolve": {
+    "en": "Arts Digivolve now offers only Digimon that meet the card's alternate digivolution conditions, such as a minimum DP.",
+    "pt-BR": "Arts Digivolve agora oferece apenas Digimon que cumprem as condições de digivolução alternativa da carta, como um DP mínimo.",
+    "es": "Arts Digivolve ahora ofrece solo Digimon que cumplen las condiciones de digievolución alternativa de la carta, como un DP mínimo.",
+    "it": "Arts Digivolve ora offre solo Digimon che soddisfano le condizioni di digievoluzione alternativa della carta, come un DP minimo."
+  },
+  "releases.1.88.7-beta.summary": {
+    "en": "Trigger order, ranked result and deck builder fixes.",
+    "pt-BR": "Correções na ordem de efeitos, no resultado ranqueado e no construtor de decks.",
+    "es": "Correcciones en el orden de efectos, el resultado clasificatorio y el editor de mazos.",
+    "it": "Correzioni all'ordine degli effetti, al risultato classificato e all'editor dei mazzi."
+  },
+  "releases.1.88.7-beta.fix.derivedSecurityTrigger": {
+    "en": "Effects that trigger when a security card is removed during an attack, such as BT24-003 Tsunomon's inherited effect, now resolve before effects that were already waiting.",
+    "pt-BR": "Efeitos ativados quando uma carta de segurança é removida durante um ataque, como o efeito herdado de BT24-003 Tsunomon, agora resolvem antes dos efeitos que já estavam esperando.",
+    "es": "Los efectos que se activan cuando se quita una carta de seguridad durante un ataque, como el efecto heredado de BT24-003 Tsunomon, ahora se resuelven antes que los efectos que ya estaban esperando.",
+    "it": "Gli effetti che si attivano quando una carta sicurezza viene rimossa durante un attacco, come l'effetto ereditato di BT24-003 Tsunomon, ora si risolvono prima degli effetti già in attesa."
+  },
+  "releases.1.88.7-beta.fix.barrierDigivolveOrder": {
+    "en": "After a <Barrier> cost is paid in battle, the [When Digivolving] effects of a Digimon that digivolves in response now resolve before older pending effects, such as your opponent's Ouryumon.",
+    "pt-BR": "Depois que o custo de <Barrier> é pago em batalha, os efeitos [When Digivolving] de um Digimon que digivolve em resposta agora resolvem antes de efeitos pendentes mais antigos, como o Ouryumon do oponente.",
+    "es": "Después de pagar el coste de <Barrier> en combate, los efectos [When Digivolving] de un Digimon que digievoluciona en respuesta ahora se resuelven antes que los efectos pendientes más antiguos, como el Ouryumon de tu oponente.",
+    "it": "Dopo aver pagato il costo di <Barrier> in battaglia, gli effetti [When Digivolving] di un Digimon che digievolve in risposta ora si risolvono prima degli effetti in sospeso più vecchi, come l'Ouryumon dell'avversario."
+  },
+  "releases.1.88.7-beta.fix.rankedSurrenderLeave": {
+    "en": "When your opponent surrenders and leaves at the same moment, the ranked win is now recorded and you can search for a new match right away.",
+    "pt-BR": "Quando o oponente desiste e sai ao mesmo tempo, a vitória ranqueada agora é registrada e você pode buscar uma nova partida na hora.",
+    "es": "Cuando tu oponente se rinde y sale al mismo tiempo, la victoria clasificatoria ahora se registra y puedes buscar una nueva partida de inmediato.",
+    "it": "Quando l'avversario si arrende ed esce nello stesso momento, la vittoria classificata ora viene registrata e puoi cercare subito una nuova partita."
+  },
+  "releases.1.88.7-beta.fix.deckOverFifty": {
+    "en": "The deck builder now lets you add more than 50 main deck cards while building. You can play the deck again once it has 50.",
+    "pt-BR": "O construtor de decks agora permite adicionar mais de 50 cartas ao deck principal durante a montagem. Você pode jogar com o deck de novo quando ele tiver 50.",
+    "es": "El editor de mazos ahora permite añadir más de 50 cartas al mazo principal mientras lo construyes. Podrás jugar con el mazo de nuevo cuando tenga 50.",
+    "it": "L'editor dei mazzi ora permette di aggiungere più di 50 carte al mazzo principale durante la costruzione. Potrai giocare di nuovo con il mazzo quando ne avrà 50."
+  },
+  "releases.1.88.6-beta.summary": {
+    "en": "[Once Per Turn], Tamer and match screen fixes.",
+    "pt-BR": "Correções em [Once Per Turn], Tamers e na tela da partida.",
+    "es": "Correcciones en [Once Per Turn], Tamers y en la pantalla de la partida.",
+    "it": "Correzioni a [Once Per Turn], Tamer e alla schermata della partita."
+  },
+  "releases.1.88.6-beta.fix.optionalOncePerTurn": {
+    "en": "Declining or choosing nothing in a cost-free \"you may\" effect no longer uses up its [Once Per Turn], such as on EX13-045 Examon and BT20-013 BaoHuckmon.",
+    "pt-BR": "Recusar ou não escolher nada em um efeito \"você pode\" sem custo não gasta mais o seu [Once Per Turn], como em EX13-045 Examon e BT20-013 BaoHuckmon.",
+    "es": "Rechazar o no elegir nada en un efecto \"puedes\" sin coste ya no consume su [Once Per Turn], como en EX13-045 Examon y BT20-013 BaoHuckmon.",
+    "it": "Rifiutare o non scegliere nulla in un effetto \"puoi\" senza costo non consuma più il suo [Once Per Turn], come su EX13-045 Examon e BT20-013 BaoHuckmon."
+  },
+  "releases.1.88.6-beta.fix.tamerDeckPlacement": {
+    "en": "After suspending BT25-087 Thomas H. Norstein, BT25-088 Kyo Sawashiro, BT25-090 Tomoro Tenma, BT27-091 Tomoro Tenma, BT27-096 Keenan Crier or BT27-098 Akihiro Kurata, you can now decline placing cards from your deck face down.",
+    "pt-BR": "Depois de suspender BT25-087 Thomas H. Norstein, BT25-088 Kyo Sawashiro, BT25-090 Tomoro Tenma, BT27-091 Tomoro Tenma, BT27-096 Keenan Crier ou BT27-098 Akihiro Kurata, agora você pode recusar colocar cartas do seu deck viradas para baixo.",
+    "es": "Después de suspender BT25-087 Thomas H. Norstein, BT25-088 Kyo Sawashiro, BT25-090 Tomoro Tenma, BT27-091 Tomoro Tenma, BT27-096 Keenan Crier o BT27-098 Akihiro Kurata, ahora puedes rechazar colocar cartas de tu mazo boca abajo.",
+    "it": "Dopo aver sospeso BT25-087 Thomas H. Norstein, BT25-088 Kyo Sawashiro, BT25-090 Tomoro Tenma, BT27-091 Tomoro Tenma, BT27-096 Keenan Crier o BT27-098 Akihiro Kurata, ora puoi rifiutare di mettere coperte le carte del tuo mazzo."
+  },
+  "releases.1.88.6-beta.fix.ariemonUnsuspend": {
+    "en": "BT22-028 Ariemon now unsuspends after you pay its cost, even when your opponent has no Digimon to return.",
+    "pt-BR": "BT22-028 Ariemon agora é reativado depois que você paga o custo, mesmo quando o oponente não tem Digimon para devolver.",
+    "es": "BT22-028 Ariemon ahora se reactiva después de pagar su coste, incluso cuando tu oponente no tiene Digimon para devolver.",
+    "it": "BT22-028 Ariemon ora si riattiva dopo che ne paghi il costo, anche quando l'avversario non ha Digimon da far tornare."
+  },
+  "releases.1.88.6-beta.fix.rematchFocus": {
+    "en": "The result screen no longer selects \"Find rematch\" for you, so a stray key press can't start a new ranked search.",
+    "pt-BR": "A tela de resultado não seleciona mais \"Buscar revanche\" por você, então apertar uma tecla sem querer não inicia uma nova busca ranqueada.",
+    "es": "La pantalla de resultados ya no selecciona \"Buscar revancha\" por ti, así que pulsar una tecla sin querer no inicia una nueva búsqueda clasificatoria.",
+    "it": "La schermata dei risultati non seleziona più \"Trova una rivincita\" al posto tuo, quindi premere un tasto per sbaglio non avvia una nuova ricerca classificata."
+  },
+  "releases.1.88.6-beta.fix.deckImageArt": {
+    "en": "Exported deck images now keep the alternate art you chose for each card.",
+    "pt-BR": "As imagens de deck exportadas agora mantêm a arte alternativa escolhida para cada carta.",
+    "es": "Las imágenes de mazo exportadas ahora mantienen el arte alternativo elegido para cada carta.",
+    "it": "Le immagini del mazzo esportate ora mantengono l'illustrazione alternativa scelta per ogni carta."
+  },
+  "releases.1.88.6-beta.fix.revealRow": {
+    "en": "Your opponent's revealed cards now also appear for security effects. You can hover and click them to inspect, and the row stays open while you hover it.",
+    "pt-BR": "As cartas reveladas pelo oponente agora também aparecem em efeitos de segurança. Você pode passar o mouse e clicar nelas para inspecionar, e a fileira continua aberta enquanto o mouse estiver sobre ela.",
+    "es": "Las cartas reveladas por tu oponente ahora también aparecen en los efectos de seguridad. Puedes pasar el ratón y hacer clic sobre ellas para inspeccionarlas, y la fila sigue abierta mientras tengas el ratón encima.",
+    "it": "Le carte rivelate dall'avversario ora compaiono anche per gli effetti di sicurezza. Puoi passarci sopra e cliccarle per esaminarle, e la fila resta aperta finché ci tieni sopra il puntatore."
+  },
+  "releases.1.88.6-beta.fix.settingsPanel": {
+    "en": "The match settings panel has consistent headings and rows, and a button to pick a music file.",
+    "pt-BR": "O painel de configurações da partida tem títulos e linhas padronizados e um botão para escolher um arquivo de música.",
+    "es": "El panel de ajustes de la partida tiene títulos y filas uniformes, y un botón para elegir un archivo de música.",
+    "it": "Il pannello delle impostazioni della partita ha titoli e righe uniformi e un pulsante per scegliere un file musicale."
+  },
+  "releases.1.88.5-beta.summary": {
+    "en": "Smoother matches when the server is busy.",
+    "pt-BR": "Partidas mais estáveis quando o servidor está cheio.",
+    "es": "Partidas más fluidas cuando el servidor está ocupado.",
+    "it": "Partite più fluide quando il server è carico."
+  },
+  "releases.1.88.5-beta.fix.serverLoad": {
+    "en": "Matches now get priority on the game server, so busy hours cause fewer delays.",
+    "pt-BR": "As partidas agora têm prioridade no servidor do jogo, então os horários de pico causam menos atrasos.",
+    "es": "Las partidas ahora tienen prioridad en el servidor del juego, así que las horas de mayor uso causan menos retrasos.",
+    "it": "Le partite ora hanno la priorità sul server di gioco, quindi le ore di punta causano meno ritardi."
+  },
+  "releases.1.88.4-beta.summary": {
+    "en": "Attack target and match screen fixes.",
+    "pt-BR": "Correções nos alvos de ataque e na tela da partida.",
+    "es": "Correcciones en los objetivos de ataque y en la pantalla de la partida.",
+    "it": "Correzioni ai bersagli di attacco e alla schermata della partita."
+  },
+  "releases.1.88.4-beta.fix.executeDecline": {
+    "en": "Declining a ＜Execute＞ attack no longer lets that Digimon attack unsuspended Digimon later.",
+    "pt-BR": "Recusar um ataque de ＜Execute＞ não deixa mais esse Digimon atacar Digimon não suspensos depois.",
+    "es": "Rechazar un ataque de ＜Execute＞ ya no permite que ese Digimon ataque después a Digimon no suspendidos.",
+    "it": "Rifiutare un attacco di ＜Execute＞ non permette più a quel Digimon di attaccare in seguito Digimon non sospesi."
+  },
+  "releases.1.88.4-beta.fix.chaosmonDecline": {
+    "en": "Declining the [When Digivolving] attack of BT4-090 Chaosmon no longer lets it attack unsuspended Digimon later that turn.",
+    "pt-BR": "Recusar o ataque de [When Digivolving] de BT4-090 Chaosmon não deixa mais que ele ataque Digimon não suspensos depois naquele turno.",
+    "es": "Rechazar el ataque de [When Digivolving] de BT4-090 Chaosmon ya no le permite atacar a Digimon no suspendidos más tarde en ese turno.",
+    "it": "Rifiutare l'attacco [When Digivolving] di BT4-090 Chaosmon non gli permette più di attaccare Digimon non sospesi più tardi in quel turno."
+  },
+  "releases.1.88.4-beta.fix.fieldReference": {
+    "en": "On larger cards, the magnifier no longer hides the card reference number on the board.",
+    "pt-BR": "Em cartas maiores, a lupa não esconde mais o número de referência da carta no campo.",
+    "es": "En cartas más grandes, la lupa ya no oculta el número de referencia de la carta en el campo.",
+    "it": "Sulle carte più grandi, la lente non nasconde più il numero di riferimento della carta sul campo."
+  },
+  "releases.1.88.3-beta.summary": {
+    "en": "Beelzemon EX14-055, rules and match screen fixes.",
+    "pt-BR": "Beelzemon EX14-055 e correções nas regras e na tela da partida.",
+    "es": "Beelzemon EX14-055 y correcciones en las reglas y en la pantalla de la partida.",
+    "it": "Beelzemon EX14-055 e correzioni alle regole e alla schermata della partita."
+  },
+  "releases.1.88.3-beta.feature.beelzemon": {
+    "en": "New card: EX14-055 Beelzemon.",
+    "pt-BR": "Nova carta: EX14-055 Beelzemon.",
+    "es": "Nueva carta: EX14-055 Beelzemon.",
+    "it": "Nuova carta: EX14-055 Beelzemon."
+  },
+  "releases.1.88.3-beta.fix.selectionBudget": {
+    "en": "When you select cards with a DP limit, the remaining DP no longer overlaps the selected count.",
+    "pt-BR": "Ao selecionar cartas com limite de DP, o DP restante não fica mais por cima da contagem de selecionadas.",
+    "es": "Al seleccionar cartas con un límite de DP, el DP restante ya no se superpone al recuento de seleccionadas.",
+    "it": "Quando selezioni carte con un limite di DP, i DP rimanenti non si sovrappongono più al conteggio delle selezionate."
+  },
+  "releases.1.88.3-beta.fix.battleOnlyDeletion": {
+    "en": "Digimon that can't be deleted other than in battle, such as BT27-029 Sekkamon, now show that protection correctly.",
+    "pt-BR": "Digimon que não podem ser deletados a não ser em batalha, como BT27-029 Sekkamon, agora mostram essa proteção corretamente.",
+    "es": "Los Digimon que no pueden ser eliminados salvo en batalla, como BT27-029 Sekkamon, ahora muestran esa protección correctamente.",
+    "it": "I Digimon che non possono essere eliminati se non in battaglia, come BT27-029 Sekkamon, ora mostrano correttamente questa protezione."
+  },
+  "releases.1.88.3-beta.fix.traditionalChinese": {
+    "en": "In Traditional Chinese, card names and effects use the Chinese card text instead of English.",
+    "pt-BR": "Em chinês tradicional, os nomes e efeitos das cartas usam o texto em chinês em vez do inglês.",
+    "es": "En chino tradicional, los nombres y efectos de las cartas usan el texto en chino en lugar del inglés.",
+    "it": "In cinese tradizionale, i nomi e gli effetti delle carte usano il testo cinese invece dell'inglese."
+  },
+  "releases.1.88.3-beta.fix.alysionAppOnly": {
+    "en": "ALYSION BD and SD cards that were never printed on paper are legal only in the Alysion format.",
+    "pt-BR": "Cartas BD e SD do ALYSION que nunca foram impressas em papel são válidas só no formato Alysion.",
+    "es": "Las cartas BD y SD de ALYSION que nunca se imprimieron en papel solo son legales en el formato Alysion.",
+    "it": "Le carte BD e SD di ALYSION mai stampate su carta sono valide solo nel formato Alysion."
+  },
+  "releases.1.88.3-beta.fix.breedingCostIncrease": {
+    "en": "EX3-019 Paledramon and EX3-016 SnowAgumon no longer raise the digivolution cost of Digimon in the breeding area.",
+    "pt-BR": "EX3-019 Paledramon e EX3-016 SnowAgumon não aumentam mais o custo de digivolução de Digimon na área de criação.",
+    "es": "EX3-019 Paledramon y EX3-016 SnowAgumon ya no aumentan el coste de digievolución de los Digimon en la zona de crianza.",
+    "it": "EX3-019 Paledramon ed EX3-016 SnowAgumon non aumentano più il costo di digievoluzione dei Digimon nell'area di allevamento."
+  },
+  "releases.1.88.3-beta.fix.alphamonReactivate": {
+    "en": "EX13-060 Alphamon asks before it activates a [When Digivolving] effect again, even when you said Yes in the trigger list.",
+    "pt-BR": "EX13-060 Alphamon pergunta antes de ativar de novo um efeito [When Digivolving], mesmo quando você disse Sim na lista de gatilhos.",
+    "es": "EX13-060 Alphamon pregunta antes de volver a activar un efecto [When Digivolving], incluso si dijiste Sí en la lista de activaciones.",
+    "it": "EX13-060 Alphamon chiede prima di attivare di nuovo un effetto [When Digivolving], anche se hai detto Sì nell'elenco degli effetti."
+  },
+  "releases.1.88.3-beta.fix.laterEntrantDuration": {
+    "en": "Effects such as BT17-040 Kazuchimon's Security Attack -1 now last their full time on Digimon that enter play later.",
+    "pt-BR": "Efeitos como o Ataque de Segurança -1 de BT17-040 Kazuchimon agora duram o tempo todo em Digimon que entram em jogo depois.",
+    "es": "Efectos como el Ataque a Seguridad -1 de BT17-040 Kazuchimon ahora duran todo su tiempo en los Digimon que entran en juego después.",
+    "it": "Effetti come l'Attacco alla Sicurezza -1 di BT17-040 Kazuchimon ora durano tutto il tempo sui Digimon che entrano in gioco dopo."
+  },
+  "releases.1.88.3-beta.fix.pinnedLog": {
+    "en": "The pinned match log hides while revealed cards are shown, so you can open them.",
+    "pt-BR": "O registro fixado da partida fica oculto enquanto há cartas reveladas, para que você possa abri-las.",
+    "es": "El registro fijado de la partida se oculta mientras se muestran cartas reveladas, para que puedas abrirlas.",
+    "it": "Il registro della partita fissato si nasconde mentre sono mostrate carte rivelate, così puoi aprirle."
+  },
+  "releases.1.88.3-beta.fix.redirectSingleTarget": {
+    "en": "After you answer Yes to an optional attack redirect, you can pass even when only one new target exists.",
+    "pt-BR": "Depois de responder Sim a um redirecionamento de ataque opcional, você pode passar mesmo quando só existe um novo alvo.",
+    "es": "Después de responder Sí a una redirección de ataque opcional, puedes pasar aunque solo exista un nuevo objetivo.",
+    "it": "Dopo aver risposto Sì a un reindirizzamento d'attacco facoltativo, puoi rinunciare anche quando esiste un solo nuovo bersaglio."
+  },
+  "releases.1.88.2-beta.summary": {
+    "en": "Reveal panel, undo, bot and rules fixes.",
+    "pt-BR": "Correções nos painéis de revelação, no desfazer, no bot e nas regras.",
+    "es": "Correcciones en los paneles de revelación, en deshacer, en el bot y en las reglas.",
+    "it": "Correzioni ai pannelli delle rivelazioni, all'annullamento, al bot e alle regole."
+  },
+  "releases.1.88.2-beta.fix.revealPanels": {
+    "en": "You can open the cards your opponent reveals or takes from their side panel again. Spectators now see the reveal panels of both players.",
+    "pt-BR": "Você pode abrir de novo, pelo painel lateral, as cartas que o oponente revela ou pega. Espectadores agora veem os painéis de revelação dos dois jogadores.",
+    "es": "Puedes volver a abrir desde el panel lateral las cartas que el rival revela o toma. Los espectadores ahora ven los paneles de revelación de ambos jugadores.",
+    "it": "Puoi di nuovo aprire dal pannello laterale le carte che l'avversario rivela o prende. Gli spettatori ora vedono i pannelli delle rivelazioni di entrambi i giocatori."
+  },
+  "releases.1.88.2-beta.fix.undo": {
+    "en": "Undo works again after a card whose cost reduction was blocked leaves the hand.",
+    "pt-BR": "Desfazer volta a funcionar depois que uma carta com redução de custo bloqueada sai da mão.",
+    "es": "Deshacer vuelve a funcionar después de que una carta con la reducción de coste bloqueada sale de la mano.",
+    "it": "L'annullamento funziona di nuovo dopo che una carta con la riduzione di costo bloccata lascia la mano."
+  },
+  "releases.1.88.2-beta.fix.redirect": {
+    "en": "After you answer Yes to an optional attack redirect, you can still pass on choosing the new target.",
+    "pt-BR": "Depois de responder Sim a um redirecionamento de ataque opcional, você ainda pode passar a escolha do novo alvo.",
+    "es": "Después de responder Sí a una redirección de ataque opcional, aún puedes pasar la elección del nuevo objetivo.",
+    "it": "Dopo aver risposto Sì a un reindirizzamento d'attacco facoltativo, puoi ancora rinunciare a scegliere il nuovo bersaglio."
+  },
+  "releases.1.88.2-beta.fix.digiEggHost": {
+    "en": "RB1-032 Hiro Amanokawa can place a Gammamon under a Digi-Egg in the battle area.",
+    "pt-BR": "RB1-032 Hiro Amanokawa pode colocar um Gammamon sob um Digi-Egg na área de batalha.",
+    "es": "RB1-032 Hiro Amanokawa puede colocar un Gammamon debajo de un Digi-Egg en la zona de batalla.",
+    "it": "RB1-032 Hiro Amanokawa può mettere un Gammamon sotto un Digi-Egg nell'area di battaglia."
+  },
+  "releases.1.88.2-beta.fix.breedingLink": {
+    "en": "You can select a Digimon in the breeding area as a Link target again.",
+    "pt-BR": "Você pode selecionar de novo um Digimon na área de criação como alvo de Link.",
+    "es": "Puedes volver a seleccionar un Digimon de la zona de crianza como objetivo de Link.",
+    "it": "Puoi di nuovo selezionare un Digimon nell'area di allevamento come bersaglio di Link."
+  },
+  "releases.1.88.2-beta.fix.keywords": {
+    "en": "The Iceclad and Blast DNA Digivolve keywords use their official spelling.",
+    "pt-BR": "As palavras-chave Iceclad e Blast DNA Digivolve usam a grafia oficial.",
+    "es": "Las palabras clave Iceclad y Blast DNA Digivolve usan su ortografía oficial.",
+    "it": "Le parole chiave Iceclad e Blast DNA Digivolve usano la grafia ufficiale."
+  },
+  "releases.1.88.2-beta.fix.botOpening": {
+    "en": "In the opening, the bot prefers cheaper breeding plays over expensive Digimon.",
+    "pt-BR": "No início da partida, o bot prefere jogadas mais baratas na área de criação a Digimon caros.",
+    "es": "Al inicio de la partida, el bot prefiere jugadas más baratas en la zona de crianza antes que Digimon caros.",
+    "it": "All'inizio della partita, il bot preferisce giocate più economiche nell'area di allevamento ai Digimon costosi."
+  },
+  "releases.1.88.2-beta.fix.forumReplays": {
+    "en": "Bug reports in the forum show the attached match replay, with player names replaced by seat labels.",
+    "pt-BR": "Os relatos de bug no fórum mostram o replay da partida anexada, com os nomes dos jogadores trocados por rótulos de assento.",
+    "es": "Los reportes de errores en el foro muestran la repetición de la partida adjunta, con los nombres de los jugadores sustituidos por etiquetas de asiento.",
+    "it": "Le segnalazioni di bug nel forum mostrano il replay della partita allegata, con i nomi dei giocatori sostituiti da etichette di posto."
+  },
+  "releases.1.88.1-beta.summary": {
+    "en": "Match clock layout, touch dragging and attack timing fixes.",
+    "pt-BR": "Correções no layout dos relógios, no arraste por toque e na ordem dos efeitos de ataque.",
+    "es": "Correcciones en el diseño de los relojes, el arrastre táctil y el orden de los efectos de ataque.",
+    "it": "Correzioni al layout dei timer, al trascinamento touch e all'ordine degli effetti di attacco."
+  },
+  "releases.1.88.1-beta.fix.clocks": {
+    "en": "Match clocks stay clear of security and the hand in landscape layouts.",
+    "pt-BR": "Os relógios da partida ficam visíveis sem sobrepor a segurança ou a mão no modo paisagem.",
+    "es": "Los relojes de la partida quedan visibles sin tapar la seguridad ni la mano en horizontal.",
+    "it": "In orizzontale, i timer della partita restano visibili senza coprire la sicurezza o la mano."
+  },
+  "releases.1.88.1-beta.fix.touchDrag": {
+    "en": "On touchscreens, you can drag a card sideways into the raising area after starting the drag.",
+    "pt-BR": "Em telas sensíveis ao toque, você pode mover a carta de lado até a área de criação depois de iniciar o arraste.",
+    "es": "En pantallas táctiles, puedes mover la carta de lado hasta la zona de crianza una vez iniciado el arrastre.",
+    "it": "Sui touchscreen puoi spostare lateralmente la carta verso l'area di allevamento dopo aver iniziato a trascinarla."
+  },
+  "releases.1.88.1-beta.fix.attackTiming": {
+    "en": "When an effect makes a Digimon attack as a cost, pending effects resolve before combat continues. With P-251 OmniShoutmon, this lets BT25-039 Sirenmon return to security before the security check.",
+    "pt-BR": "Quando um efeito exige que um Digimon ataque como custo, os efeitos pendentes são resolvidos antes de o combate continuar. Com P-251 OmniShoutmon, isso permite que BT25-039 Sirenmon volte à segurança antes da checagem.",
+    "es": "Cuando un efecto exige que un Digimon ataque como coste, los efectos pendientes se resuelven antes de continuar el combate. Con P-251 OmniShoutmon, esto permite que BT25-039 Sirenmon regrese a seguridad antes de la comprobación.",
+    "it": "Quando un effetto richiede a un Digimon di attaccare come costo, gli effetti in sospeso si risolvono prima che il combattimento prosegua. Con P-251 OmniShoutmon, BT25-039 Sirenmon può così tornare nella sicurezza prima del controllo."
+  },
+  "releases.1.88.0-beta.summary": {
+    "en": "Match screen refresh with both clocks visible, plus rules fixes.",
+    "pt-BR": "Tela de partida renovada com os dois relógios visíveis, além de correções de regras.",
+    "es": "Pantalla de partida renovada con ambos relojes visibles, además de correcciones de reglas.",
+    "it": "Schermata di partita rinnovata con entrambi gli orologi visibili, più correzioni di regole."
+  },
+  "releases.1.88.0-beta.feature.bothClocks": {
+    "en": "Both match clocks now show together in a compact panel, on laptops and tablets too.",
+    "pt-BR": "Os dois relógios da partida agora aparecem juntos em um painel compacto, também em notebooks e tablets.",
+    "es": "Ambos relojes de la partida ahora se muestran juntos en un panel compacto, también en portátiles y tablets.",
+    "it": "Entrambi gli orologi della partita ora appaiono insieme in un pannello compatto, anche su laptop e tablet."
+  },
+  "releases.1.88.0-beta.feature.newOptionMark": {
+    "en": "Options placed this turn get a \"new\" mark tinted by side.",
+    "pt-BR": "Opções colocadas neste turno recebem uma marca de \"nova\" com a cor de cada lado.",
+    "es": "Las Opciones colocadas este turno reciben una marca de \"nueva\" con el color de cada lado.",
+    "it": "Le Opzioni piazzate in questo turno ricevono un segno \"nuova\" colorato per lato."
+  },
+  "releases.1.88.0-beta.fix.layout": {
+    "en": "Short screens and tablets keep hand sort, trash, deck and player info in clearer places. The opponent hand count text and the drag hint are gone, and the revealed cards panel can be reopened.",
+    "pt-BR": "Telas baixas e tablets mantêm a ordenação da mão, lixeira, deck e dados do jogador em lugares mais claros. O texto de contagem da mão do oponente e a dica de arrastar foram removidos, e o painel de cartas reveladas pode ser reaberto.",
+    "es": "Las pantallas bajas y tablets mantienen el orden de la mano, la papelera, el mazo y los datos del jugador en lugares más claros. Se quitaron el texto del conteo de la mano rival y la pista de arrastre, y el panel de cartas reveladas se puede volver a abrir.",
+    "it": "Schermi bassi e tablet mostrano ordinamento della mano, cestino, mazzo e dati del giocatore in posizioni più chiare. Il testo del conteggio della mano avversaria e il suggerimento di trascinamento sono stati rimossi, e il pannello delle carte rivelate si può riaprire."
+  },
+  "releases.1.88.0-beta.fix.rules": {
+    "en": "Stacked granted effects stay distinct, modal Battle choices are asked apart from the Yes preset, and BT2-044 Tyrannomon shows its printed text.",
+    "pt-BR": "Efeitos concedidos empilhados continuam distintos, escolhas modais de Batalha são perguntadas separadamente da predefinição Sim, e BT2-044 Tyrannomon mostra seu texto impresso.",
+    "es": "Los efectos otorgados apilados siguen siendo distintos, las elecciones modales de Batalla se preguntan aparte del ajuste Sí, y BT2-044 Tyrannomon muestra su texto impreso.",
+    "it": "Gli effetti concessi impilati restano distinti, le scelte modali di Battaglia vengono chieste separatamente dall'impostazione Sì, e BT2-044 Tyrannomon mostra il suo testo stampato."
+  },
+  "releases.1.88.0-beta.fix.bt27Format": {
+    "en": "BT27 decks are listed in the format from the set's online release date.",
+    "pt-BR": "Decks de BT27 aparecem no formato a partir da data de lançamento online da coleção.",
+    "es": "Los mazos de BT27 aparecen en el formato desde la fecha de lanzamiento online de la colección.",
+    "it": "I mazzi BT27 compaiono nel formato dalla data di uscita online del set."
+  },
+  "releases.1.87.2-beta.summary": {
+    "en": "Rules correction for BT16-049 and BT20-091.",
+    "pt-BR": "Correção de regra para BT16-049 e BT20-091.",
+    "es": "Corrección de regla para BT16-049 y BT20-091.",
+    "it": "Correzione di regola per BT16-049 e BT20-091."
+  },
+  "releases.1.87.2-beta.fix.onPlayConditions": {
+    "en": "BT16-049 and BT20-091 again check their \"if\" condition when the effect activates, as the official rules require. A played Digimon deleted at 0 DP before then no longer meets it.",
+    "pt-BR": "BT16-049 e BT20-091 voltam a verificar a condição \"se\" quando o efeito ativa, como as regras oficiais exigem. Um Digimon jogado e deletado com 0 DP antes disso não cumpre mais a condição.",
+    "es": "BT16-049 y BT20-091 vuelven a comprobar su condición \"si\" cuando el efecto se activa, como exigen las reglas oficiales. Un Digimon jugado y eliminado con 0 DP antes de eso ya no la cumple.",
+    "it": "BT16-049 e BT20-091 tornano a verificare la loro condizione \"se\" quando l’effetto si attiva, come richiedono le regole ufficiali. Un Digimon giocato ed eliminato a 0 DP prima di allora non la soddisfa più."
+  },
+  "releases.1.87.1-beta.summary": {
+    "en": "Hotfix for continuing games against a bot.",
+    "pt-BR": "Correção para continuar partidas contra um bot.",
+    "es": "Corrección para continuar partidas contra un bot.",
+    "it": "Correzione per continuare le partite contro un bot."
+  },
+  "releases.1.87.1-beta.fix.continuation": {
+    "en": "Room timer counters no longer cause a valid game reconstruction to be refused when continuing against a bot or undoing an action.",
+    "pt-BR": "Os contadores de tempo da sala não impedem mais uma reconstrução válida ao continuar contra um bot ou desfazer uma ação.",
+    "es": "Los contadores de tiempo de la sala ya no impiden una reconstrucción válida al continuar contra un bot o deshacer una acción.",
+    "it": "I contatori di tempo della stanza non impediscono più una ricostruzione valida quando si continua contro un bot o si annulla un’azione."
+  },
+  "releases.1.87.0-beta.fix.onPlayTriggers": {
+    "en": "BT16-049 and BT20-091 can recognize a played Digimon even if it is deleted at 0 DP before their effects activate.",
+    "pt-BR": "BT16-049 e BT20-091 reconhecem o Digimon jogado mesmo quando ele é deletado por ficar com 0 DP antes da ativação dos efeitos.",
+    "es": "BT16-049 y BT20-091 reconocen al Digimon jugado aunque se elimine por tener 0 DP antes de que se activen sus efectos.",
+    "it": "BT16-049 e BT20-091 riconoscono il Digimon giocato anche se viene eliminato a 0 DP prima che si attivino i loro effetti."
+  },
+  "releases.1.87.0-beta.summary": {
+    "en": "Continue against a bot, with improvements to the board and deck builder.",
+    "pt-BR": "Continue contra um bot, com melhorias no tabuleiro e no construtor de decks.",
+    "es": "Continúa contra un bot, con mejoras en el tablero y el constructor de mazos.",
+    "it": "Continua contro un bot, con miglioramenti al campo e al deck builder."
+  },
+  "releases.1.87.0-beta.feature.continueVsBot": {
+    "en": "When your opponent leaves, you can continue the game against a bot.",
+    "pt-BR": "Quando seu oponente sai, você pode continuar a partida contra um bot.",
+    "es": "Cuando tu rival abandona, puedes continuar la partida contra un bot.",
+    "it": "Quando il tuo avversario lascia la partita, puoi continuare contro un bot."
+  },
+  "releases.1.87.0-beta.fix.board": {
+    "en": "The player clock stays visible with zone counters enabled. Portrait lane preferences and field scrolling during side prompts work correctly.",
+    "pt-BR": "O relógio do jogador fica visível com os contadores de zona ativados. As preferências de fileiras no modo retrato e a rolagem do campo durante avisos laterais funcionam corretamente.",
+    "es": "El reloj del jugador sigue visible con los contadores de zona activos. Se corrigen las preferencias de filas en vertical y el desplazamiento del campo durante las indicaciones laterales.",
+    "it": "Il timer del giocatore resta visibile con i contatori delle zone attivi. Corrette le preferenze delle corsie in verticale e lo scorrimento del campo durante le richieste laterali."
+  },
+  "releases.1.87.0-beta.fix.poolCard": {
+    "en": "Card information opens on the right in the deck builder card pool.",
+    "pt-BR": "As informações da carta abrem à direita no acervo do construtor de decks.",
+    "es": "La información de la carta se abre a la derecha en el catálogo del constructor de mazos.",
+    "it": "Le informazioni delle carte si aprono a destra nella raccolta del deck builder."
+  },
   "releases.1.86.0-beta.summary": {
     "en": "This update adds clock warnings, clearer opponent reveals, six new promo cards and many board and rules fixes.",
     "pt-BR": "Esta atualização adiciona avisos de relógio, revelações do oponente mais claras, seis novas cartas promocionais e várias correções de tabuleiro e regras.",
@@ -1171,8 +2167,8 @@
   },
   "releases.1.69.0-beta.fix.timingLockImmune": {
     "en": "Taomon's (ST22-04) \"can't activate [When Digivolving]\" now stays on a Digimon that was unaffected by effects when chosen, and applies once that protection ends.",
-    "pt-BR": "O \"não pode ativar [Ao Digivolver]\" do Taomon (ST22-04) agora continua num Digimon que não era afetado por efeitos quando foi escolhido e vale quando essa proteção acaba.",
-    "es": "El \"no puede activar [Al Digievolucionar]\" de Taomon (ST22-04) ahora se mantiene en un Digimon que no era afectado por efectos al elegirlo y se aplica cuando termina esa protección.",
+    "pt-BR": "O \"não pode ativar [When Digivolving]\" do Taomon (ST22-04) agora continua num Digimon que não era afetado por efeitos quando foi escolhido e vale quando essa proteção acaba.",
+    "es": "El \"no puede activar [When Digivolving]\" de Taomon (ST22-04) ahora se mantiene en un Digimon que no era afectado por efectos al elegirlo y se aplica cuando termina esa protección.",
     "it": "Il \"non può attivare [Quando digievolve]\" di Taomon (ST22-04) ora resta su un Digimon che non era influenzato dagli effetti quando è stato scelto e si applica quando quella protezione finisce."
   },
   "releases.1.69.0-beta.fix.dnaCardText": {

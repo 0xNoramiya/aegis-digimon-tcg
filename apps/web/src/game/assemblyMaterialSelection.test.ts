@@ -300,3 +300,14 @@ describe("Assembly recipes restored from the official images", () => {
     );
   });
 });
+
+it("limits Lucemon Assembly to materials with at most 10000 DP", () => {
+  const requirements = assemblyRequirementFor("EX14-051")!;
+  const candidates = ["BT18-086", "BT4-115", "EX14-051", "BT7-109"].map((instanceId) => ({
+    instanceId,
+    definition: requireCardDefinition(instanceId),
+  }));
+  expect(eligibleAssemblyCandidateIds(requirements, candidates, [])).toEqual(new Set(["BT18-086", "BT4-115"]));
+  expect(assemblyPossible(requirements, candidates.slice(2))).toBe(false);
+  expect(completedAssemblyRequirement(requirements, candidates, ["EX14-051"])).toBeUndefined();
+});

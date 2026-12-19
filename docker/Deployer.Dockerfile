@@ -1,6 +1,7 @@
 FROM docker:cli AS docker_cli
 FROM node:26-alpine
 RUN apk add --no-cache git libwebp-tools
+RUN npm install --global @sentry/cli@4.8.0
 COPY --from=docker_cli /usr/local/bin/docker /usr/local/bin/docker
 COPY --from=docker_cli /usr/local/libexec/docker/cli-plugins /usr/local/libexec/docker/cli-plugins
 WORKDIR /app

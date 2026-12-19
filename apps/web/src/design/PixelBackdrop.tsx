@@ -132,19 +132,31 @@ export function PixelBackdrop() {
     let pointer: { x: number; y: number; at: number } | null = null;
     let width = 0;
     let height = 0;
+    let pixelRatio = 0;
+    let resizePending = false;
 
     const resize = () => {
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      ({ width, height } = canvas.getBoundingClientRect());
+      const bounds = canvas.getBoundingClientRect();
+      if (width === bounds.width && height === bounds.height && ratio === pixelRatio) {
+        return;
+      }
+      width = bounds.width;
+      height = bounds.height;
+      pixelRatio = ratio;
+      lastFrame = -Infinity;
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
       cells = buildCells(width, height);
-      schedule();
     };
 
     const draw = (now: number) => {
       frame = 0;
+      if (resizePending) {
+        resizePending = false;
+        resize();
+      }
       const revealProgress = (now - revealStart) / REVEAL_MS;
       const revealing = revealProgress < 1.3;
       const pointerStrength = pointer ? Math.max(0, 1 - (now - pointer.at) / POINTER_FADE_MS) : 0;
@@ -187,10 +199,14 @@ export function PixelBackdrop() {
       schedule();
     };
 
-    const resizeObserver = new ResizeObserver(resize);
+    const resizeObserver = new ResizeObserver(() => {
+      resizePending = true;
+      schedule();
+    });
     resizeObserver.observe(canvas);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     resize();
+    schedule();
 
     return () => {
       cancelAnimationFrame(frame);

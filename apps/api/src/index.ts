@@ -385,8 +385,7 @@ void startBotInference(process.env)
     if (!shuttingDown)
       log(`[aegis/api] Colyseus listening on :${port} (rooms "${ROOM_TYPE}" + "${ROOM_TYPE_PRIVATE}")`);
   })
-  .catch(async (err: unknown) => {
+  .catch((err: unknown) => {
     logError("[aegis/api] failed to start:", err);
-    await stopBotInference();
-    process.exit(1);
+    exitAfterFlush();
   });

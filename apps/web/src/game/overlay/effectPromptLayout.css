@@ -11,7 +11,7 @@ body:has([data-prompt-surface]:not([hidden] *)) .narration-slot {
 body:has([data-prompt-surface]:not([hidden] *)) .narration-slot[data-slot="narration-text"] {
   z-index: calc(var(--ds-z-dialog) + 1);
 }
-body:has([data-prompt-surface]:not([hidden] *), .mulligan-sheet) .game-battle-scroll-arrow {
+body:has([data-prompt-surface="center"]:not([hidden] *), .mulligan-sheet) .game-battle-scroll-arrow {
   visibility: hidden;
   pointer-events: none;
 }
@@ -467,12 +467,6 @@ body:has([data-prompt-surface]:not([hidden] *), .mulligan-sheet) .game-battle-sc
   .board-prompt[data-prompt-surface] .board-prompt__text {
     font-size: 1.125rem !important;
   }
-  .game-modal__panel.effect-prompt-family[data-prompt-surface] .decision-overlay__footer,
-  .game-modal__panel.material-prompt.effect-prompt-family[data-prompt-surface] .game-actions-row {
-    bottom: calc(-1 * var(--ds-space-4));
-    margin-bottom: calc(-1 * var(--ds-space-4));
-    padding-bottom: var(--ds-space-4);
-  }
   .mulligan-sheet .mulligan-cards {
     gap: var(--ds-space-2);
   }
@@ -544,12 +538,6 @@ body:has([data-prompt-surface]:not([hidden] *), .mulligan-sheet) .game-battle-sc
   .board-prompt[data-prompt-surface] {
     max-height: calc(100dvh - var(--ds-space-6)) !important;
     padding: var(--ds-space-3) !important;
-  }
-  .game-modal__panel.effect-prompt-family[data-prompt-surface] .decision-overlay__footer,
-  .game-modal__panel.material-prompt.effect-prompt-family[data-prompt-surface] .game-actions-row {
-    bottom: calc(-1 * var(--ds-space-3));
-    margin-bottom: calc(-1 * var(--ds-space-3));
-    padding-bottom: var(--ds-space-3);
   }
   .arena-permanent-inspector .arena-permanent-inspector__body {
     grid-template-columns: 4.5rem minmax(0, 1fr);
@@ -1038,6 +1026,24 @@ body:has([data-prompt-surface]:not([hidden] *), .mulligan-sheet) .game-battle-sc
   grid-area: art;
 }
 
+.game-modal__panel.effect-prompt-family[data-prompt-surface]
+  .action-confirmation__header:has(.action-confirmation__route) {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "heading heading" "art clause";
+  align-items: center;
+  column-gap: var(--ds-space-3);
+}
+.action-confirmation__route {
+  display: flex;
+  grid-area: art;
+  align-items: center;
+  gap: var(--ds-space-1);
+}
+.action-confirmation__route-arrow {
+  flex: none;
+  color: var(--ds-accent);
+}
+
 /* Shared mouse, touch and keyboard handle for ordered cards and resolution plans. */
 .decision-reorder-handle {
   display: grid;
@@ -1245,7 +1251,10 @@ body:has([data-prompt-surface]:not([hidden] *), .mulligan-sheet) .game-battle-sc
 }
 
 @media (width >= 1024px) and (height >= 600px) {
-  body:has([data-drop="breeding-you"] :is([data-selected="true"], .game-permanent--candidate))
+  body:has(
+      [data-drop="breeding-you"][data-candidate="true"],
+      [data-drop="breeding-you"] :is([data-selected="true"], .game-permanent--candidate)
+    )
     :is(
       .game-modal__panel.effect-prompt-family[data-prompt-surface="left"],
       .board-prompt[data-prompt-surface="left"][data-variant]
@@ -1254,4 +1263,23 @@ body:has([data-prompt-surface]:not([hidden] *), .mulligan-sheet) .game-battle-sc
     bottom: calc(var(--viewer-slot-clearance) + env(safe-area-inset-bottom, 0px)) !important;
     max-height: calc(100dvh - var(--viewer-slot-clearance) - var(--ds-space-4)) !important;
   }
+}
+
+@media (width < 1024px) and (orientation: portrait) {
+  body:has([data-drop="breeding-you"][data-candidate="true"])
+    .board-prompt[data-prompt-surface="left"][data-variant="field-selection"] {
+    top: env(safe-area-inset-top, 0px) !important;
+    bottom: auto !important;
+    max-height: 45dvh !important;
+    border: 1px solid var(--ds-line) !important;
+    border-radius: 0 0 var(--ds-radius-lg) var(--ds-radius-lg) !important;
+  }
+}
+.board-prompt__subject {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+}
+.board-prompt__subject > div {
+  flex: none;
 }

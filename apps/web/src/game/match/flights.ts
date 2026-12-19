@@ -328,7 +328,7 @@ export function cueFlights(deps: CueFlightsDeps) {
     });
   }
 
-  function launchDeckToUnderFlight(seat: Seat, permanentId: string) {
+  function launchDeckToUnderFlight(seat: Seat, permanentId: string, card?: DrawFlightCard) {
     const board = anchors.board.current;
     const source = seat === viewerSeat ? anchors.yourDeck.current : anchors.oppDeck.current;
     const target = anchors.permanentCenter?.(permanentId);
@@ -340,7 +340,7 @@ export function cueFlights(deps: CueFlightsDeps) {
     const y = sourceRect.top + sourceRect.height / 2 - boardRect.top;
     const key = ++drawFlightKeyRef.current;
     const duration = isTouchLayout() ? TIMINGS.drawFlightTouch : TIMINGS.drawFlight;
-    const flight: DrawFlight = { key, x, y, dx: target.x - x, dy: target.y - y, duration };
+    const flight: DrawFlight = { key, x, y, dx: target.x - x, dy: target.y - y, duration, ...(card ? { card } : {}) };
     const causingEffectGate = causingEffectGateRef.current;
     queue.enqueue({
       id: `deck-under-flight-${key}`,
