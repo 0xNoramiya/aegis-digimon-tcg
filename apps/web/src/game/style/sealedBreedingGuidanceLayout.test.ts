@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import { mediaRules, readRelative } from "@/game/style/stylesheetSource";
 
 const desktopRules = mediaRules(readRelative("desktopSidelines.css"), "(min-width: 1280px) and (min-height: 760px)");
-const phoneRules = mediaRules(readRelative("fieldLayout.css"), "(width < 600px) and (orientation: portrait)");
+const phoneRules = mediaRules(
+  readRelative("fieldLayout.css"),
+  "(width < 600px) and (orientation: portrait),\n  (min-width: 600px) and (max-width: 1023px) and (max-height: 1000px) and (orientation: portrait)",
+);
 const hintSelector = ".aegis-arena .game-player-dock > .game-breeding-dock > .game-breeding-hint";
 
 function ruleBody({ source, selector }: { source: string; selector: string }): string {
