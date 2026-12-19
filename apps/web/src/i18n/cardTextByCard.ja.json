@@ -15790,5 +15790,16 @@
   "BT27-088": {
     "[StartofYourMainPhase]IfyouhaveaDigimonwiththe[Ice-Snow]trait,gain1memory.[AllTurns]WhenyourDigimonareplayedordigivolve,ifanyofthemhavethe[Ice-Snow]trait,bysuspendingthisTamer,trashthebottom2digivolutioncardsfrom1ofyouropponent'sDigimon.After,iftheydon'thaveaDigimonwithdigivolutioncards,gain1memory.": "【自分のメインフェイズ開始時】特徴「氷雪型」を持つ自分のデジモンがいるなら、メモリー+1。\n【お互いのターン】自分のデジモンが登場/進化したとき、そのデジモンが特徴「氷雪型」を持つなら、このテイマーをレストさせることで、相手のデジモン1体の進化元を下から2枚破棄する。さらに、進化元を持つ相手のデジモンがいないなら、メモリー+1。",
     "[Security]Playthiscardwithoutpayingthecost.": "【セキュリティ】このカードをコストを支払わず登場させる。"
+  },
+  "EX14-069": {
+    "[OnPlay]Revealthetop3cardsofyourdeck.Add1cardwiththe[TERMINAL]traitamongthemtothehand.Returntheresttothebottomofthedeck.[Main]ByreturningthisTamertothebottomofthedeck,youmayplay1[TERMINAL]traitcardfromyourhandwiththecostreducedby2.": "【登場時】自分のデッキの上から3枚オープンする。その中の特徴「ターミナル」を持つカード1枚を手札に加える。残りはデッキの下に戻す。\n【メイン】このテイマーをデッキの下に戻すことで、自分の手札から、特徴「ターミナル」を持つカード1枚を支払うコスト-2で登場できる。",
+    "[Security]Playthiscardwithoutpayingthecost.": "【セキュリティ】このカードをコストを支払わず登場させる。"
+  },
+  "EX14-075": {
+    "[StartofYourTurn]Ifyouhave2orlessmemory,setitto3.[YourTurn]Whenanyofyourother[TERMINAL]traitDigimonorTamersareplayed,bysuspendingthisTamer,youmayplayoruse1[TERMINAL]traitDigimoncardorOptioncardfromyourhand.Reducethiseffect'scostby1foreachcoloryour[TERMINAL]traitDigimonandTamershave.[Rule]Name:Alsotreatedas[KingDrasil_7D6].": "【自分のターン開始時】メモリーが2以下なら、3にする。\n【自分のターン】特徴「ターミナル」を持つ他の自分のデジモン/テイマーが登場したとき、このテイマーをレストさせることで、自分の手札から、特徴「ターミナル」を持つデジモンカード/オプションカード1枚を登場/使用できる。特徴「ターミナル」を持つ自分のデジモンとテイマーの色1色ごとに、この効果で支払うコスト-1。\n＜ルール＞名称：「イグドラシル_7D6」としても扱う。",
+    "[Security]Playthiscardwithoutpayingthecost.": "【セキュリティ】このカードをコストを支払わず登場させる。"
+  },
+  "EX14-076": {
+    "[Digivolve]Lv.6w/[DATASQUAD]trait:Cost5<Rush><Piercing><Execute>[OnPlay][WhenDigivolving]1ofyouropponent'sDigimononthefieldgets-15000DPuntiltheirturnends.[OnDeletion]Youmayhatchinyourbreedingarea.Then,1ofyourDigimoninthebreedingareamaydigivolveintoaDigimoncardwith[Agumon]or[Greymon]initsnameorthe[DATASQUAD]traitinthehandwithoutpayingthecost.<Assembly-6>[ShineGreymon]×[RizeGreymon]×[GeoGreymon]×[Agumon]": "【進化】特徴「セイバーズ」を持つLv.6：コスト5\n≪速攻≫≪貫通≫≪エグゼキュート≫\n【登場時】【進化時】相手のターン終了まで、エリアの相手のデジモン1体をDP-15000。\n【消滅時】自分の育成エリアに孵化できる。その後、育成エリアの自分のデジモン1体を手札の名称に「アグモン」/「グレイモン」を含むか特徴「セイバーズ」を持つデジモンカードにコストを支払わず進化できる。\nアセンブリ-6:「シャイングレイモン」×「ライズグレイモン」×「ジオグレイモン」×「アグモン」"
   }
 }

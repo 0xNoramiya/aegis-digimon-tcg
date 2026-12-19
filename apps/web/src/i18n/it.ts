@@ -1540,6 +1540,7 @@ const interfaceMessages = {
   "overlay.keywords": "Parole chiave",
   "overlay.restrictions": "Restrizioni",
   "overlay.heldDp": "{delta} DP bloccati finché è protetto",
+  "overlay.heldDpBreeding": "{delta} DP in sospeso nell'area di allevamento",
   "overlay.granted": "ottenuti",
   "overlay.noKeywords": "Nessuna parola chiave attiva",
   "overlay.securityAttackValue": "Security Attack {value}",
@@ -1916,6 +1917,9 @@ const interfaceMessages = {
   "showcase.notTaken": "Non presa",
   "field.newOption": "Nuova",
   "field.newOptionHint": "Usata in questo turno.",
+  "field.breedingHeldDpTitle": "Modifica DP in sospeso",
+  "field.breedingHeldDpHint":
+    "Gli effetti non influenzano un Digimon nell'area di allevamento, quindi non viene eliminato a 0 DP. Se passa all'area di battaglia prima della fine dell'effetto, la modifica DP si applica.",
   "panel.discardedCards": "Carte scartate dalla mano",
   "panel.cardsAddedToHand": "Carte aggiunte alla mano",
   "panel.selectedCards": "Carte selezionate",

@@ -41,6 +41,8 @@ import { originalDP, permanentTransformation } from "../transformation";
 import type { DropAttrs } from "./types";
 import { usePermanentInspection } from "./usePermanentInspection";
 import { getTurnedCardInlineMargin } from "@/game/getTurnedCardInlineMargin";
+import { readFieldEffects } from "@/game/readFieldEffects";
+import { BadgeHint } from "./BadgeHint";
 import "./fieldBadges.css";
 
 function PermanentViewBody({
@@ -192,6 +194,7 @@ function PermanentViewBody({
   const def = topId ? getCardDefinition(topId) : undefined;
   const delta = perm.retainedDpDelta || perm.currentDP - originalDP(perm);
   const hasDpDelta = delta !== 0;
+  const breedingHeldDp = perm.inBreeding ? heldDpTotal(perm.heldDpEffectsJson) : 0;
   const activeKeywords = resolvePermanentKeywordEntries({ perm, keywordLabels });
   // Server truth (`Permanent.keywords`): the resolved keyword list already folds a
   // ＜Blocker＞ this Digimon only has because something granted it, so the shield is
@@ -424,6 +427,17 @@ function PermanentViewBody({
           {t("field.newOption")}
         </span>
       ) : null}
+      {breedingHeldDp ? (
+        <BadgeHint
+          className="game-permanent__held-dp"
+          data-held-dp={breedingHeldDp}
+          data-tone={breedingHeldDp < 0 ? "down" : "up"}
+          hint={{ title: t("field.breedingHeldDpTitle"), description: t("field.breedingHeldDpHint") }}
+        >
+          <Icons.Clock size={10} />
+          {`${breedingHeldDp > 0 ? "+" : "−"}${Math.abs(breedingHeldDp).toLocaleString()} DP`}
+        </BadgeHint>
+      ) : null}
       <CardAceBadge cardId={topId} />
       {sources ? <PermanentSourceBadge sources={sources} /> : null}
       {copies > 1 ? <PermanentCopiesBadge copies={copies} /> : null}
@@ -478,6 +492,13 @@ function sameEntries(previous: unknown, next: unknown): boolean {
   return (
     previousKeys.length === Object.keys(next).length &&
     previousKeys.every((key) => Reflect.get(previous, key) === Reflect.get(next, key))
+  );
+}
+
+function heldDpTotal(json: string): number {
+  return readFieldEffects(json).reduce(
+    (total, effect) => (effect.kind === "dp" ? total + Number(effect.value) : total),
+    0,
   );
 }
 

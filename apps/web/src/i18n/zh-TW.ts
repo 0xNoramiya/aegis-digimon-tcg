@@ -1565,6 +1565,7 @@ const interfaceMessages = {
   "overlay.keywords": "關鍵字",
   "overlay.restrictions": "限制",
   "overlay.heldDp": "{delta} DP（受保護，暫不生效）",
+  "overlay.heldDpBreeding": "{delta} DP（在培育區，暫不生效）",
   "overlay.granted": "獲得",
   "overlay.noKeywords": "沒有生效中的關鍵字",
   "overlay.securityAttackValue": "安防攻擊 {value}",
@@ -1936,6 +1937,9 @@ const interfaceMessages = {
   "showcase.notTaken": "未選",
   "field.newOption": "新",
   "field.newOptionHint": "本回合使用。",
+  "field.breedingHeldDpTitle": "DP變化暫不生效",
+  "field.breedingHeldDpHint":
+    "培育區的數碼寶貝不受效果影響，因此DP為0時不會被消滅。若在效果結束前移到戰鬥區，DP變化就會生效。",
   "panel.discardedCards": "從手牌廢棄的卡片",
   "panel.cardsAddedToHand": "加入手牌的卡片",
   "panel.selectedCards": "已選擇的卡片",

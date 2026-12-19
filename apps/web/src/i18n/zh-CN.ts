@@ -1559,6 +1559,7 @@ const interfaceMessages = {
   "overlay.keywords": "关键词",
   "overlay.restrictions": "限制",
   "overlay.heldDp": "{delta} DP（受保护，暂不生效）",
+  "overlay.heldDpBreeding": "{delta} DP（在养成区，暂不生效）",
   "overlay.granted": "已赋予",
   "overlay.noKeywords": "没有生效的关键词",
   "overlay.securityAttackValue": "安防攻击 {value}",
@@ -1930,6 +1931,9 @@ const interfaceMessages = {
   "showcase.notTaken": "未选",
   "field.newOption": "新",
   "field.newOptionHint": "本回合使用。",
+  "field.breedingHeldDpTitle": "DP变化暂不生效",
+  "field.breedingHeldDpHint":
+    "养成区的数码宝贝不受效果影响，因此DP为0时不会被消灭。若在效果结束前移到战斗区，DP变化就会生效。",
   "panel.discardedCards": "从手牌弃掉的卡牌",
   "panel.cardsAddedToHand": "加入手牌的卡牌",
   "panel.selectedCards": "已选择的卡牌",

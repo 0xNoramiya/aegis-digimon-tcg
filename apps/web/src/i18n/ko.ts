@@ -1620,6 +1620,7 @@ const interfaceMessages = {
   "overlay.keywords": "키워드",
   "overlay.restrictions": "제한",
   "overlay.heldDp": "{delta} DP (보호 중이라 미적용)",
+  "overlay.heldDpBreeding": "{delta} DP (육성 에어리어라 보류 중)",
   "overlay.granted": "부여",
   "overlay.noKeywords": "적용 중인 키워드 없음",
   "overlay.securityAttackValue": "시큐리티 어택 {value}",
@@ -1991,6 +1992,9 @@ const interfaceMessages = {
   "showcase.notTaken": "선택 안 됨",
   "field.newOption": "신규",
   "field.newOptionHint": "이번 턴에 사용.",
+  "field.breedingHeldDpTitle": "DP 변경 보류 중",
+  "field.breedingHeldDpHint":
+    "육성 에어리어의 디지몬은 효과의 영향을 받지 않으므로 DP 0이 되어도 소멸하지 않습니다. 효과가 끝나기 전에 배틀 에어리어로 이동하면 DP 변경이 적용됩니다.",
   "panel.discardedCards": "패에서 버린 카드",
   "panel.cardsAddedToHand": "패에 추가된 카드",
   "panel.selectedCards": "선택한 카드",

@@ -1379,6 +1379,7 @@ export const en = {
   "overlay.keywords": "Keywords",
   "overlay.restrictions": "Restrictions",
   "overlay.heldDp": "{delta} DP blocked while protected",
+  "overlay.heldDpBreeding": "{delta} DP on hold in the breeding area",
   "overlay.granted": "granted",
   "overlay.noKeywords": "No active keywords",
   "overlay.securityAttackValue": "Security Attack {value}",
@@ -1754,6 +1755,9 @@ export const en = {
   "showcase.notTaken": "Not taken",
   "field.newOption": "New",
   "field.newOptionHint": "Used this turn.",
+  "field.breedingHeldDpTitle": "DP change on hold",
+  "field.breedingHeldDpHint":
+    "Effects don't affect a Digimon in the breeding area, so it isn't deleted at 0 DP. If it moves to the battle area before the effect ends, the DP change applies.",
 
   "panel.discardedCards": "Discarded cards from hand",
   "panel.cardsAddedToHand": "Cards added to hand",
