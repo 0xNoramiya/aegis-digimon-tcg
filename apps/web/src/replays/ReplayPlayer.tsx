@@ -29,6 +29,7 @@ import { ReplayLogCopyButton } from "@/replays/ReplayLogCopyButton";
 import type { DeckListing } from "@/game/decks";
 import type { ReplayPosition } from "@aegis/shared/replays/practice/ReplayPosition";
 import { buildReplayPosition } from "@/replays/practice/buildReplayPosition";
+import { isArenaTypingTarget } from "@/game/input/isArenaTypingTarget";
 
 const emptyDeck = { mainDeck: [], eggDeck: [] };
 const ANNOTATION_SHEET_QUERY = "(width < 600px)";
@@ -81,6 +82,10 @@ export function ReplayPlayer({
         notes: annotations.notes,
       }),
     [annotations.markers, annotations.notes],
+  );
+  const practicePosition = useMemo(
+    () => (onPlayFromHere ? buildReplayPosition({ replay, index: cursor.index, seat: viewerSeat }) : undefined),
+    [onPlayFromHere, replay, cursor.index, viewerSeat],
   );
   const [controlsVisible, setControlsVisible] = useState(true);
   const [controlsInset, setControlsInset] = useState(0);
@@ -286,12 +291,12 @@ export function ReplayPlayer({
   useEffect(() => {
     const shortcut = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
-      if (isTextEntry(event.target)) return;
+      if (deckSeat !== undefined || isArenaTypingTarget(event.target)) return;
       if (event.code === "Space") {
         if (activatesOnSpace(event.target)) return;
         event.preventDefault();
         togglePlay();
-      } else if (event.code === "KeyV") {
+      } else if (event.key.toLowerCase() === "v") {
         event.preventDefault();
         setControlsVisible((visible) => !visible);
       }
@@ -705,10 +710,9 @@ export function ReplayPlayer({
                       variant="secondary"
                       icon={Icons.Play}
                       title={t("replay.playFromHereHint")}
-                      disabled={replay.frames[cursor.index]?.state.gameOver === true}
+                      disabled={practicePosition === undefined}
                       onClick={() => {
-                        const position = buildReplayPosition({ replay, index: cursor.index, seat: viewerSeat });
-                        if (position) onPlayFromHere(position);
+                        if (practicePosition) onPlayFromHere(practicePosition);
                       }}
                     >
                       {t("replay.playFromHere")}
@@ -741,14 +745,11 @@ export function ReplayPlayer({
   );
 }
 
-function isTextEntry(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  return target.isContentEditable || target.closest("input, textarea, select") !== null;
-}
-
 function activatesOnSpace(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
   return (
-    target.closest("button, summary, [role='button'], [role='switch'], [role='slider'], [role='checkbox']") !== null
+    target.closest(
+      "button, summary, [role='button'], [role='switch'], [role='slider'], [role='checkbox'], input[type='checkbox'], input[type='radio']",
+    ) !== null
   );
 }
