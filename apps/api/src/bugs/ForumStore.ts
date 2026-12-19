@@ -20,9 +20,10 @@ import type { AccountStore } from "#api/accounts/AccountStore";
 
 const CLOSED_LIST = CLOSED_FEEDBACK_STATUSES.map((status) => `'${status}'`).join(", ");
 const COLUMNS =
-  "f.id, f.report->>'summary' AS summary, f.report->>'description' AS description, f.report->'cardIds' AS card_ids, f.status, f.final_reply, f.created_at, f.reporter_account_id, f.vote_payout, r.input_count, u.upvotes";
+  "f.id, f.report->>'summary' AS summary, f.report->>'description' AS description, f.report->'cardIds' AS card_ids, f.status, f.final_reply, f.created_at, f.reporter_account_id, f.vote_payout, r.input_count, rf.report_id IS NOT NULL AS has_replay_file, u.upvotes";
 const FROM = `feedback_reports f
   LEFT JOIN feedback_report_replays r ON r.report_id = f.id
+  LEFT JOIN feedback_report_replay_files rf ON rf.report_id = f.id
   LEFT JOIN (SELECT feedback_id, count(*) AS upvotes FROM feedback_votes WHERE verdict = 'yes' GROUP BY feedback_id) u ON u.feedback_id = f.id`;
 
 type Row = {
@@ -36,6 +37,7 @@ type Row = {
   reporter_account_id: string | null;
   vote_payout: ForumVerdict | null;
   input_count: number | null;
+  has_replay_file: boolean;
   upvotes: string | null;
 };
 
@@ -289,7 +291,7 @@ export class ForumStore {
         outcome: row.vote_payout,
         myVote: vote ? { verdict: vote.verdict, reason: vote.reason } : null,
         ownReport: row.reporter_account_id === accountId,
-        hasReplay: row.input_count !== null,
+        hasReplay: row.input_count !== null || row.has_replay_file === true,
         upvotes: this.upvoteOnly ? Number(row.upvotes ?? 0) : null,
       };
     });

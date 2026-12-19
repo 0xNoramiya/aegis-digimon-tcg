@@ -13,6 +13,7 @@ export type NewConnectionDrop = {
   seat: number;
   closeCode: number | undefined;
   droppedAt: number;
+  incidentEligible?: boolean;
 };
 
 type ResolveDropParams = {
@@ -36,8 +37,8 @@ export class ConnectionDropStore {
     await this.removeExpired(drop.droppedAt);
     const { rows } = await this.accounts.pool.query<{ id: string }>(
       `INSERT INTO connection_drops
-         (room_id, match_id, account_id, display_name, seat, server_close_code, dropped_at, outcome)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id`,
+         (room_id, match_id, account_id, display_name, seat, server_close_code, dropped_at, outcome, incident_eligible)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id`,
       [
         drop.roomId,
         drop.matchId,
@@ -47,9 +48,21 @@ export class ConnectionDropStore {
         drop.closeCode ?? null,
         drop.droppedAt,
         ConnectionDropOutcome.PENDING.value,
+        drop.incidentEligible ?? false,
       ],
     );
     return Number(rows[0]!.id);
+  }
+
+  async readIncidentDrops(since: number) {
+    await this.accounts.ensureReady();
+    const { rows } = await this.accounts.pool.query<{ room_id: string; dropped_at: string; offline_ms: number | null }>(
+      `SELECT room_id,dropped_at,offline_ms FROM connection_drops
+       WHERE incident_eligible AND dropped_at >= $1
+       ORDER BY dropped_at,id`,
+      [since],
+    );
+    return rows.map((row) => ({ roomId: row.room_id, droppedAt: Number(row.dropped_at), offlineMs: row.offline_ms }));
   }
 
   async resolveDrop({ id, outcome, resolvedAt }: ResolveDropParams): Promise<void> {

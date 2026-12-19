@@ -1,3 +1,4 @@
+import type { ReplayPosition } from "@aegis/shared/replays/practice/ReplayPosition";
 import { useEffect } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
@@ -184,7 +185,11 @@ it.each([
   },
 );
 
-function renderPlayer(replay: MatchReplay, onCopyDeck?: (deck: DeckListing) => void) {
+function renderPlayer(
+  replay: MatchReplay,
+  onCopyDeck?: (deck: DeckListing) => void,
+  onPlayFromHere?: (position: ReplayPosition) => void,
+) {
   Object.defineProperty(HTMLElement.prototype, "getAnimations", { configurable: true, value: () => [] });
   Object.defineProperty(HTMLElement.prototype, "scrollIntoView", { configurable: true, value: () => undefined });
   vi.stubGlobal(
@@ -196,7 +201,12 @@ function renderPlayer(replay: MatchReplay, onCopyDeck?: (deck: DeckListing) => v
   );
   render(
     <I18nProvider>
-      <ReplayPlayer replay={replay} onClose={vi.fn<() => void>()} onCopyDeck={onCopyDeck} />
+      <ReplayPlayer
+        replay={replay}
+        onClose={vi.fn<() => void>()}
+        onCopyDeck={onCopyDeck}
+        onPlayFromHere={onPlayFromHere}
+      />
     </I18nProvider>,
   );
 }
@@ -262,6 +272,18 @@ it("offers no deck copy when the replay is opened without a deck library", () =>
   expect(screen.queryByRole("button", { name: "Copy to edit" })).toBeNull();
 });
 
+it("offers to play from the current position only when both decklists are known", () => {
+  const onPlayFromHere = vi.fn<(position: ReplayPosition) => void>();
+  const deck = { deckName: "Starter", mainDeck: ["BT1-010"], eggDeck: [] };
+  renderPlayer({ ...buildReplay(), decks: [deck, null] }, undefined, onPlayFromHere);
+  expect(screen.queryByRole("button", { name: "Play from here" })).toBeNull();
+  cleanup();
+
+  renderPlayer({ ...buildReplay(), decks: [deck, deck] }, undefined, onPlayFromHere);
+  fireEvent.click(screen.getByRole("button", { name: "Play from here" }));
+  expect(onPlayFromHere).toHaveBeenCalledWith(expect.objectContaining({ seats: expect.any(Array) }));
+});
+
 it("copies the action history as plain text", async () => {
   const writeText = vi.fn<(text: string) => Promise<void>>().mockResolvedValue();
   vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
@@ -294,4 +316,28 @@ it("accepts spectator replays with or without recorded hands", () => {
   expect(validateReplay({ ...spectator, visibleHandSeats: [] })).toBe(true);
   expect(validateReplay({ ...spectator, visibleHandSeats: [0, 1] })).toBe(true);
   expect(validateReplay({ ...spectator, visibleHandSeats: [1, 1] })).toBe(false);
+});
+
+it("plays and pauses with Space and toggles the controls with V", () => {
+  renderPlayer(buildReplay());
+  fireEvent.keyDown(document.body, { key: " ", code: "Space" });
+  expect(screen.getByRole("button", { name: "Pause" }).getAttribute("aria-pressed")).toBe("true");
+  fireEvent.keyDown(document.body, { key: " ", code: "Space" });
+  expect(screen.getByRole("button", { name: "Play" }).getAttribute("aria-pressed")).toBe("false");
+  fireEvent.keyDown(document.body, { key: "v", code: "KeyV" });
+  expect(screen.queryByRole("button", { name: "Play" })).toBeNull();
+  fireEvent.keyDown(document.body, { key: "v", code: "KeyV" });
+  expect(screen.getByRole("button", { name: "Play" })).toBeTruthy();
+});
+
+it("leaves replay shortcuts to text fields and focused buttons", () => {
+  renderPlayer(buildReplay());
+  const field = document.createElement("input");
+  document.body.append(field);
+  fireEvent.keyDown(field, { key: "v", code: "KeyV" });
+  fireEvent.keyDown(field, { key: " ", code: "Space" });
+  expect(screen.getByRole("button", { name: "Play" }).getAttribute("aria-pressed")).toBe("false");
+  field.remove();
+  fireEvent.keyDown(screen.getByRole("button", { name: "Play" }), { key: " ", code: "Space" });
+  expect(screen.getByRole("button", { name: "Play" }).getAttribute("aria-pressed")).toBe("false");
 });

@@ -404,7 +404,7 @@ export type ServerEvent =
       /** Identity-free movement of face-down deck cards under a field permanent. */
       deckToUnder?: { seat: Seat; permanentId: string; count: number };
       /** The field permanent whose digivolution cards received these cards. */
-      placedUnder?: { permanentId: string };
+      placedUnder?: { permanentId: string; revealedUnderTamer?: true };
       /** Actual deleted field cards, captured before removal; excludes their supporting cards. */
       deletedPermanents?: {
         permanentId: string;
@@ -497,6 +497,7 @@ export type ServerEvent =
        */
       cardIds?: string[];
       artIds?: string[];
+      ownerOnlyCardIds?: string[];
       /**
        * The seat whose zone the movement is about, when the event names one: the stack
        * the cards left (with `cardIds`, an effect trashing security cards) or the stack
@@ -737,6 +738,7 @@ export interface DecisionRequest {
     max?: number; // selection count bounds
     maxTotalPlayCost?: number; // summed printed play-cost budget for multi-card selections
     allowedTargetCombinations?: string[][];
+    canReturnToConfirmation?: boolean;
     maxTotalDP?: number; // summed live-DP budget for aggregate permanent selections
     differentColors?: boolean; // prevent selecting cards that share a color with an already-picked card
     distinctCardIds?: boolean; // prevent selecting multiple instances with the same card number
@@ -834,7 +836,8 @@ export interface DecisionRequest {
     /** Public board permanents already selected by the effect that opened this follow-up decision. */
     affectedPermanentIds?: string[];
     /** Client-translated prompt text; `digivolveHost` asks which card an effect digivolves, `armorPurge` asks whether to trash the top card to prevent a deletion. */
-    promptKey?: "activateBlitz" | "armorPurge" | "attackAlreadyResolving" | "digivolveHost";
+    promptKey?: "activateBlitz" | "armorPurge" | "attackAlreadyResolving" | "digivolveHost" | "linkRecipient";
+    linkCard?: { cardId: string; position: number; total: number };
     /**
      * Why the engine is asking. `"cost"` means the selection IS the payment of a cost the
      * resolving clause charges, so declining it (an empty selection on a `min: 0` request)

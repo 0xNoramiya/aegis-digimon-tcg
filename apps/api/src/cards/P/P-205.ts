@@ -59,22 +59,20 @@ const compiled: CompiledCard = {
         {
           effectTextPart:
             "By deleting 1 of your play cost 7 or lower Digimon, you may play 1 Digimon card with [Kimeramon] or [Millenniummon]\u00a0in its name from your trash with the play cost reduced by 3.",
-          kind: "Delete",
-          target: {
-            filter: {
-              controller: "mine",
-              kind: ["Digimon"],
-              playCostLte: 7,
-            },
-            count: 1,
-          },
-          optional: true,
-          abortOnDecline: true,
-        },
-        {
-          effectTextPart:
-            "By deleting 1 of your play cost 7 or lower Digimon, you may play 1 Digimon card with [Kimeramon] or [Millenniummon]\u00a0in its name from your trash with the play cost reduced by 3.",
           kind: "PlayWithoutCost",
+          cost: {
+            kind: "deleteOwn",
+            raw: "By deleting 1 of your play cost 7 or lower Digimon",
+            target: {
+              filter: {
+                controller: "mine",
+                kind: ["Digimon"],
+                playCostLte: 7,
+              },
+              count: 1,
+            },
+          },
+          abortOnDecline: true,
           target: {
             filter: {
               controller: "mine",

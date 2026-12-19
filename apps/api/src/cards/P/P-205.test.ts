@@ -45,9 +45,12 @@ describe("P-205 Insane Synthetic Monster", () => {
     ).toMatchObject({
       keywords: [{ keyword: "Delay" }],
       actions: [
-        { kind: "Delete", target: { count: 1, filter: { controller: "mine", kind: ["Digimon"], playCostLte: 7 } } },
         {
           kind: "PlayWithoutCost",
+          cost: {
+            kind: "deleteOwn",
+            target: { count: 1, filter: { controller: "mine", kind: ["Digimon"], playCostLte: 7 } },
+          },
           from: ["trash"],
           payCost: true,
           reduceCostBy: 3,
@@ -110,6 +113,33 @@ describe("P-205 Insane Synthetic Monster", () => {
       s.state.players[0]!.battleArea.some((permanent) => permanent.topCard.instanceId === s.inst("option").instanceId),
     ).toBe(true);
     expect(s.state.players[0]!.trash).toHaveLength(2);
+  });
+
+  it("does not play from trash without a Digimon to delete", async () => {
+    const s = setupEngine(
+      {
+        0: {
+          battleArea: [{ card: "P-205", as: "option" }],
+          trash: [{ card: "BT2-077", as: "kimeramon" }],
+        },
+      },
+      { autoAcceptOptional: true, autoSelectCards: true },
+    );
+    s.state.memory = 20;
+    await s.ready();
+    const source = s.perm("option");
+    const delay = (
+      observe(s.engine).activatableEffects(source) as Array<{ effectKey: string; description?: string }>
+    ).find((entry) => /delay/i.test(entry.description ?? ""));
+    if (delay) {
+      s.engine.applyIntent(0, {
+        type: "activateEffect",
+        sourceInstanceId: source.topCard.instanceId,
+        effectKey: delay.effectKey,
+      });
+      await settle();
+    }
+    expect(s.state.players[0]!.trash.map((card) => card.cardId)).toContain("BT2-077");
   });
 
   it("activates Delay to delete a low-cost Digimon and play Millenniummon from trash", async () => {

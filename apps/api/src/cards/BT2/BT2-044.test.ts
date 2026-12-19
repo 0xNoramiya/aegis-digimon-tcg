@@ -1,9 +1,14 @@
 import type { PlayerState } from "@aegis/shared";
 import { describe, expect, it } from "vitest";
+import { getCardDefinition } from "@aegis/shared/cards/registry";
 import { setupEngine, settle } from "../../engine/testkit/harness.js";
 import "./BT2-044.js";
 
 describe("BT2-044 Tyrannomon", () => {
+  it("shows the printed level 5 wording while Q1017 allows lower levels", () => {
+    expect(getCardDefinition("BT2-044")!.effectText).toContain("Add 1 level 5 Digimon card and 1 green Tamer card");
+  });
+
   it("adds a level 5 Digimon and green Tamer from three revealed cards", async () => {
     const s = setupEngine(
       {

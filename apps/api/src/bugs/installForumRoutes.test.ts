@@ -1,8 +1,10 @@
 import type { AddressInfo } from "node:net";
+import { gunzipSync, gzipSync } from "node:zlib";
 import express from "express";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { ForumDetail, ForumPage, ForumSummary } from "@aegis/shared/feedback/Forum";
 import type { OwnFeedbackPage } from "@aegis/shared/feedback/types";
+import { REPLAY_FORMAT_VERSION } from "@aegis/shared/replays";
 import { AccountStore } from "#api/accounts/AccountStore";
 import { installAccountRoutes } from "#api/accounts/routes";
 import { createMemoryPool } from "#api/db/memoryPool.fixture";
@@ -273,6 +275,35 @@ describe("forum routes", () => {
     const detail = await json<ForumDetail>(await call("GET", `/feedback/bugs/${id}`, harness.believer));
     expect(detail.hasReplay).toBe(false);
     expect((await call("GET", `/feedback/bugs/${id}/replay`, harness.believer)).status).toBe(404);
+  });
+
+  it("offers the reporter's attached match without player names", async () => {
+    const id = await report("Attached match");
+    const archive = gzipSync(
+      JSON.stringify({
+        format: "aegis-replay",
+        version: REPLAY_FORMAT_VERSION,
+        id: "match",
+        viewerSeat: 0,
+        players: ["Kai", "Rival"],
+        frames: [{ atMs: 0, state: { players: [{ displayName: "Kai" }, { displayName: "Rival" }] }, events: [] }],
+      }),
+    );
+    const attached = await fetch(`${harness.url}/bug-reports/${id}/replay-file`, {
+      method: "PUT",
+      headers: { Cookie: harness.reporter, "Content-Type": "application/octet-stream" },
+      body: new Uint8Array(archive),
+    });
+    expect(attached.status).toBe(204);
+
+    const detail = await json<ForumDetail>(await call("GET", `/feedback/bugs/${id}`, harness.believer));
+    expect(detail.hasReplay).toBe(true);
+    const response = await call("GET", `/feedback/bugs/${id}/replay`, harness.believer);
+    expect(response.status).toBe(200);
+    const text = gunzipSync(Buffer.from(await response.arrayBuffer())).toString();
+    expect(JSON.parse(text).players).toEqual(["Seat 1", "Seat 2"]);
+    expect(text).not.toContain("Kai");
+    expect(text).not.toContain("Rival");
   });
 
   it("runs an ideas board of upvotes for improvements, sorted by upvotes and paying no coins", async () => {

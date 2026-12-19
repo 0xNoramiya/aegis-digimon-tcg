@@ -2,6 +2,7 @@ import { useManualSignalNarration } from "@/game/manual/useManualSignalNarration
 import { Phase } from "@aegis/shared/schema/enums";
 import { CardMovePosition } from "@aegis/shared/protocol/CardMovePosition";
 import { createDiscardedSourceResolution } from "./match/present/announcements";
+import { createRevealShowcaseHold } from "./match/present/createRevealShowcaseHold";
 import { createDiscardedSourcePanels } from "./match/narration/presentableNarration";
 /* Everything the board plays back at the player because the server said
    something happened: sounds, info panels, the attack call-out and target arrow, the
@@ -134,6 +135,7 @@ export function useMatchCues({
   state,
   snapshots,
   viewerSeat,
+  spectating = false,
   mulliganOpen,
   decisionPending = false,
   collapseNarration = false,
@@ -155,6 +157,7 @@ export function useMatchCues({
   state: GameState | undefined;
   snapshots?: readonly StateSnapshot[];
   viewerSeat: Seat;
+  spectating?: boolean;
   /** The opening hand and a mulligan redeal are dealt, not drawn. */
   mulliganOpen: boolean;
   /**
@@ -444,6 +447,8 @@ export function useMatchCues({
   const [drawBursts, setDrawBursts] = useState<readonly DrawBurst[]>([]);
   const [zoneShowcase, setZoneShowcase] = useState<ZoneShowcase | null>(null);
   const [revealShowcase, setRevealShowcase] = useState<RevealShowcase | null>(null);
+  const [revealShowcaseHold] = useState(() => createRevealShowcaseHold(setRevealShowcase));
+  const { clear: clearRevealShowcase, hold: holdRevealShowcase } = revealShowcaseHold;
   const [permanentBursts, setPermanentBursts] = useState<ReadonlyMap<string, PermanentBurst>>(new Map());
   const [pendingPermanentIds, setPendingPermanentIds] = useState<ReadonlySet<string>>(new Set());
   const [phaseBanner, setPhaseBanner] = useState<PhaseBanner | null>(null);
@@ -964,6 +969,7 @@ export function useMatchCues({
       effectSequence,
       batchOf,
       viewerSeat,
+      spectating,
       state,
       snapshots: snapshots ?? [],
       anchors,
@@ -1048,6 +1054,7 @@ export function useMatchCues({
       setPendingPermanentIds,
       setZoneShowcase,
       setRevealShowcase,
+      clearRevealShowcase,
       setPermanentBursts,
       setEffectSources,
       setDeckRiffles,
@@ -1657,6 +1664,7 @@ export function useMatchCues({
     deleteBursts,
     zoneShowcase,
     revealShowcase,
+    holdRevealShowcase,
     permanentBursts,
     pendingPermanentIds,
     effectSources,

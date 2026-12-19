@@ -133,44 +133,6 @@ body:has(.decision-overlay--selection) .narration-slot {
   flex: 1 1 auto;
 }
 
-/* A portrait tablet is already too narrow for the three long selection actions
-   in one row. Share a row between the secondary exits, then keep the commit action
-   dominant on the final row without abbreviating their labels. */
-@media (width < 768px) {
-  .decision-overlay__footer--selection {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--ds-space-2);
-  }
-
-  .decision-overlay__footer--selection > .aegis-button:last-child {
-    grid-column: 1 / -1;
-  }
-
-  /* A mandatory selection has no None action. Let its only secondary action use
-     the whole row instead of leaving an unexplained empty half. */
-  .decision-overlay__footer--selection > .aegis-button:first-child:nth-last-child(2) {
-    grid-column: 1 / -1;
-  }
-
-  .decision-overlay__footer--selection > .aegis-button {
-    width: 100%;
-    min-height: 48px;
-    padding-inline: var(--ds-space-3);
-    white-space: normal;
-  }
-}
-
-@media (width < 420px) {
-  .decision-overlay__footer--selection {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .decision-overlay__footer--selection > .aegis-button {
-    grid-column: 1;
-  }
-}
-
 .decision-overlay--selection .decision-overlay__selection {
   min-height: 0;
   overflow-y: auto;
@@ -674,15 +636,6 @@ body:has(.decision-overlay--selection) .narration-slot {
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  /* Both actions share one thumb-reach row so the list keeps the height. */
-  .decision-overlay--resolution-plan .trigger-chooser__footer {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: var(--ds-space-2);
-  }
-  .decision-overlay--resolution-plan .trigger-chooser__status {
-    grid-column: 1 / -1;
-  }
   .decision-overlay--resolution-plan .trigger-chooser__status-hint {
     display: none;
   }
@@ -691,18 +644,6 @@ body:has(.decision-overlay--selection) .narration-slot {
   }
 }
 @media (width < 640px) {
-  .game-modal__panel.effect-prompt-family.decision-overlay--resolution-plan[data-prompt-surface]
-    .trigger-chooser__footer
-    > .aegis-button {
-    min-height: var(--ds-touch-target);
-    padding: var(--ds-space-2) var(--ds-space-3);
-    font-size: var(--ds-text-sm);
-  }
-  .game-modal__panel.effect-prompt-family.decision-overlay--resolution-plan[data-prompt-surface]
-    .trigger-chooser__footer
-    > .decision-overlay__view-board {
-    white-space: nowrap;
-  }
   .game-modal__panel.effect-prompt-family.decision-overlay--resolution-plan[data-prompt-surface]
     .trigger-chooser__status {
     flex-wrap: wrap;
@@ -729,20 +670,6 @@ body:has(.decision-overlay--selection) .narration-slot {
     min-height: 36px;
   }
 }
-@media (width >= 380px) and (width < 640px) {
-  .game-modal__panel.effect-prompt-family.decision-overlay--resolution-plan[data-prompt-surface]
-    .trigger-chooser__footer
-    > .aegis-button {
-    padding-inline: var(--ds-space-2);
-    white-space: nowrap;
-  }
-  .game-modal__panel.effect-prompt-family.decision-overlay--resolution-plan[data-prompt-surface]
-    .trigger-chooser__footer
-    > .aegis-button:last-child
-    > svg {
-    display: none;
-  }
-}
 @media (width < 600px) and (orientation: portrait) {
   .game-modal__panel.decision-overlay--trigger-chooser.decision-overlay--resolution-plan {
     max-height: min(74dvh, calc(100dvh - 2 * var(--ds-space-3))) !important;
@@ -765,13 +692,6 @@ body:has(.decision-overlay--selection) .narration-slot {
     width: 48px !important;
     height: auto !important;
     aspect-ratio: 5 / 7;
-  }
-  .decision-overlay--resolution-plan .trigger-chooser__footer {
-    flex-wrap: nowrap;
-  }
-  .decision-overlay--resolution-plan .trigger-chooser__status {
-    order: 0;
-    flex: 1 1 auto;
   }
 }
 .trigger-chooser__status {
@@ -853,10 +773,6 @@ body:has(.decision-overlay--selection) .narration-slot {
   .decision-overlay--trigger-chooser {
     max-height: calc(100dvh - 2 * var(--ds-space-3));
   }
-  .trigger-chooser__footer {
-    flex-direction: column;
-    align-items: stretch;
-  }
 }
 
 /* Portrait phones: the generic bottom sheet (86dvh) hid the whole board behind the
@@ -883,10 +799,6 @@ body:has(.decision-overlay--selection) .narration-slot {
   }
   .decision-overlay--trigger-chooser .trigger-chooser__preset-option {
     min-height: 32px;
-  }
-  .decision-overlay--trigger-chooser .trigger-chooser__footer {
-    gap: var(--ds-space-2);
-    padding-top: var(--ds-space-2);
   }
 }
 

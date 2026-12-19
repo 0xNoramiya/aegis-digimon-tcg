@@ -311,6 +311,8 @@ const PICK_DECLINABLE_AFTER_YES: ReadonlySet<Action["kind"]> = new Set([
   "Digivolve",
   "Link",
   "SelectBind",
+  "RedirectAttack",
+  "Attack",
 ]);
 
 /**
@@ -516,6 +518,8 @@ function optionalDigivolveImpossibleAfterCost(ctx: EffectContext, action: Action
 
 async function runActionInner(ctx: EffectContext, action: Action): Promise<boolean> {
   let acceptedBeforeItsPick = false;
+  let acceptedWithoutCost = false;
+  const activationChosenBeforeAction = ctx.oncePerTurnActivationChosen === true;
   const paysCostFirst = paysProcessingCostBeforeOptional(action);
   // A placement tally is scoped to this action's current resolution.  In particular, a
   // declined/blocked optional placement must overwrite a prior activation's count rather
@@ -1247,8 +1251,7 @@ async function runActionInner(ctx: EffectContext, action: Action): Promise<boole
     // a decline skip the cost too. The pay-then-ask block further down raises the payload prompt
     // once the cost is spent.
     if (!costUnpayable && !costAsksThisAction && !costOptionsAskThisAction && !targetAsksThisAction && !paysCostFirst) {
-      const chooser =
-        action.kind === "Delete" && action.target.chooser === "opponent" ? requireOpponentAsk(ctx) : ctx.ask;
+      const chooser = getOptionalChooser({ ctx, action });
       const predecided = ctx.predecidedOptionalActions?.get(action);
       const modalChoices =
         predecided === undefined && action.kind === "Modal" ? declinableModalChoices(ctx, action) : undefined;
@@ -1290,6 +1293,7 @@ async function runActionInner(ctx: EffectContext, action: Action): Promise<boole
         payableActionCost === undefined &&
         additionalCost === undefined &&
         additionalCosts.length === 0;
+      acceptedWithoutCost = acceptedBeforeItsPick;
       if (action.kind !== "SelectBind" || action.preserveOncePerTurnOnDecline !== true) {
         markActivationChosen(ctx);
       }
@@ -1467,7 +1471,7 @@ async function runActionInner(ctx: EffectContext, action: Action): Promise<boole
     }
     const yes =
       ctx.predecidedOptionalActions?.get(action) ??
-      (await ctx.ask.optional(
+      (await getOptionalChooser({ ctx, action }).optional(
         {
           ...ctx,
           activeEffectTextPart: ctx.activeEffectText,
@@ -1566,13 +1570,16 @@ async function runActionInner(ctx: EffectContext, action: Action): Promise<boole
   }
 
   ctx.pickingAcceptedOptional =
-    acceptedBeforeItsPick && PICK_DECLINABLE_AFTER_YES.has(action.kind) && targetsOneCard(action);
+    acceptedBeforeItsPick &&
+    PICK_DECLINABLE_AFTER_YES.has(action.kind) &&
+    targetsOneCard(action) &&
+    !(action.kind === "RedirectAttack" && action.includePlayer === true);
 
-  if (targetAsksThisAction) {
-    // An empty pool raises no question. It must preserve the optional use just
-    // like an explicit empty answer; a chosen target clears this receipt.
-    markActivationDeclined(ctx);
-    ctx.selectingOptionalTarget = true;
+  if (targetAsksThisAction || (acceptedWithoutCost && ctx.pickingAcceptedOptional)) {
+    if (targetAsksThisAction) {
+      markActivationDeclined(ctx);
+      ctx.selectingOptionalTarget = true;
+    }
     const originalAsk = ctx.ask;
     const originalAction = action;
     let answered = false;
@@ -1582,6 +1589,7 @@ async function runActionInner(ctx: EffectContext, action: Action): Promise<boole
         if (selected.length > 0) markActivationChosen(ctx);
         else {
           ctx.lastEffectActed = false;
+          ctx.oncePerTurnActivationChosen = activationChosenBeforeAction;
           markActivationDeclined(ctx);
         }
       }
@@ -1773,6 +1781,12 @@ function asksIndependentlyOfYesPreset(ctx: EffectContext, action: Action): boole
   return (
     action.kind === "CostGatedBlock" && ctx.presetOptionalAnswer === true && ctx.oncePerTurnActivationChosen === true
   );
+}
+
+type OptionalChooserParams = { ctx: EffectContext; action: Action };
+
+function getOptionalChooser({ ctx, action }: OptionalChooserParams) {
+  return action.kind === "Delete" && action.target.chooser === "opponent" ? requireOpponentAsk(ctx) : ctx.ask;
 }
 
 type AskOptionalWithPrintedCostParams = {

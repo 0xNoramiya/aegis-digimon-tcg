@@ -188,7 +188,7 @@ describe.each(PHONE_VIEWPORTS)("long prompts on a phone at $name", (viewport) =>
       panel,
       scroller: list,
       answer: within(panel).getByRole("button", { name: /resolve next effect/i }),
-      footerSelector: ".trigger-chooser__footer",
+      footerSelector: ".decision-action-bar",
       viewport,
     });
     // An option that may shrink is crushed to a sliver instead of making the list scroll.
@@ -231,7 +231,7 @@ describe.each(PHONE_VIEWPORTS)("long prompts on a phone at $name", (viewport) =>
       panel,
       scroller: panel.querySelector<HTMLElement>(".trigger-chooser")!,
       answer: within(panel).getByRole("button", { name: /resolve next effect/i }),
-      footerSelector: ".trigger-chooser__footer",
+      footerSelector: ".decision-action-bar",
       viewport,
     });
   });
@@ -257,7 +257,7 @@ describe.each(PHONE_VIEWPORTS)("long prompts on a phone at $name", (viewport) =>
       panel,
       scroller: panel.querySelector<HTMLElement>(".decision-overlay__selection")!,
       answer: within(panel).getByRole("button", { name: /confirm target/i }),
-      footerSelector: ".decision-overlay__footer",
+      footerSelector: ".decision-action-bar",
       viewport,
     });
   });
@@ -300,7 +300,7 @@ describe.each(PHONE_VIEWPORTS)("long prompts on a phone at $name", (viewport) =>
         panel,
         scroller: selection,
         answer,
-        footerSelector: ".decision-overlay__footer",
+        footerSelector: ".decision-action-bar",
         viewport,
       });
     }

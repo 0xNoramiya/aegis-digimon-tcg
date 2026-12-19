@@ -912,7 +912,7 @@ describe("AegisRoom combat windows", () => {
       vi.useRealTimers();
     });
 
-    function droppedMatch() {
+    function droppedMatch(code: number = CloseCode.ABNORMAL_CLOSURE) {
       vi.useFakeTimers();
       const room = makeRoom();
       const [, dropped] = joinBothSeats(room);
@@ -936,9 +936,21 @@ describe("AegisRoom combat windows", () => {
         room.clock.tick();
         await vi.advanceTimersByTimeAsync(0);
       };
-      const departure = room.onLeave(dropped, CloseCode.ABNORMAL_CLOSURE);
+      const departure = room.onLeave(dropped, code);
       return { room, dropped, departure, elapse, reconnect: (client: Client) => resolve(client) };
     }
+
+    it("gives a departing page 15 seconds to return before awarding the opponent the win", async () => {
+      const { room, departure, elapse } = droppedMatch(4412);
+      await elapse(0);
+      expect(room.state.players[1]!.reconnectGraceSeconds).toBe(15);
+      await elapse(14_999);
+      expect(room.state.gameOver).toBe(false);
+      await elapse(1);
+      await departure;
+      expect(room.state.gameOver).toBe(true);
+      expect(room.state.winnerSeat).toBe(0);
+    });
 
     it("#5257 grants 60 seconds to reconnect and awards the connected opponent the win on expiry", async () => {
       const { room, dropped, departure, elapse } = droppedMatch();
@@ -946,6 +958,7 @@ describe("AegisRoom combat windows", () => {
       expect(room.allowReconnection).toHaveBeenCalledWith(dropped, "manual");
       expect(room.state.players[1]!.connected).toBe(false);
 
+      expect(room.state.players[1]!.reconnectGraceSeconds).toBe(60);
       await elapse(59_999);
       expect(room.state.gameOver).toBe(false);
       await elapse(1);
@@ -1056,6 +1069,25 @@ describe("AegisRoom combat windows", () => {
   function emitToRoom(room: AegisRoom, event: ServerEvent): void {
     (room as unknown as { engine: { hooks: { emit: (e: ServerEvent) => void } } }).engine.hooks.emit(event);
   }
+
+  it("re-sends how the match ended to a seat that reconnects after it ended", () => {
+    const room = makeRoom();
+    const [a] = joinBothSeats(room);
+    emitToRoom(room, { kind: "gameOver", result: { outcome: "win", winnerSeat: 1 }, reason: "timeout" });
+    vi.mocked(a.send).mockClear();
+
+    (room as unknown as { resendOpenPrompts: (c: Client, s: number) => void }).resendOpenPrompts.call(room, a, 0);
+
+    const sent = (a.send as unknown as { mock: { calls: [string, ServerEvent][] } }).mock.calls
+      .filter(([channel, event]) => channel === EVENT_CHANNEL && event.kind !== "batchClosed")
+      .map(([, event]) => event.kind);
+    expect(sent).toEqual(["gameOver", "finalReveal"]);
+    expect(
+      (a.send as unknown as { mock: { calls: [string, ServerEvent][] } }).mock.calls.find(
+        ([, event]) => event.kind === "gameOver",
+      )?.[1],
+    ).toMatchObject({ reason: "timeout", result: { outcome: "win", winnerSeat: 1 } });
+  });
 
   const REVEAL: ServerEvent = {
     kind: "securityRevealed",

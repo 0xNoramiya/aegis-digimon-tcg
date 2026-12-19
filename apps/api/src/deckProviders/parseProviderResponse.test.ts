@@ -28,6 +28,21 @@ describe("provider deck conversion", () => {
     expect(result.mainDeck).toBeNull();
     expect(result.legality).toBeNull();
   });
+  it("reads three-digit starter and egg deck codes as the matching cards", () => {
+    const result = parseProviderResponse({
+      body: {
+        ...row,
+        decklist: {
+          ...row.decklist,
+          digimon: [{ card_id: "SD01-002", count: 2 }],
+          options: [{ card_id: "ED01-009", count: 1 }],
+        },
+      },
+      kind: "detail",
+    }) as ProviderDetail;
+    expect(result.mainDeck).toEqual(["SD01-02", "SD01-02", "ED01-09"]);
+    expect(result.legality?.unknownCards).toEqual([]);
+  });
   it("rejects malformed quantities and reports unknown cards", () => {
     expect(() =>
       parseProviderResponse({

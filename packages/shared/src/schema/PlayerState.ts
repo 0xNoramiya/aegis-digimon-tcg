@@ -1,9 +1,10 @@
+import { RECONNECT_GRACE_SECONDS } from "#shared/protocol/messages";
 import { Schema, ArraySchema, type, view } from "@colyseus/schema";
 import { CardInstance } from "./CardInstance.js";
 import { Permanent } from "./Permanent.js";
 import type { EffectDuration, Seat } from "./enums.js";
-import { PRIVATE_VIEW_TAG, PLAYER_IDENTITY_VIEW_TAG } from "./viewTags.js";
-export { PRIVATE_VIEW_TAG } from "./viewTags.js";
+import { HAND_VIEW_TAG, PRIVATE_VIEW_TAG, PLAYER_IDENTITY_VIEW_TAG } from "./viewTags.js";
+export { HAND_VIEW_TAG, PRIVATE_VIEW_TAG } from "./viewTags.js";
 
 /** Public summary of a rule affecting current and future field entrants. */
 export interface FieldEffectView {
@@ -87,7 +88,7 @@ export class PlayerState extends Schema {
   // engine/state/visibility.ts grants that only for a face-up security card.
   @view(HIDDEN_ZONE_VIEW_TAG) @type([CardInstance]) deck = new ArraySchema<CardInstance>();
   @view(HIDDEN_ZONE_VIEW_TAG) @type([CardInstance]) eggDeck = new ArraySchema<CardInstance>();
-  @view(PRIVATE_VIEW_TAG) @type([CardInstance]) hand = new ArraySchema<CardInstance>();
+  @view(HAND_VIEW_TAG) @type([CardInstance]) hand = new ArraySchema<CardInstance>();
   // security is private by default; securityView publishes a position-preserving projection
   // with identities populated only for face-up cards (engine/state/visibility.ts).
   @view(PRIVATE_VIEW_TAG) @type([CardInstance]) security = new ArraySchema<CardInstance>(); // [0] = top of stack
@@ -149,4 +150,5 @@ export class PlayerState extends Schema {
   @view(PRIVATE_VIEW_TAG) @type("string") manualInspectionJson = "[]";
   @view(PLAYER_IDENTITY_VIEW_TAG) @type("string") equippedRankedTier = "";
   @view(PLAYER_IDENTITY_VIEW_TAG) @type("string") avatarUrl = "";
+  @type("uint8") reconnectGraceSeconds: number = RECONNECT_GRACE_SECONDS;
 }

@@ -14,6 +14,7 @@ import type { DecisionCandidate } from "./decisionTypes";
 import { playCostBudgetAllowsCandidate } from "./decisionPlayCost";
 import { dpBudgetAllowsCandidate } from "./decisionDpBudget";
 import { DecisionScrollRow } from "@/game/overlay/choice/DecisionScrollRow";
+import { compareCardIdsByLevel } from "@/game/overlay/viewer/compareCardIdsByLevel";
 import { compareCardIdsByName } from "@/game/overlay/viewer/compareCardIdsByName";
 import { useFieldReferenceVisible } from "@/design/fieldReference/useFieldReferenceVisible";
 import { formatFieldReference } from "@/design/fieldReference/formatFieldReference";
@@ -74,13 +75,12 @@ export function DecisionCandidateGrid({
           .map((cand, index) => [cand.instanceId, index]),
       ),
   );
-  const [trashSort, setTrashSort] = useState<"recent" | "name">("recent");
+  const [trashSort, setTrashSort] = useState<TrashSort>("recent");
   const rankOf = (cand: DecisionCandidate) => openingRanks.get(cand.instanceId) ?? openingRanks.size;
   const zoneGroups = candidateZoneGroups(candidates).map((group) => ({
     ...group,
     items: [...group.items].sort(
-      (a, b) =>
-        (trashSort === "name" && isTrashZone(group.zone) ? compareCandidateNames(a, b) : 0) || rankOf(a) - rankOf(b),
+      (a, b) => (isTrashZone(group.zone) ? compareCandidatesBy(trashSort, a, b) : 0) || rankOf(a) - rankOf(b),
     ),
   }));
   const sortsTrash = zoneGroups.some(
@@ -160,9 +160,10 @@ export function DecisionCandidateGrid({
       {sortsTrash ? (
         <label className="trash-viewer__sort" style={{ marginBottom: 10 }}>
           {t("overlay.trashSort")}
-          <select value={trashSort} onChange={(event) => setTrashSort(event.target.value as "recent" | "name")}>
+          <select value={trashSort} onChange={(event) => setTrashSort(event.target.value as TrashSort)}>
             <option value="recent">{t("overlay.trashSortRecent")}</option>
             <option value="name">{t("overlay.trashSortName")}</option>
+            <option value="level">{t("overlay.trashSortLevel")}</option>
           </select>
         </label>
       ) : null}
@@ -377,9 +378,14 @@ function compareTrashRecency(first: DecisionCandidate, second: DecisionCandidate
   return second.trashPosition - first.trashPosition;
 }
 
-function compareCandidateNames(first: DecisionCandidate, second: DecisionCandidate): number {
+type TrashSort = "recent" | "name" | "level";
+
+function compareCandidatesBy(sort: TrashSort, first: DecisionCandidate, second: DecisionCandidate): number {
+  if (sort === "recent") return 0;
   if (!first.cardId || !second.cardId) return Number(!first.cardId) - Number(!second.cardId);
-  return compareCardIdsByName(first.cardId, second.cardId);
+  return sort === "name"
+    ? compareCardIdsByName(first.cardId, second.cardId)
+    : compareCardIdsByLevel(first.cardId, second.cardId);
 }
 
 /** Candidates split by the zone they sit in, each zone keeping the order it arrived in. */

@@ -31,10 +31,17 @@ import { PlaytestAdminPanel } from "@/bugs/PlaytestAdminPanel";
 import { ReportedDecksPanel } from "@/bugs/ReportedDecksPanel";
 import { ReportedTournamentsPanel } from "@/bugs/ReportedTournamentsPanel";
 import { pathForRoute } from "@/routes";
+import { forumApi } from "@/bugs/forumClient";
 import { ReplayFileButton } from "@/bugs/ReplayFileButton";
 import { ReplayViewer } from "@/replays/ReplayViewer";
 import type { MatchReplay } from "@aegis/shared";
 import "@/bugs/feedbackScreen.css";
+
+const RECORDED_REPLAY_LABELS = {
+  watch: "bugForum.watchReplay",
+  loading: "bugForum.loadingReplay",
+  unavailable: "bugForum.replayUnavailable",
+} as const;
 
 const ATTACHED_REPLAY_LABELS = {
   watch: "feedback.replayFile.watch",
@@ -415,6 +422,13 @@ function FeedbackDetailPanel({
         ) : null}
       </header>
       <p className="feedback-detail__description">{report.description}</p>
+      {detail.hasReplay && report.kind === "bug" ? (
+        <ReplayFileButton
+          load={() => forumApi(ForumBoard.BUGS.value).replay(detail.id)}
+          onOpen={setReplay}
+          labels={RECORDED_REPLAY_LABELS}
+        />
+      ) : null}
       {detail.hasReplayFile ? (
         <ReplayFileButton
           load={() => getFeedbackReplayFile(detail.id)}

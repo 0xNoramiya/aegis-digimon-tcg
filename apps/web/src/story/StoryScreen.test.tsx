@@ -13,11 +13,17 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
-function renderStory(initialBattleId?: string) {
-  const start = vi.fn<(battleId: string) => void>();
+function renderStory(initialBattleId?: string, decks: readonly { id: string; name: string }[] = []) {
+  const start = vi.fn<(battleId: string, deckId?: string) => void>();
   render(
     <I18nProvider>
-      <StoryScreen signedIn={false} onSignIn={vi.fn<() => void>()} onStart={start} initialBattleId={initialBattleId} />
+      <StoryScreen
+        signedIn={false}
+        decks={decks}
+        onSignIn={vi.fn<() => void>()}
+        onStart={start}
+        initialBattleId={initialBattleId}
+      />
     </I18nProvider>,
   );
   return start;
@@ -76,6 +82,7 @@ it("opens every World 2 encounter as a battle without exposing deck lists, sourc
   fireEvent.click(buttons.at(-1)!);
   expect(start).toHaveBeenCalledWith(
     storyBattles.filter((battle) => battle.campaignId === "digimon-world-2").at(-1)!.id,
+    undefined,
   );
   expect(screen.queryByRole("link")).toBeNull();
   expect(screen.queryByText(/WMD\d|DigiLab|2026-\d/)).toBeNull();
@@ -92,7 +99,17 @@ it("preserves the World recruit prerequisites and restores the campaign after a 
   expect((within(ogremon).getByRole("button", { name: "Start battle" }) as HTMLButtonElement).disabled).toBe(true);
   const kunemon = screen.getByRole("heading", { name: "Kunemon" }).closest("li")!;
   fireEvent.click(within(kunemon).getByRole("button", { name: "Start battle" }));
-  expect(start).toHaveBeenCalledWith("dw1-003");
+  expect(start).toHaveBeenCalledWith("dw1-003", undefined);
+});
+
+it("starts a catalog battle with the player's own deck when they pick one", async () => {
+  request.mockResolvedValue({ completed: ["dw1-001", "dw1-002"], milestones: [] });
+  const start = renderStory("dw1-001", [{ id: "deck-1", name: "My Agumon deck" }]);
+  await screen.findByText("2 / 38 Battles completed");
+  fireEvent.change(screen.getByLabelText("Play with"), { target: { value: "deck-1" } });
+  const kunemon = screen.getByRole("heading", { name: "Kunemon" }).closest("li")!;
+  fireEvent.click(within(kunemon).getByRole("button", { name: "Start battle" }));
+  expect(start).toHaveBeenCalledWith("dw1-003", "deck-1");
 });
 
 it("keeps battles without prerequisites playable and shows no error when progress cannot be loaded", async () => {

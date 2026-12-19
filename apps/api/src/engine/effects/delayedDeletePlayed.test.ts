@@ -16,7 +16,7 @@ describe("DelayedDeletePlayed timing modes", () => {
     ["endOfCurrentTurn", 0, true],
     ["endOfCurrentTurn", 1, true],
   ] as const)(
-    "deletes the target only at %s for initial seat %s",
+    "deletes and marks the target only at %s for initial seat %s",
     async (timing: Timing, initialSeat, deletesFirst) => {
       const s = setupEngine({
         0: {
@@ -34,14 +34,24 @@ describe("DelayedDeletePlayed timing modes", () => {
       const untouchedId = s.inst("untouched").instanceId;
       const loop = s.engine.startTurnLoop();
       await advance(s.engine).waitForMainPhase(0);
+      const expectBadge = async () => {
+        await internalsOf(s.engine).recomputeContinuousEffects();
+        expect(s.perm("target")).toMatchObject({
+          deletedAtEndOfTurn: deletesFirst,
+          deletedAtEndOfNextTurn: !deletesFirst,
+        });
+        expect(s.perm("untouched")).toMatchObject({ deletedAtEndOfTurn: false, deletedAtEndOfNextTurn: false });
+      };
       if (initialSeat === 0) {
         internalsOf(s.engine).primitives.delayedDeletePlayed!(targetId, timing);
+        await expectBadge();
         advance(s.engine).endMainPhaseIfOpen(0);
         await advance(s.engine).waitForMainPhase(1);
       } else {
         advance(s.engine).endMainPhaseIfOpen(0);
         await advance(s.engine).waitForMainPhase(1);
         internalsOf(s.engine).primitives.delayedDeletePlayed!(targetId, timing);
+        await expectBadge();
         advance(s.engine).endMainPhaseIfOpen(1);
         await advance(s.engine).waitForMainPhase(0);
       }
@@ -50,6 +60,7 @@ describe("DelayedDeletePlayed timing modes", () => {
       expect(presentAfterFirstBoundary).toBe(!deletesFirst);
       expect(s.state.players[0]!.battleArea.some((p) => p.topCard.instanceId === untouchedId)).toBe(true);
       if (!deletesFirst) {
+        expect(s.perm("target")).toMatchObject({ deletedAtEndOfTurn: true, deletedAtEndOfNextTurn: false });
         const nextSeat = initialSeat === 0 ? 1 : 0;
         advance(s.engine).endMainPhaseIfOpen(nextSeat);
         await advance(s.engine).waitForMainPhase(initialSeat);

@@ -1,6 +1,7 @@
 import { randomInt, randomUUID } from "node:crypto";
 import type { DeckFormat } from "@aegis/shared/deckFormat";
 import type { CommunityRandomResult } from "@aegis/shared/decks/CommunityRandomResult";
+import { COMMUNITY_PLAYER_DECK_LIMIT, type CommunityPlayer } from "@aegis/shared/decks/CommunityPlayer";
 import { CommunitySearchScope } from "@aegis/shared/decks/CommunitySearchScope";
 import {
   CardColor,
@@ -31,6 +32,7 @@ import { isEligibleCommunityDeck } from "#api/community/isEligibleCommunityDeck"
 const SHOWN_COLORS = 3;
 const CARD_SEARCH_MIN_LENGTH = 3;
 const CARD_SEARCH_MAX_IDS = 200;
+const CARD_SEARCH_MAX_TERMS = 5;
 const MATCHUP_DEFAULT_SCAN = 64;
 const DAY_MS = 86_400_000;
 const PERIOD_MS: Record<Exclude<CommunityPeriod, "all">, number> = { week: 7 * DAY_MS, month: 30 * DAY_MS };
@@ -234,7 +236,21 @@ export class CommunityDeckStore {
     for (const color of query.colors) filters.push(`p.colors @> ${param(JSON.stringify([color]))}::jsonb`);
     if (query.withGuide) filters.push("p.guide IS NOT NULL");
     const search = query.search.trim().toLowerCase();
-    if (search) {
+    const cardTerms =
+      query.searchScope === CommunitySearchScope.CARDS.value
+        ? search
+            .split(",")
+            .map((term) => term.trim())
+            .filter(Boolean)
+            .slice(0, CARD_SEARCH_MAX_TERMS)
+        : [];
+    const searchableTerms = cardTerms.filter((term) => term.length >= CARD_SEARCH_MIN_LENGTH);
+    if (cardTerms.length > 1 && searchableTerms.length) {
+      for (const term of searchableTerms) {
+        const ids = param(cardIdsNamed(term));
+        filters.push(`(jsonb_exists_any(p.main_deck, ${ids}::text[]) OR jsonb_exists_any(p.egg_deck, ${ids}::text[]))`);
+      }
+    } else if (search) {
       const pattern = param(`%${escapeLike(search)}%`);
       const matches = [`lower(p.name) LIKE ${pattern}`];
       const cardIds = query.searchScope === CommunitySearchScope.CARDS.value ? cardIdsNamed(search) : [];
@@ -269,6 +285,29 @@ export class CommunityDeckStore {
       page.map((row) => row.id),
     );
     return { decks: page.map((row) => toSummary(row, liked.has(row.id))), hasMore: rows.length > COMMUNITY_PAGE_SIZE };
+  }
+
+  async player(accountId: string, viewerId?: string): Promise<CommunityPlayer | undefined> {
+    if (!isUuid(accountId)) return undefined;
+    const account = await this.accounts.account(accountId);
+    if (!account) return undefined;
+    const rows = (
+      await this.accounts.pool.query<PublicDeckRow>(
+        `SELECT ${PUBLIC_DECK_COLUMNS} FROM public_decks p JOIN accounts a ON a.id=p.account_id WHERE p.account_id=$1 AND p.status='public' ORDER BY p.like_count DESC, p.published_at DESC, p.id LIMIT $2`,
+        [accountId, COMMUNITY_PLAYER_DECK_LIMIT],
+      )
+    ).rows;
+    const liked = await this.likedAmong(
+      viewerId,
+      rows.map((row) => row.id),
+    );
+    return {
+      id: account.id,
+      displayName: account.displayName,
+      avatarUrl: account.avatarUrl,
+      avatarId: account.avatarId,
+      decks: rows.map((row) => toSummary(row, liked.has(row.id))),
+    };
   }
 
   /** `includeHidden` is for moderators, who open a reported deck after it has been hidden. */

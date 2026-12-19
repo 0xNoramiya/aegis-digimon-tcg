@@ -380,6 +380,7 @@ async function derivePass(
       ...buildEffectContext(engine, source, {}, noPromptAsk),
       activeTiming: EffectTiming[EffectTiming.None],
       activeEffectText: effect.description,
+      activeEffectKey: effect.effectKey,
       continuousPass: true,
     };
     if (!canActivate(effect, ctx, engine.tracker)) continue;

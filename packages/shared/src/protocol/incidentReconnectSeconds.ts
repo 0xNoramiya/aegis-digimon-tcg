@@ -1,0 +1,1 @@
+export const INCIDENT_RECONNECT_SECONDS = 180;

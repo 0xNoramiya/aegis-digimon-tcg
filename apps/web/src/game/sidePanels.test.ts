@@ -201,6 +201,35 @@ describe("sidePanelFromEvent", () => {
     expect(sidePanelFromEvent(mine, VIEWER, lookup({}, {}), "b", 0)).toBeNull();
   });
 
+  it("shows a spectator the reveals, public picks and plays of the seat it watches from", () => {
+    const spectating = true;
+    const reveal: ServerEvent = { kind: "cardRevealed", seat: VIEWER, cardId: "BT1-021" };
+    const pick: ServerEvent = {
+      kind: "cardsMoved",
+      instanceIds: ["a"],
+      from: "deck",
+      to: "hand",
+      seat: VIEWER,
+      handAddition: "transfer",
+      cardIds: ["BT26-081"],
+    };
+    const play: ServerEvent = { kind: "cardPlayed", seat: VIEWER, cardId: "BT1-030" };
+    expect(sidePanelFromEvent(reveal, VIEWER, lookup({}, {}), "a", 0, true, spectating)).toMatchObject({
+      titleKey: "panel.revealedCards",
+      side: Side.Viewer,
+      cards: [{ cardId: "BT1-021", badge: 1 }],
+    });
+    expect(sidePanelFromEvent(pick, VIEWER, lookup({}, {}), "b", 0, true, spectating)).toMatchObject({
+      titleKey: "panel.cardsAddedToHand",
+      side: Side.Viewer,
+      cards: [{ cardId: "BT26-081", badge: 1 }],
+    });
+    expect(sidePanelFromEvent(play, VIEWER, lookup({}, {}), "c", 0, false, spectating)).toMatchObject({
+      titleKey: "panel.playedCard",
+      side: Side.Viewer,
+    });
+  });
+
   it("leaves a played card to the centre-screen showcase, for either seat", () => {
     const mine: ServerEvent = { kind: "cardPlayed", seat: 0, cardId: "BT1-030" };
     const theirs: ServerEvent = { kind: "cardPlayed", seat: 1, cardId: "BT1-031" };

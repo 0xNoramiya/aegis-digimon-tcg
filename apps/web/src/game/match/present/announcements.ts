@@ -51,6 +51,7 @@ export function collectBatchAnnouncements({
   fresh,
   discardedSourceResolution,
   viewerSeat,
+  spectating = false,
   state,
   stateVersion = state?.stateVersion ?? 0,
   deckDrawRevealGate,
@@ -58,6 +59,7 @@ export function collectBatchAnnouncements({
   observedHandCounts,
   now,
   showcasePlays,
+  showcasedEventIndices,
   attackLeadInMs,
   securityReveal,
   revealOnStageRef,
@@ -75,6 +77,7 @@ export function collectBatchAnnouncements({
   fresh: readonly ServerEvent[];
   discardedSourceResolution?: (event: ServerEvent) => string | undefined;
   viewerSeat: Seat;
+  spectating?: boolean;
   state: GameState | undefined;
   stateVersion?: number;
   handReturnEntryGates?: ReadonlyMap<string, PresentationGate>;
@@ -96,6 +99,7 @@ export function collectBatchAnnouncements({
    * `sidePanelFromEvent` is told to keep it.
    */
   showcasePlays: boolean;
+  showcasedEventIndices?: ReadonlySet<number>;
   securityReveal: ServerEvent | undefined;
   revealOnStageRef: MutableRefObject<RevealOnStage | null>;
   /** Mutated: the seats owed a digivolution draw, so its ribbon waits for the card burst. */
@@ -124,7 +128,7 @@ export function collectBatchAnnouncements({
     arrived?: PresentationGate,
     draw?: DrawHandArrival,
   ) => void;
-  launchDeckToUnderFlight: (seat: Seat, permanentId: string) => void;
+  launchDeckToUnderFlight: (seat: Seat, permanentId: string, card?: DrawFlightCard) => void;
 }): BatchAnnouncements {
   let announcement: AttackAnnouncement | null = null;
   const opened: SidePanel[] = [];
@@ -220,11 +224,17 @@ export function collectBatchAnnouncements({
     }
     if (event.kind === "cardsMoved" && event.deckToUnder) {
       const { seat, permanentId, count } = event.deckToUnder;
-      for (let index = 0; index < count; index += 1) launchDeckToUnderFlight(seat, permanentId);
+      for (let index = 0; index < count; index += 1) {
+        const cardId = event.cardIds?.[index];
+        const artId = event.artIds?.[index];
+        launchDeckToUnderFlight(seat, permanentId, cardId ? { cardId, ...(artId ? { artId } : {}) } : undefined);
+      }
     }
     sidePanelSequenceRef.current += 1;
     const id = `side-panel-${sidePanelSequenceRef.current}`;
-    const announced = sidePanelFromEvent(event, viewerSeat, sidePanelLookupRef.current, id, now, showcasePlays);
+    const announced = showcasedEventIndices?.has(eventIndex)
+      ? null
+      : sidePanelFromEvent(event, viewerSeat, sidePanelLookupRef.current, id, now, showcasePlays, spectating);
     const panel =
       announced?.titleKey === "panel.playedCard" && announced.cards[0]?.cardId === dockedCardId ? null : announced;
     if (panel) {

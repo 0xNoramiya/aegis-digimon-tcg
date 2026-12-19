@@ -45,6 +45,7 @@ export const ConnectionErrorCode = {
   ACCOUNT_REQUIRED: { name: "ACCOUNT_REQUIRED", value: "AEGIS_ACCOUNT_REQUIRED", codes: [] },
   ALREADY_IN_MATCH: { name: "ALREADY_IN_MATCH", value: "AEGIS_ALREADY_IN_MATCH", codes: [] },
   RANKED_SEARCH_ACTIVE: { name: "RANKED_SEARCH_ACTIVE", value: "AEGIS_RANKED_SEARCH_ACTIVE", codes: [] },
+  MATCHMAKING_COOLDOWN: { name: "MATCHMAKING_COOLDOWN", value: "AEGIS_MATCHMAKING_COOLDOWN", codes: [] },
   JOIN_REFUSED: { name: "JOIN_REFUSED", value: "AEGIS_JOIN_REFUSED", codes: [525] },
 } as const;
 

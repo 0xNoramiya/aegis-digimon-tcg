@@ -6,6 +6,7 @@ import { CardLinkedText } from "@/game/cardLinks";
 import { MemoryBadge } from "@/game/log/MemoryBadge";
 import { LogActorAvatar } from "@/game/log/LogActorAvatar";
 import { LogEntryCards } from "@/game/log/LogEntryCards";
+import { LogEntryList } from "@/game/log/LogEntryList";
 import { getLogEntrySeat } from "@/game/log/getLogEntrySeat";
 import { LogEffectDetails } from "@/game/log/LogEffectDetails";
 
@@ -32,7 +33,11 @@ export function PlayLogEntry({ entry, playerNames, playerAvatars, viewerSeat, hi
           {entry.memory ? <MemoryBadge memory={entry.memory} /> : null}
         </p>
         {entry.effect ? <LogEffectDetails effect={entry.effect} /> : null}
-        <LogEntryCards cardIds={entry.cardIds} onOpenCard={onOpenCard} />
+        {entry.list ? (
+          <LogEntryList list={entry.list} highlight={highlight} onOpenCard={onOpenCard} />
+        ) : (
+          <LogEntryCards cardIds={entry.cardIds} onOpenCard={onOpenCard} />
+        )}
       </div>
     </div>
   );

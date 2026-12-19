@@ -60,7 +60,10 @@ export function useArenaLayout(): ArenaLayout {
   const factor = Object.values(ArenaUiScale).find((entry) => entry.value === scale)!.factor;
   const organized = useFieldLayout() === FieldLayout.Organized;
   const battleLanes = useBattleLanePreference();
-  const uprightPhone = useMediaQuery("(max-width: 599px) and (orientation: portrait)");
+  const foldablePortraitArena = useMediaQuery(
+    "(min-width: 600px) and (max-width: 1023px) and (max-height: 1000px) and (orientation: portrait)",
+  );
+  const uprightPhone = useMediaQuery("(max-width: 599px) and (orientation: portrait)") || foldablePortraitArena;
   const twoLanePhone = organized && uprightPhone && battleLanes === BattleLanes.Two;
   const narrowGameLayout = useMediaQuery(NARROW_LAYOUT_QUERY);
   const compactPiles = useMediaQuery(COMPACT_PILES_QUERY);
@@ -75,6 +78,7 @@ export function useArenaLayout(): ArenaLayout {
   const tabletPortraitArena = useMediaQuery(
     "(min-width: 600px) and (max-width: 1023px) and (orientation: portrait) and (min-height: 800px)",
   );
+  const organizedFoldable = organized && foldablePortraitArena;
   const spaciousDesktop = useMediaQuery("(min-width: 1920px) and (min-height: 1100px)");
   const largeDesktop = useMediaQuery("(min-width: 2560px) and (min-height: 1600px)");
   const compactArena = useMediaQuery("(height < 950px)");
@@ -88,7 +92,7 @@ export function useArenaLayout(): ArenaLayout {
   );
   // Auxiliary desktop piles stay compact so the battle cards get the usable space.
   const arenaPileWidth = portraitArena
-    ? tabletPortraitArena
+    ? tabletPortraitArena && !organizedFoldable
       ? 62
       : organized
         ? 36
@@ -161,7 +165,7 @@ export function useArenaLayout(): ArenaLayout {
             : arenaPileWidth,
     arenaSidelineBasisWidth: sidelineArena ? (fieldCardWidth?.heightFitted ?? arenaPermanentWidth) : arenaPileWidth,
     handCardWidth: portraitArena
-      ? tabletPortraitArena
+      ? tabletPortraitArena && !organizedFoldable
         ? 104
         : shortPortraitArena
           ? 52

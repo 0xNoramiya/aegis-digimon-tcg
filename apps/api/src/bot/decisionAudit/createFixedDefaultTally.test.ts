@@ -13,6 +13,7 @@ function buildView(handCardIds: readonly string[]): BotView {
     opponentSeat: 1 as Seat,
     phase: Phase.Main,
     turnSeat: 0 as Seat,
+    turnCount: 1,
     gameOver: false,
     memory: 0,
     maxAffordable: 10,

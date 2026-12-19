@@ -40,6 +40,8 @@ export const arenaEn = {
   "redesign.arena.restriction.protectedFromDeDigivolve":
     "Your opponent's effects can't trash cards from the top of this Digimon.",
   "redesign.arena.restriction.protectedFromEffectDeletion": "Your opponent's effects can't delete this Digimon.",
+  "redesign.arena.restriction.protectedFromNonBattleDeletion":
+    "Only battle can delete this Digimon. Effects and rules, such as 0 DP, can't.",
   "redesign.arena.restriction.protectedFromEffectReturn":
     "Your opponent's effects can't return this Digimon to the hand or the deck.",
   "redesign.arena.restriction.attacksAtStartOfMainPhase":
@@ -49,6 +51,9 @@ export const arenaEn = {
   "redesign.arena.restriction.cannotUnsuspendAtAll":
     "An effect stops this Digimon from unsuspending, both in the unsuspend phase and by effects.",
   "redesign.arena.restriction.cannotAttack": "An effect stops this Digimon from attacking.",
+  "redesign.arena.restriction.deletedAtEndOfTurn": "An effect deletes this Digimon at the end of this turn.",
+  "redesign.arena.restriction.deletedAtEndOfNextTurn": "An effect deletes this Digimon at the end of the next turn.",
+  "redesign.arena.restriction.attackTargetLocked": "This Digimon’s attack target can’t change, even by blocking.",
   "redesign.arena.restriction.cannotBlock": "An effect stops this Digimon from blocking.",
   "redesign.arena.restriction.cannotSuspend": "An effect stops this Digimon from suspending.",
   "redesign.arena.restriction.cannotUnsuspend": "An effect keeps this Digimon suspended in the unsuspend phase.",

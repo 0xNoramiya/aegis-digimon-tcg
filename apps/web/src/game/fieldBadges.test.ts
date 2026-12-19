@@ -52,6 +52,20 @@ it("labels deletion protection that still allows battle deletion apart from batt
   expect(readStatusFlags(permanent).buffs).toBe(2);
 });
 
+it("labels protection from every deletion except battle instead of only opposing effects", () => {
+  const permanent = new Permanent();
+  permanent.protectedFromEffectDeletion = true;
+  permanent.protectedFromNonBattleDeletion = true;
+  expect(restrictionBadges(permanent)).toEqual([
+    expect.objectContaining({
+      kind: "protectedFromNonBattleDeletion",
+      labelKey: "game.restriction.protectedFromNonBattleDeletion",
+      shortLabelKey: "game.protectionBadge.protectedFromEffectDeletion",
+    }),
+  ]);
+  expect(readStatusFlags(permanent).buffs).toBe(1);
+});
+
 it("tells a lock on the unsuspend phase apart from a Digimon that can't unsuspend at all", () => {
   const permanent = new Permanent();
   permanent.cannotUnsuspend = true;
@@ -79,4 +93,26 @@ it("counts the face-down cards in a stack without identifying them", () => {
     Object.assign(new CardInstance(), { instanceId: "hidden-2", faceUp: false }),
   );
   expect(sourceCountBadge(permanent)).toMatchObject({ count: 3, faceDown: 2 });
+});
+
+it("shows the attack target lock only while the server projects it", () => {
+  const permanent = new Permanent();
+  permanent.attackTargetLocked = true;
+  expect(restrictionBadges(permanent)).toEqual([
+    expect.objectContaining({ kind: "attackTargetLocked", icon: "targetLock" }),
+  ]);
+  expect(readStatusFlags(permanent).buffs).toBe(1);
+  permanent.attackTargetLocked = false;
+  expect(restrictionBadges(permanent)).toEqual([]);
+});
+
+it("marks a Digimon an effect will delete at this or the next turn end", () => {
+  const permanent = new Permanent();
+  permanent.deletedAtEndOfNextTurn = true;
+  expect(restrictionBadges(permanent)).toEqual([
+    expect.objectContaining({ kind: "deletedAtEndOfNextTurn", labelKey: "game.restriction.deletedAtEndOfNextTurn" }),
+  ]);
+  permanent.deletedAtEndOfNextTurn = false;
+  permanent.deletedAtEndOfTurn = true;
+  expect(restrictionBadges(permanent).map(({ kind }) => kind)).toEqual(["deletedAtEndOfTurn"]);
 });

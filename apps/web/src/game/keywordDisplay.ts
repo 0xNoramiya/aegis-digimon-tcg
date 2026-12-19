@@ -3,7 +3,9 @@ export function formatKeyword(keyword: string): string {
   return keyword
     .replace(/([a-z])([A-Z])/g, "$1 $2")
     .replace(/^De Digivolve$/, "De-Digivolve")
-    .replace(/^Digi Burst$/, "Digi-Burst");
+    .replace(/^Digi Burst$/, "Digi-Burst")
+    .replace(/^Ice Clad$/, "Iceclad")
+    .replace(/^Blast DNADigivolve$/, "Blast DNA Digivolve");
 }
 
 /** Show the signed keyword parameter, preserving modifiers below the zero-check floor. */

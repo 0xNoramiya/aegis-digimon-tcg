@@ -16,6 +16,8 @@ export function CardZoomPreview({
   y,
   fallbackIndex,
   width = 380,
+  container = document.body,
+  zIndex = 9999,
 }: {
   cardId: string;
   artId?: string;
@@ -23,6 +25,8 @@ export function CardZoomPreview({
   y: number;
   fallbackIndex: number;
   width?: number;
+  container?: Element;
+  zIndex?: number;
 }) {
   const height = Math.round(width * 1.4);
   const translations = useCardTranslations();
@@ -50,7 +54,7 @@ export function CardZoomPreview({
         borderRadius: 14,
         overflow: "hidden",
         boxShadow: "0 30px 70px rgba(15,23,42,0.6), 0 0 0 1px rgba(255,255,255,0.08)",
-        zIndex: 9999,
+        zIndex,
         pointerEvents: "none",
         animation: "aegis-pop 120ms ease-out",
       }}
@@ -78,6 +82,6 @@ export function CardZoomPreview({
         />
       )}
     </div>,
-    document.body,
+    container,
   );
 }

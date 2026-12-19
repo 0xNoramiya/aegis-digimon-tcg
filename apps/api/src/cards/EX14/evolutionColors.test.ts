@@ -1,0 +1,80 @@
+import { expect, it } from "vitest";
+import { getCardDefinition } from "@aegis/shared/cards/registry";
+import { CardColor } from "@aegis/shared/schema/enums";
+import { setupEngine, settle } from "#api/engine/testkit/harness";
+import "#api/cards/index";
+
+const { Purple, Blue, Red } = CardColor;
+const bases = {
+  [Purple]: ["BT10-006", "BT11-075", "BT3-083", "BT10-079"],
+  [Blue]: ["BT1-003", "BT1-027", "BT1-037", "BT1-038"],
+  [Red]: ["BT1-001", "BT1-009", "BT1-014", "BT1-020"],
+  [CardColor.Green]: ["BT1-007", "BT1-064", "BT1-071", "BT11-053"],
+};
+const printed = [
+  { card: "EX14-014", colors: [Blue, Purple], level: 2, cost: 1 },
+  { card: "EX14-016", colors: [Blue, Purple], level: 3, cost: 3 },
+  { card: "EX14-018", colors: [Blue, Purple], level: 4, cost: 4 },
+  { card: "EX14-037", colors: [Purple], level: 2, cost: 0 },
+  { card: "EX14-040", colors: [Purple], level: 2, cost: 0 },
+  { card: "EX14-042", colors: [Purple], level: 3, cost: 2 },
+  { card: "EX14-043", colors: [Purple], level: 3, cost: 2 },
+  { card: "EX14-047", colors: [Purple], level: 4, cost: 3 },
+  { card: "EX14-048", colors: [Purple], level: 4, cost: 3 },
+  { card: "EX14-053", colors: [Purple, Red], level: 5, cost: 4 },
+  { card: "EX14-058", colors: [Purple, Blue], level: 5, cost: 5 },
+] as const;
+
+it.each(["EX14-005", "EX14-007", "EX14-008", "EX14-070"])("%s is purple with no evolution circle", (card) => {
+  expect(getCardDefinition(card)).toMatchObject({ colors: [Purple], evoCosts: [] });
+});
+it.each(printed)("$card matches the printed color order and evolution circle", ({ card, colors, level, cost }) => {
+  expect(getCardDefinition(card)).toMatchObject({
+    colors,
+    evoCosts: colors.map((color) => ({ color, level, memoryCost: cost })),
+  });
+});
+
+const ordinary = printed.flatMap(({ card, colors, level, cost }) =>
+  ([...colors, CardColor.Green] as const).map((color) => ({
+    card,
+    base: bases[color][level - 2]!,
+    cost: color === CardColor.Green ? undefined : cost,
+    alternate: false,
+  })),
+);
+const alternateRoutes = [
+  ["EX14-014", "EX14-007", 0],
+  ["EX14-016", "EX14-014", 2],
+  ["EX14-016", "BT14-021", 2],
+  ["EX14-018", "EX14-016", 3],
+  ["EX14-018", "BT11-063", 3],
+  ["EX14-053", "EX14-047", 3],
+  ["EX14-053", "BT11-083", 3],
+  ["EX14-058", "EX14-018", 4],
+  ["EX14-058", "BT10-023", 4],
+  ["EX14-058", "BT15-029", 4],
+] as const;
+it.each([...ordinary, ...alternateRoutes.map(([card, base, cost]) => ({ card, base, cost, alternate: true }))])(
+  "$card checks $base and charges $cost memory (alternate=$alternate)",
+  async ({ card, base, cost, alternate }) => {
+    const s = setupEngine({
+      0: { breeding: { card: base, as: "base" }, hand: [{ card, as: "evolution" }], deck: ["BT1-009"] },
+    });
+    s.state.memory = 6;
+    await s.ready();
+    const host = s.perm("base");
+    expect(
+      s.engine.applyIntent(0, {
+        type: "digivolve",
+        permanentId: host.permanentId,
+        instanceId: s.inst("evolution").instanceId,
+        useAlternateCost: alternate,
+      }).ok,
+    ).toBe(cost !== undefined);
+    await settle();
+    expect(host.topCard.cardId).toBe(cost === undefined ? base : card);
+    expect(host.stack.map((c) => c.cardId)).toEqual(cost === undefined ? [] : [base]);
+    expect(s.state.memory).toBe(6 - (cost ?? 0));
+  },
+);

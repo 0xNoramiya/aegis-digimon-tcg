@@ -2,6 +2,8 @@ import { REPLAY_FORMAT_VERSION, type MatchReplay } from "@aegis/shared/replays";
 import { encodeReplayFrames } from "@aegis/shared/replays/encodeReplayFrames";
 import { SPECTATOR_REPLAY_SEAT } from "@aegis/shared/replays/spectatorReplaySeat";
 import type { ParticipantReplayFile } from "#api/replays/recording";
+import type { ReplayDecision } from "@aegis/shared/replays/ReplayDecision";
+import { replayDecisionSeat } from "@aegis/shared/replays/replayDecisionSeat";
 
 type BuildSpectatorReplayFileParams = {
   replay: MatchReplay;
@@ -33,8 +35,9 @@ export function buildSpectatorReplayFile({
           deckIcons: replay.deckIcons.map((icon, seat) => (closedSeat(seat) ? null : icon)) as MatchReplay["deckIcons"],
         }
       : {}),
-    frames: replay.frames.map((frame) => ({
+    frames: replay.frames.map(({ decisions, ...frame }) => ({
       ...frame,
+      ...openSeatDecisions(decisions, closedSeat),
       state: {
         ...frame.state,
         players: frame.state.players.map((player) => ({
@@ -61,4 +64,12 @@ export function buildSpectatorReplayFile({
     summary,
     json: JSON.stringify({ ...copy, version: REPLAY_FORMAT_VERSION, frames: encodeReplayFrames(copy.frames) }),
   };
+}
+
+function openSeatDecisions(
+  decisions: readonly ReplayDecision[] | undefined,
+  closedSeat: (seat: number) => boolean,
+): { decisions?: ReplayDecision[] } {
+  const open = decisions?.filter((decision) => !closedSeat(replayDecisionSeat(decision))) ?? [];
+  return open.length > 0 ? { decisions: open } : {};
 }

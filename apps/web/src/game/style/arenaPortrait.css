@@ -136,7 +136,6 @@
     transform: rotate(180deg);
   }
 
-  .game-opponent-hand > span,
   .game-mobile-turn {
     display: none !important;
   }

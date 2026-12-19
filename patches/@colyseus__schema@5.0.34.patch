@@ -1,8 +1,18 @@
 diff --git a/build/index.cjs b/build/index.cjs
-index 1508c57553ca01d079ef54e94967100bf04ccd82..d279fcb9348fe423e0cc553935ae8f46d41a35e2 100644
+index 1508c57553ca01d079ef54e94967100bf04ccd82..870dbdcf6d4115b5dea2ba318f78d8aa813b57b3 100644
 --- a/build/index.cjs
 +++ b/build/index.cjs
-@@ -4327,7 +4327,8 @@ const DEFAULT_SORT = (a, b) => {
+@@ -1887,8 +1887,7 @@ function addParent(tree, parent, index) {
+         }
+         // Check extra parents for duplicate
+         if (hasParent(tree, (p, _) => p[$changes] === parent[$changes])) {
+-            // Match old behavior: update primary parent's index
+-            tree._parentIndex = index;
++            setParentIndex(tree, parent, index);
+             return;
+         }
+     }
+@@ -4327,7 +4326,8 @@ const DEFAULT_SORT = (a, b) => {
  const ARRAY_PROXY_HANDLER = {
      get: (obj, prop) => {
          if (typeof (prop) !== "symbol" &&
@@ -13,10 +23,20 @@ index 1508c57553ca01d079ef54e94967100bf04ccd82..d279fcb9348fe423e0cc553935ae8f46
          ) {
              return obj.items[prop];
 diff --git a/build/index.js b/build/index.js
-index 220fbac18808cc778c739d8af6778190e661a5cb..6ea1da6c5b29b59458838b3093ef2117884eb200 100644
+index 220fbac18808cc778c739d8af6778190e661a5cb..8c10896232c5df4635500d4ef13e34bbd9c1b152 100644
 --- a/build/index.js
 +++ b/build/index.js
-@@ -4331,7 +4331,8 @@
+@@ -1891,8 +1891,7 @@
+             }
+             // Check extra parents for duplicate
+             if (hasParent(tree, (p, _) => p[$changes] === parent[$changes])) {
+-                // Match old behavior: update primary parent's index
+-                tree._parentIndex = index;
++                setParentIndex(tree, parent, index);
+                 return;
+             }
+         }
+@@ -4331,7 +4330,8 @@
      const ARRAY_PROXY_HANDLER = {
          get: (obj, prop) => {
              if (typeof (prop) !== "symbol" &&
@@ -27,10 +47,20 @@ index 220fbac18808cc778c739d8af6778190e661a5cb..6ea1da6c5b29b59458838b3093ef2117
              ) {
                  return obj.items[prop];
 diff --git a/build/index.mjs b/build/index.mjs
-index 2f9141a7a09ef1d2ee8c9f7614fc8c3d0d89b4ec..a282ededd18a5827fcfb71b8c649eecd2a345f29 100644
+index 2f9141a7a09ef1d2ee8c9f7614fc8c3d0d89b4ec..aa46cf50d302d02ae38de1fea024edf12a2d2d94 100644
 --- a/build/index.mjs
 +++ b/build/index.mjs
-@@ -4325,7 +4325,8 @@ const DEFAULT_SORT = (a, b) => {
+@@ -1885,8 +1885,7 @@ function addParent(tree, parent, index) {
+         }
+         // Check extra parents for duplicate
+         if (hasParent(tree, (p, _) => p[$changes] === parent[$changes])) {
+-            // Match old behavior: update primary parent's index
+-            tree._parentIndex = index;
++            setParentIndex(tree, parent, index);
+             return;
+         }
+     }
+@@ -4325,7 +4324,8 @@ const DEFAULT_SORT = (a, b) => {
  const ARRAY_PROXY_HANDLER = {
      get: (obj, prop) => {
          if (typeof (prop) !== "symbol" &&

@@ -124,6 +124,19 @@ export function FilterRail({
         </div>
 
         <div className="card-filter-group">
+          <div className="card-filter-label">{t("library.traitAttribute")}</div>
+          <input
+            className="card-filter-input"
+            name="traitSearch"
+            autoComplete="off"
+            value={filter.traitQuery}
+            onChange={(e) => filter.setTraitQuery(e.target.value)}
+            aria-label={t("library.traitAttribute")}
+            placeholder={t("library.traitAttributePlaceholder")}
+          />
+        </div>
+
+        <div className="card-filter-group">
           <div className="card-filter-label">{t("library.color")}</div>
           <div className="card-filter-chips">
             {COLOR_KEYS.map((col) => {
@@ -272,19 +285,6 @@ export function FilterRail({
             </select>
           </div>
         ) : null}
-
-        <div className="card-filter-group">
-          <div className="card-filter-label">{t("library.traitAttribute")}</div>
-          <input
-            className="card-filter-input"
-            name="traitSearch"
-            autoComplete="off"
-            value={filter.traitQuery}
-            onChange={(e) => filter.setTraitQuery(e.target.value)}
-            aria-label={t("library.traitAttribute")}
-            placeholder={t("library.traitAttributePlaceholder")}
-          />
-        </div>
 
         <div className="card-filter-group">
           <div className="card-filter-label">{t("library.set")}</div>

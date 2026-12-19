@@ -1,4 +1,5 @@
 import { useTamerGrouping } from "@/design/tamerGrouping/useTamerGrouping";
+import { useOptionGrouping } from "@/design/optionGrouping/useOptionGrouping";
 import { ArenaInputRegion } from "@/game/input/ArenaInputRegion";
 /* The opponent's half of the battle area.
 
@@ -50,6 +51,7 @@ export function OpponentBattleRow({
   const fieldLayout = useFieldLayout();
   const arena3d = useContext(Arena3dFieldContext);
   const groupIdenticalTamers = useTamerGrouping();
+  const groupIdenticalOptions = useOptionGrouping();
   const isSuspended = (p: Permanent) => p.isSuspended || chrome.heldSuspendedIds.has(p.permanentId);
   const playOrder = new Map(permanents.map((permanent, index) => [permanent.permanentId, index]));
   const rowStyle: CSSProperties = {
@@ -90,6 +92,7 @@ export function OpponentBattleRow({
         heldDeletion={members.some((member) => chrome.heldDeletionIds?.has(member.permanentId))}
         keywordLabels={chrome.keywordLabels?.[p.permanentId]}
         compact={chrome.compact}
+        turnCount={chrome.turnCount}
         width={width}
         refCb={(el) => {
           for (const member of members) chrome.permanentRefs.current[member.permanentId] = el;
@@ -127,6 +130,7 @@ export function OpponentBattleRow({
   const buildArrangement = () =>
     arrangeField(permanents, {
       groupIdenticalTamers,
+      groupIdenticalOptions,
       isSuspended,
       isSingledOut: (p) => isSingledOut(p, chrome) || isCandidate(p),
     });

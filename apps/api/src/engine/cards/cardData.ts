@@ -572,11 +572,19 @@ export function matchingAlternateDigivolutionRequirement(
     // <color> Tamer as level N" effect. Honor a matching named/trait/text requirement first —
     // its specific (cheaper) cost and its named non-Tamer bases (e.g. slide-evolution onto
     // [Agunimon], a Digimon) must not be shadowed by the generic derived path below.
-    const named = matchGatedRequirement(requirements, baseDef, baseEffectiveNames, options, true);
-    if (named) return named;
-    // An indexed declaration must match that printed route. Only a matching generic
-    // Tamer entry may use the derived price; a failed named route must not fall back.
+    const selectsColorRoute = options?.requirementIndex === requirements.length;
+    const named = matchGatedRequirement(
+      requirements,
+      baseDef,
+      baseEffectiveNames,
+      selectsColorRoute ? { ...options, requirementIndex: undefined } : options,
+      true,
+    );
+    if (named && !selectsColorRoute) {
+      return named;
+    }
     if (
+      !named &&
       options?.requirementIndex !== undefined &&
       matchGatedRequirement(requirements, baseDef, baseEffectiveNames, options, false) === undefined
     ) {
@@ -584,7 +592,7 @@ export function matchingAlternateDigivolutionRequirement(
     }
     if (!isTamer(baseDef)) return undefined;
     const tamerColors = tamerOntoDigivolveColors(evolvingId);
-    if (tamerColors !== undefined && !tamerColors.some((color) => baseDef.colors.includes(color as CardColor))) {
+    if (!matchesTamerColor({ evolvingId, baseDef })) {
       return undefined;
     }
     // The base Tamer must satisfy the printed "onto one of your <color> Tamers" filter, then
@@ -608,6 +616,13 @@ export function matchingAlternateDigivolutionRequirement(
   return matchGatedRequirement(requirements, baseDef, baseEffectiveNames, options, false);
 }
 
+type MatchesTamerColorParams = { evolvingId: string; baseDef: CardDefinition };
+
+function matchesTamerColor({ evolvingId, baseDef }: MatchesTamerColorParams): boolean {
+  const colors = tamerOntoDigivolveColors(evolvingId);
+  return colors === undefined || colors.some((color) => baseDef.colors.includes(color as CardColor));
+}
+
 /**
  * How the alternate `requirement` that digivolves `evolvingId` onto a Tamer treats that Tamer.
  * `asDigimon` means the route prints "as if the Tamer is a level N Digimon" (KB Q1157), so the
@@ -618,6 +633,7 @@ export function matchingAlternateDigivolutionRequirement(
  */
 export function tamerBaseTreatment(
   evolvingId: string,
+  baseDef: CardDefinition,
   requirement: DigivolutionRequirement,
 ): { kind: "asTamer" } | { kind: "asDigimon" | "asDigimonOrTamer"; level: number } {
   const level = tamerAsDigimonLevel(evolvingId);
@@ -625,5 +641,8 @@ export function tamerBaseTreatment(
   const namedRequirement =
     tamerOntoDigivolveLevel(evolvingId) !== undefined &&
     (digivolutionRequirementsFor(evolvingId) ?? []).includes(requirement);
+  if (namedRequirement && !matchesTamerColor({ evolvingId, baseDef })) {
+    return { kind: "asTamer" };
+  }
   return { kind: namedRequirement ? "asDigimonOrTamer" : "asDigimon", level };
 }

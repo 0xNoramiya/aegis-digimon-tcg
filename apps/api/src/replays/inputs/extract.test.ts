@@ -56,6 +56,42 @@ describe("extractReplay", () => {
     expect(record.inputs.slice(0, 4).map((input) => input.kind)).toEqual(["seat", "intent", "seat", "startMatch"]);
   });
 
+  it("keeps when each input was logged, measured from the header", () => {
+    const record = extractReplay(first.lines, first.matchId);
+    const times = record.inputs.map((input) => input.atMs);
+
+    expect(times.every((time) => typeof time === "number" && time >= 0)).toBe(true);
+    for (let index = 1; index < times.length; index++) expect(times[index]).toBeGreaterThanOrEqual(times[index - 1]!);
+    expect(times.at(-1)).toBeGreaterThan(0);
+  });
+
+  it("leaves times out of records whose lines carry no timestamp", () => {
+    const untimed = first.lines.map((line) => {
+      const entry = JSON.parse(line);
+      delete entry.timestamp;
+      return JSON.stringify(entry);
+    });
+
+    for (const input of extractReplay(untimed, first.matchId).inputs) expect(input).not.toHaveProperty("atMs");
+  });
+
+  it("keeps a well-formed match clock and drops a malformed one", () => {
+    const clock = { remainingMs: [245_000, 120_500], presentingMs: [0, 1_200], runningSeat: 1 };
+    let intents = 0;
+    const lines = first.lines.map((line) => {
+      const entry = JSON.parse(line);
+      if (entry.data?.[0] === "intent.received") {
+        intents += 1;
+        entry.data[1].clock = intents === 1 ? clock : { remainingMs: [1, "x"], presentingMs: [0, 0] };
+      }
+      return JSON.stringify(entry);
+    });
+
+    const received = extractReplay(lines, first.matchId).inputs.filter((input) => input.kind === "intent");
+    expect(received[0]!.clock).toEqual(clock);
+    expect(received[1]).not.toHaveProperty("clock");
+  });
+
   it("keeps auto-ending empty turns for matches recorded before live rooms kept them open", () => {
     const legacy = first.lines.map((line) => {
       const entry = JSON.parse(line);

@@ -124,3 +124,24 @@ it("still explains a touched badge when the card is not a target", () => {
   expect(onClick).not.toHaveBeenCalled();
   expect(screen.getByRole("tooltip")).toBeTruthy();
 });
+
+it("explains that only battle can delete Sekkamon even at zero DP", () => {
+  const sekkamon = blockerWithStack();
+  sekkamon.topCard.cardId = "BT27-029";
+  sekkamon.cannotAttack = false;
+  sekkamon.protectedFromEffectDeletion = true;
+  sekkamon.protectedFromNonBattleDeletion = true;
+  renderPermanent(undefined, sekkamon);
+  expect(screen.queryByTitle("Protected from deletion by opposing effects")).toBeNull();
+  fireEvent.click(screen.getByTitle("Can't be deleted other than in battle"));
+  expect(screen.getByRole("tooltip").textContent).toContain("0 DP");
+});
+
+it("explains why the selected Digimon's attack cannot be redirected", () => {
+  const recipient = blockerWithStack();
+  recipient.cannotAttack = false;
+  recipient.attackTargetLocked = true;
+  renderPermanent(undefined, recipient);
+  fireEvent.click(screen.getByTitle("Attack target locked"));
+  expect(screen.getByRole("tooltip").textContent).toContain("even by blocking");
+});

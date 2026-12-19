@@ -272,6 +272,22 @@ it("sorts trash candidates newest first by default and groups them by card name 
   expect(clickOrder()).toEqual(byName);
 });
 
+it("sorts trash candidates by level with cards without a level last", () => {
+  const trashCandidates: DecisionCandidate[] = [
+    { instanceId: "tamer", cardId: "BT1-085", zone: "trash", trashPosition: 0 },
+    { instanceId: "greymon", cardId: "ST1-07", zone: "trash", trashPosition: 1 },
+    { instanceId: "agumon", cardId: "BT1-010", zone: "trash", trashPosition: 2 },
+  ];
+  const pick = grid(trashCandidates);
+  fireEvent.change(screen.getByRole("combobox", { name: /Sort trash/ }), { target: { value: "level" } });
+  for (const tile of screen.getAllByRole("button").filter((button) => button.closest(".decision-overlay__zone"))) {
+    fireEvent.click(tile);
+  }
+  expect(
+    pick.mock.calls.map(([instanceId]) => instanceId).filter((id) => trashCandidates.some((c) => c.instanceId === id)),
+  ).toEqual(["agumon", "greymon", "tamer"]);
+});
+
 it("offers no trash sort when the prompt has a single trash card", () => {
   grid([
     { instanceId: "only", cardId: "BT1-010", zone: "trash", trashPosition: 0 },

@@ -6,12 +6,15 @@ import { en } from "../i18n/en";
 import type { DeckListing } from "../game/decks";
 import { DeckList } from "./DeckList";
 import { getDeckListSort, setDeckListSort } from "./deckListOrder";
+import { DeckListLayout } from "@/screens/deckListLayout/DeckListLayout";
+import { setDeckListLayout } from "@/screens/deckListLayout/setDeckListLayout";
 import { getFavoriteDeckIds } from "@/screens/favoriteDecks/getFavoriteDeckIds";
 import { setFavoriteDeckIds } from "@/screens/favoriteDecks/setFavoriteDeckIds";
 
 afterEach(() => {
   cleanup();
   setDeckListSort("recent");
+  setDeckListLayout(DeckListLayout.ROWS.value);
   setFavoriteDeckIds([]);
 });
 
@@ -25,11 +28,18 @@ const deck = (id: string, name: string, cardId: string, updatedAt: number): Deck
   updatedAt,
 });
 
-function renderList() {
+function renderList(
+  decks: DeckListing[] = [
+    deck("a", "Beta", "BT1-027", 1),
+    deck("b", "Alpha", "BT1-009", 2),
+    deck("c", "Gamma", "BT1-009", 3),
+  ],
+  onMoveToFolder?: (deck: DeckListing, folder: string | undefined) => void,
+) {
   render(
     <I18nProvider>
       <DeckList
-        decks={[deck("a", "Beta", "BT1-027", 1), deck("b", "Alpha", "BT1-009", 2), deck("c", "Gamma", "BT1-009", 3)]}
+        decks={decks}
         activeDeckId="a"
         onEdit={() => undefined}
         onNew={() => undefined}
@@ -37,6 +47,7 @@ function renderList() {
         onDelete={() => undefined}
         onPlay={() => undefined}
         onTest={() => undefined}
+        onMoveToFolder={onMoveToFolder}
       />
     </I18nProvider>,
   );
@@ -66,6 +77,53 @@ describe("DeckList order and filter", () => {
     expect(names()).toEqual(["Gamma"]);
     fireEvent.change(search, { target: { value: "omega" } });
     expect(screen.getByRole("status").textContent).toBe("No deck name contains “omega”.");
+  });
+});
+
+describe("DeckList layout", () => {
+  it("switches to large deck cards and remembers the choice", () => {
+    renderList();
+    const table = screen.getByRole("table");
+    expect(table.getAttribute("data-layout")).toBe(DeckListLayout.ROWS.value);
+    fireEvent.click(screen.getByRole("button", { name: en["deck.viewGrid"] }));
+    expect(table.getAttribute("data-layout")).toBe(DeckListLayout.CARDS.value);
+    expect(localStorage.getItem("aegis:deckListLayout")).toBe(DeckListLayout.CARDS.value);
+  });
+});
+
+describe("DeckList folders", () => {
+  it("hides the folder tabs until a deck has a folder", () => {
+    renderList();
+    expect(screen.queryByRole("group", { name: en["deck.folder"] })).toBeNull();
+  });
+
+  it("filters by folder tab, including decks without a folder", () => {
+    renderList([
+      { ...deck("a", "Beta", "BT1-027", 1), folder: "Locals" },
+      deck("b", "Alpha", "BT1-009", 2),
+      { ...deck("c", "Gamma", "BT1-009", 3), folder: "Locals" },
+    ]);
+    const tabs = within(screen.getByRole("group", { name: en["deck.folder"] }));
+    fireEvent.click(tabs.getByRole("button", { name: /^Locals/ }));
+    expect(names()).toEqual(["Gamma", "Beta"]);
+    fireEvent.click(tabs.getByRole("button", { name: new RegExp(`^${en["deck.folderNone"]}`) }));
+    expect(names()).toEqual(["Alpha"]);
+    fireEvent.click(tabs.getByRole("button", { name: new RegExp(`^${en["deck.folderAll"]}`) }));
+    expect(names()).toEqual(["Gamma", "Alpha", "Beta"]);
+  });
+
+  it("moves a deck into an existing folder from the list", () => {
+    const onMoveToFolder = vi.fn<(deck: DeckListing, folder: string | undefined) => void>();
+    renderList(
+      [{ ...deck("a", "Beta", "BT1-027", 1), folder: "Locals" }, deck("b", "Alpha", "BT1-009", 2)],
+      onMoveToFolder,
+    );
+    fireEvent.click(screen.getByRole("button", { name: en["deck.folderAdd"] }));
+    const dialog = within(screen.getByRole("dialog"));
+    fireEvent.click(dialog.getByRole("button", { name: "Locals" }));
+    fireEvent.click(dialog.getByRole("button", { name: en["common.save"] }));
+    expect(onMoveToFolder).toHaveBeenCalledWith(expect.objectContaining({ id: "b" }), "Locals");
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 });
 

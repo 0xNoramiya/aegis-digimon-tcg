@@ -40,7 +40,6 @@ export function evadeLeaveReplacements(
         sourceInstanceId: holderInstanceId,
         activationIdentity: KeywordReaction.EVADE.value,
         description: EVADE_EFFECT_TEXT,
-        yieldsToEarlierPrevention: true,
         protects: (_ctx, leavingId) => leavingId === id,
         preventCheck: async (ctx) => {
           const live = liveHolder();

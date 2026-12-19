@@ -45,6 +45,7 @@ import { ResumeActiveMatchAction } from "@/game/screen/layout/ResumeActiveMatchA
 import { getGuestApprovalView } from "@/game/screen/model/getGuestApprovalView";
 import { isMatchIntroStarting } from "@/game/screen/model/isMatchIntroStarting";
 import { GUEST_APPROVAL_CHANNEL } from "@aegis/shared/protocol/GuestApprovalMessage";
+import { CONTINUE_VS_BOT_CHANNEL } from "@aegis/shared/protocol/continueVsBotChannel";
 import { sourceHostChoiceFor } from "./screen/model/sourceHostChoice";
 import { BoardStage, type BoardAnchors } from "./screen/layout/BoardStage";
 import { useMatchChat } from "./chat/useMatchChat";
@@ -165,6 +166,10 @@ import { openCombatWindow, mirroredCombatWindow } from "./combatWindowModel";
 import { buildInstanceIndex, instancePermanentId } from "./decisionModel";
 import { digivolveBasePermanentIds } from "./digivolveModel";
 import { useMatchLogHistory } from "@/game/log/useMatchLogHistory";
+import { insertLogEntries } from "@/game/log/insertLogEntries";
+import type { LogEntry } from "@/game/log/LogEntry";
+import { groupLogEntries } from "@/game/log/groupLogEntries";
+import { flattenRecentLogEntries } from "@/game/log/flattenRecentLogEntries";
 import { TutorialCoach } from "@/game/tutorial/TutorialCoach";
 import { findTutorialLesson } from "@aegis/shared/tutorial/findTutorialLesson";
 import { getSeatNames } from "@/game/log/getSeatNames";
@@ -226,6 +231,7 @@ export function GameScreen(props: Omit<Parameters<typeof GameScreenSession>[0], 
         ((startMode === "bot" || startMode === "private_host" || startMode === "private_guest") && unlimited === true),
       betaBattleMode: startMode === "beta" || (startMode === "bot" && betaBattleMode === true),
       presentationPacing,
+      clientRevision: import.meta.env.VITE_AEGIS_REVISION,
     }),
     [joinOptions, startMode, betaBattleMode, unlimited, presentationPacing, spectating],
   );
@@ -266,6 +272,7 @@ function GameScreenSession({
   demoConnection,
   replayMode = false,
   historyEvents,
+  extraLogEntries,
   replayPlayers,
   devProbe,
   presentationPacing,
@@ -306,7 +313,6 @@ function GameScreenSession({
     privateHost?: boolean,
     format?: import("@aegis/shared").DeckFormat,
     gameMode?: GameMode,
-    seatedBotDeckId?: string,
   ) => void;
   /** Only shapes what the report dialog says about follow-up questions; reporting needs no account. */
   signedIn?: boolean;
@@ -328,6 +334,7 @@ function GameScreenSession({
   /** Portable file playback uses the read-only board without live result dialogs. */
   replayMode?: boolean;
   historyEvents?: readonly ServerEvent[];
+  extraLogEntries?: readonly LogEntry[];
   replayPlayers?: readonly string[];
   /** Dev inspector hooks (the effects lab): queue controls, step events, batches, decisions. */
   devProbe?: PresentationProbe;
@@ -432,11 +439,10 @@ function GameScreenSession({
 
   const botCalledRef = useRef(false);
   const [botError, setBotError] = useState<string>();
-  const [seatedBotDeckId, setSeatedBotDeckId] = useState<string>();
   useEffect(() => {
     if (!vsBot || botCalledRef.current || !room || status !== "connected") return;
     botCalledRef.current = true;
-    void joinWithBot(room.roomId, botDeckId, botSettings).then(setSeatedBotDeckId, (botJoinError: unknown) => {
+    void joinWithBot(room.roomId, botDeckId, botSettings).catch((botJoinError: unknown) => {
       console.error("[BOT_JOIN_CLIENT] failed", {
         roomId: room.roomId,
         error: botJoinError instanceof Error ? botJoinError.message : String(botJoinError),
@@ -444,10 +450,11 @@ function GameScreenSession({
       setBotError(t("game.botConnectionFailedDetail"));
     });
   }, [vsBot, room, status, botDeckId, botSettings, t]);
-  const botSeatPending =
-    vsBot && !botError && (status === "connecting" || status === "connected") && !bothSeated(state);
+  const botSeatConnecting = vsBot && !botError && (status === "connecting" || status === "connected");
+  const botSeatPending = botSeatConnecting && !bothSeated(state);
   useBotMatchStartDeadline({
-    waiting: botSeatPending,
+    connecting: botSeatConnecting,
+    seated: bothSeated(state),
     onExpired: () => {
       clientErrorReporter.capture({
         kind: ClientErrorKind.ERROR.value,
@@ -613,7 +620,7 @@ function GameScreenSession({
   const [shakeHandInstanceId, setShakeHandInstanceId] = useState<string | undefined>(undefined);
   // The Digimon whose digivolution cards a source pick is narrowed to. Keyed by the
   // decision, so the next decision starts back at choosing a Digimon.
-  const [chosenSourceHost, setChosenSourceHost] = useState<{ decisionId: string; permanentId: string }>();
+  const [chosenSourceHost, setChosenSourceHost] = useState<{ decisionId: string; sourceId: string }>();
   const lastPlayAttemptRef = useRef<string | undefined>(undefined);
   // Measured boxes of the permanents a target prompt is offering, for the mask.
 
@@ -661,6 +668,7 @@ function GameScreenSession({
     phaseEvents: events,
     state,
     viewerSeat,
+    spectating,
     mulliganOpen: decision?.kind === "mulligan",
     // The portrait phone folds both narration corners into one centred slot.
     collapseNarration: collapseNotices,
@@ -850,6 +858,7 @@ function GameScreenSession({
     unsuspendSweep,
     zoneShowcase,
     revealShowcase,
+    holdRevealShowcase,
   } = cues;
   const playGameCue = cues.playCue;
 
@@ -1041,11 +1050,7 @@ function GameScreenSession({
     () => ({ 0: playerAvatar0 || undefined, 1: playerAvatar1 || undefined }),
     [playerAvatar0, playerAvatar1],
   );
-  const {
-    turns: logTurns,
-    recent: log,
-    entries: logEntries,
-  } = useMatchLogHistory({
+  const logHistory = useMatchLogHistory({
     events: historyEvents ?? events,
     initialTurn: state
       ? { turnCount: Math.max(1, state.turnCount), turnSeat: state.turnSeat, phase: state.phase }
@@ -1057,6 +1062,15 @@ function GameScreenSession({
     instanceIndex,
     t,
   });
+  const {
+    turns: logTurns,
+    recent: log,
+    entries: logEntries,
+  } = useMemo(() => {
+    if (!extraLogEntries?.length) return logHistory;
+    const entries = insertLogEntries({ entries: logHistory.entries, extra: extraLogEntries });
+    return { entries, turns: groupLogEntries({ entries }), recent: flattenRecentLogEntries({ entries }) };
+  }, [logHistory, extraLogEntries]);
 
   const matchIntro = useMatchIntro({
     roomId: room?.roomId,
@@ -1331,14 +1345,18 @@ function GameScreenSession({
     handInstanceIds: counterHandInstanceIds,
     fieldPermanentOf: (instanceId) => instancePermanentId(state, instanceId),
   });
-  const counterPickableFieldSourceOf = (permanentId: string) =>
-    counterMustPickSource ? counterFieldSources.get(permanentId) : undefined;
   const counterHostIds = new Set(
     counterSourceChoices.flatMap((choice) => {
       const target = counterTargetIds(choice.effectKey);
       return target ? [target.permanentId] : [];
     }),
   );
+
+  const counterPickableFieldSourceOf = (permanentId: string) =>
+    counterMustPickSource && counterHostIds.size === 0 ? counterFieldSources.get(permanentId) : undefined;
+  const pickedCounterPermanent = counterSourceInstanceId
+    ? instancePermanentId(state, counterSourceInstanceId)
+    : undefined;
 
   // ----- eligibility helpers -----
   // Every "can I do this?" answer below is the server's, read off the state it already
@@ -1573,19 +1591,19 @@ function GameScreenSession({
     sourceHostChoice !== undefined &&
     chosenSourceHost !== undefined &&
     chosenSourceHost.decisionId === viewerDecision?.decisionId &&
-    sourceHostChoice.cardIdsByHost.has(chosenSourceHost.permanentId)
-      ? chosenSourceHost.permanentId
+    sourceHostChoice.cardIdsBySource.has(chosenSourceHost.sourceId)
+      ? chosenSourceHost.sourceId
       : undefined;
-  const onlySourceHostId =
-    sourceHostChoice?.hostPermanentIds.length === 1 ? sourceHostChoice.hostPermanentIds[0] : undefined;
+  const onlySourceHostId = sourceHostChoice?.sourceIds.length === 1 ? sourceHostChoice.sourceIds[0] : undefined;
   const chosenSourceHostId = explicitlyChosenSourceHostId ?? onlySourceHostId;
   const pickingSourceHost = sourceHostChoice !== undefined && chosenSourceHostId === undefined;
-  const chooseSourceHost = (permanentId: string | undefined) => {
+  const chooseSourceHost = (sourceId: string | undefined) => {
     if (decisionMax === 1) setPicks([]);
-    setChosenSourceHost(
-      viewerDecision && permanentId ? { decisionId: viewerDecision.decisionId, permanentId } : undefined,
-    );
+    setChosenSourceHost(viewerDecision && sourceId ? { decisionId: viewerDecision.decisionId, sourceId } : undefined);
   };
+  const trashSourceIdOf = (seat: Seat) => (seat === viewerSeat ? "trash" : "opponentTrash");
+  const isTrashSourceChoice = (seat: Seat) =>
+    pickingSourceHost && sourceHostChoice?.cardIdsBySource.has(trashSourceIdOf(seat)) === true;
   const securityDecisionTargetId =
     fieldDecision && decisionView.viewerDecision?.options?.selectionContext === "attackTarget"
       ? (["player", "opponent"].find((id) => decisionSelectable.has(id)) ?? undefined)
@@ -1651,7 +1669,13 @@ function GameScreenSession({
     const trash = seat === viewerSeat ? shownYou.trash : shownOpp.trash;
     const marked = trash.some((card) => effectSourceMarks.has(card.instanceId));
     return (
-      [trashEffectSource(seat), marked ? "game-pile--effect-marked" : undefined].filter(Boolean).join(" ") || undefined
+      [
+        trashEffectSource(seat),
+        marked ? "game-pile--effect-marked" : undefined,
+        isTrashSourceChoice(seat) ? "game-pile--decision-source" : undefined,
+      ]
+        .filter(Boolean)
+        .join(" ") || undefined
     );
   };
 
@@ -1768,10 +1792,10 @@ function GameScreenSession({
         sourceHostChoice
           ? {
               picking: pickingSourceHost,
-              cardIds: chosenSourceHostId ? sourceHostChoice.cardIdsByHost.get(chosenSourceHostId) : undefined,
+              cardIds: chosenSourceHostId ? sourceHostChoice.cardIdsBySource.get(chosenSourceHostId) : undefined,
               onChangeHost: () => chooseSourceHost(undefined),
-              hostPermanentIds: sourceHostChoice.hostPermanentIds,
-              onChooseHost: chooseSourceHost,
+              sourceIds: sourceHostChoice.sourceIds,
+              includesTrash: sourceHostChoice.includesTrash,
             }
           : undefined
       }
@@ -1806,7 +1830,15 @@ function GameScreenSession({
         allianceConfirmationSubmittedRef.current = false;
         setAllianceConfirmation(undefined);
       }}
-      scenes={{ securityBreak, securityClash, securityBranch, optionBranch, zoneShowcase, revealShowcase }}
+      scenes={{
+        securityBreak,
+        securityClash,
+        securityBranch,
+        optionBranch,
+        zoneShowcase,
+        revealShowcase,
+        onRevealShowcaseHold: holdRevealShowcase,
+      }}
       collapseNotices={collapseNotices}
       logTurns={logTurns}
       seatNames={seatNames}
@@ -1824,7 +1856,9 @@ function GameScreenSession({
           ? `${window.location.origin}/`
           : undefined
       }
-      opponentDropped={!spectating && !vsBot && !opp.connected && !state.gameOver}
+      opponentReconnectSeconds={
+        !spectating && !vsBot && !opp.connected && !state.gameOver ? opp.reconnectGraceSeconds : undefined
+      }
       gameOver={
         !replayMode && !tutorialLesson && (state.gameOver || series?.stage === "over") && !cues.resultPending
           ? {
@@ -1889,6 +1923,11 @@ function GameScreenSession({
                       : "preparing",
               friendMatchId: !spectating && !vsBot ? room?.roomId : undefined,
               chat: liveChat && { open: chatWindow.open, unread: chatWindow.unread, onToggle: chatWindow.toggle },
+              onContinueVsBot:
+                !spectating && viewerSeat !== undefined && state.continueVsBotSeat === viewerSeat
+                  ? () => room?.send(CONTINUE_VS_BOT_CHANNEL)
+                  : undefined,
+              practice: state.practiceContinuation,
               reason: gameOverReason,
               revealed,
               series: series && {
@@ -1976,7 +2015,6 @@ function GameScreenSession({
                   isPrivateMatch ? viewerSeat === 0 : undefined,
                   state?.format as import("@aegis/shared").DeckFormat | undefined,
                   state?.gameMode,
-                  seatedBotDeckId,
                 )
             : () => onExit("lobby")
       }
@@ -2009,6 +2047,7 @@ function GameScreenSession({
 
   /** What both battle rows put on a permanent; only the sweep's stagger differs. */
   const permanentChrome: Omit<PermanentChrome, "suspendDelayMs"> = {
+    turnCount: state.turnCount,
     showInspectionControls:
       dnaChoosing ||
       Boolean(combatWindows.allianceWindow) ||
@@ -2024,7 +2063,13 @@ function GameScreenSession({
     effectSourcePermanentIds,
     effectLinkedPermanentIds,
     decisionHighlightPermanentId,
-    decisionPickedInstanceIds: dnaChoosing ? new Set(dnaPicks) : fieldDecision ? new Set(picks) : new Set<string>(),
+    decisionPickedInstanceIds: pickedCounterPermanent
+      ? new Set([pickedCounterPermanent])
+      : dnaChoosing
+        ? new Set(dnaPicks)
+        : fieldDecision
+          ? new Set(picks)
+          : new Set<string>(),
     materialSelectionOrder: dnaChoosing
       ? new Map(dnaChoice.orderedPicks.map((id, index) => [id, index + 1]))
       : getDecisionMaterialSelectionOrder({ allowedTargetCombinations: decisionAllowedTargetCombinations, picks }),
@@ -2052,6 +2097,7 @@ function GameScreenSession({
       spectating={spectating}
       onLeaveSpectator={() => onExit("lobby")}
       room={spectating ? undefined : room}
+      latency={spectating || replayMode || demoConnection ? undefined : liveConnection.latency}
       chat={liveChat}
       chatWindow={chatWindow}
       look={arenaLook}
@@ -2110,7 +2156,7 @@ function GameScreenSession({
                 : combatWindows.allianceWindow
                   ? combatWindows.allianceWindow.eligibleAllyIds.includes(perm.permanentId)
                   : pickingSourceHost
-                    ? sourceHostChoice?.cardIdsByHost.has(perm.permanentId) === true
+                    ? sourceHostChoice?.cardIdsBySource.has(perm.permanentId) === true
                     : fieldDecision
                       ? decisionAllowsPermanent(perm)
                       : (handIsDigi && eligibleBase(perm)) ||
@@ -2121,7 +2167,7 @@ function GameScreenSession({
           (combatWindows.counterWindow !== undefined && counterPickableFieldSourceOf(perm.permanentId) !== undefined) ||
           combatWindows.blockWindow?.eligibleBlockerIds.includes(perm.permanentId) === true ||
           combatWindows.allianceWindow?.eligibleAllyIds.includes(perm.permanentId) === true ||
-          (pickingSourceHost && sourceHostChoice?.cardIdsByHost.has(perm.permanentId) === true) ||
+          (pickingSourceHost && sourceHostChoice?.cardIdsBySource.has(perm.permanentId) === true) ||
           (fieldDecision && decisionAllowsPermanent(perm)),
       }}
       chrome={{
@@ -2130,6 +2176,9 @@ function GameScreenSession({
         dropIntentAttrs,
         baseDropIntentAttrs,
         trashEffectSource: trashChrome,
+        chooseTrashSource: (seat) =>
+          isTrashSourceChoice(seat) ? () => chooseSourceHost(trashSourceIdOf(seat)) : undefined,
+        pickingSource: pickingSourceHost,
       }}
       handDock={{
         handSortMode,
@@ -2257,11 +2306,11 @@ function GameScreenSession({
                   ? {
                       ...actions,
                       onYourPerm: (perm) => () => {
-                        if (sourceHostChoice?.cardIdsByHost.has(perm.permanentId)) chooseSourceHost(perm.permanentId);
+                        if (sourceHostChoice?.cardIdsBySource.has(perm.permanentId)) chooseSourceHost(perm.permanentId);
                         else setZoomCardId(perm.topCard.cardId);
                       },
                       onOppPerm: (perm) => () => {
-                        if (sourceHostChoice?.cardIdsByHost.has(perm.permanentId)) chooseSourceHost(perm.permanentId);
+                        if (sourceHostChoice?.cardIdsBySource.has(perm.permanentId)) chooseSourceHost(perm.permanentId);
                         else setZoomCardId(perm.topCard.cardId);
                       },
                     }

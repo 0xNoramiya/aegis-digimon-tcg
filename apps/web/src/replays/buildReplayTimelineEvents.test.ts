@@ -24,6 +24,19 @@ const reveal: ServerEvent = {
 const checked: ServerEvent = { kind: "securityChecked", seat: 1, revealedCardId: "BT1-010", resolution: "trashed" };
 
 describe("replay timeline events", () => {
+  it("marks each frame's decisions once per seat", () => {
+    const replay = createReplay([{}, {}]);
+    replay.frames[1]!.decisions = [
+      { seat: 1, answer: { type: "declineBlock" } },
+      { seat: 1, answer: { type: "respondEvade", permanentId: "p", accept: true } },
+      { seat: 0, answer: { type: "mulligan", keep: true } },
+    ];
+    expect(buildReplayTimelineEvents({ replay }).filter((event) => event.kind === "decision")).toEqual([
+      { index: 1, kind: "decision", turn: 1, seat: 0, amount: 1 },
+      { index: 1, kind: "decision", turn: 1, seat: 1, amount: 2 },
+    ]);
+  });
+
   it("marks the first frame and each turn transition at their exact action", () => {
     const replay = createReplay([{}, {}, { turn: 2, seat: 1 }, { turn: 2, seat: 1 }, { turn: 3 }]);
     expect(buildReplayTimelineEvents({ replay })).toEqual([

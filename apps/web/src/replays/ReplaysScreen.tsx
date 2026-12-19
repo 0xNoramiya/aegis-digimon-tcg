@@ -1,3 +1,4 @@
+import type { ReplayPosition } from "@aegis/shared/replays/practice/ReplayPosition";
 import { useEffect, useState } from "react";
 import type { MatchReplay, SharedReplay } from "@aegis/shared";
 import { useTranslation, type TranslationKey } from "../i18n";
@@ -26,7 +27,9 @@ export function ReplaysScreen({
   tournamentReplay = false,
   onCloseLink,
   onCopyDeck,
+  onPlayFromHere,
 }: {
+  onPlayFromHere?: (position: ReplayPosition) => void;
   onViewingChange?: (viewing: boolean) => void;
   replayId: string;
   tournamentReplay?: boolean;
@@ -111,6 +114,7 @@ export function ReplaysScreen({
         initialIndex={initialIndex}
         shareId={tournamentReplay || replayId === replay.id ? undefined : replayId}
         onCopyDeck={onCopyDeck}
+        onPlayFromHere={onPlayFromHere}
       />
     );
   return (

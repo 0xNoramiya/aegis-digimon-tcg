@@ -9,6 +9,7 @@ import {
   MATCH_TIMER_DECISION_BONUS_MAX_SECONDS_PER_TURN,
   MULLIGAN_TIMER_SECONDS,
 } from "@aegis/shared";
+import type { ReplayClock } from "#api/replays/inputs/types";
 
 /**
  * The furthest ahead a seat's presentation timeline may run. Honest play never comes near
@@ -178,6 +179,22 @@ export class MatchClock {
       this.presentEnd[seat] = Math.min(end, now + PRESENTATION_BACKLOG_MAX_MS);
     }
     this.state.timerActiveSeat = -1;
+  }
+
+  replayClock(now: number): ReplayClock | undefined {
+    if (!this.state.matchTimer) return undefined;
+    const remainingMs: [number, number] = [this.remaining[0], this.remaining[1]];
+    const running = this.running?.mode === "match" ? this.running.seat : undefined;
+    if (running !== undefined) {
+      const elapsed = Math.max(0, now - Math.max(this.lastTime, this.presentEnd[running]));
+      remainingMs[running] = Math.max(0, remainingMs[running] - elapsed);
+    }
+    const presenting = (seat: Seat) => Math.max(0, Math.round(this.presentEnd[seat] - now));
+    return {
+      remainingMs: [Math.round(remainingMs[0]), Math.round(remainingMs[1])],
+      presentingMs: [presenting(0), presenting(1)],
+      ...(running === undefined ? {} : { runningSeat: running }),
+    };
   }
 
   /** A reconnecting client catches up without replaying, so its screen is current now. */

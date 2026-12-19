@@ -75,7 +75,6 @@ export function PoolCard({
         ) : null}
         <button
           className="deck-pool-card__info"
-          data-shifted={Boolean(banLabel || beta)}
           onClick={(e) => {
             e.stopPropagation();
             onOpen();

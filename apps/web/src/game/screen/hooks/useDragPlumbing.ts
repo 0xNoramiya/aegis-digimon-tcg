@@ -106,13 +106,21 @@ export function useDragPlumbing({ manual = false }: Params = {}) {
       setDrag(null);
       updateDragHover(null);
     };
+    const preventHandPanDuringDrag = (event: TouchEvent) => {
+      const current = dragRef.current;
+      if (current?.kind === DragKind.Play && current.deferred && current.started && event.cancelable) {
+        event.preventDefault();
+      }
+    };
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
     window.addEventListener("pointercancel", cancel);
+    window.addEventListener("touchmove", preventHandPanDuringDrag, { passive: false });
     return () => {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
       window.removeEventListener("pointercancel", cancel);
+      window.removeEventListener("touchmove", preventHandPanDuringDrag);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

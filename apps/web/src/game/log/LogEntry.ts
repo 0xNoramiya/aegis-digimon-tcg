@@ -7,12 +7,21 @@ export interface LogMemory {
   delta: number;
   after: number;
 }
+export interface LogListItem {
+  text: string;
+  cardId?: string;
+}
+export interface LogList {
+  ordered: boolean;
+  items: readonly LogListItem[];
+}
 export interface LogLine {
   text: string;
   kind: LogKind;
   cardIds?: readonly string[];
   memory?: LogMemory;
   effect?: LogEffectDetail;
+  list?: LogList;
 }
 export interface LogEntry extends LogLine {
   id: string;

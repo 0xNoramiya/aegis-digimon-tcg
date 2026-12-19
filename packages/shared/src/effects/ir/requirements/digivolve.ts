@@ -111,6 +111,7 @@ export interface DigivolutionRequirement {
    * available; printed base DP alone is not sufficient.
    */
   opponentDigimonDpMin?: number;
+  dpMin?: number;
   /** This alternate hand-evolution path is unavailable from the breeding area. */
   battleAreaOnly?: boolean;
   /**
@@ -153,8 +154,9 @@ export interface BaseGrantedDigivolve {
     /** SUBSTRING match ("[X] in its name"). */
     names?: string[];
     traits?: string[];
+    levelMin?: number;
   };
-  cost: number;
+  cost: number | "ignoreLevel";
   /** The granted path is its own gate, replacing the printed color+level requirement. */
   ignoreRequirements: boolean;
   /** All-turn grants also apply during Counter timing; omitted grants are own-turn only. */

@@ -796,6 +796,13 @@ describe("resolution plan chooser", () => {
     });
   });
 
+  it("resolves only the top effect and asks again when nothing is picked or preset", () => {
+    const { onRespond } = renderDecision(planRequest);
+    fireEvent.click(screen.getByRole("button", { name: "Resolve next effect" }));
+
+    expect(onRespond).toHaveBeenCalledWith({ kind: "orderTriggers", order: [keys.beelzemon] });
+  });
+
   it("keeps a plain prompt to one checked effect", () => {
     const { onRespond } = renderDecision({
       ...planRequest,
@@ -853,7 +860,7 @@ describe("resolution plan chooser", () => {
     expect(within(waiting).getAllByRole("listitem")).toHaveLength(2);
     expect(within(waiting).getByText("×5")).toBeTruthy();
     expect(within(waiting).getByText("Ravemon")).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Resolve in this order" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Resolve next effect" })).toBeTruthy();
   });
 });
 
@@ -1264,6 +1271,15 @@ it("lets the viewer leave while the opponent is disconnected", () => {
   expect(onLeave).toHaveBeenCalledOnce();
 });
 
+it("shows the shorter reconnect countdown for a departing page", () => {
+  render(
+    <I18nProvider>
+      <OpponentDroppedOverlay graceSeconds={15} onLeave={() => undefined} />
+    </I18nProvider>,
+  );
+  expect(screen.getByText(/closed the tab.*refreshed the page.*0:15/)).toBeTruthy();
+});
+
 it("Discord suggestion 1557418616729768076: counts down from the 60 second grace", () => {
   render(
     <I18nProvider>
@@ -1271,7 +1287,7 @@ it("Discord suggestion 1557418616729768076: counts down from the 60 second grace
     </I18nProvider>,
   );
 
-  expect(screen.getByText(/1:00/)).toBeTruthy();
+  expect(screen.getByText(/lost their connection.*1:00/)).toBeTruthy();
 });
 
 describe("generic engine selection prompts", () => {

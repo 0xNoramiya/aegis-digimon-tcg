@@ -123,6 +123,7 @@ export async function runMatch(engine: GameEngine): Promise<void> {
     firstSeat,
     seed: engine.hooks.seed,
     randomKey: engine.hooks.randomKey,
+    smoothLevel3Opening: engine.hooks.smoothLevel3Opening,
     onShuffled: (seat, deck) => engine.hooks.emit({ kind: "deckShuffled", seat, deck }),
   });
   engine.rngForSeat = setup.rngForSeat;
@@ -148,7 +149,7 @@ export async function runMatch(engine: GameEngine): Promise<void> {
   await runMulliganWindow(engine, firstSeat);
   if (engine.state.gameOver) return; // a seat left during setup
 
-  finalizeSecurity(engine.state);
+  finalizeSecurity(engine.state, engine.hooks.securityStackSizes);
 
   if (engine.manual) {
     engine.manual.begin();
@@ -321,7 +322,7 @@ export function exposeCardToView(
   card: CardInstance,
 ): void {
   if (view === undefined) return;
-  exposeCardInZone(view, viewerSeat, ownerSeat, zone, card);
+  exposeCardInZone(view, viewerSeat, ownerSeat, zone, card, engine.state.spectatorsSeeHands);
 }
 
 /**

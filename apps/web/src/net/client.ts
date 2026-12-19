@@ -64,6 +64,31 @@ interface RouterDependencies {
 
 const roomSlots = new WeakMap<AegisRoom, RoomSlot>();
 
+const BOT_JOIN_TIMEOUT_MS = 12_000;
+
+class RoomJoinTimeoutError extends Error {}
+
+function joinWithin(join: Promise<AegisRoom>, timeoutMs: number): Promise<AegisRoom> {
+  return new Promise((resolve, reject) => {
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      reject(new RoomJoinTimeoutError("room join timed out"));
+    }, timeoutMs);
+    join.then(
+      (room) => {
+        clearTimeout(timer);
+        if (timedOut) void room.leave();
+        else resolve(room);
+      },
+      (error: unknown) => {
+        clearTimeout(timer);
+        reject(error);
+      },
+    );
+  });
+}
+
 function withDeckRules(options: AegisJoinOptions): AegisJoinOptions {
   if (options.format === undefined) return options;
   const format = deckFormat(options.format, options.unlimited);
@@ -179,16 +204,24 @@ export class AegisConnectionRouter {
     return this.createBotWithFreshManifest(withDeckRules(options), false);
   }
 
-  private async createBotWithFreshManifest(options: AegisJoinOptions, retriedAfterDrain: boolean): Promise<AegisRoom> {
-    const manifest = await this.dependencies.loadManifest();
+  private async createBotWithFreshManifest(options: AegisJoinOptions, retried: boolean): Promise<AegisRoom> {
+    const manifest = await this.dependencies.loadManifest().catch((error: unknown) => {
+      if (error instanceof DOMException && error.name === "TimeoutError" && !retried) {
+        return this.dependencies.loadManifest();
+      }
+      throw error;
+    });
     try {
-      const created = await this.client(manifest.active.slot).create(
-        ROOM_TYPE_BOT,
-        await this.withRoomTicket(options, manifest.active.slot),
+      const created = await joinWithin(
+        this.client(manifest.active.slot).create(
+          ROOM_TYPE_BOT,
+          await this.withRoomTicket(options, manifest.active.slot),
+        ),
+        BOT_JOIN_TIMEOUT_MS,
       );
       return this.remember(created, manifest.active.slot);
     } catch (error) {
-      if (!retriedAfterDrain && isDrainingResponse(error)) {
+      if (!retried && (isDrainingResponse(error) || error instanceof RoomJoinTimeoutError)) {
         return this.createBotWithFreshManifest(options, true);
       }
       throw error;
@@ -385,6 +418,19 @@ function useProductionRouter(): boolean {
   });
 }
 
+const SEAT_REQUEST_TIMEOUT_MS = 8_000;
+
+function fetchRoomRequest(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  const url = new URL(input instanceof Request ? input.url : input);
+  if (
+    !init?.signal &&
+    (url.pathname.includes("/matchmake/reconnect/") || url.pathname.endsWith(`/matchmake/create/${ROOM_TYPE_BOT}`))
+  ) {
+    return fetch(input, { ...init, signal: AbortSignal.timeout(SEAT_REQUEST_TIMEOUT_MS) });
+  }
+  return fetch(input, init);
+}
+
 function getProductionRouter(): AegisConnectionRouter {
   productionRouter ??= new AegisConnectionRouter({
     loadManifest: () =>
@@ -394,7 +440,7 @@ function getProductionRouter(): AegisConnectionRouter {
       }),
     endpointForSlot: (slot) => deploymentEndpoint(window.location, slot),
     createClient: (endpoint) => {
-      const client = new Client(endpoint);
+      const client = new Client(endpoint, { fetchFn: fetchRoomRequest });
       return {
         join: (name, options) => client.join<GameState>(name, options, GameState),
         joinOrCreate: (name, options) => client.joinOrCreate<GameState>(name, options, GameState),
@@ -414,7 +460,7 @@ function legacyEndpoint(): string {
 }
 
 function getLegacyClient(): Client {
-  legacyClient ??= new Client(legacyEndpoint());
+  legacyClient ??= new Client(legacyEndpoint(), { fetchFn: fetchRoomRequest });
   return legacyClient;
 }
 
@@ -543,6 +589,7 @@ export interface PrivateRoomRules {
   unlimited: boolean;
   format: DeckFormat;
   turnOrder: PrivateTurnOrder;
+  spectatorsSeeHands?: boolean;
 }
 
 function privateRoomRules(value: {
@@ -551,6 +598,7 @@ function privateRoomRules(value: {
   format?: DeckFormat;
   gameMode?: GameMode;
   turnOrder?: unknown;
+  spectatorsSeeHands?: boolean;
 }): PrivateRoomRules {
   return {
     roomId: value.roomId,
@@ -558,6 +606,7 @@ function privateRoomRules(value: {
     unlimited: value.unlimited === true,
     format: deckFormat(value.format, value.unlimited),
     turnOrder: getPrivateTurnOrderEntry({ turnOrder: value.turnOrder }).value,
+    ...(value.spectatorsSeeHands === true ? { spectatorsSeeHands: true } : {}),
   };
 }
 

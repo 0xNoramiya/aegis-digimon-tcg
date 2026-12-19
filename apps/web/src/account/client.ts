@@ -29,13 +29,16 @@ export type RemoteAccount = {
   isAdmin: boolean;
   /** Sent by `/auth/me` and the Discord avatar refresh; other account responses omit it. */
   discordLinked?: boolean;
+  matchmakingCooldownUntil?: number | null;
 };
 export type AccountPreferences = {
   cardImageLanguage?: CardImageLanguage;
   autoHatch?: boolean;
   skipNothingToDo?: boolean;
   groupIdenticalTamers?: boolean;
+  groupIdenticalOptions?: boolean;
   darkMode?: boolean;
+  followSystemTheme?: boolean;
   locale?: string;
   sleeve?: string;
   eggSleeve?: string;
@@ -158,11 +161,13 @@ export const accountApi = {
           name: string;
           mainDeck: string[];
           eggDeck: string[];
+          sideDeck?: string[];
           mainDeckArts?: string[];
           eggDeckArts?: string[];
           coverCardId?: string;
           sleeveId?: string;
           eggSleeveId?: string;
+          folder?: string;
           format?: import("@aegis/shared").DeckFormat;
           updatedAt?: number;
         }>
@@ -178,11 +183,13 @@ export const accountApi = {
         name: deck.name,
         mainDeck: deck.mainDeck,
         eggDeck: deck.eggDeck,
+        sideDeck: deck.sideDeck,
         mainDeckArts: deck.mainDeckArts,
         eggDeckArts: deck.eggDeckArts,
         coverCardId: deck.coverCardId,
         sleeveId: deck.sleeveId ?? null,
         eggSleeveId: deck.eggSleeveId ?? null,
+        folder: deck.folder ?? null,
         format: deck.format ?? "standard",
       }),
     }),

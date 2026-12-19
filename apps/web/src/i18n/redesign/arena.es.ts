@@ -43,6 +43,8 @@ export const arenaEs: Record<keyof typeof arenaEn, string> = {
     "Los efectos de tu oponente no pueden descartar cartas de la parte superior de este Digimon.",
   "redesign.arena.restriction.protectedFromEffectDeletion":
     "Los efectos de tu oponente no pueden eliminar a este Digimon.",
+  "redesign.arena.restriction.protectedFromNonBattleDeletion":
+    "Solo una batalla puede eliminar este Digimon. Los efectos y las reglas, como tener 0 DP, no pueden.",
   "redesign.arena.restriction.protectedFromEffectReturn":
     "Los efectos de tu oponente no pueden devolver a este Digimon a la mano ni al deck.",
   "redesign.arena.restriction.attacksAtStartOfMainPhase":
@@ -52,6 +54,10 @@ export const arenaEs: Record<keyof typeof arenaEn, string> = {
   "redesign.arena.restriction.cannotUnsuspendAtAll":
     "Un efecto impide que este Digimon se reactive, tanto en la fase de reactivación como por efectos.",
   "redesign.arena.restriction.cannotAttack": "Un efecto impide que este Digimon ataque.",
+  "redesign.arena.restriction.deletedAtEndOfTurn": "Un efecto eliminará este Digimon al final de este turno.",
+  "redesign.arena.restriction.deletedAtEndOfNextTurn": "Un efecto eliminará este Digimon al final del próximo turno.",
+  "redesign.arena.restriction.attackTargetLocked":
+    "El objetivo del ataque de este Digimon no puede cambiar, ni siquiera al bloquear.",
   "redesign.arena.restriction.cannotBlock": "Un efecto impide que este Digimon bloquee.",
   "redesign.arena.restriction.cannotSuspend": "Un efecto impide que este Digimon se suspenda.",
   "redesign.arena.restriction.cannotUnsuspend":

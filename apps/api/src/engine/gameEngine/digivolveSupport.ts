@@ -34,7 +34,7 @@ import type { DecisionApi, EffectContext, Primitives, TriggerInfo } from "../eff
 import type { UseTracker } from "../effects/kernel.js";
 import type { PooledRuleDeletion } from "./ruleDeletions.js";
 import type { PlayMode } from "../actions/index.js";
-import { alternatePlacementCards } from "../actions/digivolve.js";
+import { alternatePlacementCards, alternateRequirementAvailable } from "../actions/digivolve.js";
 import { looseZoneOfInstance } from "../effects/verbs/looseInstances.js";
 
 /** The use-ledger key a ＜Digisorption＞ redirector spends once per turn. */
@@ -139,6 +139,30 @@ export class DigivolveSupport {
       if (this.deps.state.turnSeat !== seat && grant.allTurns !== true) continue;
       if (!baseGrantTargetMatches(grant.target, evolving)) continue;
       if (grant.condition !== undefined && !this.baseGrantConditionHolds(seat, grant.condition)) continue;
+      if (grant.cost === "ignoreLevel") {
+        const baseDef = effectiveDigivolutionBase(this.deps.continuous, base, definitionOf(base.topCard));
+        const policy = this.deps.state.rulesPolicy;
+        const printed = getPolicyEvoCost({ evolving, base: baseDef, policy, ignoreLevel: true });
+        const alternate = matchingAlternateDigivolutionRequirement(evolving, baseDef, {
+          ignoreLevel: true,
+          sealed: policy === GameRulesPolicy.SEALED.value,
+          grantedBaseExactNames: this.deps.continuous.grantedExactNames(base.permanentId),
+          ...(sourceZone === undefined ? {} : { sourceZone }),
+        });
+        const costs = printed ? [printed.memoryCost] : [];
+        if (
+          alternate &&
+          !alternate.burstDigivolve &&
+          !alternate.placementCost &&
+          alternateRequirementAvailable(this.deps.state, seat, base, alternate)
+        ) {
+          costs.push(alternate.cost);
+        }
+        if (costs.length) {
+          return { cost: Math.min(...costs) };
+        }
+        continue;
+      }
       return { cost: grant.cost };
     }
     return undefined;
@@ -349,14 +373,15 @@ export class DigivolveSupport {
     sourceZone: ZoneRef | undefined,
   ): boolean {
     const baseDefinition = effectiveDigivolutionBase(this.deps.continuous, base, definitionOf(base.topCard.cardId));
+    const policy = this.deps.state.rulesPolicy;
+    if (getPolicyEvoCost({ evolving: definition, base: baseDefinition, policy }) !== undefined) return true;
+    const alternate = matchingAlternateDigivolutionRequirement(definition, baseDefinition, {
+      sealed: policy === GameRulesPolicy.SEALED.value,
+      grantedBaseExactNames: this.deps.continuous.grantedExactNames(base.permanentId),
+      ...(sourceZone === undefined ? {} : { sourceZone }),
+    });
     return (
-      getPolicyEvoCost({ evolving: definition, base: baseDefinition, policy: this.deps.state.rulesPolicy }) !==
-        undefined ||
-      matchingAlternateDigivolutionRequirement(definition, baseDefinition, {
-        sealed: this.deps.state.rulesPolicy === GameRulesPolicy.SEALED.value,
-        grantedBaseExactNames: this.deps.continuous.grantedExactNames(base.permanentId),
-        ...(sourceZone === undefined ? {} : { sourceZone }),
-      }) !== undefined
+      alternate !== undefined && alternateRequirementAvailable(this.deps.state, base.controllerSeat, base, alternate)
     );
   }
 
@@ -471,6 +496,9 @@ export class DigivolveSupport {
 /** Whether the evolving card satisfies a base-granted path's target predicate (exact name OR
  * name-substring OR trait). */
 function baseGrantTargetMatches(target: BaseGrantedDigivolve["target"], evolving: CardDefinition): boolean {
+  if (target.levelMin !== undefined && (!isDigimon(evolving) || (evolving.level ?? 0) < target.levelMin)) {
+    return false;
+  }
   if (target.namesExact && target.namesExact.some((n) => evolving.nameEn === n)) return true;
   if (target.names && target.names.some((n) => nameIncludesToken(evolving.nameEn, n))) return true;
   if (target.traits && target.traits.some((t) => cardHasTrait(evolving, t))) return true;

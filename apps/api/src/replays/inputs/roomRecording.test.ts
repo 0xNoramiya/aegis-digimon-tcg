@@ -117,9 +117,86 @@ describe("AegisRoom replay recording", () => {
         unlimited: false,
         betaBattle: false,
         keepTurnOpenWithoutActions: true,
+        smoothLevel3Opening: true,
       },
     ]);
     vi.unstubAllEnvs();
+  });
+
+  it.each([
+    { private: true },
+    { botRoom: true },
+    { manualRoom: true },
+    { unlimitedRoom: true },
+    { betaBattleRoom: true },
+    { botRoom: true, storyBattleId: "dw1-001" },
+  ])("enables and records level 3 opening smoothing for %o", (options) => {
+    const room = makeRoom(options);
+    expect(replayLines(room, "replay.header")[0]?.smoothLevel3Opening).toBe(true);
+    expect(internals(room).engine.hooks.smoothLevel3Opening).toBe(true);
+  });
+
+  it("records a bot handicap as each seat's security stack size", () => {
+    const room = makeRoom({ botRoom: true, botHandicap: { playerSecurity: 3, botSecurity: 8 } });
+    expect(replayLines(room, "replay.header")[0]?.securityStackSizes).toEqual([3, 8]);
+    expect(internals(room).engine.hooks.securityStackSizes).toEqual([3, 8]);
+  });
+
+  it("rebuilds each seat's security stack size from the extracted replay", async () => {
+    const room = makeRoom({ seed: 6 });
+    await startedMatch(room);
+    const record = extractReplay(lines, room.state.matchLogId);
+    record.rules.securityStackSizes = [3, 8];
+    const replay = await runReplay(record);
+    expect(replay.state.players.map((player) => player.security.length)).toEqual([3, 8]);
+  });
+
+  it.each([
+    { botHandicap: { playerSecurity: 3, botSecurity: 8 } },
+    { private: true, botHandicap: { playerSecurity: 3, botSecurity: 8 } },
+    { botRoom: true, storyBattleId: "dw1-001", botHandicap: { playerSecurity: 3, botSecurity: 8 } },
+    { botRoom: true, botHandicap: { playerSecurity: 5, botSecurity: 5 } },
+    { botRoom: true, botHandicap: { playerSecurity: 0, botSecurity: 99 } },
+  ])("keeps the standard security stack for %o", (options) => {
+    const room = makeRoom(options);
+    expect(replayLines(room, "replay.header")[0]).not.toHaveProperty("securityStackSizes");
+    expect(internals(room).engine.hooks.securityStackSizes).toBeUndefined();
+  });
+
+  const replayRoomModes = [{}, { rankedRoom: true }, { tournamentRoom: true }];
+  it.each(replayRoomModes)("replays smoothed and legacy openings in %o", async (options) => {
+    const room = makeRoom({ seed: 6, ...options });
+    const [client] = await startedMatch(room);
+    internals(room).handleIntent(client, { type: "surrender" });
+    await macrotask();
+    const record = extractReplay(lines, room.state.matchLogId);
+    expect(record.rules.smoothLevel3Opening).toBe(true);
+    const replay = await runReplay(record);
+    expect(replay.divergences).toEqual([]);
+    for (const player of room.state.players) {
+      const restored = replay.state.players[player.seat]!;
+      for (const zone of ["hand", "security", "deck"] as const) {
+        expect(restored[zone].map((card) => card.instanceId)).toEqual(player[zone].map((card) => card.instanceId));
+      }
+    }
+    expect(replay.state.players[0]!.hand.map((card) => card.cardId)).toEqual([
+      "BT1-021",
+      "BT1-011",
+      "BT1-013",
+      "BT1-020",
+      "BT1-014",
+    ]);
+
+    delete record.rules.smoothLevel3Opening;
+    const legacy = await runReplay(record);
+    expect(legacy.divergences).toEqual([]);
+    expect(legacy.state.players[0]!.hand.map((card) => card.cardId)).toEqual([
+      "BT1-025",
+      "BT1-085",
+      "BT1-021",
+      "BT1-020",
+      "BT1-017",
+    ]);
   });
 
   it("records the first seat a casual series imposes on its next game", () => {
@@ -129,7 +206,7 @@ describe("AegisRoom replay recording", () => {
     } as unknown as CasualSeries);
     const room = makeRoom({ bestOf: 3 });
 
-    expect(replayLines(room, "replay.header")[0]).toMatchObject({ seed: 5, firstSeat: 1 });
+    expect(replayLines(room, "replay.header")[0]).toMatchObject({ seed: 5, firstSeat: 1, smoothLevel3Opening: true });
     expect(internals(room).engine.hooks.firstSeat).toBe(1);
   });
 

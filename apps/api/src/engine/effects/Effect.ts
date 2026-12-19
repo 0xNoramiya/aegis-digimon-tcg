@@ -32,6 +32,7 @@ export interface Effect {
    * target), so it is never offered. Lets the resolver tell the log that it had no effect.
    */
   lacksLegalOutcome?: () => boolean;
+  retirePending?: () => void;
   /** Must the controller be asked? (source IsOptional) */
   optional: boolean;
   /** Granted via the digivolution stack? (source IsInheritedEffect) */

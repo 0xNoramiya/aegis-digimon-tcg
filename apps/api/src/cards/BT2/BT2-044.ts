@@ -11,7 +11,7 @@ const compiled: CompiledCard = {
           revealCount: 3,
           add: [
             {
-              effectTextPart: "Add 1 level 5 or lower Digimon card",
+              effectTextPart: "Add 1 level 5 Digimon card",
               filter: {
                 controllerDefault: "mine",
                 kind: ["Digimon"],

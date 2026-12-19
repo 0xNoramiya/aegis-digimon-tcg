@@ -6,6 +6,7 @@ import { useCardOpener } from "@/game/cardLinks";
 import { useTranslatedCardName } from "@/i18n/useTranslatedCardName";
 import { useTranslation } from "@/i18n/useTranslation";
 import { DecisionCandidateGrid } from "@/game/overlay/choice/DecisionCandidateGrid";
+import { DecisionActionBar } from "@/game/overlay/choice/DecisionActionBar";
 import { DecisionViewBoardButton } from "@/game/overlay/choice/DecisionViewBoardButton";
 import type { DecisionCandidate } from "@/game/overlay/choice/decisionTypes";
 
@@ -41,6 +42,17 @@ export function DecisionAttackTarget({
   const { t } = useTranslation();
   const getCardName = useTranslatedCardName();
   const openCard = useCardOpener();
+  const pass =
+    min === 0 ? (
+      <Button variant="secondary" onClick={onPass}>
+        {t("overlay.passNoSelection")}
+      </Button>
+    ) : null;
+  const attack = (
+    <Button icon={Icons.Swords} disabled={!canConfirm} onClick={onConfirm}>
+      {t("overlay.declareAttack")}
+    </Button>
+  );
   return (
     <>
       <header className="attack-target__header">
@@ -80,17 +92,18 @@ export function DecisionAttackTarget({
         selectedDP={0}
         onTogglePick={onTogglePick}
       />
-      <footer className="attack-target__actions">
-        <DecisionViewBoardButton onOpenBoard={onOpenBoard} />
-        {min === 0 ? (
-          <Button variant="secondary" onClick={onPass}>
-            {t("overlay.passNoSelection")}
-          </Button>
-        ) : null}
-        <Button icon={Icons.Swords} disabled={!canConfirm} onClick={onConfirm}>
-          {t("overlay.declareAttack")}
-        </Button>
-      </footer>
+      <DecisionActionBar
+        onOpenBoard={onOpenBoard}
+        secondary={pass}
+        primary={attack}
+        desktop={
+          <footer className="attack-target__actions">
+            <DecisionViewBoardButton onOpenBoard={onOpenBoard} />
+            {pass}
+            {attack}
+          </footer>
+        }
+      />
     </>
   );
 }

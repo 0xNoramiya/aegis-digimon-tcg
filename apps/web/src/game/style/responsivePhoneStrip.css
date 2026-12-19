@@ -415,14 +415,6 @@
     font-size: 1.0625rem !important;
     line-height: 1.25 !important;
   }
-  .decision-overlay__view-board {
-    width: auto;
-    min-width: 44px;
-    min-height: 44px;
-    flex: none;
-    padding-inline: var(--ds-space-3);
-    white-space: nowrap;
-  }
   /* The effect text is the wording the choice hinges on: it flows at a denser
      size and always in full; the sheet's own scroll is the only scroll. */
   .decision-overlay__effect-text {
@@ -443,16 +435,6 @@
        ends and the first card can never be scrolled back into view. */
     justify-content: safe center;
     padding: 8px;
-  }
-  /* A bottom sheet is already at the bottom edge; its actions stack full width there
-     rather than sharing one row with the board button. */
-  .decision-overlay__footer {
-    flex-wrap: wrap;
-    margin-top: var(--ds-space-3);
-  }
-  .decision-overlay__footer > .aegis-button {
-    min-height: 2.75rem;
-    font-size: var(--ds-text-sm);
   }
   .decision-overlay__order-row > .aegis-button {
     min-width: 44px;
@@ -498,23 +480,6 @@
   }
   .decision-board-return--selection .decision-board-return__label {
     display: none;
-  }
-  .action-confirmation > div:first-child {
-    flex-wrap: nowrap !important;
-    align-items: flex-start !important;
-  }
-  .action-confirmation > div:first-child > div:first-child {
-    width: 78px !important;
-    height: auto !important;
-    flex: 0 0 auto;
-    aspect-ratio: 5 / 7;
-  }
-  .action-confirmation > div:last-child {
-    flex-wrap: wrap;
-  }
-  .action-confirmation > div:last-child > button {
-    min-height: 44px;
-    flex: 1 1 8rem;
   }
 
   /* Card blow-up, above the sheet that opened it. */
