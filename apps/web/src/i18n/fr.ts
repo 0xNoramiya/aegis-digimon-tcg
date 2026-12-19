@@ -1641,6 +1641,7 @@ const interfaceMessages = {
   "overlay.keywords": "Mots-clés",
   "overlay.restrictions": "Restrictions",
   "overlay.heldDp": "{delta} DP bloqués tant qu'il est protégé",
+  "overlay.heldDpBreeding": "{delta} DP en attente dans la zone d'élevage",
   "overlay.granted": "conféré",
   "overlay.noKeywords": "Aucun mot-clé actif",
   "overlay.securityAttackValue": "Attaque de sécurité {value}",
@@ -2020,6 +2021,9 @@ const interfaceMessages = {
   "showcase.notTaken": "Non prise",
   "field.newOption": "Nouvelle",
   "field.newOptionHint": "Utilisée ce tour-ci.",
+  "field.breedingHeldDpTitle": "Modification de DP en attente",
+  "field.breedingHeldDpHint":
+    "Les effets n'affectent pas un Digimon dans la zone d'élevage : il n'est donc pas supprimé à 0 DP. S'il passe dans la zone de combat avant la fin de l'effet, la modification de DP s'applique.",
   "panel.discardedCards": "Cartes défaussées de la main",
   "panel.cardsAddedToHand": "Cartes ajoutées à la main",
   "panel.selectedCards": "Cartes sélectionnées",

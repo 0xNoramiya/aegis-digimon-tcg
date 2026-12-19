@@ -68,6 +68,21 @@ it("offers the opponent's breeding-area Digimon as a target without deleting it"
   expect(s.perm("breeding").currentDP).toBe(2000);
 });
 
+it("keeps the -15000 DP on hold on a breeding-area Digimon", async () => {
+  const s = prepare({
+    0: { battleArea: [{ card: "EX14-076", as: "ruin" }] },
+    1: { breeding: { card: "BT1-010", as: "breeding" } },
+  });
+  await s.ready();
+  await advance(s.engine).fire(EffectTiming.OnPlay, s.perm("ruin"));
+  await settle(() => !s.state.pendingDecision);
+  await s.engine.recomputeContinuousEffects();
+  expect(s.perm("breeding").currentDP).toBe(2000);
+  expect(JSON.parse(s.perm("breeding").heldDpEffectsJson)).toEqual([
+    expect.objectContaining({ kind: "dp", value: -15000 }),
+  ]);
+});
+
 it("hatches on deletion, then digivolves the breeding Digimon into an Agumon-named card for free", async () => {
   const s = prepare({
     0: {

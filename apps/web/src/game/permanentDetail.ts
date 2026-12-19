@@ -72,6 +72,7 @@ export interface PermanentDetail {
 
 export interface HeldDpEffect {
   delta: number;
+  inBreeding: boolean;
   expiryKey: TranslationKey;
 }
 
@@ -173,6 +174,7 @@ export function buildPermanentDetail(
       .filter((effect) => effect.kind === "dp")
       .map((effect) => ({
         delta: Number(effect.value),
+        inBreeding: permanent.inBreeding,
         expiryKey: heldDpExpiryKey(effect, viewerSeat ?? permanent.controllerSeat),
       })),
     ...(transformation ? { transformation } : {}),

@@ -1610,6 +1610,7 @@ const interfaceMessages = {
   "overlay.keywords": "キーワード",
   "overlay.restrictions": "制限",
   "overlay.heldDp": "{delta} DP（保護中のため未適用）",
+  "overlay.heldDpBreeding": "{delta} DP（育成エリアのため保留中）",
   "overlay.granted": "付与",
   "overlay.noKeywords": "有効なキーワードはありません",
   "overlay.securityAttackValue": "セキュリティアタック {value}",
@@ -1982,6 +1983,9 @@ const interfaceMessages = {
   "showcase.notTaken": "選ばれず",
   "field.newOption": "新規",
   "field.newOptionHint": "このターンに使用。",
+  "field.breedingHeldDpTitle": "DP変更は保留中",
+  "field.breedingHeldDpHint":
+    "育成エリアのデジモンは効果の影響を受けないため、DP0でも消滅しません。効果が終わる前にバトルエリアへ移動すると、DPの変更が適用されます。",
   "panel.discardedCards": "手札から捨てられたカード",
   "panel.cardsAddedToHand": "手札に加えたカード",
   "panel.selectedCards": "選択されたカード",

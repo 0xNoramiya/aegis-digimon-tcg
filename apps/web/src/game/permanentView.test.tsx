@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { CardInstance, Permanent } from "@aegis/shared";
+import { CardInstance, EffectDuration, Permanent } from "@aegis/shared";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { I18nProvider } from "../i18n";
 import { PermanentView } from "./piece";
@@ -738,4 +738,22 @@ it("shows a retained DP reduction on a Tamer without assigning it a DP stat", ()
   expect(container.querySelector('[data-dp="down"]')?.textContent).toContain("−3K");
   expect(container.querySelector("[data-card-dp]")?.textContent).not.toContain("0");
   expect(screen.getByRole("button", { name: /Marcus Damon/ }).getAttribute("aria-label")).not.toContain("0 DP");
+});
+
+it("shows a held DP pill on a breeding-area Digimon and nowhere else", () => {
+  const perm = opponentWithDpDown();
+  perm.currentDP = perm.baseDP;
+  perm.heldDpEffectsJson = JSON.stringify([
+    { kind: "dp", value: -15000, duration: EffectDuration.UntilOpponentTurnEnd, ownerSeat: 0 },
+  ]);
+  const view = () => (
+    <I18nProvider>
+      <PermanentView perm={perm} />
+    </I18nProvider>
+  );
+  const { container, rerender } = render(view());
+  expect(container.querySelector(".game-permanent__held-dp")).toBeNull();
+  perm.inBreeding = true;
+  rerender(view());
+  expect(container.querySelector(".game-permanent__held-dp")?.textContent).toBe("−15,000 DP");
 });

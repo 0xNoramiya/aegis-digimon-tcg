@@ -1345,6 +1345,7 @@ export const es: Record<keyof typeof en, string> = {
   "overlay.keywords": "Palabras clave",
   "overlay.restrictions": "Restricciones",
   "overlay.heldDp": "{delta} DP bloqueado mientras esté protegido",
+  "overlay.heldDpBreeding": "{delta} DP en espera en el área de crianza",
   "overlay.granted": "otorgada",
   "overlay.noKeywords": "No hay palabras clave activas",
   "overlay.securityAttackValue": "Security Attack {value}",
@@ -1706,6 +1707,9 @@ export const es: Record<keyof typeof en, string> = {
   "showcase.notTaken": "No elegida",
   "field.newOption": "Nueva",
   "field.newOptionHint": "Usada este turno.",
+  "field.breedingHeldDpTitle": "Cambio de DP en espera",
+  "field.breedingHeldDpHint":
+    "Los efectos no afectan a un Digimon en el área de crianza, así que no se elimina con 0 DP. Si pasa al área de batalla antes de que termine el efecto, el cambio de DP se aplica.",
   "panel.discardedCards": "Cartas descartadas de la mano",
   "panel.cardsAddedToHand": "Cartas añadidas a la mano",
   "panel.selectedCards": "Cartas seleccionadas",

@@ -1617,6 +1617,7 @@ const interfaceMessages = {
   "overlay.keywords": "Keyword",
   "overlay.restrictions": "Batasan",
   "overlay.heldDp": "{delta} DP tertahan selama terlindungi",
+  "overlay.heldDpBreeding": "{delta} DP ditahan di breeding area",
   "overlay.granted": "diberikan",
   "overlay.noKeywords": "Tidak ada keyword aktif",
   "overlay.securityAttackValue": "Security Attack {value}",
@@ -1992,6 +1993,9 @@ const interfaceMessages = {
   "showcase.notTaken": "Tidak diambil",
   "field.newOption": "Baru",
   "field.newOptionHint": "Dipakai giliran ini.",
+  "field.breedingHeldDpTitle": "Perubahan DP ditahan",
+  "field.breedingHeldDpHint":
+    "Efek tidak memengaruhi Digimon di breeding area, jadi Digimon itu tidak dihapus saat 0 DP. Jika pindah ke battle area sebelum efek berakhir, perubahan DP berlaku.",
   "panel.discardedCards": "Kartu yang dibuang dari tangan",
   "panel.cardsAddedToHand": "Kartu ditambahkan ke tangan",
   "panel.selectedCards": "Kartu yang Dipilih",

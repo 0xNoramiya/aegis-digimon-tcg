@@ -1652,6 +1652,7 @@ const interfaceMessages = {
   "overlay.keywords": "Schlüsselwörter",
   "overlay.restrictions": "Einschränkungen",
   "overlay.heldDp": "{delta} DP blockiert, solange geschützt",
+  "overlay.heldDpBreeding": "{delta} DP im Aufzuchtbereich ausgesetzt",
   "overlay.granted": "gewährt",
   "overlay.noKeywords": "Keine aktiven Schlüsselwörter",
   "overlay.securityAttackValue": "Security Attack {value}",
@@ -2029,6 +2030,9 @@ const interfaceMessages = {
   "showcase.notTaken": "Nicht genommen",
   "field.newOption": "Neu",
   "field.newOptionHint": "In diesem Zug eingesetzt.",
+  "field.breedingHeldDpTitle": "DP-Änderung ausgesetzt",
+  "field.breedingHeldDpHint":
+    "Effekte betreffen kein Digimon im Aufzuchtbereich, daher wird es bei 0 DP nicht gelöscht. Wechselt es vor Ende des Effekts in den Kampfbereich, gilt die DP-Änderung.",
   "panel.discardedCards": "Von der Hand abgelegte Karten",
   "panel.cardsAddedToHand": "Auf die Hand genommene Karten",
   "panel.selectedCards": "Ausgewählte Karten",
