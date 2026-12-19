@@ -254,6 +254,7 @@ describe("browsing", () => {
     ]);
     expect((await browse("?q=wargreymon,%20volcanicdramon&scope=cards")).decks).toEqual([]);
     expect((await browse("?q=wargreymon,nosuchcard&scope=cards")).decks).toEqual([]);
+    expect((await browse("?q=wargreymon,%20ko&scope=cards")).decks.map((deck) => deck.name)).toEqual(["Jesmon Blitz"]);
     expect((await browse("?q=wargreymon,koromon")).decks).toEqual([]);
   });
 });

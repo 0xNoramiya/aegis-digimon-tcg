@@ -244,8 +244,9 @@ export class CommunityDeckStore {
             .filter(Boolean)
             .slice(0, CARD_SEARCH_MAX_TERMS)
         : [];
-    if (cardTerms.length > 1) {
-      for (const term of cardTerms) {
+    const searchableTerms = cardTerms.filter((term) => term.length >= CARD_SEARCH_MIN_LENGTH);
+    if (cardTerms.length > 1 && searchableTerms.length) {
+      for (const term of searchableTerms) {
         const ids = param(cardIdsNamed(term));
         filters.push(`(jsonb_exists_any(p.main_deck, ${ids}::text[]) OR jsonb_exists_any(p.egg_deck, ${ids}::text[]))`);
       }
