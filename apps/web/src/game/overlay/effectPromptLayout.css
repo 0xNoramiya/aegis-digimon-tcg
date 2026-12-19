@@ -1026,7 +1026,8 @@ body:has([data-prompt-surface="center"]:not([hidden] *), .mulligan-sheet) .game-
   grid-area: art;
 }
 
-.game-modal__panel.effect-prompt-family[data-prompt-surface] .action-confirmation__header:has(.action-confirmation__route) {
+.game-modal__panel.effect-prompt-family[data-prompt-surface]
+  .action-confirmation__header:has(.action-confirmation__route) {
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-areas: "heading heading" "art clause";
   align-items: center;
