@@ -3,6 +3,7 @@
    not import @aegis/api, so the lists are restated here. Both are 50 main + 5 egg,
    built from real BT1 cards so a joined match can actually be dealt and played. */
 
+import { resolveCardCode } from "@aegis/shared/cards/resolveCardCode";
 import {
   allCards,
   resolveCardArt,
@@ -300,11 +301,6 @@ const COPY_COUNT = /^x?(\d{1,2})x?$/i;
 /** The header element Tabletop Simulator codes start with, e.g. "Exported from digimonmeta.com". */
 const EXPORT_HEADER = /^exported from\b/i;
 
-/** Uppercases a code and drops leading zeros from the set number, so ST01-01 matches ST1-01. */
-function normalizeCode(code: string): string {
-  return code.toUpperCase().replace(/^([A-Z]+)0+(\d)/, "$1$2");
-}
-
 /**
  * A Tabletop Simulator code: a JSON array with one card number per copy, used by
  * Digimon Meta, DigimonCard.io, digimoncard.app, digimoncard.dev and older DCGO.
@@ -370,14 +366,15 @@ export function parseDeckList(text: string, format: DeckFormat = "standard"): De
   let skipped = 0;
   let trimmed = 0;
   for (const { code, count } of entries) {
-    const artCode = normalizeCode(code);
-    const cardId = artCode.replace(/_P\d+$/, "");
-    const def = getCardDefinition(cardId);
-    if (!def) {
+    const upper = code.toUpperCase();
+    const artSuffix = /_P\d+$/.exec(upper)?.[0] ?? "";
+    const cardId = resolveCardCode(upper.slice(0, upper.length - artSuffix.length));
+    const def = cardId ? getCardDefinition(cardId) : undefined;
+    if (!cardId || !def) {
       skipped += 1;
       continue;
     }
-    const artId = resolveCardArt(cardId, artCode).artId;
+    const artId = resolveCardArt(cardId, cardId + artSuffix).artId;
     const cap = Math.min(def.maxCountInDeck, formatCopyLimit(cardId, format));
     const isEgg = kindOf(def) === "DigiEgg";
     const target = isEgg ? eggDeck : mainDeck;
