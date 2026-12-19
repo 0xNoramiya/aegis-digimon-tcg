@@ -4644,6 +4644,7 @@ export class AegisRoom extends Room<{
       restored.matchLogId = previous.matchLogId;
       restored.roomCode = previous.roomCode;
       restored.spectatorCode = previous.spectatorCode;
+      restored.spectatorsSeeHands = previous.spectatorsSeeHands;
       restored.series.assign(previous.series.toJSON());
       restored.guestApproval = previous.guestApproval;
       restored.allowRollback = previous.allowRollback;

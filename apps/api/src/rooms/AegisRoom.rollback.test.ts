@@ -132,6 +132,20 @@ describe("consensual match rollback", () => {
     expect(room.state.memory).toBe(8);
   });
 
+  it("undoes an action in a private room that shows hands to spectators and keeps that setting", async () => {
+    const { room, clients } = await start({ private: true, spectatorsSeeHands: true });
+    await main(room);
+    const card = room.state.players[0]!.hand.find((entry) => entry.cardId === "BT1-009")!;
+    expect(send(room, 0, { type: "playCard", instanceId: card.instanceId })).toEqual({ ok: true });
+    await idle();
+    expect(room.state.memory).toBe(8);
+    await request(room, clients[0]!, RollbackKind.ACTION.value);
+    await answer(room, clients[1]!, true);
+    expect(room.state.rollbackRevision).toBe(1);
+    expect(room.state.memory).toBe(10);
+    expect(room.state.spectatorsSeeHands).toBe(true);
+  });
+
   it("clears the play-cost reduction hint when a card leaves the hand and restores it when undone", async () => {
     const board = structuredClone(fixture);
     board.board[1]!.battleArea = [{ card: "ST12-03" }];
