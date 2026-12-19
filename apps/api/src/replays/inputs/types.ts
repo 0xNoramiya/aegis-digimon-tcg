@@ -40,6 +40,7 @@ export interface ReplayRules {
   devScenario?: string;
   keepTurnOpenWithoutActions?: true;
   smoothLevel3Opening?: true;
+  securityStackSizes?: [number, number];
 }
 
 export interface ReplayDeck {

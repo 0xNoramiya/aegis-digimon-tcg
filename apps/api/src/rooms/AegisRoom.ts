@@ -36,6 +36,8 @@ import { BotDifficulty } from "@aegis/shared/bot/BotDifficulty";
 import type { BotStyle } from "@aegis/shared/bot/BotStyle";
 import { isBotDifficulty } from "@aegis/shared/bot/isBotDifficulty";
 import { isBotStyle } from "@aegis/shared/bot/isBotStyle";
+import { isBotHandicap } from "@aegis/shared/bot/isBotHandicap";
+import { SECURITY_STACK_SIZE } from "@aegis/shared/rules/SECURITY_STACK_SIZE";
 import { createLevelBotOptions } from "#api/bot/levels/createLevelBotOptions";
 import { defaultStyleForDeck } from "#api/bot/levels/defaultStyleForDeck";
 import { GameMode } from "@aegis/shared/manual/GameMode";
@@ -50,6 +52,9 @@ import { StoryDifficulty } from "@aegis/shared/story/StoryDifficulty";
 import type { SoloBattle } from "#api/story/SoloBattle";
 import { StoryProgressStore } from "#api/story/StoryProgressStore";
 import { getStorySeatDeck } from "#api/story/getStorySeatDeck";
+import { withOwnStoryDeck } from "#api/story/withOwnStoryDeck";
+import { buildReplayPracticeBattle } from "#api/replays/practice/buildReplayPracticeBattle";
+import { catalogStoryBattles } from "@aegis/shared/story/catalogStoryBattles";
 import { getTournamentGameRules } from "#api/tournaments/lifecycle/getTournamentGameRules";
 import { canSpectateTournament } from "#api/tournaments/spectators/canSpectateTournament";
 import { TournamentSpectatorStore } from "#api/tournaments/spectators/TournamentSpectatorStore";
@@ -178,6 +183,7 @@ import type {
   ReplayHeaderLine,
   ReplayInputLine,
   ReplayRoomInput,
+  ReplayRules,
   ReplaySeatLine,
   ReplaySite,
 } from "../replays/inputs/types.js";
@@ -229,6 +235,7 @@ interface RoomCreateOptions extends Partial<SeriesContinuationOptions> {
   /** Reopens a private room under the code of the one that just finished. */
   roomCode?: unknown;
   botRoom?: boolean;
+  botHandicap?: unknown;
   rankedRoom?: boolean;
   manualRoom?: boolean;
   betaBattleRoom?: boolean;
@@ -242,6 +249,7 @@ interface RoomCreateOptions extends Partial<SeriesContinuationOptions> {
   tournamentGameId?: string;
   devScenario?: unknown;
   storyBattleId?: unknown;
+  replayPractice?: unknown;
 }
 
 function isRoomCode(value: unknown): value is string {
@@ -316,6 +324,7 @@ export interface AegisJoinOptions extends SeatJoinOptions {
   gameMode?: GameMode;
   storyBattleId?: string;
   storyGuestToken?: string;
+  storyOwnDeck?: boolean;
   allowRollback?: boolean;
   spectator?: boolean;
   botDeck?: SeatJoinOptions["deck"];
@@ -504,6 +513,10 @@ export class AegisRoom extends Room<{
   private scenarioFixture: ScenarioFixture | undefined;
   private storyBattleId: string | undefined;
   private soloBattle: SoloBattle | undefined;
+  private storyShuffle: { seed: number; randomKey: string } | undefined;
+  private storyOwnDeck = false;
+  private replayPractice = false;
+  private botHandicapped = false;
   private storyAccountId: string | undefined;
   private storyGuestHash: string | undefined;
   private readonly BOT_SEAT = 1 as Seat;
@@ -1118,19 +1131,39 @@ export class AegisRoom extends Room<{
       this.soloBattle = battle;
       if (battle.shuffleDecks) {
         shuffleStoryDecks({ fixture: battle.fixture, seed, randomKey });
+        this.storyShuffle = { seed, randomKey };
       }
       this.scenarioFixture = battle.fixture;
       options.allowRollback = false;
     }
+    if (options.replayPractice !== undefined) {
+      const battle = buildReplayPracticeBattle(options.replayPractice);
+      if (
+        !battle ||
+        !this.isBotRoom ||
+        options.rankedRoom ||
+        options.tournamentRoom ||
+        options.private ||
+        options.storyBattleId !== undefined ||
+        options.devScenario !== undefined
+      ) {
+        throw new ServerError(400, "Invalid replay practice room");
+      }
+      this.replayPractice = true;
+      this.soloBattle = battle;
+      this.scenarioFixture = battle.fixture;
+      options.allowRollback = false;
+    }
     this.isRankedRoom = options.rankedRoom === true;
-    this.isBetaBattleRoom = options.betaBattleRoom === true;
+    this.isBetaBattleRoom = options.betaBattleRoom === true || this.replayPractice;
     this.isUnlimitedRoom =
-      !options.rankedRoom &&
-      (!options.tournamentRoom || this.tournamentRules !== undefined) &&
-      (options.unlimitedRoom === true ||
-        (options.allowUnlimitedSelection === true &&
-          (options.botRoom === true || options.private === true || options.manualRoom === true) &&
-          options.unlimited === true));
+      this.replayPractice ||
+      (!options.rankedRoom &&
+        (!options.tournamentRoom || this.tournamentRules !== undefined) &&
+        (options.unlimitedRoom === true ||
+          (options.allowUnlimitedSelection === true &&
+            (options.botRoom === true || options.private === true || options.manualRoom === true) &&
+            options.unlimited === true)));
     if (options.format !== undefined && !isDeckFormat(options.format))
       throw new ServerError(400, "Unknown deck format");
     const format = deckFormat(options.format, this.isUnlimitedRoom);
@@ -1195,10 +1228,29 @@ export class AegisRoom extends Room<{
     });
     this.turnOrder = turnOrder.value;
     const fixedFirstSeat = this.casualSeries?.fixedFirstSeat ?? turnOrder.firstSeat;
-    const matchRules = {
+    const botHandicap =
+      this.isBotRoom &&
+      this.storyBattleId === undefined &&
+      this.devScenario === undefined &&
+      !this.replayPractice &&
+      isBotHandicap(options.botHandicap) &&
+      (options.botHandicap.playerSecurity !== SECURITY_STACK_SIZE ||
+        options.botHandicap.botSecurity !== SECURITY_STACK_SIZE)
+        ? options.botHandicap
+        : undefined;
+    this.botHandicapped = botHandicap !== undefined;
+    const matchRules: Pick<ReplayRules, "keepTurnOpenWithoutActions" | "smoothLevel3Opening" | "securityStackSizes"> = {
       keepTurnOpenWithoutActions: true,
       ...OPENING_HAND_RULES,
-    } as const;
+      ...(botHandicap
+        ? {
+            securityStackSizes:
+              this.BOT_SEAT === 1
+                ? [botHandicap.playerSecurity, botHandicap.botSecurity]
+                : [botHandicap.botSecurity, botHandicap.playerSecurity],
+          }
+        : {}),
+    };
     this.state.allowRollback = options.allowRollback === true && !this.isRankedRoom && !this.isTournamentRoom;
     const offersBotContinuation =
       !this.isTournamentRoom &&
@@ -1617,7 +1669,14 @@ export class AegisRoom extends Room<{
   private async recordRecentResults(
     event: Extract<import("@aegis/shared").ServerEvent, { kind: "gameOver" }>,
   ): Promise<void> {
-    if (this.devScenario || this.storyBattleId || this.state.gameMode === GameMode.MANUAL.value) return;
+    if (
+      this.devScenario ||
+      this.storyBattleId ||
+      this.replayPractice ||
+      this.botHandicapped ||
+      this.state.gameMode === GameMode.MANUAL.value
+    )
+      return;
     const finishedAt = Date.now();
     for (const seat of [0, 1] as const) {
       const settings = this.botLevelSettings[seat];
@@ -2373,7 +2432,14 @@ export class AegisRoom extends Room<{
     if (this.matchStartRequested || this.seatByClient.size + this.occupiedBotSeats().length >= 2) {
       throw new ServerError(403, "Player seats are full");
     }
-    if (this.soloBattle && this.scenarioFixture) {
+    this.storyOwnDeck =
+      options.storyOwnDeck === true &&
+      this.storyShuffle !== undefined &&
+      catalogStoryBattles.some((battle) => battle.id === this.scenarioFixture?.name);
+    if (this.soloBattle && this.scenarioFixture && this.storyOwnDeck) {
+      options = { ...options, botDeck: undefined };
+      this.customBotDeck = getStorySeatDeck({ fixture: this.scenarioFixture, seat: 1 });
+    } else if (this.soloBattle && this.scenarioFixture) {
       const battle = this.soloBattle;
       options = {
         ...options,
@@ -2499,7 +2565,12 @@ export class AegisRoom extends Room<{
     this.matchStartRequested = true;
     this.readyTimeout?.clear();
     this.readyTimeout = undefined;
-    const fixture = bindScenarioDecks(this.scenarioFixture, [this.engine.stagedDecks[0]!, this.engine.stagedDecks[1]!]);
+    const playerDeck = this.engine.stagedDecks[0]!;
+    const storyFixture =
+      this.storyOwnDeck && this.storyShuffle
+        ? withOwnStoryDeck({ fixture: this.scenarioFixture, deck: playerDeck, ...this.storyShuffle })
+        : this.scenarioFixture;
+    const fixture = bindScenarioDecks(storyFixture, [playerDeck, this.engine.stagedDecks[1]!]);
     this.recordReplayInput({ kind: "startScenarioFixture", fixture });
     this.withBatch(() => this.engine.startScenarioFixture(fixture));
   }
@@ -3183,7 +3254,13 @@ export class AegisRoom extends Room<{
 
   private assignBotExperimentArm(): BotExperimentRecord | undefined {
     const experiment = getActiveBotExperiment();
-    if (experiment === undefined || this.devScenario || this.storyBattleId) {
+    if (
+      experiment === undefined ||
+      this.devScenario ||
+      this.storyBattleId ||
+      this.replayPractice ||
+      this.botHandicapped
+    ) {
       return undefined;
     }
     return { botExperiment: experiment.id, botArm: assignBotArm({ experiment, matchId: this.state.matchLogId }) };
@@ -4644,6 +4721,7 @@ export class AegisRoom extends Room<{
       restored.matchLogId = previous.matchLogId;
       restored.roomCode = previous.roomCode;
       restored.spectatorCode = previous.spectatorCode;
+      restored.spectatorsSeeHands = previous.spectatorsSeeHands;
       restored.series.assign(previous.series.toJSON());
       restored.guestApproval = previous.guestApproval;
       restored.allowRollback = previous.allowRollback;

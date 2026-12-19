@@ -23,6 +23,7 @@ export interface AppRoute {
   tournament?: TournamentRoute;
   /** The public deck open on the community screen; absent on the browse list. */
   communityDeckId?: string;
+  communityPlayerId?: string;
   communityMeta?: boolean;
   /** The report open on the admin triage or the reporter's own feedback screen. */
   feedbackId?: number;
@@ -127,6 +128,8 @@ export function routeFromPathname(pathname: string): AppRoute | undefined {
   if (roadmapItem) return { screen: "roadmap", roadmapItemId: Number(roadmapItem) };
   const communityDeck = /^\/community\/decks\/([^/]+)$/.exec(normalized)?.[1];
   if (communityDeck) return { screen: "community", communityDeckId: safeDecode(communityDeck) };
+  const communityPlayer = /^\/community\/players\/([^/]+)$/.exec(normalized)?.[1];
+  if (communityPlayer) return { screen: "community", communityPlayerId: safeDecode(communityPlayer) };
   // The profile used to split into tabs and the replays screen had its own library; old links land on the profile.
   if (["/profile", "/profile/replays", "/profile/customize", "/replays"].includes(normalized))
     return { screen: "settings", profile: true };
@@ -150,6 +153,8 @@ export function pathForRoute(route: AppRoute): string {
   if (route.screen === "replays") return route.replayId ? `/replays/${encodeURIComponent(route.replayId)}` : "/profile";
   if (route.screen === "community" && route.communityDeckId)
     return `/community/decks/${encodeURIComponent(route.communityDeckId)}`;
+  if (route.screen === "community" && route.communityPlayerId)
+    return `/community/players/${encodeURIComponent(route.communityPlayerId)}`;
   if (route.screen === "collection" && route.collectionTab === CollectionTab.BOOSTERS.value) {
     return "/collection/boosters";
   }

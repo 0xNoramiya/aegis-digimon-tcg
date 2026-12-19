@@ -10,6 +10,7 @@ import { useMediaQuery } from "./useMediaQuery";
 
 const STORAGE_KEY = "aegis.battlefield";
 const CUSTOM_IMAGE_KEY = "aegis.battlefield.custom";
+const CUSTOM_POSITION_KEY = "aegis.battlefield.custom-position";
 
 /** The original plain board surface, available as an explicit player choice. */
 const CLASSIC_SURFACE = "radial-gradient(120% 80% at 50% 50%, var(--ds-sheet), var(--ds-paper))";
@@ -23,6 +24,7 @@ export interface Battlefield {
   portraitSrc?: string;
   /** CSS gradient layered over `src` to hold the board's contrast budget. */
   scrim?: string;
+  position?: string;
 }
 
 /** The original plain-gradient option. */
@@ -227,6 +229,46 @@ function readCustomSrc(): string | undefined {
 
 let customSrc = readCustomSrc();
 
+export interface BattlefieldPosition {
+  x: number;
+  y: number;
+}
+
+const CENTERED_POSITION: BattlefieldPosition = { x: 50, y: 50 };
+
+function clampPercent(value: number): number {
+  return Number.isFinite(value) ? Math.min(100, Math.max(0, Math.round(value))) : 50;
+}
+
+function readCustomPosition(): BattlefieldPosition {
+  try {
+    const [x, y] = (localStorage.getItem(CUSTOM_POSITION_KEY) ?? "").split(" ").map(Number);
+    return x === undefined || y === undefined || Number.isNaN(x) || Number.isNaN(y)
+      ? CENTERED_POSITION
+      : { x: clampPercent(x), y: clampPercent(y) };
+  } catch {
+    return CENTERED_POSITION;
+  }
+}
+
+let customPosition = readCustomPosition();
+
+function writeCustomPosition(position: BattlefieldPosition): void {
+  customPosition = { x: clampPercent(position.x), y: clampPercent(position.y) };
+  try {
+    localStorage.setItem(CUSTOM_POSITION_KEY, `${customPosition.x} ${customPosition.y}`);
+  } catch {}
+}
+
+export function getCustomBattlefieldPosition(): BattlefieldPosition {
+  return customPosition;
+}
+
+export function setCustomBattlefieldPosition(position: BattlefieldPosition): void {
+  writeCustomPosition(position);
+  for (const listener of listeners) listener();
+}
+
 export function getCustomBattlefieldSrc(): string | undefined {
   return customSrc;
 }
@@ -267,6 +309,7 @@ export function setBattlefieldId(id: string): void {
 export function setCustomBattlefield(dataUrl: string): void {
   localStorage.setItem(CUSTOM_IMAGE_KEY, dataUrl);
   customSrc = dataUrl;
+  writeCustomPosition(CENTERED_POSITION);
   currentId = CUSTOM_BATTLEFIELD_ID;
   try {
     localStorage.setItem(STORAGE_KEY, CUSTOM_BATTLEFIELD_ID);
@@ -279,10 +322,12 @@ export function setCustomBattlefield(dataUrl: string): void {
 export function clearCustomBattlefield(): void {
   try {
     localStorage.removeItem(CUSTOM_IMAGE_KEY);
+    localStorage.removeItem(CUSTOM_POSITION_KEY);
   } catch {
     // Nothing to clean up when storage is blocked.
   }
   customSrc = undefined;
+  customPosition = CENTERED_POSITION;
   if (currentId === CUSTOM_BATTLEFIELD_ID) setBattlefieldId(DEFAULT_ID);
   else for (const listener of listeners) listener();
 }
@@ -294,7 +339,13 @@ export function subscribeBattlefield(listener: () => void): () => void {
 
 export function battlefieldById(id: string): Battlefield {
   if (id === CUSTOM_BATTLEFIELD_ID && customSrc) {
-    return { id, label: "Custom", src: customSrc, scrim: CUSTOM_SCRIM };
+    return {
+      id,
+      label: "Custom",
+      src: customSrc,
+      scrim: CUSTOM_SCRIM,
+      position: `${customPosition.x}% ${customPosition.y}%`,
+    };
   }
   return BATTLEFIELDS.find((b) => b.id === id) ?? DEFAULT_BATTLEFIELD;
 }
@@ -311,7 +362,7 @@ export function battlefieldStyle(id: string, portrait = false, matchKey?: string
   return {
     backgroundImage: src ? `${field.scrim}, url("${src}")` : CLASSIC_SURFACE,
     backgroundSize: "cover",
-    backgroundPosition: "center",
+    backgroundPosition: field.position ?? "center",
   };
 }
 
@@ -325,9 +376,14 @@ export function useCustomBattlefieldSrc(): string | undefined {
   return useSyncExternalStore(subscribeBattlefield, getCustomBattlefieldSrc, () => undefined);
 }
 
+export function useCustomBattlefieldPosition(): BattlefieldPosition {
+  return useSyncExternalStore(subscribeBattlefield, getCustomBattlefieldPosition, () => CENTERED_POSITION);
+}
+
 /** The selected battlefield's board style, re-rendering when the choice changes. */
 export function useBattlefieldStyle(): CSSProperties {
   const id = useBattlefieldId();
+  useCustomBattlefieldPosition();
   const portrait = useMediaQuery("(max-width: 1023px) and (orientation: portrait)");
   return battlefieldStyle(id, portrait);
 }

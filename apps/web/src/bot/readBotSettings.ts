@@ -3,6 +3,7 @@ import { BotStyle } from "@aegis/shared/bot/BotStyle";
 import type { BotSettings } from "@aegis/shared/bot/BotSettings";
 import { isBotDifficulty } from "@aegis/shared/bot/isBotDifficulty";
 import { isBotStyle } from "@aegis/shared/bot/isBotStyle";
+import { isBotHandicap } from "@aegis/shared/bot/isBotHandicap";
 
 export function readBotSettings(): BotSettings {
   try {
@@ -15,7 +16,11 @@ export function readBotSettings(): BotSettings {
       isBotDifficulty(stored.botDifficulty) &&
       isBotStyle(stored.botStyle)
     ) {
-      return { botDifficulty: stored.botDifficulty, botStyle: stored.botStyle };
+      return {
+        botDifficulty: stored.botDifficulty,
+        botStyle: stored.botStyle,
+        ...("handicap" in stored && isBotHandicap(stored.handicap) ? { handicap: stored.handicap } : {}),
+      };
     }
   } catch {}
   return { botDifficulty: BotDifficulty.STANDARD.value, botStyle: BotStyle.BALANCED.value };

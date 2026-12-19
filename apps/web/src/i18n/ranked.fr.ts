@@ -18,6 +18,12 @@ export const rankedFr = {
     "Ceci est la saison de test du classé. Votre Elo et vos récompenses sont réels et sont conservés en Saison 1. Les règles peuvent changer selon vos retours.",
   "ranked.season.leaderboard": "Classement",
   "ranked.season.matchups": "Matchups",
+  "ranked.personalMatchups.title": "Vos matchups",
+  "ranked.personalMatchups.hint":
+    "Votre taux de victoire avec chaque archétype (lignes) contre chaque archétype adverse (colonnes), pour l'origine et la période ci-dessus.",
+  "ranked.personalMatchups.empty": "Aucune partie sur cette période.",
+  "ranked.personalMatchups.corner": "Votre deck",
+  "ranked.personalMatchups.record": "{wins}V {losses}D {draws}N",
   "ranked.season.rewards": "Récompenses",
   "ranked.season.format": "Format",
   "ranked.season.player": "Joueur",

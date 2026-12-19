@@ -1,4 +1,70 @@
 {
+  "releases.1.90.0-beta.summary": {
+    "en": "Deck folders, public player profiles, deck comments, playing against the bot from a replay, new EX14 cards and many new settings.",
+    "pt-BR": "Pastas de decks, perfis públicos de jogador, comentários em decks, jogar contra o bot a partir de um replay, novas cartas de EX14 e várias novas configurações.",
+    "es": "Carpetas de mazos, perfiles públicos de jugador, comentarios en mazos, jugar contra el bot desde una repetición, nuevas cartas de EX14 y muchos ajustes nuevos.",
+    "it": "Cartelle dei mazzi, profili pubblici dei giocatori, commenti ai mazzi, giocare contro il bot da un replay, nuove carte EX14 e molte nuove impostazioni."
+  },
+  "releases.1.90.0-beta.feature.ex14Cards": {
+    "en": "New EX14 cards: Ami Kitajima, Norn Mikihara and ShineGreymon: Ruin Mode, with its alternate art. A Digimon in the breeding area now shows a pill when a DP change is on hold, and the card details explain that it isn't deleted at 0 DP.",
+    "pt-BR": "Novas cartas de EX14: Ami Kitajima, Norn Mikihara e ShineGreymon: Ruin Mode, com sua arte alternativa. Um Digimon na área de criação agora mostra uma etiqueta quando uma alteração de DP está em espera, e os detalhes da carta explicam que ele não é deletado com 0 DP.",
+    "es": "Nuevas cartas de EX14: Ami Kitajima, Norn Mikihara y ShineGreymon: Ruin Mode, con su arte alternativo. Un Digimon en el área de crianza ahora muestra una etiqueta cuando un cambio de DP está en espera, y los detalles de la carta explican que no se elimina con 0 DP.",
+    "it": "Nuove carte EX14: Ami Kitajima, Norn Mikihara e ShineGreymon: Ruin Mode, con la sua arte alternativa. Un Digimon nell'area di allevamento ora mostra un'etichetta quando una modifica DP è in sospeso, e i dettagli della carta spiegano che non viene eliminato a 0 DP."
+  },
+  "releases.1.90.0-beta.feature.deckFolders": {
+    "en": "Organize your decks in folders, and switch the deck list to a large card layout.",
+    "pt-BR": "Organize seus decks em pastas, e mude a lista de decks para um layout com cartas grandes.",
+    "es": "Organiza tus mazos en carpetas y cambia la lista de mazos a una vista con cartas grandes.",
+    "it": "Organizza i tuoi mazzi in cartelle e passa l'elenco dei mazzi a una vista con carte grandi."
+  },
+  "releases.1.90.0-beta.feature.community": {
+    "en": "Community decks have comments, and you can search them by several cards at once. Every player has a public profile with their public decks and a link to share it.",
+    "pt-BR": "Decks da comunidade têm comentários, e você pode buscá-los por várias cartas ao mesmo tempo. Cada jogador tem um perfil público com seus decks públicos e um link para compartilhá-lo.",
+    "es": "Los mazos de la comunidad tienen comentarios, y puedes buscarlos por varias cartas a la vez. Cada jugador tiene un perfil público con sus mazos públicos y un enlace para compartirlo.",
+    "it": "I mazzi della community hanno i commenti, e puoi cercarli per più carte insieme. Ogni giocatore ha un profilo pubblico con i suoi mazzi pubblici e un link per condividerlo."
+  },
+  "releases.1.90.0-beta.feature.botPractice": {
+    "en": "Play against the bot from any point of a replay. Bot matches can set a starting security count for you and the bot, and story campaigns let you play with your own deck.",
+    "pt-BR": "Jogue contra o bot a partir de qualquer ponto de um replay. Partidas contra o bot podem definir a quantidade inicial de segurança para você e para o bot, e as campanhas de história deixam você jogar com seu próprio deck.",
+    "es": "Juega contra el bot desde cualquier punto de una repetición. Las partidas contra el bot pueden fijar la seguridad inicial tuya y del bot, y las campañas de historia te dejan jugar con tu propio mazo.",
+    "it": "Gioca contro il bot da qualsiasi punto di un replay. Le partite contro il bot possono impostare la sicurezza iniziale tua e del bot, e le campagne della storia ti permettono di giocare con il tuo mazzo."
+  },
+  "releases.1.90.0-beta.feature.matchups": {
+    "en": "Ranked has a personal matchup grid with your own win rate for each archetype against each opponent archetype.",
+    "pt-BR": "O ranqueado tem uma tabela pessoal de confrontos com sua taxa de vitória para cada arquétipo contra cada arquétipo do oponente.",
+    "es": "La clasificatoria tiene una tabla personal de enfrentamientos con tu porcentaje de victorias de cada arquetipo contra cada arquetipo rival.",
+    "it": "La classificata ha una griglia personale degli scontri con la tua percentuale di vittorie per ogni archetipo contro ogni archetipo avversario."
+  },
+  "releases.1.90.0-beta.feature.settings": {
+    "en": "New settings: the theme can follow your system, you can position a custom playmat, turn off card shine, and show identical Options separately.",
+    "pt-BR": "Novas configurações: o tema pode seguir o sistema, você pode posicionar um playmat personalizado, desligar o brilho das cartas e mostrar Options idênticas separadas.",
+    "es": "Nuevos ajustes: el tema puede seguir al sistema, puedes colocar un tapete personalizado, desactivar el brillo de las cartas y mostrar las Opciones idénticas por separado.",
+    "it": "Nuove impostazioni: il tema può seguire il sistema, puoi posizionare un tappetino personalizzato, disattivare la brillantezza delle carte e mostrare le Opzioni identiche separate."
+  },
+  "releases.1.90.0-beta.feature.board": {
+    "en": "Replays have keyboard shortcuts, the confirm prompt shows the digivolve route, trash picks are sorted by level, and the field effects badge is easier to see.",
+    "pt-BR": "Replays têm atalhos de teclado, a confirmação mostra a rota de digievolução, as escolhas no lixo são ordenadas por nível, e o selo de efeitos de campo ficou mais fácil de ver.",
+    "es": "Las repeticiones tienen atajos de teclado, la confirmación muestra la ruta de digievolución, las elecciones en la basura se ordenan por nivel, y la insignia de efectos de campo se ve mejor.",
+    "it": "I replay hanno scorciatoie da tastiera, la conferma mostra il percorso di digievoluzione, le scelte dagli scarti sono ordinate per livello, e il badge degli effetti di campo si vede meglio."
+  },
+  "releases.1.90.0-beta.fix.effectOrder": {
+    "en": "After you resolve the top pending effect without picking an order, you are asked again for the next one.",
+    "pt-BR": "Depois de resolver o efeito pendente do topo sem escolher uma ordem, você é perguntado de novo sobre o próximo.",
+    "es": "Después de resolver el efecto pendiente superior sin elegir un orden, se te vuelve a preguntar por el siguiente.",
+    "it": "Dopo aver risolto l'effetto in attesa in cima senza scegliere un ordine, ti viene chiesto di nuovo per il successivo."
+  },
+  "releases.1.90.0-beta.fix.rollback": {
+    "en": "Undo now works in private rooms where spectators can see hands.",
+    "pt-BR": "Desfazer agora funciona em salas privadas onde os espectadores podem ver as mãos.",
+    "es": "Deshacer ahora funciona en salas privadas donde los espectadores pueden ver las manos.",
+    "it": "Annulla ora funziona nelle stanze private dove gli spettatori possono vedere le mani."
+  },
+  "releases.1.90.0-beta.fix.misc": {
+    "en": "Smaller fixes: the story picker offers only legal decks, multi-card search ignores very short terms, handicap games stay out of bot stats, confirm buttons stack on phones, and the board refreshes when you move the playmat.",
+    "pt-BR": "Correções menores: a escolha de deck da história mostra só decks válidos, a busca por várias cartas ignora termos muito curtos, partidas com handicap ficam fora das estatísticas do bot, os botões de confirmação se empilham no celular, e o tabuleiro atualiza quando você move o playmat.",
+    "es": "Correcciones menores: el selector de la historia ofrece solo mazos legales, la búsqueda por varias cartas ignora términos muy cortos, las partidas con hándicap quedan fuera de las estadísticas del bot, los botones de confirmación se apilan en el móvil, y el tablero se actualiza al mover el tapete.",
+    "it": "Correzioni minori: la scelta del mazzo nella storia mostra solo mazzi validi, la ricerca per più carte ignora i termini molto corti, le partite con handicap restano fuori dalle statistiche del bot, i pulsanti di conferma si impilano sul telefono, e il campo si aggiorna quando sposti il tappetino."
+  },
   "releases.1.89.24-beta.summary": {
     "en": "Lobby decks that use starter and egg deck cards can now be selected.",
     "pt-BR": "Decks do lobby que usam cartas de starter e egg deck agora podem ser selecionados.",

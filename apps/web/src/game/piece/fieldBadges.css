@@ -319,3 +319,30 @@
   background: var(--arena-side, var(--ds-ink-accent));
   box-shadow: 0 0 6px var(--arena-side, var(--ds-ink-accent));
 }
+
+.game-permanent__held-dp {
+  position: absolute;
+  top: -0.625rem;
+  left: 50%;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1875rem;
+  padding: 0.125rem 0.375rem;
+  border: 1px solid var(--held-dp-tone);
+  border-radius: 999px;
+  color: var(--ds-on-ink);
+  background: var(--arena-plate, var(--ds-ink));
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+  font: 700 0.625rem / 1.2 var(--ds-font-mono);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  cursor: help;
+  --held-dp-tone: var(--ds-danger);
+}
+.game-permanent__held-dp[data-tone="up"] {
+  --held-dp-tone: var(--ds-success);
+}
+.game-permanent__held-dp > svg {
+  color: var(--held-dp-tone);
+}

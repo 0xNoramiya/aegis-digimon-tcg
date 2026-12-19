@@ -130,13 +130,21 @@ describe("held DP effects", () => {
 
   it("tells the protected Digimon's controller the reduction lasts until the opponent's turn ends", () => {
     expect(buildPermanentDetail(protectedPermanent(), { viewerSeat: 0 }).heldDpEffects).toEqual([
-      { delta: -3000, expiryKey: "game.fieldEffects.untilOpponentTurnEnd" },
+      { delta: -3000, inBreeding: false, expiryKey: "game.fieldEffects.untilOpponentTurnEnd" },
     ]);
   });
 
   it("tells the player who applied it that it lasts until their own turn ends", () => {
     expect(buildPermanentDetail(protectedPermanent(), { viewerSeat: 1 }).heldDpEffects).toEqual([
-      { delta: -3000, expiryKey: "game.fieldEffects.untilYourTurnEnd" },
+      { delta: -3000, inBreeding: false, expiryKey: "game.fieldEffects.untilYourTurnEnd" },
+    ]);
+  });
+
+  it("marks a DP change held on a breeding-area Digimon", () => {
+    const perm = protectedPermanent();
+    perm.inBreeding = true;
+    expect(buildPermanentDetail(perm, { viewerSeat: 0 }).heldDpEffects).toEqual([
+      expect.objectContaining({ delta: -3000, inBreeding: true }),
     ]);
   });
 

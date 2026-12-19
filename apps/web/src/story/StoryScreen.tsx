@@ -19,11 +19,12 @@ import "@/story/story.css";
 type Params = {
   signedIn: boolean;
   onSignIn: () => void;
-  onStart: (battleId: string) => void;
+  decks: readonly { id: string; name: string }[];
+  onStart: (battleId: string, deckId?: string) => void;
   initialBattleId?: string;
 };
 
-export function StoryScreen({ signedIn, onSignIn, onStart, initialBattleId }: Params) {
+export function StoryScreen({ signedIn, onSignIn, decks, onStart, initialBattleId }: Params) {
   const { t, locale } = useTranslation();
   const [campaign, setCampaign] = useState<string | undefined>(() =>
     initialBattleId ? findStoryBattleCampaignId({ battleId: initialBattleId }) : undefined,
@@ -99,7 +100,13 @@ export function StoryScreen({ signedIn, onSignIn, onStart, initialBattleId }: Pa
           </>
         )}
         {campaign && campaign !== StoryCampaignId.LIBERATOR.value && (
-          <StoryCatalogScreen key={campaign} campaignId={campaign} signedIn={signedIn} onStart={onStart} />
+          <StoryCatalogScreen
+            key={campaign}
+            campaignId={campaign}
+            signedIn={signedIn}
+            decks={decks}
+            onStart={onStart}
+          />
         )}
         {campaign === StoryCampaignId.LIBERATOR.value && (
           <>

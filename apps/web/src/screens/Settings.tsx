@@ -1,6 +1,8 @@
 import { ArenaAppearanceControls } from "@/design/arenaAppearance/ArenaAppearanceControls";
 import { useTamerGrouping } from "@/design/tamerGrouping/useTamerGrouping";
 import { setTamerGroupingEnabled } from "@/design/tamerGrouping/setTamerGroupingEnabled";
+import { setOptionGroupingEnabled } from "@/design/optionGrouping/setOptionGroupingEnabled";
+import { useOptionGrouping } from "@/design/optionGrouping/useOptionGrouping";
 import { setSkipNothingToDoEnabled } from "@/game/skipNothingToDo/setSkipNothingToDoEnabled";
 import { useSkipNothingToDo } from "@/game/skipNothingToDo/useSkipNothingToDo";
 import { SpectatorAccessSetting } from "@/account/SpectatorAccessSetting";
@@ -47,6 +49,7 @@ import { setPileCountsShown, usePileCountsShown } from "../design/pileCounts";
 import { hoverZoomPreference } from "@/design/hoverZoomPreference";
 import { useHoverZoomPreference } from "@/design/useHoverZoomPreference";
 import { cardViewer3dPreference } from "@/game/overlay/viewer/cardViewer3d/cardViewer3dPreference";
+import { cardShinePreference } from "@/game/overlay/viewer/cardFoil/cardShinePreference";
 import { useCardViewer3dEnabled } from "@/game/overlay/viewer/cardViewer3d/useCardViewer3dEnabled";
 import { setChatSoundEnabled, useChatSoundEnabled } from "../game/chat/chatSound";
 import { setMatchChatEnabled } from "@/game/chat/matchChatEnabled/setMatchChatEnabled";
@@ -312,10 +315,12 @@ export function Settings({
   };
   const fieldLayout = useFieldLayout();
   const groupIdenticalTamers = useTamerGrouping();
+  const groupIdenticalOptions = useOptionGrouping();
   const skipNothingToDo = useSkipNothingToDo();
   const pileCountsShown = usePileCountsShown();
   const hoverZoom = useHoverZoomPreference();
   const cardViewer3d = useCardViewer3dEnabled();
+  const cardShineEnabled = cardShinePreference.useEnabled();
   const chatSoundEnabled = useChatSoundEnabled();
   const matchChatEnabled = useMatchChatEnabled();
   const handAutoSort = useHandAutoSort();
@@ -727,6 +732,14 @@ export function Settings({
               </div>
               <div className="settings-row">
                 <Switch
+                  checked={groupIdenticalOptions}
+                  label={t("settings.groupIdenticalOptions")}
+                  description={t("settings.groupIdenticalOptionsDesc")}
+                  onChange={setOptionGroupingEnabled}
+                />
+              </div>
+              <div className="settings-row">
+                <Switch
                   checked={skipNothingToDo}
                   label={t("settings.skipNothingToDo")}
                   description={t("settings.skipNothingToDoDesc")}
@@ -771,6 +784,14 @@ export function Settings({
                   label={t("redesign.foundation.cardViewer3d.title")}
                   description={t("redesign.foundation.cardViewer3d.description")}
                   onChange={cardViewer3dPreference.setEnabled}
+                />
+              </div>
+              <div className="settings-row">
+                <Switch
+                  checked={cardShineEnabled}
+                  label={t("settings.cardShine")}
+                  description={t("settings.cardShineDesc")}
+                  onChange={cardShinePreference.setEnabled}
                 />
               </div>
             </SettingsCard>

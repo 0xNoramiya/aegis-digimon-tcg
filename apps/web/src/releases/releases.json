@@ -1,5 +1,44 @@
 [
   {
+    "version": "1.90.0-beta",
+    "releasedAt": "2026-12-19",
+    "summaryKey": "releases.1.90.0-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.90.0-beta.feature.ex14Cards"
+      },
+      {
+        "textKey": "releases.1.90.0-beta.feature.deckFolders"
+      },
+      {
+        "textKey": "releases.1.90.0-beta.feature.community"
+      },
+      {
+        "textKey": "releases.1.90.0-beta.feature.botPractice"
+      },
+      {
+        "textKey": "releases.1.90.0-beta.feature.matchups"
+      },
+      {
+        "textKey": "releases.1.90.0-beta.feature.settings"
+      },
+      {
+        "textKey": "releases.1.90.0-beta.feature.board"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.90.0-beta.fix.effectOrder"
+      },
+      {
+        "textKey": "releases.1.90.0-beta.fix.rollback"
+      },
+      {
+        "textKey": "releases.1.90.0-beta.fix.misc"
+      }
+    ]
+  },
+  {
     "version": "1.89.24-beta",
     "releasedAt": "2026-12-18",
     "summaryKey": "releases.1.89.24-beta.summary",

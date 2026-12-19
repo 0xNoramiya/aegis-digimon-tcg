@@ -260,9 +260,9 @@ export function mulliganRedraw(player: PlayerState, rng: Rng, onShuffled?: (deck
  * pushed in reverse: the first card off the deck ends up last (bottom), the fifth
  * card off the deck ends up at index 0 (top).
  */
-export function setSecurityStack(player: PlayerState): void {
+export function setSecurityStack(player: PlayerState, size = SECURITY_STACK_SIZE): void {
   const taken: CardInstance[] = [];
-  for (let i = 0; i < SECURITY_STACK_SIZE; i += 1) {
+  for (let i = 0; i < size; i += 1) {
     const top = takeTop(player, Zone.Deck);
     if (top === undefined) break;
     taken.push(top);
@@ -340,9 +340,9 @@ export function runSetup(state: GameState, input: SetupInput): SetupResult {
  * of its (post-mulligan) deck (§5-2-1-6). Call once both seats have decided their
  * mulligan. Separated from {@link runSetup} so a redraw can occur in between.
  */
-export function finalizeSecurity(state: GameState): void {
+export function finalizeSecurity(state: GameState, securityStackSizes?: readonly [number, number]): void {
   for (const seat of [0, 1] as const) {
     const player = state.players[seat];
-    if (player !== undefined) setSecurityStack(player);
+    if (player !== undefined) setSecurityStack(player, securityStackSizes?.[seat]);
   }
 }

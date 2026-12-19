@@ -11,6 +11,7 @@ import { createBlankDeck, type DeckListing } from "../game/decks";
 import { useTranslation } from "../i18n";
 import { DeckEditor } from "./DeckEditor";
 import { DeckList } from "./DeckList";
+import { listDeckFolders } from "@/screens/deckFolders/listDeckFolders";
 import { DeckMatchupPage } from "@/screens/deckSimulation/DeckMatchupPage";
 import "./deckBuilder.css";
 
@@ -37,7 +38,15 @@ export function DeckBuilder({
   const [editing, setEditing] = useState<DeckListing | null>(initialEditingDeck ?? null);
   const [testing, setTesting] = useState<DeckListing | null>(null);
   if (editing) {
-    return <DeckEditor deck={editing} onSave={onSaveDeck} onClose={() => setEditing(null)} onNav={onNav} />;
+    return (
+      <DeckEditor
+        deck={editing}
+        folders={listDeckFolders(decks)}
+        onSave={onSaveDeck}
+        onClose={() => setEditing(null)}
+        onNav={onNav}
+      />
+    );
   }
   if (testing) {
     return <DeckMatchupPage deck={testing} onBack={() => setTesting(null)} />;
@@ -52,6 +61,7 @@ export function DeckBuilder({
       onDelete={onDeleteDeck}
       onPlay={() => onNav("lobby")}
       onTest={setTesting}
+      onMoveToFolder={(deck, folder) => onSaveDeck({ ...deck, folder }, false)}
       signedIn={signedIn}
     />
   );

@@ -481,23 +481,6 @@
   .decision-board-return--selection .decision-board-return__label {
     display: none;
   }
-  .action-confirmation > div:first-child {
-    flex-wrap: nowrap !important;
-    align-items: flex-start !important;
-  }
-  .action-confirmation > div:first-child > div:first-child {
-    width: 78px !important;
-    height: auto !important;
-    flex: 0 0 auto;
-    aspect-ratio: 5 / 7;
-  }
-  .action-confirmation > div:last-child {
-    flex-wrap: wrap;
-  }
-  .action-confirmation > div:last-child > button {
-    min-height: 44px;
-    flex: 1 1 8rem;
-  }
 
   /* Card blow-up, above the sheet that opened it. */
   .card-zoom {

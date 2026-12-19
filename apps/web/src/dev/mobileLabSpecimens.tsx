@@ -668,6 +668,18 @@ export const SPECIMENS: readonly Specimen[] = [
     ),
   },
   {
+    id: "board-action-confirmation",
+    group: "Board",
+    title: "Full board + digivolve confirmation",
+    surface: "match",
+    render: () => (
+      <>
+        <MatchSpecimen />
+        <ConfirmationSpecimen alternate={false} />
+      </>
+    ),
+  },
+  {
     id: "board-main",
     group: "Board",
     title: "Full board, main phase",
@@ -977,20 +989,21 @@ function AllianceConfirmationSpecimen({ onDone = noop }: { onDone?: () => void }
   );
 }
 
-function ConfirmationSpecimen() {
+function ConfirmationSpecimen({ alternate = true }: { alternate?: boolean }) {
   const { t } = useTranslation();
   return (
     <ActionConfirmationOverlay
       cardId={CARDS.ultimate}
+      baseCardId={CARDS.champion}
       title={t("overlay.confirmActionTitle")}
       detail={t("overlay.confirmDigivolveDetail", {
         card: printedCardName(CARDS.ultimate),
         base: printedCardName(CARDS.champion),
       })}
       confirmLabel={t("overlay.confirmDigivolve")}
-      alternateLabel={t("overlay.digivolveNormally")}
+      alternateLabel={alternate ? t("overlay.digivolveNormally") : undefined}
       onConfirm={noop}
-      onAlternate={noop}
+      onAlternate={alternate ? noop : undefined}
       onCancel={noop}
     />
   );

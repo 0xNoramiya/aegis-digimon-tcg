@@ -145,6 +145,7 @@ export function PlayChoicePrompts({
       ) : actionConfirm ? (
         <ActionConfirmationOverlay
           cardId={actionConfirm.cardId}
+          baseCardId={actionConfirm.kind === DragKind.Play ? undefined : actionConfirm.baseCardId}
           title={t("overlay.confirmActionTitle")}
           detail={
             actionConfirm.kind === DragKind.Play
