@@ -302,7 +302,7 @@ it("uses BT4 only for legacy rows without a persisted configuration", async () =
 it("rejects a malformed versioned configuration instead of applying legacy compatibility", async () => {
   const { created } = await createSeries();
   await pool.query(
-    "UPDATE private_sealed_series SET state=jsonb_set(state,'{configuration,setId}','\"BT27\"'::jsonb) WHERE code=$1",
+    "UPDATE private_sealed_series SET state=jsonb_set(state,'{configuration,packs}','7'::jsonb) WHERE code=$1",
     [created.code],
   );
   await expect(store.view({ code: created.code, credential: host, now })).rejects.toThrow(
@@ -343,4 +343,65 @@ it.each(["EX13", "BT26"])("accepts persisted version 2 with the frozen %s config
   expect((await fresh.view({ code: created.code, credential: host, now })).pool.configuration).toEqual(
     created.pool.configuration,
   );
+});
+
+it("keeps an open series readable after its product catalog version changes", async () => {
+  const { created } = await createSeries();
+  await pool.query(
+    "UPDATE private_sealed_series SET state=jsonb_set(state,'{configuration,catalogVersion}','\"retired-catalog\"'::jsonb) WHERE code=$1",
+    [created.code],
+  );
+  const view = await store.view({ code: created.code, credential: host, now });
+  expect(view.pool.configuration.catalogVersion).toBe("retired-catalog");
+});
+
+it("retries a transient result write and stops on a final rejection", async () => {
+  const { created } = await createSeries();
+  const owner = { code: created.code, credential: host, now };
+  const joined = await store.join({ ...owner, credential: guest, name: "Guest" });
+  await store.ready({ ...owner, ...chooseDeck(await store.view(owner)) });
+  await store.ready({ ...owner, credential: guest, ...chooseDeck(joined) });
+  const started = await store.start({ ...owner, createRoom: async () => "retry-room", roomExists: async () => true });
+  const flaky = new PrivateSealedStore(accounts);
+  const record = flaky.recordResult.bind(flaky);
+  let failures = 2;
+  flaky.recordResult = async (input) => {
+    if (failures-- > 0) {
+      throw new Error("connection terminated");
+    }
+    return record(input);
+  };
+  const delays: number[] = [];
+  await flaky.recordResultWithRetry(
+    { gameId: started.gameId, roomId: started.roomId, winner: 1, now: now + 1000 },
+    async (milliseconds) => {
+      delays.push(milliseconds);
+    },
+  );
+  expect(delays).toEqual([1000, 2000]);
+  expect((await store.view({ ...owner, now: now + 1001 })).score).toEqual([0, 1]);
+  const waits: number[] = [];
+  await expect(
+    store.recordResultWithRetry(
+      { gameId: started.gameId, roomId: started.roomId, winner: 0, now: now + 1000 },
+      async (milliseconds) => {
+        waits.push(milliseconds);
+      },
+    ),
+  ).rejects.toThrow("result_conflict");
+  expect(waits).toEqual([]);
+});
+
+it("counts only open series against the shared address cap", async () => {
+  const admissionAddress = `198.51.100.${Math.floor(Math.random() * 200)}`;
+  const createGuest = (credential: string) =>
+    store.create({ admissionAddress, credential, name: "Guest", setId: "BT4", requestId: randomUUID(), now });
+  for (let index = 0; index < 3; index++) {
+    const credential = randomUUID();
+    const view = await createGuest(credential);
+    await store.cancel({ code: view.code, credential, now });
+  }
+  const open = await Promise.all([createGuest(randomUUID()), createGuest(randomUUID()), createGuest(randomUUID())]);
+  expect(open).toHaveLength(3);
+  await expect(createGuest(randomUUID())).rejects.toThrow("host_series_limit");
 });

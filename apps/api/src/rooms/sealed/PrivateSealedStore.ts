@@ -2,7 +2,7 @@ import { createHash, randomBytes, randomUUID } from "node:crypto";
 import type { PoolClient } from "pg";
 import type { AccountStore } from "#api/accounts/AccountStore";
 import { drawSealedPool } from "#api/sealed/drawSealedPool";
-import { isSealedConfiguration } from "@aegis/shared/sealed/isSealedConfiguration";
+import { isStoredSealedConfiguration } from "@aegis/shared/sealed/isStoredSealedConfiguration";
 import { getSealedConfiguration } from "@aegis/shared/sealed/getSealedConfiguration";
 import { validateSealedDeck } from "@aegis/shared/sealed/validateSealedDeck";
 import { PrivateSealedStatus as Status } from "@aegis/shared/sealed/private/PrivateSealedStatus";
@@ -69,6 +69,11 @@ type State = {
   reason: string | null;
 };
 type Row = { code: string; state: State };
+
+const ADDRESS_OPEN_SERIES_LIMIT = 3;
+const ADDRESS_SCAN_LIMIT = 50;
+const RESULT_RETRY_DELAYS_MS = [1000, 2000, 4000, 8000, 16000];
+const FINAL_RESULT_ERRORS = new Set(["game_not_found", "game_not_authorized", "result_conflict"]);
 
 export class PrivateSealedStore {
   private sweepCursor = "";
@@ -186,18 +191,20 @@ export class PrivateSealedStore {
         [hash],
       );
       const byAddress = addressHash
-        ? await client.query<Row>("SELECT code,state FROM private_sealed_series WHERE address_hash=$1 LIMIT 13", [
-            addressHash,
-          ])
+        ? await client.query<Row>(
+            "SELECT code,state FROM private_sealed_series WHERE address_hash=$1 AND state->>'status' NOT IN ($2,$3) LIMIT $4",
+            [addressHash, Status.COMPLETE.value, Status.CANCELLED.value, ADDRESS_SCAN_LIMIT],
+          )
         : null;
-      for (const rows of [byHost.rows, byAddress?.rows ?? []]) {
-        const open = rows.filter((row) => {
-          this.expire(row.state, now);
-          return row.state.status !== Status.COMPLETE.value && row.state.status !== Status.CANCELLED.value;
-        });
-        if (open.length >= 3 || rows.length >= 12) {
-          throw new Error("host_series_limit");
-        }
+      const isOpen = (row: Row) => {
+        this.expire(row.state, now);
+        return row.state.status !== Status.COMPLETE.value && row.state.status !== Status.CANCELLED.value;
+      };
+      if (byHost.rows.filter(isOpen).length >= 3 || byHost.rows.length >= 12) {
+        throw new Error("host_series_limit");
+      }
+      if ((byAddress?.rows ?? []).filter(isOpen).length >= ADDRESS_OPEN_SERIES_LIMIT) {
+        throw new Error("host_series_limit");
       }
       const state: State = {
         version: 2,
@@ -493,6 +500,24 @@ export class PrivateSealedStore {
     }
   }
 
+  async recordResultWithRetry(
+    input: Result,
+    wait: (milliseconds: number) => Promise<void> = (milliseconds) =>
+      new Promise((resolve) => setTimeout(resolve, milliseconds)),
+  ): Promise<void> {
+    for (const delay of [...RESULT_RETRY_DELAYS_MS, null]) {
+      try {
+        await this.recordResult(input);
+        return;
+      } catch (error) {
+        if (delay === null || FINAL_RESULT_ERRORS.has((error as Error).message)) {
+          throw error;
+        }
+        await wait(delay);
+      }
+    }
+  }
+
   private async hasRecordedResult(db: Pick<PoolClient, "query">, input: Result): Promise<boolean> {
     const row = (
       await db.query<{ room_id: string; winner: number | null }>(
@@ -641,7 +666,7 @@ function getConfiguration(state: State): SealedConfiguration {
   if (state.version === undefined && state.configuration === undefined) {
     return getSealedConfiguration({ setId: "BT4" });
   }
-  if (state.version !== 2 || !isSealedConfiguration(state.configuration)) {
+  if (state.version !== 2 || !isStoredSealedConfiguration(state.configuration)) {
     throw new Error("sealed_configuration_invalid");
   }
   return state.configuration;

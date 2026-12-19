@@ -1850,7 +1850,7 @@ export class AegisRoom extends Room<{
     event: Extract<import("@aegis/shared").ServerEvent, { kind: "gameOver" }>,
   ): Promise<void> {
     if (this.privateSealedGameId) {
-      await new PrivateSealedStore(this.accounts()).recordResult({
+      await new PrivateSealedStore(this.accounts()).recordResultWithRetry({
         gameId: this.privateSealedGameId,
         roomId: this.roomId,
         winner: event.result.outcome === "draw" ? null : event.result.winnerSeat,
