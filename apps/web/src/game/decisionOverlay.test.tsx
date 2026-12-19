@@ -796,6 +796,13 @@ describe("resolution plan chooser", () => {
     });
   });
 
+  it("resolves only the top effect and asks again when nothing is picked or preset", () => {
+    const { onRespond } = renderDecision(planRequest);
+    fireEvent.click(screen.getByRole("button", { name: "Resolve next effect" }));
+
+    expect(onRespond).toHaveBeenCalledWith({ kind: "orderTriggers", order: [keys.beelzemon] });
+  });
+
   it("keeps a plain prompt to one checked effect", () => {
     const { onRespond } = renderDecision({
       ...planRequest,
@@ -853,7 +860,7 @@ describe("resolution plan chooser", () => {
     expect(within(waiting).getAllByRole("listitem")).toHaveLength(2);
     expect(within(waiting).getByText("×5")).toBeTruthy();
     expect(within(waiting).getByText("Ravemon")).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Resolve in this order" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Resolve next effect" })).toBeTruthy();
   });
 });
 

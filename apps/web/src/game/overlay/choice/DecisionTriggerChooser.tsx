@@ -167,9 +167,9 @@ export function DecisionTriggerChooser({
     setPresets(Object.fromEntries(optionalKeys.map((key) => [key, preset])));
   };
 
-  // With no effect picked, a plan resolves the list as shown: the Yes/No presets already
-  // answer each effect, so making the player click every row again adds nothing.
-  const submittedOrder = acceptsResolutionPlan && order.length === 0 ? displayedKeys : order;
+  const lockShownOrder = Object.keys(presets).length > 0;
+  const shownOrder = lockShownOrder ? displayedKeys : displayedKeys.slice(0, 1);
+  const submittedOrder = acceptsResolutionPlan && order.length === 0 ? shownOrder : order;
   const canResolve = acceptsResolutionPlan ? submittedOrder.length > 0 : order.length === 1;
   const respond = () => {
     const optionalAnswers = Object.fromEntries(Object.entries(presets).map(([key, preset]) => [key, preset === "yes"]));
