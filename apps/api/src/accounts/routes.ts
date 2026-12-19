@@ -438,18 +438,18 @@ export function installAccountRoutes(
       folder,
       format,
     } = req.body as {
-        name?: unknown;
-        mainDeck?: unknown;
-        eggDeck?: unknown;
+      name?: unknown;
+      mainDeck?: unknown;
+      eggDeck?: unknown;
       sideDeck?: unknown;
-        mainDeckArts?: unknown;
-        eggDeckArts?: unknown;
-        coverCardId?: unknown;
-        sleeveId?: unknown;
-        eggSleeveId?: unknown;
+      mainDeckArts?: unknown;
+      eggDeckArts?: unknown;
+      coverCardId?: unknown;
+      sleeveId?: unknown;
+      eggSleeveId?: unknown;
       folder?: unknown;
-        format?: unknown;
-      };
+      format?: unknown;
+    };
     if (
       (format !== undefined && !isDeckFormat(format)) ||
       typeof name !== "string" ||

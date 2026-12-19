@@ -105,7 +105,9 @@ for (const through of [null, "056", "057", "060", "063", "066", "073"]) {
         ).toEqual(ledger);
       }
       expect((await pool.query("SELECT allow_beta_cards FROM tournaments")).rows).toEqual(
-        upgrade ? [{ allow_beta_cards: through === "060" || through === "063" || through === "066" || through === "073" }] : [],
+        upgrade
+          ? [{ allow_beta_cards: through === "060" || through === "063" || through === "066" || through === "073" }]
+          : [],
       );
       expect(await runMigrations(pool, migrations)).toEqual([]);
       expect((await pool.query("SELECT count(*) FROM private_sealed_results")).rows[0].count).toBe("0");

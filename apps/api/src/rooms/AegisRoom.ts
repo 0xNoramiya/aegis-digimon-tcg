@@ -1234,10 +1234,10 @@ export class AegisRoom extends Room<{
     this.isUnlimitedRoom =
       this.replayPractice ||
       (!options.rankedRoom &&
-      (!options.tournamentRoom || this.tournamentRules !== undefined) &&
-      (options.unlimitedRoom === true ||
-        (options.allowUnlimitedSelection === true &&
-          (options.botRoom === true || options.private === true || options.manualRoom === true) &&
+        (!options.tournamentRoom || this.tournamentRules !== undefined) &&
+        (options.unlimitedRoom === true ||
+          (options.allowUnlimitedSelection === true &&
+            (options.botRoom === true || options.private === true || options.manualRoom === true) &&
             options.unlimited === true)));
     if (options.format !== undefined && !isDeckFormat(options.format))
       throw new ServerError(400, "Unknown deck format");
@@ -2671,7 +2671,7 @@ export class AegisRoom extends Room<{
     }
     this.withBatch(() => {
       try {
-      this.engine.seatPlayer(seat, client.sessionId, options);
+        this.engine.seatPlayer(seat, client.sessionId, options);
       } catch (error) {
         const rejection = {
           reason: error instanceof Error ? error.message : String(error),
@@ -4541,9 +4541,9 @@ export class AegisRoom extends Room<{
       this.state.rankedOvertimeTurn = this.rankedRoundClock.getOvertimeTurn() ?? -1;
       if (this.incidentPausedAt === undefined) {
         this.state.rankedDeadlineAt = this.rankedRoundClock.getDeadline(now);
-      const deadline = this.state.rankedDeadlineAt + (this.state.rankedOvertimeTurn >= 0 ? 6 * 60_000 : 0);
-      this.state.rankedRemainingSeconds = Math.max(0, Math.ceil((deadline - now) / 1000));
-    }
+        const deadline = this.state.rankedDeadlineAt + (this.state.rankedOvertimeTurn >= 0 ? 6 * 60_000 : 0);
+        this.state.rankedRemainingSeconds = Math.max(0, Math.ceil((deadline - now) / 1000));
+      }
     }
     const seat = this.matchStartRequested ? this.engine.inputSeat : undefined;
     const inputKey = this.getInactivityInputKey(seat);
