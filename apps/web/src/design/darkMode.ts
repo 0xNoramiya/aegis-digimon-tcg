@@ -20,9 +20,7 @@ function readStored(key: string): boolean {
 function store(key: string, value: boolean): void {
   try {
     localStorage.setItem(key, String(value));
-  } catch {
-    // The theme is cosmetic; a blocked storage still applies for this session.
-  }
+  } catch {}
 }
 
 function systemQuery(): MediaQueryList | undefined {

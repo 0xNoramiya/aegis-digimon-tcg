@@ -257,9 +257,7 @@ function writeCustomPosition(position: BattlefieldPosition): void {
   customPosition = { x: clampPercent(position.x), y: clampPercent(position.y) };
   try {
     localStorage.setItem(CUSTOM_POSITION_KEY, `${customPosition.x} ${customPosition.y}`);
-  } catch {
-    // Preference is cosmetic; a blocked storage still applies for this session.
-  }
+  } catch {}
 }
 
 export function getCustomBattlefieldPosition(): BattlefieldPosition {
@@ -385,6 +383,7 @@ export function useCustomBattlefieldPosition(): BattlefieldPosition {
 /** The selected battlefield's board style, re-rendering when the choice changes. */
 export function useBattlefieldStyle(): CSSProperties {
   const id = useBattlefieldId();
+  useCustomBattlefieldPosition();
   const portrait = useMediaQuery("(max-width: 1023px) and (orientation: portrait)");
   return battlefieldStyle(id, portrait);
 }
