@@ -516,6 +516,7 @@ export class AegisRoom extends Room<{
   private storyShuffle: { seed: number; randomKey: string } | undefined;
   private storyOwnDeck = false;
   private replayPractice = false;
+  private botHandicapped = false;
   private storyAccountId: string | undefined;
   private storyGuestHash: string | undefined;
   private readonly BOT_SEAT = 1 as Seat;
@@ -1237,6 +1238,7 @@ export class AegisRoom extends Room<{
         options.botHandicap.botSecurity !== SECURITY_STACK_SIZE)
         ? options.botHandicap
         : undefined;
+    this.botHandicapped = botHandicap !== undefined;
     const matchRules: Pick<ReplayRules, "keepTurnOpenWithoutActions" | "smoothLevel3Opening" | "securityStackSizes"> = {
       keepTurnOpenWithoutActions: true,
       ...OPENING_HAND_RULES,
@@ -1667,7 +1669,13 @@ export class AegisRoom extends Room<{
   private async recordRecentResults(
     event: Extract<import("@aegis/shared").ServerEvent, { kind: "gameOver" }>,
   ): Promise<void> {
-    if (this.devScenario || this.storyBattleId || this.replayPractice || this.state.gameMode === GameMode.MANUAL.value)
+    if (
+      this.devScenario ||
+      this.storyBattleId ||
+      this.replayPractice ||
+      this.botHandicapped ||
+      this.state.gameMode === GameMode.MANUAL.value
+    )
       return;
     const finishedAt = Date.now();
     for (const seat of [0, 1] as const) {
@@ -3246,7 +3254,13 @@ export class AegisRoom extends Room<{
 
   private assignBotExperimentArm(): BotExperimentRecord | undefined {
     const experiment = getActiveBotExperiment();
-    if (experiment === undefined || this.devScenario || this.storyBattleId || this.replayPractice) {
+    if (
+      experiment === undefined ||
+      this.devScenario ||
+      this.storyBattleId ||
+      this.replayPractice ||
+      this.botHandicapped
+    ) {
       return undefined;
     }
     return { botExperiment: experiment.id, botArm: assignBotArm({ experiment, matchId: this.state.matchLogId }) };
