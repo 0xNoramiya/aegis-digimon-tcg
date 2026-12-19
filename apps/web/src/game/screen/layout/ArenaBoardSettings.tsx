@@ -1,6 +1,8 @@
 import { ArenaAppearanceControls } from "@/design/arenaAppearance/ArenaAppearanceControls";
 import { useTamerGrouping } from "@/design/tamerGrouping/useTamerGrouping";
 import { setTamerGroupingEnabled } from "@/design/tamerGrouping/setTamerGroupingEnabled";
+import { setOptionGroupingEnabled } from "@/design/optionGrouping/setOptionGroupingEnabled";
+import { useOptionGrouping } from "@/design/optionGrouping/useOptionGrouping";
 /* Board display choices for the match dialog. They share their stores with the
    Settings screen, so a change here shows on the board behind the dialog at once. */
 
@@ -29,6 +31,7 @@ import { useHoverZoomPreference } from "@/design/useHoverZoomPreference";
 import { fieldScrollArrowsPreference } from "@/game/fieldScrollArrows/fieldScrollArrowsPreference";
 import { useFieldScrollArrows } from "@/game/fieldScrollArrows/useFieldScrollArrows";
 import { cardViewer3dPreference } from "@/game/overlay/viewer/cardViewer3d/cardViewer3dPreference";
+import { cardShinePreference } from "@/game/overlay/viewer/cardFoil/cardShinePreference";
 import { useCardViewer3dEnabled } from "@/game/overlay/viewer/cardViewer3d/useCardViewer3dEnabled";
 import { NOTICE_DURATION_LABELS, NOTICE_DURATIONS, setNoticeDuration, useNoticeDuration } from "../../noticeDuration";
 import { NoticeSize } from "@/game/noticeSize/NoticeSize";
@@ -54,12 +57,14 @@ export function ArenaBoardSettings() {
   const hoverZoom = useHoverZoomPreference();
   const fieldScrollArrows = useFieldScrollArrows();
   const cardViewer3d = useCardViewer3dEnabled();
+  const cardShineEnabled = cardShinePreference.useEnabled();
   const textScale = useTextScale();
   const handAutoSort = useHandAutoSort();
   const arenaInputEnabled = useArenaInputEnabled();
   const autoHatch = useAutoHatch();
   const skipNothingToDo = useSkipNothingToDo();
   const groupIdenticalTamers = useTamerGrouping();
+  const groupIdenticalOptions = useOptionGrouping();
   const effectConfirmationHold = useEffectConfirmationHold();
   const finaleZoomEnabled = finaleZoomPreference.useEnabled();
   const effectPromptPosition = useEffectPromptPosition();
@@ -242,6 +247,14 @@ export function ArenaBoardSettings() {
         </div>
         <div className="game-arena-settings__row">
           <Switch
+            checked={groupIdenticalOptions}
+            label={t("settings.groupIdenticalOptions")}
+            description={t("settings.groupIdenticalOptionsDesc")}
+            onChange={setOptionGroupingEnabled}
+          />
+        </div>
+        <div className="game-arena-settings__row">
+          <Switch
             checked={autoHatch}
             label={t("settings.autoHatch")}
             description={t("settings.autoHatchDesc")}
@@ -302,6 +315,14 @@ export function ArenaBoardSettings() {
             label={t("redesign.foundation.cardViewer3d.title")}
             description={t("redesign.foundation.cardViewer3d.description")}
             onChange={cardViewer3dPreference.setEnabled}
+          />
+        </div>
+        <div className="game-arena-settings__row">
+          <Switch
+            checked={cardShineEnabled}
+            label={t("settings.cardShine")}
+            description={t("settings.cardShineDesc")}
+            onChange={cardShinePreference.setEnabled}
           />
         </div>
       </div>

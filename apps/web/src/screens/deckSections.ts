@@ -34,7 +34,7 @@ function totalOf(entries: { count: number }[]): number {
   return entries.reduce((sum, entry) => sum + entry.count, 0);
 }
 
-export function deckSections(deck: DeckListing, t: Translate): DeckSection[] {
+export function deckSections(deck: DeckListing, t: Translate, includeSideDeck = false): DeckSection[] {
   const mainCounts = countCopies(deck.mainDeck);
   const eggCounts = countCopies(deck.eggDeck);
   const byLevel = new Map<number, string[]>();
@@ -83,5 +83,13 @@ export function deckSections(deck: DeckListing, t: Translate): DeckSection[] {
     label: t("deck.otherSection", { count: totalOf(otherEntries) }),
     entries: otherEntries,
   });
+  if (includeSideDeck && deck.sideDeck?.length) {
+    const side = countCopies(deck.sideDeck);
+    sections.push({
+      id: "side",
+      label: t("deck.side") + " · " + deck.sideDeck.length,
+      entries: toEntries(side, [...side.keys()]),
+    });
+  }
   return sections.filter((section) => section.entries.length > 0);
 }

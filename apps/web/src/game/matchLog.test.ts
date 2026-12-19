@@ -361,3 +361,28 @@ it("names each Digimon an effect changed the DP of", () => {
   ]);
   expect(log[0]?.cardIds).toEqual(["ST22-10", "BT26-033", "BT25-057"]);
 });
+
+it("names only publicly revealed materials placed face down under a Tamer", () => {
+  const placement: ServerEvent = {
+    kind: "cardsMoved",
+    from: "deck",
+    to: "battleArea",
+    seat: 1,
+    instanceIds: ["material"],
+    placedUnder: { permanentId: "host" },
+  };
+  const identities = new Map([
+    ["host", "BT26-089"],
+    ["material", "BT25-046"],
+  ]);
+  const [hidden] = buildMatchLog([placement], 0, identities, translator("en"));
+  expect(hidden?.text).toContain("1 placed under Kyo Sawashiro");
+  const [revealed] = buildMatchLog(
+    [{ ...placement, cardIds: ["BT25-046"], placedUnder: { permanentId: "host", revealedUnderTamer: true } }],
+    0,
+    identities,
+    translator("en"),
+  );
+  expect(revealed?.text).toContain("Gekkomon (BT25-046) placed under Kyo Sawashiro");
+  expect(revealed?.cardIds).toEqual(["BT25-046", "BT26-089"]);
+});

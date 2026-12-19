@@ -62,6 +62,7 @@ export function BreedingSlot({
     >
       <div
         data-arena-suggested={(suggested && !!onClick) || undefined}
+        data-candidate={candidate || undefined}
         data-inspectable={!!onInspect || undefined}
         onContextMenu={
           onInspect

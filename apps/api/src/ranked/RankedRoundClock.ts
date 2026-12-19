@@ -1,15 +1,25 @@
 type Params = { now: number; turn: number; safe: boolean };
 
 export class RankedRoundClock {
-  private readonly deadline: number;
+  private deadline: number;
+  private pausedAt?: number;
   private overtimeTurn: number | undefined;
 
   constructor(startedAt: number) {
     this.deadline = startedAt + 48 * 60_000;
   }
 
-  getDeadline(): number {
-    return this.deadline;
+  pause(now: number) {
+    this.pausedAt ??= now;
+  }
+
+  resume(now: number) {
+    this.deadline = this.getDeadline(now);
+    this.pausedAt = undefined;
+  }
+
+  getDeadline(now = Date.now()): number {
+    return this.deadline + Math.max(0, now - (this.pausedAt ?? now));
   }
 
   getOvertimeTurn(): number | undefined {
@@ -22,7 +32,7 @@ export class RankedRoundClock {
   }
 
   shouldDraw({ now, turn, safe }: Params): boolean {
-    if (now < this.deadline) {
+    if (this.pausedAt !== undefined || now < this.deadline) {
       return false;
     }
     this.overtimeTurn ??= turn;

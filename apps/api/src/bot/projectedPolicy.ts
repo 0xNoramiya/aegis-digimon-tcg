@@ -1,3 +1,4 @@
+import { filterOpeningHardPlays } from "#api/bot/filterOpeningHardPlays";
 import { projectMainActionCandidate } from "#api/bot/projectMainActionCandidate";
 import { selectScoredCandidate } from "#api/bot/levels/selectScoredCandidate";
 import type { Seat } from "@aegis/shared/schema/enums";
@@ -83,7 +84,11 @@ export function createProjectedEvaluationPolicy(
         });
       }
       const best = selectScoredCandidate({
-        candidates: scored,
+        candidates: filterOpeningHardPlays({
+          view,
+          candidates: scored,
+          actionThreshold: profile.weights.actionThreshold,
+        }),
         temperature: input.temperature ?? 0,
         topK: input.topK ?? 1,
         random: () => random.next(),

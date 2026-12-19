@@ -27,6 +27,7 @@ const item: FeedbackRecord = {
   hasReporterAccount: true,
   reopenedAt: null,
   confirmedBug: false,
+  hasReplay: false,
   hasReplayFile: false,
 };
 
@@ -144,6 +145,13 @@ describe("administrator feedback inbox", () => {
     });
     fireEvent.click(row);
     expect(onSelect).toHaveBeenCalledWith(42);
+  });
+
+  it("offers the replay the server recorded with a bug report", async () => {
+    mockApi((url) => [200, url.includes("/admin/feedback/42") ? detail({ ...item, hasReplay: true }) : page([item])]);
+    show({ selectedId: 42 });
+    expect(await screen.findByRole("button", { name: "Watch replay" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Watch the attached match" })).toBeNull();
   });
 
   it("sends status, kind and debounced search filters", async () => {

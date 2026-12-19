@@ -15,16 +15,26 @@ const upstreamIds = [
   "065-tournament-game-replays",
   "066-feedback-withdrawn-status",
 ];
-const sealedIds = ["067-private-sealed", "068-private-sealed-results"];
+const developIds = [
+  "067-deck-side-deck",
+  "068-incident-eligible-drops",
+  "069-void-outage-results",
+  "070-match-abandon-cooldowns",
+  "071-deck-folder",
+  "072-community-deck-comments",
+  "073-personal-matchup-index",
+];
+const sealedIds = ["074-private-sealed", "075-private-sealed-results"];
 
 it("appends canonical sealed migrations after the complete upstream registry", () => {
-  expect(migrations.slice(-12).map((migration) => migration.id)).toEqual([
+  expect(migrations.slice(-19).map((migration) => migration.id)).toEqual([
     "057-deck-matchup-results",
     "058-optional-ranked-region",
     "059-competitive-archetypes",
     "060-tournament-beta-cards",
     ...forumIds,
     ...upstreamIds,
+    ...developIds,
     ...sealedIds,
   ]);
   const ids = migrations.map((migration) => migration.id);
@@ -32,7 +42,7 @@ it("appends canonical sealed migrations after the complete upstream registry", (
   expect(ids).toEqual([...ids].sort());
 });
 
-for (const upgradeFrom of [undefined, "057", "060", "063", "066"]) {
+for (const upgradeFrom of [undefined, "057", "060", "063", "066", "073"]) {
   const upgrade = upgradeFrom !== undefined;
   it(`applies canonical sealed migrations on ${upgrade ? `an upstream ${upgradeFrom} upgrade` : "a fresh installation"}`, async ({
     skip,
@@ -64,13 +74,16 @@ for (const upgradeFrom of [undefined, "057", "060", "063", "066"]) {
           "060-tournament-beta-cards",
           ...forumIds,
           ...upstreamIds,
+          ...developIds,
           ...sealedIds,
         ];
       } else if (upgradeFrom === "060") {
-        expectedApplied = [...forumIds, ...upstreamIds, ...sealedIds];
+        expectedApplied = [...forumIds, ...upstreamIds, ...developIds, ...sealedIds];
       } else if (upgradeFrom === "063") {
-        expectedApplied = [...upstreamIds, ...sealedIds];
+        expectedApplied = [...upstreamIds, ...developIds, ...sealedIds];
       } else if (upgradeFrom === "066") {
+        expectedApplied = [...developIds, ...sealedIds];
+      } else if (upgradeFrom === "073") {
         expectedApplied = sealedIds;
       }
       expect(await runMigrations(pool, migrations)).toEqual(expectedApplied);

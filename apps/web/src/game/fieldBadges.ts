@@ -72,6 +72,7 @@ export type RestrictionBadgeKind =
   | "immuneToOpponentEffects"
   | "cannotAttack"
   | "cannotAttackPlayers"
+  | "attackTargetLocked"
   | "cannotBlock"
   | "cannotSuspend"
   | "cannotUnsuspend"
@@ -87,8 +88,11 @@ export type RestrictionBadgeKind =
   | "protectedFromDeDigivolve"
   | "protectedFromBattleDeletion"
   | "protectedFromEffectDeletion"
+  | "protectedFromNonBattleDeletion"
   | "protectedFromEffectReturn"
-  | "attacksAtStartOfMainPhase";
+  | "attacksAtStartOfMainPhase"
+  | "deletedAtEndOfTurn"
+  | "deletedAtEndOfNextTurn";
 
 /** The translation key each chip prints, named per restriction so a rename is caught. */
 export type RestrictionLabelKey = `game.restriction.${RestrictionBadgeKind}`;
@@ -104,6 +108,7 @@ export interface RestrictionBadge {
     | "digimon"
     | "option"
     | "tamer"
+    | "targetLock"
     | "attackOff"
     | "blockOff"
     | "suspendOff"
@@ -113,7 +118,8 @@ export interface RestrictionBadge {
     | "dpShield"
     | "deDigivolveShield"
     | "deleteShield"
-    | "returnShield";
+    | "returnShield"
+    | "pendingDeletion";
   shortLabelKey?: Extract<TranslationKey, `game.badge.${string}` | `game.protectionBadge.${string}`>;
 }
 
@@ -142,6 +148,8 @@ const RESTRICTION_BADGES: readonly RestrictionBadge[] = [
     protection: true,
     icon: "returnShield",
   },
+  { kind: "deletedAtEndOfTurn", labelKey: "game.restriction.deletedAtEndOfTurn", icon: "pendingDeletion" },
+  { kind: "deletedAtEndOfNextTurn", labelKey: "game.restriction.deletedAtEndOfNextTurn", icon: "pendingDeletion" },
   {
     kind: "attacksAtStartOfMainPhase",
     labelKey: "game.restriction.attacksAtStartOfMainPhase",
@@ -184,6 +192,13 @@ const RESTRICTION_BADGES: readonly RestrictionBadge[] = [
     icon: "deleteShield",
   },
   {
+    kind: "protectedFromNonBattleDeletion",
+    labelKey: "game.restriction.protectedFromNonBattleDeletion",
+    shortLabelKey: "game.protectionBadge.protectedFromEffectDeletion",
+    protection: true,
+    icon: "deleteShield",
+  },
+  {
     kind: "protectedFromEffectReturn",
     labelKey: "game.restriction.protectedFromEffectReturn",
     shortLabelKey: "game.protectionBadge.protectedFromEffectReturn",
@@ -197,6 +212,7 @@ const RESTRICTION_BADGES: readonly RestrictionBadge[] = [
     protection: true,
     icon: "digimon",
   },
+  { kind: "attackTargetLocked", labelKey: "game.restriction.attackTargetLocked", icon: "targetLock", protection: true },
   { kind: "cannotAttack", labelKey: "game.restriction.cannotAttack", icon: "attackOff" },
   { kind: "cannotAttackPlayers", labelKey: "game.restriction.cannotAttackPlayers", icon: "attackOff" },
   { kind: "cannotBlock", labelKey: "game.restriction.cannotBlock", icon: "blockOff" },
@@ -269,6 +285,7 @@ export function restrictionBadges(
     }
     if (badge.kind === "cannotAttackPlayers" && permanent.cannotAttack) return false;
     if (badge.kind === "cannotUnsuspend" && permanent.cannotUnsuspendAtAll) return false;
+    if (badge.kind === "protectedFromEffectDeletion" && permanent.protectedFromNonBattleDeletion) return false;
     return permanent[badge.kind];
   });
   if (!immuneToAllOpponentEffects) return badges;

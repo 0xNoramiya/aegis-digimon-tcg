@@ -1,4 +1,5 @@
 import { BoardStyle } from "@/game/arena3d/boardStyle/BoardStyle";
+import { useMediaQuery } from "@/design/useMediaQuery";
 import { Arena3dField } from "@/game/arena3d/field/Arena3dField";
 import { Arena3dLayer } from "@/game/arena3d/field/Arena3dLayer";
 import { Arena3dUnavailableNotice } from "@/game/arena3d/fallback/Arena3dUnavailableNotice";
@@ -97,6 +98,8 @@ import { LogTicker } from "./LogTicker";
 import { FixedMatchLog } from "@/game/log/FixedMatchLog";
 import { useMatchLogDisplay } from "@/game/log/useMatchLogDisplay";
 import { DecisionMatchTimer, MatchTimer, SeriesBadge, viewerDecisionTimed } from "../../MatchTimer";
+import { ConnectionSignal } from "@/design/ConnectionSignal";
+import type { LatencyStore } from "@/net/createLatencyStore";
 import { MemoryBand } from "./MemoryBand";
 import { OpponentBar } from "./OpponentBar";
 import { OpponentBattleRow } from "./OpponentBattleRow";
@@ -176,6 +179,8 @@ export interface BoardChrome {
   baseDropIntentAttrs: (permanentId: string) => DropAttrs;
   /** The class an effect resolving from a seat's trash marks the pile with. */
   trashEffectSource: (seat: Seat) => string | undefined;
+  chooseTrashSource?: (seat: Seat) => (() => void) | undefined;
+  pickingSource?: boolean;
 }
 
 /** The hand strip's own inputs, which the field does not share. */
@@ -202,6 +207,8 @@ export interface HandDockInputs {
   onHoverChange: (instanceId: string | undefined) => void;
 }
 
+const OPPONENT_CLOCK_IN_BAR_QUERY = "(max-width: 1023px), (max-height: 599px) and (orientation: landscape)";
+
 export function BoardStage({
   spectating = false,
   replayMode = false,
@@ -212,6 +219,7 @@ export function BoardStage({
   opponent,
   viewerSeat,
   room,
+  latency,
   chat,
   chatWindow,
   look,
@@ -252,6 +260,7 @@ export function BoardStage({
   replayMode?: boolean;
   onLeaveSpectator?: () => void;
   room: Parameters<typeof intents.surrender>[0] | undefined;
+  latency?: LatencyStore;
   /** Absent when there is no live room to talk through, as in a demo. */
   chat?: MatchChat;
   chatWindow: MatchChatWindowState;
@@ -291,6 +300,7 @@ export function BoardStage({
   timeWarning: LowTimeWarning;
 }) {
   const { t } = useTranslation();
+  const opponentClockInBar = useMediaQuery(OPPONENT_CLOCK_IN_BAR_QUERY);
   const { scale } = arenaAppearancePreference.useAppearance();
   const scaleFactor = Object.values(ArenaUiScale).find((entry) => entry.value === scale)!.factor;
   const viewport = useArenaViewport({ factor: scaleFactor });
@@ -317,6 +327,7 @@ export function BoardStage({
   useBreedingTransferOrigins(anchors.board);
   useFieldShatterOrigins(anchors.board);
   const other = otherSeat(viewerSeat);
+  const viewerSignal = latency ? <ConnectionSignal connected={viewer.connected} latency={latency} /> : undefined;
   const matchLogDisplay = useMatchLogDisplay();
   const showsFixedLog = matchLogDisplay.showsPanel && !layout.narrowGameLayout;
   const shownNarration = matchLogDisplay.showsPopups ? cues.narration : HIDDEN_NARRATION;
@@ -375,7 +386,10 @@ export function BoardStage({
       viewerDeckRiffling={cues.deckRiffles.get(`${viewerSeat}:deck`) ?? false}
       viewerTrashClassName={chrome.trashEffectSource(viewerSeat) ?? ""}
       viewerTrashEffectCard={trashEffectCardFromSources(cues.effectSources, viewerSeat, shownViewer.trash)}
-      onOpenViewerTrash={shownViewer.trash.length ? () => overlays.setTrashView(Side.Viewer) : undefined}
+      onOpenViewerTrash={
+        chrome.chooseTrashSource?.(viewerSeat) ??
+        (shownViewer.trash.length ? () => overlays.setTrashView(Side.Viewer) : undefined)
+      }
       onOpenViewerDeck={
         seats.revealed ? () => overlays.setRevealedZoneView({ side: Side.Viewer, zone: "deck" }) : undefined
       }
@@ -422,7 +436,10 @@ export function BoardStage({
       securityBreakMine={cues.securityBreak?.seat === viewerSeat}
       securityHit={cues.securityHitSeat === viewerSeat}
       securityLanding={cues.securityFlights.get(viewerSeat)}
-      onOpenOpponentTrash={shownOpponent.trash.length ? () => overlays.setTrashView(Side.Opponent) : undefined}
+      onOpenOpponentTrash={
+        chrome.chooseTrashSource?.(other) ??
+        (shownOpponent.trash.length ? () => overlays.setTrashView(Side.Opponent) : undefined)
+      }
       onOpenOpponentDeck={
         seats.revealed ? () => overlays.setRevealedZoneView({ side: Side.Opponent, zone: "deck" }) : undefined
       }
@@ -659,6 +676,7 @@ export function BoardStage({
           data-board-style={boardStyle}
           data-organized-field={organizedField || undefined}
           data-breeding-mode={guards.breedingActionsOpen || undefined}
+          data-source-pick={chrome.pickingSource || undefined}
           data-battle-lanes={battleLanes}
           data-timer-decision={viewerDecisionTimed(state, viewerSeat) || undefined}
           style={{
@@ -675,6 +693,7 @@ export function BoardStage({
             flexDirection: "column",
           }}
         >
+          {chrome.pickingSource ? <div className="game-source-pick-shade" aria-hidden="true" /> : null}
           {arena3d ? null : <Arena3dUnavailableNotice />}
           {arena3d ? (
             <Arena3dLayer
@@ -730,9 +749,9 @@ export function BoardStage({
               (state.series?.bestOf ?? 1) > 1 ? (
                 <span className="match-clock-group">
                   <SeriesBadge state={state} viewerSeat={viewerSeat} />
-                  {state.matchTimer ? <MatchTimer state={state} seat={other} opponent /> : null}
+                  {state.matchTimer && opponentClockInBar ? <MatchTimer state={state} seat={other} opponent /> : null}
                 </span>
-              ) : state.matchTimer ? (
+              ) : state.matchTimer && opponentClockInBar ? (
                 <MatchTimer state={state} seat={other} opponent />
               ) : undefined
             }
@@ -752,7 +771,9 @@ export function BoardStage({
             handCount={seats.shownOpponentHandCount}
             revealedHand={
               seats.revealed?.opponent.hand ??
-              (replayMode && opponent.hand.length > 0 ? Array.from(opponent.hand) : undefined)
+              ((replayMode || (spectating && state.spectatorsSeeHands)) && opponent.hand.length > 0
+                ? Array.from(opponent.hand)
+                : undefined)
             }
             deckCount={shownOpponent.deckCount}
             trashCount={shownOpponent.trash.length}
@@ -903,12 +924,23 @@ export function BoardStage({
             spectating={spectating}
             handSortMode={handDock.handSortMode}
             handSortDirection={handDock.handSortDirection}
-            showRecordedHand={replayMode && seats.shownHandEntries.length > 0}
+            showRecordedHand={
+              (replayMode || (spectating && state.spectatorsSeeHands)) && seats.shownHandEntries.length > 0
+            }
             revealedHand={spectating ? seats.revealed?.viewer.hand : undefined}
             onSortHand={handDock.onSortHand}
             onMoveHandCard={handDock.onMoveHandCard}
             reorderDropBeforeInstanceId={handDock.reorderDropBeforeInstanceId}
-            timer={state.matchTimer ? <MatchTimer state={state} seat={viewerSeat} /> : undefined}
+            timer={state.matchTimer && opponentClockInBar ? <MatchTimer state={state} seat={viewerSeat} /> : undefined}
+            signal={viewerSignal}
+            clocks={
+              state.matchTimer && !opponentClockInBar ? (
+                <div className="match-clock-panel">
+                  <MatchTimer state={state} seat={viewerSeat} docked />
+                  <MatchTimer state={state} seat={other} opponent docked />
+                </div>
+              ) : undefined
+            }
             playerName={spectating ? viewerName : viewer.displayName || t("game.you")}
             playerAvatarId={viewer.avatarId}
             playerAvatarUrl={viewer.avatarUrl}
@@ -938,8 +970,11 @@ export function BoardStage({
             selectCard={(index) => {
               const entry = seats.shownHandEntries[index];
               if (entry) {
-                if (replayMode) onOpenCard(entry.cardId, entry.artId);
-                else actions.selectHandCard(entry);
+                if (replayMode || spectating) {
+                  onOpenCard(entry.cardId, entry.artId);
+                } else {
+                  actions.selectHandCard(entry);
+                }
               }
             }}
             onHoverChange={handDock.onHoverChange}

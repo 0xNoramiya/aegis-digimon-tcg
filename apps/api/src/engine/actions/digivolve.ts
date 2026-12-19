@@ -481,6 +481,9 @@ export function alternateRequirementAvailable(
       return false;
     }
   }
+  if (requirement.dpMin !== undefined && permanent.currentDP < requirement.dpMin) {
+    return false;
+  }
   if (requirement.minNameStackNames !== undefined) {
     const requiredNames = requirement.minNameStackNames;
     const matching = permanent.stack.filter((card) => {
@@ -699,8 +702,11 @@ export function validateDigivolve(
   const baseIsTamer =
     isTamer(baseDef) && !(deps.effectiveBaseKinds?.(state, permanent) ?? baseDef.kinds).includes(CardKind.Digimon);
   if (usedAlternate && baseIsTamer) {
-    const treatment = tamerBaseTreatment(definition.cardId, altRequirement!);
-    if (treatment.kind !== "asTamer") {
+    const treatment = tamerBaseTreatment(definition.cardId, baseDef, altRequirement!);
+    if (
+      treatment.kind === "asDigimon" ||
+      (treatment.kind === "asDigimonOrTamer" && intent.alternateRequirementIndex === undefined)
+    ) {
       const asDigimon = {
         ...baseDef,
         kinds: [CardKind.Digimon],

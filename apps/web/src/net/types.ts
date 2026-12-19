@@ -1,3 +1,4 @@
+import type { ReplayPosition } from "@aegis/shared/replays/practice/ReplayPosition";
 import type { GameMode } from "@aegis/shared/manual/GameMode";
 /**
  * Join payload sent to client.joinOrCreate(ROOM_TYPE, options). Mirrors
@@ -13,9 +14,12 @@ export interface AegisJoinOptions {
   tournamentGameToken?: string;
   gameMode?: GameMode;
   storyBattleId?: string;
+  storyOwnDeck?: boolean;
+  replayPractice?: ReplayPosition;
   storyGuestToken?: string;
   allowRollback?: boolean;
   requireApproval?: boolean;
+  spectatorsSeeHands?: boolean;
   turnOrder?: import("@aegis/shared/protocol/PrivateTurnOrder").PrivateTurnOrder;
   spectator?: boolean;
   displayName: string;
@@ -38,9 +42,11 @@ export interface AegisJoinOptions {
   unlimited?: boolean;
   format?: import("@aegis/shared").DeckFormat;
   botDeck?: AegisJoinOptions["deck"];
+  botHandicap?: import("@aegis/shared/bot/BotHandicap").BotHandicap;
   authTicket?: string;
   /** How this client paces a chain of triggered effects; a bot opponent follows `sequential` pacing. */
   presentationPacing?: "current" | "sequential";
+  clientRevision?: string;
   /** Dev-only: ask a bot room for a hand-laid board instead of the pre-game procedure. */
   devScenario?: "local-fixture";
 }

@@ -123,6 +123,9 @@ export function assemblyMaterialMatchesSlot(
     (slot.traits?.length ?? 0) > 0 ||
     (slot.nameOrTrait?.length ?? 0) > 0 ||
     (slot.printedKeywords?.length ?? 0) > 0;
+  if (slot.dpMax !== undefined && (definition.dp === undefined || definition.dp > slot.dpMax)) {
+    return false;
+  }
   if (!hasIdentityGate) return false;
   if (slot.printedKeywords?.some((keyword) => !declaresPrintedKeyword(definition, keyword))) return false;
   if (slot.kinds?.length && !slot.kinds.some((kind) => definition.kinds.includes(kind as never))) return false;

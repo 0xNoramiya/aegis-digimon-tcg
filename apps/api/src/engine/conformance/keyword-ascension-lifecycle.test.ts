@@ -1,3 +1,5 @@
+import { collectDeletionPending } from "#api/engine/gameEngine/ruleProcess";
+import { triggerKeyOf } from "#api/engine/decisions/triggerKeyOf";
 import { describe, expect, it } from "vitest";
 import { cite } from "./_kb.js";
 import { observe } from "../testkit/observe.js";
@@ -6,6 +8,24 @@ import { assertNoLoudGap, setupEngine, settle } from "../testkit/harness.js";
 import "../../cards/index.js";
 
 describe("Ascension through public battle deletion", () => {
+  it("distinguishes a second deletion of the same Ascension card in one window", async () => {
+    const s = setupEngine({ 0: { trash: [{ card: "BT26-029", as: "holy" }] } });
+    await s.ready();
+    const instanceId = s.inst("holy").instanceId;
+    const keyForDeletion = (permanentId: string) => {
+      const pending = collectDeletionPending(s.engine, [
+        {
+          trigger: { deletedPermanentIds: [permanentId], deletedInstanceIds: [instanceId] },
+          ascensionCandidates: [{ instanceId, seat: 0 }],
+          transientCandidates: [],
+        },
+      ]);
+      return triggerKeyOf(pending.find((entry) => entry.timingLabel === "Ascension")!);
+    };
+    expect(keyForDeletion("first")).toBe(keyForDeletion("first"));
+    expect(keyForDeletion("second")).not.toBe(keyForDeletion("first"));
+  });
+
   it.each([
     { card: "BT25-034", base: "BT1-052", ascends: true },
     { card: "BT25-040", base: "BT1-052", ascends: true },

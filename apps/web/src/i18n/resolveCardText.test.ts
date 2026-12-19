@@ -56,6 +56,14 @@ it("translates a security removal trigger reason independently of its payoff", (
   expect(result).toMatchObject({ text: "当我方的安防卡牌减少时", status: "complete" });
 });
 
+it("translates an unrestricted suspend of Digimon or Tamers without limiting it to your side", () => {
+  const card = getCardDefinition("BT27-034")!;
+  const result = resolveCardText({ text: card.effectText!, cardId: card.cardId, translations });
+  expect(result.status).toBe("complete");
+  expect(result.text).toContain("可以将最多3只数码宝贝/驯兽师转换为休息状态");
+  expect(result.text).not.toContain("我方最多3只");
+});
+
 it("rejects an unbracketed translation with mismatched sibling timing structure", () => {
   const card = getCardDefinition("BT15-037")!;
   const text = card.effectText!.split("[All Turns]")[0]!.trim();

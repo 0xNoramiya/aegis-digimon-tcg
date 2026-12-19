@@ -6,6 +6,7 @@ import { getInterfaceColors, setCustomInterfaceColor, setInterfaceTheme, useInte
 import { isBoardThemeId, presetColors, THEME_PRESETS, type InterfaceColors } from "./interfaceThemeColors";
 import "./InterfaceThemePicker.css";
 import { ThemeBits } from "./ThemeBits";
+import { systemTheme } from "./darkMode";
 import { arenaPaletteById, type ArenaDeckColors } from "./arenaPalette";
 
 const COLOR_LABELS: Record<keyof InterfaceColors, TranslationKey> = {
@@ -27,6 +28,7 @@ export function InterfaceThemePicker({
 }) {
   const { t } = useTranslation();
   const preference = useInterfaceTheme();
+  const followingSystem = systemTheme.useFollowing();
   const id = useId();
   const colors = getInterfaceColors(dark);
   return (
@@ -36,11 +38,26 @@ export function InterfaceThemePicker({
         <div className="aegis-theme-picker__modes">
           {[false, true].map((isDark) => (
             <label key={String(isDark)} className="aegis-theme-picker__choice">
-              <input type="radio" name={`${id}-mode`} checked={dark === isDark} onChange={() => onToggleDark(isDark)} />
+              <input
+                type="radio"
+                name={`${id}-mode`}
+                checked={!followingSystem && dark === isDark}
+                onChange={() => onToggleDark(isDark)}
+              />
               {isDark ? <Icons.Moon size={16} /> : <Icons.Sun size={16} />}
               <span>{t(isDark ? "settings.themeDark" : "settings.themeLight")}</span>
             </label>
           ))}
+          <label className="aegis-theme-picker__choice">
+            <input
+              type="radio"
+              name={`${id}-mode`}
+              checked={followingSystem}
+              onChange={() => systemTheme.setFollowing(true)}
+            />
+            <Icons.Devices size={16} />
+            <span>{t("settings.themeSystem")}</span>
+          </label>
         </div>
       </fieldset>
 

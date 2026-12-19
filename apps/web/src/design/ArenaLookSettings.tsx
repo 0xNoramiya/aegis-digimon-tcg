@@ -13,8 +13,10 @@ import {
   clearCustomBattlefield,
   setBattlefieldId,
   setCustomBattlefield,
+  setCustomBattlefieldPosition,
   toStorableDataUrl,
   useBattlefieldId,
+  useCustomBattlefieldPosition,
   useCustomBattlefieldSrc,
   type Battlefield,
 } from "./battlefield";
@@ -114,6 +116,7 @@ export function ArenaLookSettings({ deckColors }: { deckColors?: ArenaDeckColors
   const battleLanes = fieldLayout === FieldLayout.Classic ? BattleLanes.One : lanePreference;
   const battlefieldId = useBattlefieldId();
   const customSrc = useCustomBattlefieldSrc();
+  const customPosition = useCustomBattlefieldPosition();
   const randomBattlefield = battlefieldId === RANDOM_BATTLEFIELD_ID;
   const battlefield = randomBattlefield ? CLASSIC_BATTLEFIELD : battlefieldById(battlefieldId);
   const battlefields = customSrc ? [...BATTLEFIELDS, battlefieldById(CUSTOM_BATTLEFIELD_ID)] : BATTLEFIELDS;
@@ -149,7 +152,14 @@ export function ArenaLookSettings({ deckColors }: { deckColors?: ArenaDeckColors
             role="img"
             aria-label={t("redesign.foundation.arena.preview")}
           >
-            {battlefield.src ? <img className="aegis-arena-look__art" src={battlefield.src} alt="" /> : null}
+            {battlefield.src ? (
+              <img
+                className="aegis-arena-look__art"
+                src={battlefield.src}
+                alt=""
+                style={battlefield.position ? { objectPosition: battlefield.position } : undefined}
+              />
+            ) : null}
             <div
               className="aegis-arena-backdrop aegis-arena-look__backdrop"
               data-art={battlefield.src ? "" : undefined}
@@ -254,6 +264,36 @@ export function ArenaLookSettings({ deckColors }: { deckColors?: ArenaDeckColors
                 event.target.value = "";
               }}
             />
+
+            {customSrc && battlefieldId === CUSTOM_BATTLEFIELD_ID ? (
+              <div className="aegis-arena-look__position" role="group" aria-label={t("settings.playmatPosition")}>
+                <span className="aegis-arena-look__legend">{t("settings.playmatPosition")}</span>
+                <label className="aegis-arena-look__slider">
+                  <span>{t("settings.playmatPositionX")}</span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={customPosition.x}
+                    onChange={(event) =>
+                      setCustomBattlefieldPosition({ ...customPosition, x: Number(event.target.value) })
+                    }
+                  />
+                </label>
+                <label className="aegis-arena-look__slider">
+                  <span>{t("settings.playmatPositionY")}</span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={customPosition.y}
+                    onChange={(event) =>
+                      setCustomBattlefieldPosition({ ...customPosition, y: Number(event.target.value) })
+                    }
+                  />
+                </label>
+              </div>
+            ) : null}
 
             {customSrc ? (
               <button type="button" className="aegis-arena-look__remove" onClick={() => clearCustomBattlefield()}>

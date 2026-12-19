@@ -37,8 +37,8 @@ export interface SourceHostStep {
   /** The offered cards under the chosen Digimon; undefined while `picking`. */
   cardIds: ReadonlySet<string> | undefined;
   onChangeHost: () => void;
-  hostPermanentIds: readonly string[];
-  onChooseHost: (permanentId: string) => void;
+  sourceIds: readonly string[];
+  includesTrash: boolean;
 }
 
 export function DecisionPrompts({
@@ -151,6 +151,7 @@ export function DecisionPrompts({
       {decision && !answerOnBoard && !isArmorPurgeDecision && sourceHost?.picking ? (
         <BoardSourceHostPrompt
           sourceCardId={sourceCardId}
+          includesTrash={sourceHost.includesTrash}
           clause={clause}
           clauseEmphasis={decision.options?.effectTextEmphasis}
           onCancel={
@@ -219,8 +220,8 @@ export function DecisionPrompts({
                 onTogglePick={onTogglePick}
                 onRespond={onRespond}
                 sourcePicker={sourceHost !== undefined}
-                {...(sourceHost?.cardIds && sourceHost.hostPermanentIds.length > 1
-                  ? { onChangeSourceHost: sourceHost.onChangeHost }
+                {...(sourceHost?.cardIds && sourceHost.sourceIds.length > 1
+                  ? { onChangeSourceHost: sourceHost.onChangeHost, sourcesIncludeTrash: sourceHost.includesTrash }
                   : {})}
               />
             );
@@ -235,8 +236,16 @@ export function DecisionPrompts({
           )}
           key={decision.decisionId}
           sourceCardId={sourceCardId}
+          subjectCardId={decision.options?.linkCard?.cardId}
           prompt={
             (decision.options?.promptKey === "digivolveHost" ? t("overlay.digivolveHostPrompt") : undefined) ??
+            (decision.options?.linkCard
+              ? t("overlay.linkRecipientPrompt", {
+                  card: getCardName(decision.options.linkCard.cardId),
+                  position: decision.options.linkCard.position,
+                  total: decision.options.linkCard.total,
+                })
+              : undefined) ??
             playerFacingPromptText(decision.promptText, decision.kind) ??
             (min === max
               ? t("overlay.selectCardsSubtitle", { count: max })
@@ -264,8 +273,11 @@ export function DecisionPrompts({
           confirmLabel={attackConfirmLabel}
           onConfirm={() => onRespond({ kind: boardSelectionKind, instanceIds: picks })}
           onNoSelection={() => onRespond({ kind: boardSelectionKind, instanceIds: [] })}
+          cancelLabel={decision.options?.canReturnToConfirmation ? t("mobile.back") : undefined}
           onCancelActivation={
-            decision.options?.canCancelActivation === true || decision.options?.declinesCost === true
+            decision.options?.canReturnToConfirmation ||
+            decision.options?.canCancelActivation === true ||
+            decision.options?.declinesCost === true
               ? () => onRespond({ kind: boardSelectionKind, instanceIds: [] })
               : undefined
           }

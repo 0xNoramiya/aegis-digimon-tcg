@@ -1,5 +1,6 @@
-import { privateSealedResults } from "#api/db/migrations/068-private-sealed-results";
-import { privateSealed } from "#api/db/migrations/067-private-sealed";
+import { privateSealedResults } from "#api/db/migrations/075-private-sealed-results";
+import { privateSealed } from "#api/db/migrations/074-private-sealed";
+import { voidOutageResults } from "#api/db/migrations/069-void-outage-results";
 import { tournamentDiscordGuild } from "#api/db/migrations/048-tournament-discord-guild";
 import { slimDeckMatchLedger } from "#api/db/migrations/049-slim-deck-match-ledger";
 import { accountRoles } from "#api/db/migrations/050-account-roles";
@@ -24,6 +25,8 @@ import { feedbackForum } from "#api/db/migrations/062-feedback-forum";
 import { replayFrameLimit } from "#api/db/migrations/063-replay-frame-limit";
 import { feedbackReportReplayFiles } from "#api/db/migrations/064-feedback-report-replay-files";
 import { tournamentGameReplays } from "#api/db/migrations/065-tournament-game-replays";
+import { incidentEligibleDrops } from "#api/db/migrations/068-incident-eligible-drops";
+import { deckSideDeck } from "#api/db/migrations/067-deck-side-deck";
 import { feedbackWithdrawnStatus } from "#api/db/migrations/066-feedback-withdrawn-status";
 import type { Migration } from "../migrator.js";
 import { initialSchema } from "./001-initial-schema.js";
@@ -71,6 +74,10 @@ import { publicReplayListing } from "#api/db/migrations/053-public-replay-listin
 import { tournamentTiebreakValues } from "#api/db/migrations/054-tournament-tiebreak-values";
 import { replayMarkers } from "#api/db/migrations/055-replay-markers";
 import { replayNotes } from "#api/db/migrations/056-replay-notes";
+import { matchAbandonCooldowns } from "#api/db/migrations/070-match-abandon-cooldowns";
+import { deckFolder } from "#api/db/migrations/071-deck-folder";
+import { communityDeckComments } from "#api/db/migrations/072-community-deck-comments";
+import { personalMatchupIndex } from "#api/db/migrations/073-personal-matchup-index";
 
 export const migrations: readonly Migration[] = [
   initialSchema,
@@ -139,6 +146,13 @@ export const migrations: readonly Migration[] = [
   feedbackReportReplayFiles,
   tournamentGameReplays,
   feedbackWithdrawnStatus,
+  deckSideDeck,
+  incidentEligibleDrops,
+  voidOutageResults,
+  matchAbandonCooldowns,
+  deckFolder,
+  communityDeckComments,
+  personalMatchupIndex,
   privateSealed,
   privateSealedResults,
 ];

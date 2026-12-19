@@ -846,6 +846,16 @@ function permOf(cardId: string): Permanent {
   } as unknown as Permanent;
 }
 
+it("uses the server price for a TERMINAL digivolution ignoring level", () => {
+  const base = permOf("EX14-063");
+  expect(getDigivolveCostOptions("EX14-012", base, undefined, undefined, [])).toEqual([]);
+  expect(
+    getDigivolveCostOptions("EX14-012", base, undefined, undefined, [
+      { permanentId: base.permanentId, alternateRequirementIndex: -1, projectedCost: 3 },
+    ]),
+  ).toEqual([expect.objectContaining({ type: "alternate", cost: 3 })]);
+});
+
 it("GitHub #5385 keeps Neptunemon's TS route index onto Holy instead of an invalid Aqua route", () => {
   const base = permOf("BT26-029");
   const options = getDigivolveCostOptions("BT24-030", base, undefined, undefined, [
@@ -1073,6 +1083,24 @@ describe("Tamer-onto digivolution cost paths (BT17-012 family)", () => {
   // [Agunimon]: Cost 1) alongside a generic "onto any red Tamer as level 3" effect.
   // The client must offer the named cost onto a named base, and the derived generic
   // cost onto an unnamed same-color Tamer — never the stale compiled entry.
+  it("keeps the named and color routes distinct and hides the locked color route", () => {
+    const base = permOf("BT12-088");
+    const routes = [-1, 0, 2].map((alternateRequirementIndex) => ({
+      permanentId: base.permanentId,
+      alternateRequirementIndex,
+      projectedCost: alternateRequirementIndex === 2 ? 3 : 2,
+    }));
+    const choices = (prices: typeof routes) =>
+      getDigivolveCostOptions("BT17-011", base, undefined, undefined, prices).map(
+        ({ cost, alternateRequirementIndex }) => [cost, alternateRequirementIndex],
+      );
+    expect(choices(routes)).toEqual([
+      [2, 0],
+      [3, 2],
+    ]);
+    expect(choices(routes.slice(0, 2))).toEqual([[2, 0]]);
+  });
+
   it("offers cost 2 onto Takuya Kanbara (named Tamer path)", () => {
     const opts = getDigivolveCostOptions("BT17-012", permOf("BT7-085"));
     expect(opts.some((o) => o.type === "alternate" && o.cost === 2)).toBe(true);

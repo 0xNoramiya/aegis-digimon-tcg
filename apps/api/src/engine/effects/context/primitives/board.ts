@@ -170,7 +170,7 @@ export interface BoardPrimitives {
   placeUnder(
     targetPermanentId: string,
     instanceIds: string[],
-    opts?: { belowTop?: boolean; faceUp?: boolean },
+    opts?: { belowTop?: boolean; faceUp?: boolean; revealedIds?: readonly string[] },
   ): Promise<CardInstance[]>;
   placePlayMaterialsUnder(targetPermanentId: string, instanceIds: string[]): Promise<CardInstance[]>;
   /** Atomically place ordered loose cards and whole permanent materials at stack bottom.

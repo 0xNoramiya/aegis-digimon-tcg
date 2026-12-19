@@ -52,6 +52,16 @@ interface SectionBlock {
   height: number;
 }
 
+function firstCopyArtIds(deck: DeckListing): Map<string, string | undefined> {
+  const artIds = new Map<string, string | undefined>();
+  const copies = [
+    ...deck.mainDeck.map((cardId, index) => [cardId, deck.mainDeckArts?.[index]] as const),
+    ...deck.eggDeck.map((cardId, index) => [cardId, deck.eggDeckArts?.[index]] as const),
+  ];
+  for (const [cardId, artId] of copies) if (!artIds.has(cardId)) artIds.set(cardId, artId);
+  return artIds;
+}
+
 function blockWidth(columns: number): number {
   return columns * CARD_WIDTH + (columns - 1) * CARD_GAP;
 }
@@ -128,12 +138,14 @@ export async function renderDeckImage({
   deck,
   t,
   subtitle,
+  includeSideDeck,
 }: {
   deck: DeckListing;
   t: Translate;
   subtitle?: string;
+  includeSideDeck?: boolean;
 }): Promise<Blob> {
-  const sections = deckSections(deck, t);
+  const sections = deckSections(deck, t, includeSideDeck);
   const pageWidth = blockWidth(COLUMNS);
   const { blocks, height: bodyHeight } = layoutSections(sections, pageWidth);
   const width = PAGE_PADDING * 2 + pageWidth;
@@ -160,9 +172,12 @@ export async function renderDeckImage({
   context.fillText(subtitle ? `${subtitle} · ${meta}` : meta, PAGE_PADDING, PAGE_PADDING + 78);
 
   const uniqueCardIds = [...new Set(sections.flatMap((section) => section.entries.map((entry) => entry.cardId)))];
+  const artIds = firstCopyArtIds(deck);
   const images = new Map<string, HTMLImageElement | null>();
   await Promise.all(
-    uniqueCardIds.map(async (cardId) => images.set(cardId, await loadFirstAvailable(cardImageUrls(cardId)))),
+    uniqueCardIds.map(async (cardId) =>
+      images.set(cardId, await loadFirstAvailable(cardImageUrls(cardId, artIds.get(cardId)))),
+    ),
   );
 
   const bodyTop = PAGE_PADDING + HEADER_HEIGHT;
@@ -207,6 +222,7 @@ export async function downloadDeckImage(options: {
   deck: DeckListing;
   t: Translate;
   subtitle?: string;
+  includeSideDeck?: boolean;
 }): Promise<void> {
   const blob = await renderDeckImage(options);
   const url = URL.createObjectURL(blob);

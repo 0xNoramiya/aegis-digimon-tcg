@@ -70,3 +70,23 @@ it("keeps face-down digivolution and linked cards private when returning them to
     expect(event).not.toHaveProperty("artIds");
   }
 });
+
+it("names returned hand cards only for their owner", async () => {
+  const s = setupEngine({
+    0: {
+      hand: [{ card: "ST1-03", as: "own-hand" }],
+      deck: [{ card: "ST1-02", as: "own-deck" }, "ST1-04"],
+    },
+  });
+  await s.ready();
+  await advance(s.engine).verb.returnToDeck([s.inst("own-hand").instanceId, s.inst("own-deck").instanceId], {
+    toTop: false,
+  });
+  const [fromHand, fromDeck] = s.events.filter(
+    (event): event is Extract<ServerEvent, { kind: "cardsMoved" }> =>
+      event.kind === "cardsMoved" && event.deckReturnOrder === true,
+  );
+  expect(fromHand).toMatchObject({ from: "hand", seat: 0, ownerOnlyCardIds: ["ST1-03"] });
+  expect(fromHand).not.toHaveProperty("cardIds");
+  expect(fromDeck).not.toHaveProperty("ownerOnlyCardIds");
+});

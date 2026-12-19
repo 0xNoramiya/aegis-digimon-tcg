@@ -88,7 +88,7 @@ export function MatchOverlays({
   logViewerSeat,
   signedIn,
   handoffUrl,
-  opponentDropped,
+  opponentReconnectSeconds,
   gameOver,
   overlays,
   selection,
@@ -160,6 +160,7 @@ export function MatchOverlays({
     optionBranch: SecurityBranchScene | null;
     zoneShowcase: ZoneShowcaseCue | null;
     revealShowcase: RevealShowcaseCue | null;
+    onRevealShowcaseHold: (held: boolean) => void;
   };
   collapseNotices: boolean;
   logTurns: readonly LogTurnGroup[];
@@ -168,7 +169,7 @@ export function MatchOverlays({
   logViewerSeat?: Seat;
   signedIn: boolean;
   handoffUrl?: string;
-  opponentDropped: boolean;
+  opponentReconnectSeconds: number | undefined;
   gameOver:
     | (ReplaySaveProps & {
         spectatorResult?: string;
@@ -187,6 +188,8 @@ export function MatchOverlays({
         rematch?: RematchProps;
         friendMatchId?: string;
         chat?: PostGameChat;
+        onContinueVsBot?: () => void;
+        practice?: boolean;
       })
     | undefined;
   overlays: ReturnType<typeof useOverlayState>;
@@ -365,7 +368,9 @@ export function MatchOverlays({
       {!gameOver ? (
         <SecurityScenes
           {...scenes}
+          cardDetailOpen={Boolean(overlays.zoomCardId)}
           compact={collapseNotices}
+          boardElement={boardRef.current}
           stowBranches={
             decisionView.answerOnBoard &&
             allPermanents.some(
@@ -393,7 +398,7 @@ export function MatchOverlays({
         }
         matchLogId={state.matchLogId}
         signedIn={signedIn}
-        opponentDropped={opponentDropped}
+        opponentReconnectSeconds={opponentReconnectSeconds}
         gameOver={
           gameOver
             ? {

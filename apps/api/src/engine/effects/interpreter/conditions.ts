@@ -688,6 +688,9 @@ export function evaluateCondition(ctx: EffectContext, cond: Condition): boolean 
       return (
         self !== undefined &&
         self.stack.some((card) => {
+          if (!card.faceUp) {
+            return false;
+          }
           const definition = ctx.game.definitionOf(card);
           return colors.some((color) => definition.colors.includes(COLOR_MAP[color]));
         })

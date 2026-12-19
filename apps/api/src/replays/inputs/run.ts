@@ -27,7 +27,7 @@ export interface RunReplayOptions {
    * batch's events stamped as `AegisRoom.stamp()` stamps them: where the room captures its
    * `ReplayRecording` frame. Every batch here is a broadcast batch (see `runReplay`).
    */
-  onBatch?: (state: GameState, events: SequencedServerEvent[]) => void;
+  onBatch?: (state: GameState, events: SequencedServerEvent[], lastInputIndex: number) => void;
   /** Called with the idle engine just before each input that is applied once idle. */
   beforeInput?: (input: ReplayInput, index: number, engine: GameEngine) => void;
 }
@@ -128,7 +128,7 @@ export async function runReplay(record: ReplayRecord, options: RunReplayOptions 
     // arrays and nothing the engine or the divergence checks reads.
     engine.syncCounts();
     engine.flushHandAffordances();
-    options.onBatch?.(state, closing.events);
+    options.onBatch?.(state, closing.events, cursor - 1);
     // The room's `stampClose` gives the batch's `batchClosed` its own seq, kept out of the frame.
     eventSeq += 1;
     applyDueAt("batchClose");
@@ -143,6 +143,8 @@ export async function runReplay(record: ReplayRecord, options: RunReplayOptions 
   const replayHooks: GameEngineHooks = {
     deferHandAffordances: true,
     ...(record.rules.keepTurnOpenWithoutActions === true ? { keepTurnOpenWithoutActions: true } : {}),
+    smoothLevel3Opening: record.rules.smoothLevel3Opening === true,
+    ...(record.rules.securityStackSizes ? { securityStackSizes: record.rules.securityStackSizes } : {}),
     seed: record.seed,
     randomKey: record.randomKey,
     ...(record.firstSeat !== undefined ? { firstSeat: record.firstSeat } : {}),

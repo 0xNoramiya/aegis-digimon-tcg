@@ -211,16 +211,6 @@ export function OpponentBar({
             )}
           </div>
         ))}
-        <span
-          style={{
-            fontFamily: "var(--ds-font-mono)",
-            fontSize: 12,
-            color: "var(--ds-text-3)",
-            marginLeft: 8,
-          }}
-        >
-          {t("game.handCount", { count: handCount })}
-        </span>
       </div>
       <div className="game-mobile-turn">
         <strong>

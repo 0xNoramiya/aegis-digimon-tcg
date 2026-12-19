@@ -1,3 +1,4 @@
+import linkToBreeding from "@api-fixtures/link-to-breeding-through-effect.fixture";
 import fixture from "@api-fixtures/breeding-target-stays-clickable.fixture";
 import { test, expect, answerActivation } from "@e2e/scenario-page";
 import { stubCardArtwork } from "@e2e/card-artwork";
@@ -43,5 +44,41 @@ for (const board of desktopBoards) {
       return covered;
     });
     expect(coveredPoints).toBe(0);
+  });
+}
+
+const linkViewports = [
+  { width: 1440, height: 1000, dark: false },
+  { width: 390, height: 844, dark: true },
+] as const;
+
+for (const viewport of linkViewports) {
+  test(`a Link effect leaves its breeding target clickable at ${viewport.width}x${viewport.height}`, async ({
+    scenario,
+    page,
+  }) => {
+    await stubCardArtwork(page);
+    await page.addInitScript((dark) => localStorage.setItem("aegis:darkMode", String(dark)), viewport.dark);
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    const refs = await scenario.openFixture(linkToBreeding);
+    await scenario.idle();
+    await scenario.play("Divine Arms Version Ω", "Option");
+    await scenario.resolveUntil(
+      (state) => state.pendingDecision?.kind === "chooseTargets",
+      () => ({ instanceId: refs.instanceId("tidalStream") }),
+    );
+
+    const confirm = page.getByRole("button", { name: "Confirm targets", exact: true });
+    await expect(confirm).toBeVisible();
+    const slot = page.locator('[data-drop="breeding-you"]');
+    await slot.click({ trial: true, timeout: 3000 });
+    await slot.click();
+    await expect(confirm).toBeEnabled();
+    await confirm.click();
+
+    await expect
+      .poll(async () => (await scenario.snapshot()).players[0]?.breeding?.linked.map((card) => card.cardId))
+      .toEqual(["BT24-091"]);
+    await scenario.healthy();
   });
 }

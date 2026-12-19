@@ -2,6 +2,8 @@ import { profileTrophiesStore } from "@/achievements/profileTrophiesStore";
 import { setProfileTrophiesShown } from "@/achievements/setProfileTrophiesShown";
 import { setTamerGroupingEnabled } from "@/design/tamerGrouping/setTamerGroupingEnabled";
 import { tamerGroupingStore } from "@/design/tamerGrouping/tamerGroupingStore";
+import { setOptionGroupingEnabled } from "@/design/optionGrouping/setOptionGroupingEnabled";
+import { optionGroupingStore } from "@/design/optionGrouping/optionGroupingStore";
 import { getCardImageLanguage } from "@/screens/cardLanguage/getCardImageLanguage";
 import { setCardImageLanguage } from "@/screens/cardLanguage/setCardImageLanguage";
 // @vitest-environment jsdom
@@ -51,6 +53,7 @@ function echoUpdates(stored: AccountPreferences) {
 
 beforeEach(() => {
   setTamerGroupingEnabled(true);
+  setOptionGroupingEnabled(true);
   setAutoHatchEnabled(false);
   setProfileStatsShown(false);
   clearCustomCardSleeve();
@@ -276,6 +279,18 @@ it("restores the account grouping opt-out and persists later changes", async () 
   expect(localStorage.getItem("aegis.field.group-tamers")).toBe("false");
   act(() => setTamerGroupingEnabled(true));
   await waitFor(() => expect(update).toHaveBeenCalledWith(expect.objectContaining({ groupIdenticalTamers: true })));
+});
+
+it("restores the account Option grouping opt-out and persists later changes", async () => {
+  const stored = { groupIdenticalOptions: false };
+  vi.spyOn(accountApi, "preferences").mockResolvedValue(stored);
+  const update = echoUpdates(stored);
+  const { result } = renderSync("account-option-grouping");
+  await waitFor(() => expect(result.current.preferencesReady).toBe(true));
+  expect(optionGroupingStore.enabled).toBe(false);
+  expect(localStorage.getItem("aegis.field.group-options")).toBe("false");
+  act(() => setOptionGroupingEnabled(true));
+  await waitFor(() => expect(update).toHaveBeenCalledWith(expect.objectContaining({ groupIdenticalOptions: true })));
 });
 
 it("backfills a device grouping opt-out when the account has no grouping preference", async () => {

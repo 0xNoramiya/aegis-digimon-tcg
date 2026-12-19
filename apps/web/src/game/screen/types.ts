@@ -93,6 +93,7 @@ export interface PermanentChrome {
   /** Canonical keyword names mapped to printed parameters, in the visual demo only. */
   keywordLabels?: Readonly<Record<string, Readonly<Record<string, string>>>>;
   compact: boolean;
+  turnCount?: number;
   width: number;
   permanentRefs: RefObject<Record<string, HTMLDivElement | null>>;
   effectSourcePermanentIds: ReadonlySet<string>;

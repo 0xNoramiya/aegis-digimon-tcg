@@ -1,6 +1,6 @@
 {
   "name": "@aegis/api",
-  "version": "1.86.0-beta",
+  "version": "1.90.0-beta",
   "private": true,
   "description": "Aegis authoritative game server: Node + TypeScript + Colyseus. Owns 100% of game state and rules.",
   "type": "module",
@@ -66,6 +66,7 @@
     "@colyseus/redis-presence": "^0.18.5",
     "@colyseus/schema": "^5.0.34",
     "@colyseus/ws-transport": "^0.18.3",
+    "@sentry/node": "11.27.0",
     "colyseus": "^0.18.8",
     "express": "^5.2.1",
     "jpeg-js": "^0.4.4",

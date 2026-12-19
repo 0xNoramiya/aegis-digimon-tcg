@@ -122,6 +122,12 @@ export interface PrimitivesEngine {
     payload?: import("../EffectContext.js").TriggerInfo,
     sourceScope?: SubTriggerSourceScope,
   ) => Promise<void>;
+  fireSimultaneousSubTriggers?: (
+    occurrences: readonly {
+      event: import("../EffectContext.js").SubTriggerEventName;
+      payload: import("../EffectContext.js").TriggerInfo;
+    }[],
+  ) => Promise<void>;
   /** Pay Barrier's security cost through the generic removal bus before deletion continues. */
   trashTopSecurityForBarrier?(seat: Seat): Promise<void>;
   /** Reset uses for new cards: source plays (CR 7-1-1) and DNA digivolution (8-2-2-1-6). */

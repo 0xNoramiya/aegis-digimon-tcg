@@ -19,6 +19,7 @@ import {
   printedTimingLabel,
 } from "../effectText";
 import type { TriggerDetail } from "../types";
+import { DecisionActionBar } from "@/game/overlay/choice/DecisionActionBar";
 import { DecisionViewBoardButton } from "./DecisionViewBoardButton";
 import { TriggerChooserScrollCue } from "./TriggerChooserScrollCue";
 import { scrollToNextEntry } from "./scrollToNextEntry";
@@ -166,9 +167,9 @@ export function DecisionTriggerChooser({
     setPresets(Object.fromEntries(optionalKeys.map((key) => [key, preset])));
   };
 
-  // With no effect picked, a plan resolves the list as shown: the Yes/No presets already
-  // answer each effect, so making the player click every row again adds nothing.
-  const submittedOrder = acceptsResolutionPlan && order.length === 0 ? displayedKeys : order;
+  const lockShownOrder = Object.keys(presets).length > 0;
+  const shownOrder = lockShownOrder ? displayedKeys : displayedKeys.slice(0, 1);
+  const submittedOrder = acceptsResolutionPlan && order.length === 0 ? shownOrder : order;
   const canResolve = acceptsResolutionPlan ? submittedOrder.length > 0 : order.length === 1;
   const respond = () => {
     const optionalAnswers = Object.fromEntries(Object.entries(presets).map(([key, preset]) => [key, preset === "yes"]));
@@ -189,6 +190,35 @@ export function DecisionTriggerChooser({
       : submittedOrder.length > 1
         ? t("overlay.resolveInOrder")
         : t("overlay.resolveNextEffect");
+  const resolutionStatus =
+    acceptsResolutionPlan && optionCount > 1 ? (
+      <div className="trigger-chooser__status" aria-live="polite">
+        <span>{t("overlay.orderedCount", { ordered: order.length, total: optionCount })}</span>
+        {order.length === 0 ? (
+          <Button className="trigger-chooser__shortcut" size="sm" variant="secondary" onClick={orderRemaining}>
+            {t("overlay.orderAllTopToBottom")}
+          </Button>
+        ) : null}
+        {canSelectMandatory ? (
+          <Button className="trigger-chooser__shortcut" size="sm" variant="secondary" onClick={orderMandatory}>
+            {t("overlay.orderMandatoryTopToBottom")}
+          </Button>
+        ) : null}
+        {order.length > 0 && order.length < optionCount ? (
+          <>
+            <span className="trigger-chooser__status-hint">{t("overlay.orderedRestLater")}</span>
+            <Button className="trigger-chooser__shortcut" size="sm" variant="secondary" onClick={orderRemaining}>
+              {t("overlay.orderRemaining")}
+            </Button>
+          </>
+        ) : null}
+      </div>
+    ) : null;
+  const resolve = (
+    <Button size="lg" icon={Icons.Check} disabled={!canResolve} onClick={respond}>
+      {resolveLabel}
+    </Button>
+  );
 
   return (
     <div className="trigger-chooser__layout">
@@ -386,35 +416,18 @@ export function DecisionTriggerChooser({
       </div>
       {contentBelow ? <TriggerChooserScrollCue onClick={revealNextEntry} /> : null}
       {waitingTriggers.length > 0 ? <WaitingTriggerList entries={waitingTriggers} timing={timing} /> : null}
-      <div className="trigger-chooser__footer">
-        <DecisionViewBoardButton onOpenBoard={onOpenBoard} />
-        {acceptsResolutionPlan && optionCount > 1 ? (
-          <div className="trigger-chooser__status" aria-live="polite">
-            <span>{t("overlay.orderedCount", { ordered: order.length, total: optionCount })}</span>
-            {order.length === 0 ? (
-              <Button className="trigger-chooser__shortcut" size="sm" variant="secondary" onClick={orderRemaining}>
-                {t("overlay.orderAllTopToBottom")}
-              </Button>
-            ) : null}
-            {canSelectMandatory ? (
-              <Button className="trigger-chooser__shortcut" size="sm" variant="secondary" onClick={orderMandatory}>
-                {t("overlay.orderMandatoryTopToBottom")}
-              </Button>
-            ) : null}
-            {order.length > 0 && order.length < optionCount ? (
-              <>
-                <span className="trigger-chooser__status-hint">{t("overlay.orderedRestLater")}</span>
-                <Button className="trigger-chooser__shortcut" size="sm" variant="secondary" onClick={orderRemaining}>
-                  {t("overlay.orderRemaining")}
-                </Button>
-              </>
-            ) : null}
+      <DecisionActionBar
+        onOpenBoard={onOpenBoard}
+        options={resolutionStatus}
+        primary={resolve}
+        desktop={
+          <div className="trigger-chooser__footer">
+            <DecisionViewBoardButton onOpenBoard={onOpenBoard} />
+            {resolutionStatus}
+            {resolve}
           </div>
-        ) : null}
-        <Button size="lg" icon={Icons.Check} disabled={!canResolve} onClick={respond}>
-          {resolveLabel}
-        </Button>
-      </div>
+        }
+      />
     </div>
   );
 }

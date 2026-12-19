@@ -1,0 +1,1650 @@
+{
+  "format": "aegis-replay-inputs/1",
+  "matchId": "62f2d02b-0ab6-4a4a-a7dd-c53b65e8c3f9",
+  "serverRevision": "643ed4c0c876cfc88d16d115251f36bb9e3a4cf3",
+  "seed": 2454361889,
+  "randomKey": "bf5c3d6d21fb2bb53fdc7d671154addece80f73cfbccb39eb3366d39337e0f90",
+  "firstSeat": 0,
+  "rules": {
+    "deckFormat": "standard",
+    "unlimited": false,
+    "betaBattle": true,
+    "keepTurnOpenWithoutActions": true,
+    "smoothLevel3Opening": true
+  },
+  "seats": [
+    {
+      "deck": {
+        "mainDeck": [
+          "BT25-078",
+          "BT25-078",
+          "BT25-078",
+          "BT25-078",
+          "BT25-082",
+          "BT25-082",
+          "BT25-082",
+          "BT25-082",
+          "BT25-083",
+          "BT25-083",
+          "BT25-083",
+          "BT25-083",
+          "BT25-085",
+          "BT25-085",
+          "BT25-085",
+          "BT25-085",
+          "BT25-092",
+          "BT25-092",
+          "BT25-092",
+          "BT25-092",
+          "BT24-088",
+          "BT24-088",
+          "BT24-088",
+          "BT21-071",
+          "BT21-071",
+          "BT21-071",
+          "BT21-074",
+          "P-180",
+          "P-180",
+          "P-180",
+          "P-180",
+          "EX7-008",
+          "LM-067",
+          "LM-067",
+          "EX7-051",
+          "EX7-051",
+          "EX7-051",
+          "EX7-051",
+          "EX7-070",
+          "EX7-071",
+          "EX7-071",
+          "EX7-071",
+          "EX7-073",
+          "EX7-073",
+          "LM-063",
+          "BT26-021",
+          "BT26-083",
+          "BT26-078",
+          "BT26-078",
+          "BT25-097"
+        ],
+        "eggDeck": ["BT25-005", "BT25-005", "BT25-005", "BT25-005"],
+        "mainDeckArts": [
+          "BT25-078",
+          "BT25-078",
+          "BT25-078",
+          "BT25-078",
+          "BT25-082_P3",
+          "BT25-082_P3",
+          "BT25-082_P3",
+          "BT25-082_P3",
+          "BT25-083",
+          "BT25-083",
+          "BT25-083",
+          "BT25-083",
+          "BT25-085_P2",
+          "BT25-085_P2",
+          "BT25-085_P2",
+          "BT25-085_P2",
+          "BT25-092_P2",
+          "BT25-092_P2",
+          "BT25-092_P2",
+          "BT25-092_P2",
+          "BT24-088_P1",
+          "BT24-088_P1",
+          "BT24-088_P1",
+          "BT21-071_P1",
+          "BT21-071_P1",
+          "BT21-071_P1",
+          "BT21-074",
+          "P-180_P3",
+          "P-180_P3",
+          "P-180_P3",
+          "P-180_P3",
+          "EX7-008_P1",
+          "LM-067",
+          "LM-067",
+          "EX7-051_P1",
+          "EX7-051_P1",
+          "EX7-051_P1",
+          "EX7-051_P1",
+          "EX7-070_P1",
+          "EX7-071_P1",
+          "EX7-071_P1",
+          "EX7-071_P1",
+          "EX7-073_P2",
+          "EX7-073_P2",
+          "LM-063",
+          "BT26-021",
+          "BT26-083_P1",
+          "BT26-078",
+          "BT26-078",
+          "BT25-097"
+        ],
+        "eggDeckArts": ["BT25-005", "BT25-005", "BT25-005", "BT25-005"]
+      }
+    },
+    {
+      "deck": {
+        "mainDeck": [
+          "BT27-006",
+          "BT27-006",
+          "BT27-006",
+          "BT27-006",
+          "BT27-011",
+          "BT27-011",
+          "BT27-011",
+          "BT27-011",
+          "BT27-014",
+          "BT27-014",
+          "BT27-014",
+          "BT27-014",
+          "BT27-018",
+          "BT27-018",
+          "BT27-018",
+          "BT27-018",
+          "BT27-086",
+          "BT27-086",
+          "BT27-086",
+          "BT27-086",
+          "ST25-02",
+          "ST25-02",
+          "ST25-02",
+          "ST25-02",
+          "ST25-03",
+          "ST25-03",
+          "ST25-03",
+          "ST25-03",
+          "ST25-04",
+          "ST25-04",
+          "ST25-04",
+          "ST25-04",
+          "ST25-06",
+          "ST25-06",
+          "ST25-06",
+          "ST25-05",
+          "ST25-05",
+          "ST25-05",
+          "BT11-007",
+          "BT11-007",
+          "BT11-007",
+          "BT11-007",
+          "EX13-010",
+          "EX13-010",
+          "BT8-097",
+          "BT8-097",
+          "LM-063",
+          "P-206",
+          "P-206",
+          "LM-027"
+        ],
+        "eggDeck": ["ST25-01", "ST25-01", "ST25-01", "ST25-01"],
+        "mainDeckArts": [
+          "BT27-006",
+          "BT27-006",
+          "BT27-006",
+          "BT27-006",
+          "BT27-011",
+          "BT27-011",
+          "BT27-011",
+          "BT27-011",
+          "BT27-014",
+          "BT27-014",
+          "BT27-014",
+          "BT27-014",
+          "BT27-018",
+          "BT27-018",
+          "BT27-018",
+          "BT27-018",
+          "BT27-086_P1",
+          "BT27-086_P1",
+          "BT27-086_P1",
+          "BT27-086_P1",
+          "ST25-02",
+          "ST25-02",
+          "ST25-02",
+          "ST25-02",
+          "ST25-03",
+          "ST25-03",
+          "ST25-03",
+          "ST25-03",
+          "ST25-04",
+          "ST25-04",
+          "ST25-04",
+          "ST25-04",
+          "ST25-06",
+          "ST25-06",
+          "ST25-06",
+          "ST25-05",
+          "ST25-05",
+          "ST25-05",
+          "BT11-007",
+          "BT11-007",
+          "BT11-007",
+          "BT11-007",
+          "EX13-010",
+          "EX13-010",
+          "BT8-097",
+          "BT8-097",
+          "LM-063",
+          "P-206_P2",
+          "P-206_P2",
+          "LM-027_P2"
+        ],
+        "eggDeckArts": ["ST25-01", "ST25-01", "ST25-01", "ST25-01"]
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "kind": "seat",
+      "seat": 0,
+      "deck": {
+        "mainDeck": [
+          "BT25-078",
+          "BT25-078",
+          "BT25-078",
+          "BT25-078",
+          "BT25-082",
+          "BT25-082",
+          "BT25-082",
+          "BT25-082",
+          "BT25-083",
+          "BT25-083",
+          "BT25-083",
+          "BT25-083",
+          "BT25-085",
+          "BT25-085",
+          "BT25-085",
+          "BT25-085",
+          "BT25-092",
+          "BT25-092",
+          "BT25-092",
+          "BT25-092",
+          "BT24-088",
+          "BT24-088",
+          "BT24-088",
+          "BT21-071",
+          "BT21-071",
+          "BT21-071",
+          "BT21-074",
+          "P-180",
+          "P-180",
+          "P-180",
+          "P-180",
+          "EX7-008",
+          "LM-067",
+          "LM-067",
+          "EX7-051",
+          "EX7-051",
+          "EX7-051",
+          "EX7-051",
+          "EX7-070",
+          "EX7-071",
+          "EX7-071",
+          "EX7-071",
+          "EX7-073",
+          "EX7-073",
+          "LM-063",
+          "BT26-021",
+          "BT26-083",
+          "BT26-078",
+          "BT26-078",
+          "BT25-097"
+        ],
+        "eggDeck": ["BT25-005", "BT25-005", "BT25-005", "BT25-005"],
+        "mainDeckArts": [
+          "BT25-078",
+          "BT25-078",
+          "BT25-078",
+          "BT25-078",
+          "BT25-082_P3",
+          "BT25-082_P3",
+          "BT25-082_P3",
+          "BT25-082_P3",
+          "BT25-083",
+          "BT25-083",
+          "BT25-083",
+          "BT25-083",
+          "BT25-085_P2",
+          "BT25-085_P2",
+          "BT25-085_P2",
+          "BT25-085_P2",
+          "BT25-092_P2",
+          "BT25-092_P2",
+          "BT25-092_P2",
+          "BT25-092_P2",
+          "BT24-088_P1",
+          "BT24-088_P1",
+          "BT24-088_P1",
+          "BT21-071_P1",
+          "BT21-071_P1",
+          "BT21-071_P1",
+          "BT21-074",
+          "P-180_P3",
+          "P-180_P3",
+          "P-180_P3",
+          "P-180_P3",
+          "EX7-008_P1",
+          "LM-067",
+          "LM-067",
+          "EX7-051_P1",
+          "EX7-051_P1",
+          "EX7-051_P1",
+          "EX7-051_P1",
+          "EX7-070_P1",
+          "EX7-071_P1",
+          "EX7-071_P1",
+          "EX7-071_P1",
+          "EX7-073_P2",
+          "EX7-073_P2",
+          "LM-063",
+          "BT26-021",
+          "BT26-083_P1",
+          "BT26-078",
+          "BT26-078",
+          "BT25-097"
+        ],
+        "eggDeckArts": ["BT25-005", "BT25-005", "BT25-005", "BT25-005"]
+      },
+      "deckRules": {
+        "betaBattleMode": true,
+        "unlimited": false,
+        "format": "standard"
+      },
+      "stateVersion": 0,
+      "engineEvents": 0,
+      "atMs": 2611
+    },
+    {
+      "kind": "seat",
+      "seat": 1,
+      "deck": {
+        "mainDeck": [
+          "BT27-006",
+          "BT27-006",
+          "BT27-006",
+          "BT27-006",
+          "BT27-011",
+          "BT27-011",
+          "BT27-011",
+          "BT27-011",
+          "BT27-014",
+          "BT27-014",
+          "BT27-014",
+          "BT27-014",
+          "BT27-018",
+          "BT27-018",
+          "BT27-018",
+          "BT27-018",
+          "BT27-086",
+          "BT27-086",
+          "BT27-086",
+          "BT27-086",
+          "ST25-02",
+          "ST25-02",
+          "ST25-02",
+          "ST25-02",
+          "ST25-03",
+          "ST25-03",
+          "ST25-03",
+          "ST25-03",
+          "ST25-04",
+          "ST25-04",
+          "ST25-04",
+          "ST25-04",
+          "ST25-06",
+          "ST25-06",
+          "ST25-06",
+          "ST25-05",
+          "ST25-05",
+          "ST25-05",
+          "BT11-007",
+          "BT11-007",
+          "BT11-007",
+          "BT11-007",
+          "EX13-010",
+          "EX13-010",
+          "BT8-097",
+          "BT8-097",
+          "LM-063",
+          "P-206",
+          "P-206",
+          "LM-027"
+        ],
+        "eggDeck": ["ST25-01", "ST25-01", "ST25-01", "ST25-01"],
+        "mainDeckArts": [
+          "BT27-006",
+          "BT27-006",
+          "BT27-006",
+          "BT27-006",
+          "BT27-011",
+          "BT27-011",
+          "BT27-011",
+          "BT27-011",
+          "BT27-014",
+          "BT27-014",
+          "BT27-014",
+          "BT27-014",
+          "BT27-018",
+          "BT27-018",
+          "BT27-018",
+          "BT27-018",
+          "BT27-086_P1",
+          "BT27-086_P1",
+          "BT27-086_P1",
+          "BT27-086_P1",
+          "ST25-02",
+          "ST25-02",
+          "ST25-02",
+          "ST25-02",
+          "ST25-03",
+          "ST25-03",
+          "ST25-03",
+          "ST25-03",
+          "ST25-04",
+          "ST25-04",
+          "ST25-04",
+          "ST25-04",
+          "ST25-06",
+          "ST25-06",
+          "ST25-06",
+          "ST25-05",
+          "ST25-05",
+          "ST25-05",
+          "BT11-007",
+          "BT11-007",
+          "BT11-007",
+          "BT11-007",
+          "EX13-010",
+          "EX13-010",
+          "BT8-097",
+          "BT8-097",
+          "LM-063",
+          "P-206_P2",
+          "P-206_P2",
+          "LM-027_P2"
+        ],
+        "eggDeckArts": ["ST25-01", "ST25-01", "ST25-01", "ST25-01"]
+      },
+      "deckRules": {
+        "betaBattleMode": true,
+        "unlimited": false,
+        "format": "standard"
+      },
+      "stateVersion": 0,
+      "engineEvents": 0,
+      "atMs": 2611
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "ready"
+      },
+      "ok": true,
+      "stateVersion": 0,
+      "engineEvents": 0,
+      "atMs": 2639,
+      "clock": {
+        "remainingMs": [300000, 300000],
+        "presentingMs": [0, 0]
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "showNothingToDoPrompts",
+        "show": false
+      },
+      "ok": true,
+      "stateVersion": 0,
+      "engineEvents": 0,
+      "atMs": 2793,
+      "clock": {
+        "remainingMs": [300000, 300000],
+        "presentingMs": [0, 0]
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "ready"
+      },
+      "ok": true,
+      "stateVersion": 0,
+      "engineEvents": 0,
+      "atMs": 2893,
+      "clock": {
+        "remainingMs": [300000, 300000],
+        "presentingMs": [0, 0]
+      }
+    },
+    {
+      "kind": "startMatch",
+      "stateVersion": 0,
+      "engineEvents": 0,
+      "atMs": 2893,
+      "clock": {
+        "remainingMs": [300000, 300000],
+        "presentingMs": [0, 0]
+      },
+      "site": "bothReady"
+    },
+    {
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "showNothingToDoPrompts",
+        "show": false
+      },
+      "ok": true,
+      "stateVersion": 1,
+      "engineEvents": 5,
+      "atMs": 2916,
+      "clock": {
+        "remainingMs": [300000, 300000],
+        "presentingMs": [5872, 5872]
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "mulligan",
+        "keep": false
+      },
+      "ok": true,
+      "stateVersion": 1,
+      "engineEvents": 5,
+      "atMs": 17007,
+      "clock": {
+        "remainingMs": [300000, 300000],
+        "presentingMs": [0, 0]
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "mulligan",
+        "keep": true
+      },
+      "ok": true,
+      "stateVersion": 2,
+      "engineEvents": 7,
+      "atMs": 18506,
+      "clock": {
+        "remainingMs": [300000, 300000],
+        "presentingMs": [0, 0]
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "hatchEgg"
+      },
+      "ok": true,
+      "stateVersion": 5,
+      "engineEvents": 10,
+      "atMs": 24822,
+      "clock": {
+        "remainingMs": [297735, 300000],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "digivolve",
+        "permanentId": "perm-1",
+        "instanceId": "s0-9504eefbcbe2ec37f8b35d4030d7654731e45238b07f6fe12432f12d17b9941b"
+      },
+      "ok": true,
+      "stateVersion": 7,
+      "engineEvents": 13,
+      "atMs": 31451,
+      "clock": {
+        "remainingMs": [294526, 300000],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "playCard",
+        "instanceId": "s0-d2c38d2aae661c39a1d20f6a8169908dae847f99bae28f875493e2d87e5a6594"
+      },
+      "ok": true,
+      "stateVersion": 9,
+      "engineEvents": 16,
+      "atMs": 38500,
+      "clock": {
+        "remainingMs": [294798, 300000],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-1",
+        "response": {
+          "kind": "selectCards",
+          "instanceIds": ["s0-25be62b89d667b778458bcb718f2774dc73ba8b13638e64fbc514b5e6e621edd"]
+        }
+      },
+      "ok": true,
+      "stateVersion": 11,
+      "engineEvents": 24,
+      "atMs": 43185,
+      "clock": {
+        "remainingMs": [300000, 300000],
+        "presentingMs": [10488, 10488],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-2",
+        "response": {
+          "kind": "chooseOption",
+          "optionIndex": 0
+        }
+      },
+      "ok": true,
+      "stateVersion": 11,
+      "engineEvents": 24,
+      "atMs": 46063,
+      "clock": {
+        "remainingMs": [300000, 300000],
+        "presentingMs": [7609, 7609],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-3",
+        "response": {
+          "kind": "orderCards",
+          "order": [
+            "s0-cadea1d7299605e0f4f92c53a49b83327a12f4dbae028406dbc1d3d04ab1cf82",
+            "s0-b40283f0b239c8b617857af1ef708d599672acda2ac2adaf64b184944bcc1a02"
+          ]
+        }
+      },
+      "ok": true,
+      "stateVersion": 12,
+      "engineEvents": 25,
+      "atMs": 49952,
+      "clock": {
+        "remainingMs": [300000, 300000],
+        "presentingMs": [4571, 4571],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "hatchEgg"
+      },
+      "ok": true,
+      "stateVersion": 18,
+      "engineEvents": 31,
+      "atMs": 58398,
+      "clock": {
+        "remainingMs": [300000, 300000],
+        "presentingMs": [2424, 2424],
+        "runningSeat": 1
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "digivolve",
+        "permanentId": "perm-3",
+        "instanceId": "s1-f81d23ba132f7dcffdb81615dc4c2b65195f3ef044dedcae7ba13e05313e0c06"
+      },
+      "ok": true,
+      "stateVersion": 20,
+      "engineEvents": 34,
+      "atMs": 64146,
+      "clock": {
+        "remainingMs": [300000, 300000],
+        "presentingMs": [96, 96],
+        "runningSeat": 1
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "playCard",
+        "instanceId": "s1-78bbe5eab26ceca9804bbb48956fb8813d23067165fd0b3c004ddaaf932749d2"
+      },
+      "ok": true,
+      "stateVersion": 22,
+      "engineEvents": 37,
+      "atMs": 70762,
+      "clock": {
+        "remainingMs": [300000, 297801],
+        "presentingMs": [0, 0],
+        "runningSeat": 1
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-4",
+        "response": {
+          "kind": "selectCards",
+          "instanceIds": ["s1-18c582b1c280231713557d65d35568b2d650bd8ff7c5c803fa122a11135cddd3"]
+        }
+      },
+      "ok": true,
+      "stateVersion": 24,
+      "engineEvents": 45,
+      "atMs": 77629,
+      "clock": {
+        "remainingMs": [300000, 300000],
+        "presentingMs": [8305, 8305],
+        "runningSeat": 1
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-5",
+        "response": {
+          "kind": "selectCards",
+          "instanceIds": ["s1-816fa1db3fa53855118b6b1b3c04eba036e8bf3ecaf08bdac69da1dd191bf59b"]
+        }
+      },
+      "ok": true,
+      "stateVersion": 24,
+      "engineEvents": 45,
+      "atMs": 79634,
+      "clock": {
+        "remainingMs": [300000, 300000],
+        "presentingMs": [6300, 6300],
+        "runningSeat": 1
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "playCard",
+        "instanceId": "s1-b2fd73b1264e919f6d703f746099a0cb6b2cb38d9f08c5a2e0437d8d3f7c89a4"
+      },
+      "ok": true,
+      "stateVersion": 27,
+      "engineEvents": 48,
+      "atMs": 102695,
+      "clock": {
+        "remainingMs": [300000, 285088],
+        "presentingMs": [0, 0],
+        "runningSeat": 1
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "moveFromBreeding",
+        "permanentId": "perm-1"
+      },
+      "ok": true,
+      "stateVersion": 32,
+      "engineEvents": 56,
+      "atMs": 114682,
+      "clock": {
+        "remainingMs": [298425, 300000],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-6",
+        "response": {
+          "kind": "optional",
+          "accept": true
+        }
+      },
+      "ok": true,
+      "stateVersion": 34,
+      "engineEvents": 59,
+      "atMs": 120361,
+      "clock": {
+        "remainingMs": [297742, 300000],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-7",
+        "response": {
+          "kind": "selectCards",
+          "instanceIds": ["hidden-s0-2b3b81711142a462d0b57eff"]
+        }
+      },
+      "ok": true,
+      "stateVersion": 35,
+      "engineEvents": 60,
+      "atMs": 124832,
+      "clock": {
+        "remainingMs": [298030, 300000],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-8",
+        "response": {
+          "kind": "chooseTargets",
+          "instanceIds": ["perm-1"]
+        }
+      },
+      "ok": true,
+      "stateVersion": 35,
+      "engineEvents": 60,
+      "atMs": 126518,
+      "clock": {
+        "remainingMs": [298396, 300000],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-9",
+        "response": {
+          "kind": "selectCards",
+          "instanceIds": ["s0-04cdae186eea128472c7120ce123b1d8e96d5744df2ac9fcb29025402c7b635f"]
+        }
+      },
+      "ok": true,
+      "stateVersion": 38,
+      "engineEvents": 63,
+      "atMs": 131474,
+      "clock": {
+        "remainingMs": [296896, 300000],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-10",
+        "response": {
+          "kind": "chooseOption",
+          "optionIndex": 1
+        }
+      },
+      "ok": true,
+      "stateVersion": 39,
+      "engineEvents": 64,
+      "atMs": 133981,
+      "clock": {
+        "remainingMs": [299889, 300000],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-11",
+        "response": {
+          "kind": "optional",
+          "accept": true
+        }
+      },
+      "ok": true,
+      "stateVersion": 41,
+      "engineEvents": 68,
+      "atMs": 137488,
+      "clock": {
+        "remainingMs": [300000, 300000],
+        "presentingMs": [965, 965],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-12",
+        "response": {
+          "kind": "selectCards",
+          "instanceIds": ["s0-5b77a48dbb64a952c94d56d5894905b38cab7e8a49b8c43272a2f1bf11d14739"]
+        }
+      },
+      "ok": true,
+      "stateVersion": 42,
+      "engineEvents": 69,
+      "atMs": 141073,
+      "clock": {
+        "remainingMs": [299880, 300000],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-13",
+        "response": {
+          "kind": "selectCards",
+          "instanceIds": ["s0-fac0f5e07387d68daad5f08988048a14456e14ea6db26d841d8b56ef8204b176"]
+        }
+      },
+      "ok": true,
+      "stateVersion": 44,
+      "engineEvents": 72,
+      "atMs": 152977,
+      "clock": {
+        "remainingMs": [291720, 300000],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "digivolve",
+        "permanentId": "perm-1",
+        "instanceId": "s0-5fcbb83abaae03bfce31fad0f76a47583eea904e0557d9bb413f21fca87c796a"
+      },
+      "ok": true,
+      "stateVersion": 48,
+      "engineEvents": 76,
+      "atMs": 174679,
+      "clock": {
+        "remainingMs": [274369, 300000],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-14",
+        "response": {
+          "kind": "orderTriggers",
+          "order": [],
+          "orderIndexes": [0, 1],
+          "optionalAnswersByIndex": [true]
+        }
+      },
+      "ok": true,
+      "stateVersion": 50,
+      "engineEvents": 81,
+      "atMs": 180931,
+      "clock": {
+        "remainingMs": [280078, 300000],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-15",
+        "response": {
+          "kind": "selectCards",
+          "instanceIds": ["s0-ba8bf0174b1c5e5690f52c2c0503e6fb3c71efc8f559a9004f6195579d14e651"]
+        }
+      },
+      "ok": true,
+      "stateVersion": 52,
+      "engineEvents": 89,
+      "atMs": 194202,
+      "clock": {
+        "remainingMs": [283078, 300000],
+        "presentingMs": [4501, 4501],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-16",
+        "response": {
+          "kind": "orderCards",
+          "order": [
+            "hidden-s0-754e04a029bc4480f5daf8b0",
+            "s0-75a2ad785b5d5dca5a0ed88bc33f28092a7a2ab2f5bdf12553f4b3fe76f54be0",
+            "s0-5a98ff9009cb5b2cef2afe337851b2e05e670a645b623c2bf38c73d64bd77eaf",
+            "s0-634b128544cc700e26fd5932e3dd5f2007cd603270dbdf144bf25bdc67504d6b",
+            "s0-1d375a854c04bca1f8ad59d2c8dd8a499283881e6476be2e8aaad8c04aa3965e"
+          ]
+        }
+      },
+      "ok": true,
+      "stateVersion": 54,
+      "engineEvents": 92,
+      "atMs": 204334,
+      "clock": {
+        "remainingMs": [287767, 300000],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-17",
+        "response": {
+          "kind": "optional",
+          "accept": false
+        }
+      },
+      "ok": true,
+      "stateVersion": 56,
+      "engineEvents": 94,
+      "atMs": 209550,
+      "clock": {
+        "remainingMs": [286551, 300000],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "attack",
+        "attackerPermanentId": "perm-1",
+        "target": {
+          "kind": "player"
+        },
+        "vortex": false
+      },
+      "ok": true,
+      "stateVersion": 56,
+      "engineEvents": 94,
+      "atMs": 224222,
+      "clock": {
+        "remainingMs": [271961, 300000],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-18",
+        "response": {
+          "kind": "orderTriggers",
+          "order": [],
+          "orderIndexes": [1, 0],
+          "optionalAnswersByIndex": [null, true]
+        }
+      },
+      "ok": true,
+      "stateVersion": 57,
+      "engineEvents": 95,
+      "atMs": 229653,
+      "clock": {
+        "remainingMs": [269538, 300000],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-19",
+        "response": {
+          "kind": "selectCards",
+          "instanceIds": ["s0-fac0f5e07387d68daad5f08988048a14456e14ea6db26d841d8b56ef8204b176"]
+        }
+      },
+      "ok": true,
+      "stateVersion": 59,
+      "engineEvents": 97,
+      "atMs": 232994,
+      "clock": {
+        "remainingMs": [268848, 300000],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-20",
+        "response": {
+          "kind": "optional",
+          "accept": true
+        }
+      },
+      "ok": true,
+      "stateVersion": 62,
+      "engineEvents": 100,
+      "atMs": 244871,
+      "clock": {
+        "remainingMs": [258822, 300000],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-21",
+        "response": {
+          "kind": "selectCards",
+          "instanceIds": ["hidden-s0-2b3b81711142a462d0b57eff"]
+        }
+      },
+      "ok": true,
+      "stateVersion": 63,
+      "engineEvents": 101,
+      "atMs": 250259,
+      "clock": {
+        "remainingMs": [255935, 300000],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "digivolve",
+        "permanentId": "perm-2",
+        "instanceId": "hidden-s0-83456855f37a4666e464ef28"
+      },
+      "ok": true,
+      "stateVersion": 72,
+      "engineEvents": 111,
+      "atMs": 275245,
+      "clock": {
+        "remainingMs": [240470, 300000],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-22",
+        "response": {
+          "kind": "optional",
+          "accept": true
+        }
+      },
+      "ok": true,
+      "stateVersion": 74,
+      "engineEvents": 116,
+      "atMs": 278273,
+      "clock": {
+        "remainingMs": [240470, 300000],
+        "presentingMs": [2934, 2934],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-23",
+        "response": {
+          "kind": "selectCards",
+          "instanceIds": ["hidden-s0-2b3b81711142a462d0b57eff"]
+        }
+      },
+      "ok": true,
+      "stateVersion": 75,
+      "engineEvents": 117,
+      "atMs": 281191,
+      "clock": {
+        "remainingMs": [240470, 300000],
+        "presentingMs": [2516, 2516],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-24",
+        "response": {
+          "kind": "chooseTargets",
+          "instanceIds": ["perm-1"]
+        }
+      },
+      "ok": true,
+      "stateVersion": 75,
+      "engineEvents": 117,
+      "atMs": 282973,
+      "clock": {
+        "remainingMs": [240470, 300000],
+        "presentingMs": [734, 734],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "playCard",
+        "instanceId": "s0-d06c3a7c549e0452d039a0eb11ad4c23df8f226a4dfe8d583fe757182af456c5"
+      },
+      "ok": true,
+      "stateVersion": 78,
+      "engineEvents": 120,
+      "atMs": 303696,
+      "clock": {
+        "remainingMs": [222301, 300000],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-25",
+        "response": {
+          "kind": "selectCards",
+          "instanceIds": ["s0-d58bb6fd2966d24fa118fd55295c31661d867e0c7a7c44d99acb03f945328f0c"]
+        }
+      },
+      "ok": true,
+      "stateVersion": 80,
+      "engineEvents": 128,
+      "atMs": 332699,
+      "clock": {
+        "remainingMs": [208468, 300000],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-26",
+        "response": {
+          "kind": "orderCards",
+          "order": [
+            "s0-27504536e95a28c1d7252550f2c0c452fa30d42bbd0b48dd035d0fc772d81330",
+            "hidden-s0-34b67b4201d9687b8d5b8aeb"
+          ]
+        }
+      },
+      "ok": true,
+      "stateVersion": 81,
+      "engineEvents": 129,
+      "atMs": 334980,
+      "clock": {
+        "remainingMs": [207038, 300000],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "moveFromBreeding",
+        "permanentId": "perm-3"
+      },
+      "ok": true,
+      "stateVersion": 88,
+      "engineEvents": 136,
+      "atMs": 350378,
+      "clock": {
+        "remainingMs": [237038, 291755],
+        "presentingMs": [0, 0],
+        "runningSeat": 1
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "digivolve",
+        "permanentId": "perm-3",
+        "instanceId": "s1-624295af0d45488fa884f775cff24474e4e274468e13dc1b98ed03b3d26f3ff7"
+      },
+      "ok": true,
+      "stateVersion": 92,
+      "engineEvents": 141,
+      "atMs": 360705,
+      "clock": {
+        "remainingMs": [237038, 287498],
+        "presentingMs": [0, 0],
+        "runningSeat": 1
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-27",
+        "response": {
+          "kind": "orderTriggers",
+          "order": [],
+          "orderIndexes": [0, 1],
+          "optionalAnswersByIndex": [true, true]
+        }
+      },
+      "ok": true,
+      "stateVersion": 94,
+      "engineEvents": 146,
+      "atMs": 366166,
+      "clock": {
+        "remainingMs": [237038, 293497],
+        "presentingMs": [502, 502],
+        "runningSeat": 1
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-28",
+        "response": {
+          "kind": "selectCards",
+          "instanceIds": ["s1-0a7762ff13b490ec05cf0ddbbcd5d2e62a3c87ca6bf85e2f620ad25e2dfbf030"]
+        }
+      },
+      "ok": true,
+      "stateVersion": 96,
+      "engineEvents": 148,
+      "atMs": 370312,
+      "clock": {
+        "remainingMs": [237038, 295503],
+        "presentingMs": [0, 0],
+        "runningSeat": 1
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "playCard",
+        "instanceId": "s1-d6100dd2d3d22f5753561b6f4e5930880dc6a75b662be9d6545608ecc9e6ad0f"
+      },
+      "ok": true,
+      "stateVersion": 102,
+      "engineEvents": 155,
+      "atMs": 396808,
+      "clock": {
+        "remainingMs": [237038, 279279],
+        "presentingMs": [0, 0],
+        "runningSeat": 1
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-29",
+        "response": {
+          "kind": "optional",
+          "accept": true
+        }
+      },
+      "ok": true,
+      "stateVersion": 103,
+      "engineEvents": 158,
+      "atMs": 398937,
+      "clock": {
+        "remainingMs": [237038, 285277],
+        "presentingMs": [2133, 2133],
+        "runningSeat": 1
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-30",
+        "response": {
+          "kind": "orderTriggers",
+          "order": [],
+          "orderIndexes": [0, 1],
+          "optionalAnswersByIndex": [null, true]
+        }
+      },
+      "ok": true,
+      "stateVersion": 107,
+      "engineEvents": 165,
+      "atMs": 405810,
+      "clock": {
+        "remainingMs": [237038, 294277],
+        "presentingMs": [5699, 5699],
+        "runningSeat": 1
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-31",
+        "response": {
+          "kind": "optional",
+          "accept": true
+        }
+      },
+      "ok": true,
+      "stateVersion": 116,
+      "engineEvents": 174,
+      "atMs": 411653,
+      "clock": {
+        "remainingMs": [237038, 297277],
+        "presentingMs": [7307, 7307],
+        "runningSeat": 1
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-32",
+        "response": {
+          "kind": "selectCards",
+          "instanceIds": ["player"]
+        }
+      },
+      "ok": true,
+      "stateVersion": 117,
+      "engineEvents": 175,
+      "atMs": 417406,
+      "clock": {
+        "remainingMs": [237038, 297277],
+        "presentingMs": [4054, 4054],
+        "runningSeat": 1
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 1,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-33",
+        "response": {
+          "kind": "selectCards",
+          "instanceIds": ["s0-5fcbb83abaae03bfce31fad0f76a47583eea904e0557d9bb413f21fca87c796a"]
+        }
+      },
+      "ok": true,
+      "stateVersion": 119,
+      "engineEvents": 177,
+      "atMs": 424537,
+      "clock": {
+        "remainingMs": [237038, 297277],
+        "presentingMs": [1072, 1072],
+        "runningSeat": 1
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondCounter",
+        "sourceInstanceId": "s0-5fcbb83abaae03bfce31fad0f76a47583eea904e0557d9bb413f21fca87c796a",
+        "effectKey": "LM-067/LM-067/reveal-six"
+      },
+      "ok": true,
+      "stateVersion": 122,
+      "engineEvents": 180,
+      "atMs": 427782,
+      "clock": {
+        "remainingMs": [236816, 297277],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-34",
+        "response": {
+          "kind": "selectCards",
+          "instanceIds": ["s0-19defc7f18fc9715157cf34a64bc053fb3030f7be720d5ec39b800f2a265a45d"]
+        }
+      },
+      "ok": true,
+      "stateVersion": 123,
+      "engineEvents": 186,
+      "atMs": 437943,
+      "clock": {
+        "remainingMs": [239807, 297277],
+        "presentingMs": [4967, 4967],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-35",
+        "response": {
+          "kind": "orderCards",
+          "order": [
+            "s0-b68024d6b8b5d285446bbb097a43c3aea4efba63b1a1981052d3335a16e5a57d",
+            "s0-22eddc1a83d69f6f8fe7e7514bf88709b35e93eb516d83f7154022b107dc161c",
+            "s0-39772b9b913f68444e33b7e82ce5980eb235b499757d381868d8d4b9e0ab83df",
+            "s0-751e8739fcf1c07a1d8624913ac8de8c5f256ceae63b6820e9b66d7f1c504c74",
+            "s0-7cdced57a087dcfba44bafaa7533361c91991738297b3e2939d14708a98cce09"
+          ]
+        }
+      },
+      "ok": true,
+      "stateVersion": 125,
+      "engineEvents": 189,
+      "atMs": 446420,
+      "clock": {
+        "remainingMs": [245807, 297277],
+        "presentingMs": [811, 811],
+        "runningSeat": 0
+      }
+    },
+    {
+      "kind": "intent",
+      "seat": 0,
+      "intent": {
+        "type": "respondDecision",
+        "decisionId": "dec-36",
+        "response": {
+          "kind": "selectCards",
+          "instanceIds": [
+            "hidden-s0-2b3b81711142a462d0b57eff",
+            "s0-fac0f5e07387d68daad5f08988048a14456e14ea6db26d841d8b56ef8204b176",
+            "s0-a431673143b8c84f91aee306bca067ad31c148af61dea01bab4f7914fa756dc3"
+          ]
+        }
+      },
+      "ok": true,
+      "stateVersion": 129,
+      "engineEvents": 193,
+      "atMs": 454120,
+      "clock": {
+        "remainingMs": [247700, 297277],
+        "presentingMs": [0, 0],
+        "runningSeat": 0
+      }
+    }
+  ]
+}

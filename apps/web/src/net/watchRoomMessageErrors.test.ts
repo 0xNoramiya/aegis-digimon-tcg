@@ -44,9 +44,30 @@ describe("room message decoding recovery", () => {
     s.receive([Protocol.ROOM_DATA, 161, 120, 42]);
     expect(s.report).toHaveBeenCalledExactlyOnceWith(
       expect.objectContaining({ message: "Unexpected end of MessagePack data" }),
+      "message",
     );
     expect(s.close).toHaveBeenCalledExactlyOnceWith(CloseCode.MAY_TRY_RECONNECT);
     expect(receiveData).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    new Error("a 'Y' was expected, but 'oe' was provided in pe#breeding"),
+    new TypeError("undefined is not an object (evaluating 'r[_]')"),
+  ])("requests a fresh state once when a patch fails to decode: $message", (error) => {
+    const room = new ReceivingRoom();
+    const decode = vi.fn<(event: MessageEvent) => void>(() => {
+      throw error;
+    });
+    room.connection.events.onmessage = decode;
+    const close = vi.spyOn(room.connection, "close").mockImplementation(() => {});
+    const report = vi.fn<(error: Error, messageKind: string) => void>();
+    watchRoomMessageErrors({ room, report });
+    const patch = new MessageEvent("message", { data: new Uint8Array([Protocol.ROOM_STATE_PATCH]).buffer });
+    room.connection.events.onmessage?.(patch);
+    room.connection.events.onmessage?.(patch);
+    expect(decode).toHaveBeenCalledOnce();
+    expect(report).toHaveBeenCalledExactlyOnceWith(error, "patch");
+    expect(close).toHaveBeenCalledExactlyOnceWith(CloseCode.MAY_TRY_RECONNECT);
   });
 
   it("does not hide application errors or reconnect for them", () => {

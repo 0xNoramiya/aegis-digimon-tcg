@@ -15,6 +15,7 @@ import {
 import { hasSummoningSickness } from "../combat/legality.js";
 import { effectiveKinds } from "../effects/continuous.js";
 import { resolveKeywords } from "../combat/keywords.js";
+import { tamerOntoDigivolveLevel } from "#api/engine/cards/tamerOntoDigivolve";
 import { lookupDefinition } from "../cards/cardData.js";
 import { linkEligible } from "../effects/mindLink.js";
 import { canActivate } from "../effects/kernel.js";
@@ -48,7 +49,7 @@ import type { MemoryGauge } from "../MemoryGauge.js";
 import type { UseTracker } from "../effects/kernel.js";
 import type { ContinuousEffectLedger } from "../effects/continuous.js";
 import type { ModifierLedger } from "../effects/primitives.js";
-import type { SubTriggerRegistry } from "../effects/subtriggers.js";
+import type { SubTriggerRegistry, SubTriggerSubscription } from "../effects/subtriggers.js";
 import type { CollectedEffect } from "../effects/collect.js";
 import type { EffectContext, TriggerInfo } from "../effects/EffectContext.js";
 import type { EffectEnvironment } from "../effects/index.js";
@@ -116,6 +117,7 @@ function shouldProjectSummoningSickness(permanent: Permanent, continuous: Contin
 function carriesHandAffordance(instance: CardInstance): boolean {
   return (
     instance.playableFromHand ||
+    instance.playCostReductionBlocked ||
     instance.projectedPlayCost !== NO_PROJECTED_COST ||
     instance.digivolveTargetPermanentIds.length > 0 ||
     instance.appFusionRoutes.length > 0 ||
@@ -263,6 +265,15 @@ export class BoardProjection {
           }),
         );
       });
+    const pendingDeletions = this.deps.subTriggers
+      .subscriptionsFor("endOfTurn", perm.permanentId)
+      .filter(({ publicBadge }) => publicBadge === "deleteAtTurnEnd");
+    const isDueThisTurn = ({ publicBadgeTurnCount, publicBadgeTurnEndSeat }: SubTriggerSubscription): boolean =>
+      publicBadgeTurnCount !== undefined
+        ? publicBadgeTurnCount === this.deps.state.turnCount
+        : publicBadgeTurnEndSeat === undefined || publicBadgeTurnEndSeat === this.deps.state.turnSeat;
+    perm.deletedAtEndOfTurn = pendingDeletions.some(isDueThisTurn);
+    perm.deletedAtEndOfNextTurn = pendingDeletions.some((subscription) => !isDueThisTurn(subscription));
     const forcedAttackGrants = this.deps.continuous
       .listCustomEffectGrants()
       .filter(
@@ -323,6 +334,12 @@ export class BoardProjection {
         byEffect: false,
         inBattle: true,
       });
+    perm.protectedFromNonBattleDeletion = this.deps.continuous.hasRestriction(
+      perm.permanentId,
+      "beDeleted",
+      undefined,
+      { byOpponentEffect: false, byEffect: false },
+    );
     perm.protectedFromEffectReturn = this.deps.continuous.hasRestriction(perm.permanentId, "beReturned", undefined, {
       byOpponentEffect: true,
     });
@@ -331,6 +348,7 @@ export class BoardProjection {
       byOpponentEffect: true,
     });
     perm.cannotAttack = this.deps.continuous.hasRestriction(perm.permanentId, "attack");
+    perm.attackTargetLocked = this.deps.continuous.hasRestriction(perm.permanentId, "attackTargetChange");
     perm.cannotBlock = this.deps.continuous.hasRestriction(perm.permanentId, "block");
     perm.cannotSuspend = this.deps.continuous.hasRestriction(perm.permanentId, "suspend");
     perm.cannotDigivolve = this.deps.continuous.hasRestriction(perm.permanentId, "digivolve");
@@ -783,6 +801,12 @@ export class BoardProjection {
       if (!carriesHandAffordance(instance)) return;
       if (activeHand?.has(instance)) return;
       instance.playableFromHand = false;
+      if (
+        instance.playCostReductionBlocked &&
+        !this.deps.state.players.some((player) => player.hand.includes(instance))
+      ) {
+        instance.playCostReductionBlocked = false;
+      }
       instance.projectedPlayCost = NO_PROJECTED_COST;
       replaceIfChanged(instance.digivolveTargetPermanentIds, NO_DIGIVOLVE_TARGETS);
       replaceAppFusionRoutesIfChanged(instance.appFusionRoutes, []);
@@ -857,6 +881,9 @@ export class BoardProjection {
         // (-1) cannot stand in for them: when a printed EvoCost also matches the server takes
         // the printed one, and a card may print several alternates at different costs.
         const alternateIndices = (digivolutionRequirementsFor(instance.cardId) ?? []).map((_, index) => index);
+        if (alternateIndices.length > 0 && tamerOntoDigivolveLevel(instance.cardId) !== undefined) {
+          alternateIndices.push(alternateIndices.length);
+        }
         const priceRoute = (permanentId: string, alternateRequirementIndex: number, projectedCost: number): void => {
           const route = new DigivolveRoute();
           route.permanentId = permanentId;

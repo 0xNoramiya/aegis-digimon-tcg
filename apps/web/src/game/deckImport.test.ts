@@ -8,6 +8,21 @@ const DIGIMON_META_TABLETOP =
 const count = (cards: readonly string[], cardId: string) => cards.filter((id) => id === cardId).length;
 
 describe("parseDeckList formats", () => {
+  it("keeps main deck drafts and their artwork past 50 while enforcing egg and copy limits", () => {
+    const entries = JSON.parse(DIGIMON_META_TABLETOP) as string[];
+    const deck = parseDeckList(JSON.stringify([...entries, ...Array(5).fill("BT1-010_P1"), "BT1-001", "BT1-001"]));
+    expect(deck.mainDeck).toHaveLength(54);
+    expect(deck.mainDeckArts.slice(50)).toEqual(Array(4).fill("BT1-010_P1"));
+    expect(deck.eggDeck).toHaveLength(5);
+    expect(deck.trimmed).toBe(1);
+  });
+
+  it("reads starter and egg deck codes with or without zero padding", () => {
+    const deck = parseDeckList("2 SD01-002\n1 SD01-03\n1 ED01-009\n1 ST01-02");
+    expect(deck.mainDeck).toEqual(["SD01-02", "SD01-02", "SD01-03", "ED01-09", "ST1-02"]);
+    expect(deck.skipped).toBe(0);
+  });
+
   it("reads a Digimon Meta Tabletop Simulator code, eggs by card type", () => {
     const deck = parseDeckList(DIGIMON_META_TABLETOP);
     expect(deck.eggDeck).toEqual(["BT26-005", "BT26-005", "BT26-005", "BT26-005"]);

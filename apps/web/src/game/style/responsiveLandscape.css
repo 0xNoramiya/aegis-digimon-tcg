@@ -609,6 +609,8 @@
   }
   .game-board .game-player-dock > .game-arena-counters[data-side="you"] {
     grid-area: 5 / 4;
+    align-self: end;
+    padding-top: 0;
     justify-content: end;
     justify-items: end;
   }

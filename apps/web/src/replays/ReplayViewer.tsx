@@ -5,6 +5,7 @@ import { Button } from "../design/primitives";
 import { readReplay, ReplayFileError, type ReplayFileErrorCode } from "./files";
 import { ReplayPlayer } from "./ReplayPlayer";
 import type { DeckListing } from "@/game/decks";
+import type { ReplayPosition } from "@aegis/shared/replays/practice/ReplayPosition";
 import "./replays.css";
 
 class ReplayRenderBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
@@ -24,9 +25,17 @@ type ReplayViewerProps = {
   initialIndex?: number;
   shareId?: string;
   onCopyDeck?: (deck: DeckListing) => void;
+  onPlayFromHere?: (position: ReplayPosition) => void;
 };
 
-export function ReplayViewer({ replay, onClose, initialIndex, shareId, onCopyDeck }: ReplayViewerProps) {
+export function ReplayViewer({
+  replay,
+  onClose,
+  initialIndex,
+  shareId,
+  onCopyDeck,
+  onPlayFromHere,
+}: ReplayViewerProps) {
   const { t } = useTranslation();
   return (
     <ReplayRenderBoundary
@@ -44,6 +53,7 @@ export function ReplayViewer({ replay, onClose, initialIndex, shareId, onCopyDec
         initialIndex={initialIndex}
         shareId={shareId}
         onCopyDeck={onCopyDeck}
+        onPlayFromHere={onPlayFromHere}
       />
     </ReplayRenderBoundary>
   );

@@ -249,3 +249,10 @@
     flex-direction: row;
   }
 }
+
+/* Short laptop screens mirror the desktop piles: the opponent's trash sits above their deck. */
+@media (min-width: 1024px) and (min-height: 600px) and (max-height: 759px) and (orientation: landscape) {
+  .game-pile-column--left > div:first-child {
+    flex-direction: column-reverse !important;
+  }
+}

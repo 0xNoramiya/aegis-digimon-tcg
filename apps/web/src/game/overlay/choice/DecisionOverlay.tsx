@@ -107,6 +107,7 @@ export function DecisionOverlay({
   onTogglePick,
   onRespond,
   onChangeSourceHost,
+  sourcesIncludeTrash = false,
   sourcePicker = onChangeSourceHost !== undefined,
   confirmLabel,
   contextText,
@@ -126,16 +127,21 @@ export function DecisionOverlay({
    * only those cards, without the effect text, and offers to go back to choosing a Digimon.
    */
   onChangeSourceHost?: () => void;
+  sourcesIncludeTrash?: boolean;
   sourcePicker?: boolean;
 }) {
   const getCardName = useTranslatedCardName();
   const { t, locale } = useTranslation();
+  const sourceCancelLabel = sourcePicker ? t("common.cancel") : undefined;
   const translateCardText = useTranslatedCardText();
   const effectPromptPosition = useEffectPromptPosition();
   const openCard = useCardOpener();
   const wideDialog = useMediaQuery(WIDE_DIALOG_QUERY);
   const selectedSourceHostCardId = sourcePicker
     ? candidates.find((candidate) => candidate.hostCardId)?.hostCardId
+    : undefined;
+  const selectedTrashSourceZone = sourcePicker
+    ? candidates.find((candidate) => candidate.zone === "trash" || candidate.zone === "opponentTrash")?.zone
     : undefined;
   const headerCardId = selectedSourceHostCardId ?? sourceCardId;
   const min = decisionSelectionMin(request);
@@ -303,9 +309,15 @@ export function DecisionOverlay({
             ? t("overlay.activateBlitzPrompt")
             : request.options?.promptKey === "digivolveHost"
               ? t("overlay.digivolveHostPrompt")
-              : !specificPrompt || (sourceCardId && specificPrompt === getCardName(sourceCardId))
-                ? genericPrompt
-                : specificPrompt;
+              : request.options?.linkCard
+                ? t("overlay.linkRecipientPrompt", {
+                    card: getCardName(request.options.linkCard.cardId),
+                    position: request.options.linkCard.position,
+                    total: request.options.linkCard.total,
+                  })
+                : !specificPrompt || (sourceCardId && specificPrompt === getCardName(sourceCardId))
+                  ? genericPrompt
+                  : specificPrompt;
 
   // Older decisions may carry their only effect description in the question.
   // Keep that context in the body while all activations share the same heading.
@@ -332,6 +344,8 @@ export function DecisionOverlay({
   }
   if (selectedSourceHostCardId) {
     headerTitle = getCardName(selectedSourceHostCardId);
+  } else if (selectedTrashSourceZone) {
+    headerTitle = t(`overlay.candidateZone.${selectedTrashSourceZone}`);
   }
 
   const boardReturn = isViewingBoard ? (
@@ -514,7 +528,7 @@ export function DecisionOverlay({
               </div>
               {onChangeSourceHost ? (
                 <Button size="sm" variant="ghost" icon={Icons.ArrowLeft} onClick={onChangeSourceHost}>
-                  {t("overlay.chooseAnotherSourceHost")}
+                  {t(sourcesIncludeTrash ? "overlay.chooseAnotherSource" : "overlay.chooseAnotherSourceHost")}
                 </Button>
               ) : null}
             </div>
@@ -612,9 +626,10 @@ export function DecisionOverlay({
               onNone={() =>
                 onRespond({ kind: request.kind === "selectCards" ? "selectCards" : "chooseTargets", instanceIds: [] })
               }
-              cancelLabel={sourcePicker ? t("common.cancel") : undefined}
+              cancelLabel={request.options?.canReturnToConfirmation ? t("mobile.back") : sourceCancelLabel}
               onCancelActivation={
-                (request.kind === "chooseTargets" && request.options?.canCancelActivation === true) ||
+                (request.kind === "chooseTargets" &&
+                  (request.options?.canReturnToConfirmation || request.options?.canCancelActivation === true)) ||
                 (sourcePicker && (request.options?.declinesCost === true || min === 0))
                   ? () =>
                       onRespond({

@@ -1,5 +1,7 @@
 import type { GameRulesPolicy } from "@aegis/shared/sealed/GameRulesPolicy";
+import { digivolutionRequirementHasSideEffect } from "@aegis/shared/effects/ir/requirements/digivolve";
 import type { AttackRedirection } from "@aegis/shared/schema/AttackRedirection";
+import { digivolutionRequirementsFor } from "@aegis/shared/effects/data";
 import { CardKind, Phase, getCardDefinition, type CardDefinition, type GameState, type Seat } from "@aegis/shared";
 import { digivolveValidatorByState } from "#api/engine/gameEngine/digivolveValidatorByState";
 
@@ -54,12 +56,14 @@ export interface ActivatableEffect {
   description: string;
 }
 
+type DigivolveRoute = { cost: number; alternateRequirementIndex?: number };
+
 export interface BotHandCard {
   instanceId: string;
   cardId: string;
   definition?: CardDefinition;
   activatableEffects: readonly ActivatableEffect[];
-  digivolveCosts?: Readonly<Record<string, number>>;
+  digivolveRoutes?: Readonly<Record<string, DigivolveRoute>>;
 }
 
 export interface BotView {
@@ -68,6 +72,7 @@ export interface BotView {
   opponentSeat: Seat;
   phase: Phase;
   turnSeat: Seat;
+  turnCount: number;
   gameOver: boolean;
   /** Signed toward the turn player; positive means the turn player has that much to spend. */
   memory: number;
@@ -116,18 +121,35 @@ function parseActivatable(json: string | undefined): ActivatableEffect[] {
   }
 }
 
-function legalDigivolveCosts(
-  validator: NonNullable<ReturnType<typeof digivolveValidatorByState.get>>,
-  seat: Seat,
-  instanceId: string,
-  bases: readonly BotUnit[],
-): Record<string, number> {
-  const costs: Record<string, number> = {};
+function legalDigivolveRoutes({
+  validator,
+  seat,
+  card,
+  bases,
+}: {
+  validator: NonNullable<ReturnType<typeof digivolveValidatorByState.get>>;
+  seat: Seat;
+  card: { instanceId: string; cardId: string };
+  bases: readonly BotUnit[];
+}): Record<string, DigivolveRoute> {
+  const routes: Record<string, DigivolveRoute> = {};
   for (const base of bases) {
-    const check = validator(seat, { type: "digivolve", instanceId, permanentId: base.permanentId });
-    if (check.ok) costs[base.permanentId] = check.cost;
+    const intent = { type: "digivolve" as const, instanceId: card.instanceId, permanentId: base.permanentId };
+    const check = validator(seat, intent);
+    let route: DigivolveRoute | undefined = check.ok ? { cost: check.cost } : undefined;
+    if (base.inBreeding && route?.cost !== 0) {
+      const requirements = digivolutionRequirementsFor(card.cardId) ?? [];
+      for (const [alternateRequirementIndex, requirement] of requirements.entries()) {
+        if (digivolutionRequirementHasSideEffect(requirement)) continue;
+        const alternate = validator(seat, { ...intent, alternateRequirementIndex });
+        if (alternate.ok && (route === undefined || alternate.cost < route.cost)) {
+          route = { cost: alternate.cost, alternateRequirementIndex };
+        }
+      }
+    }
+    if (route !== undefined) routes[base.permanentId] = route;
   }
-  return costs;
+  return routes;
 }
 
 function toUnit(permanent: PermanentLike): BotUnit {
@@ -198,7 +220,7 @@ export function buildBotView(state: GameState, seat: Seat): BotView | undefined 
       activatableEffects: parseActivatable(card.activatableEffectsJson),
       ...(validator === undefined || !isDigimonCard(definition)
         ? {}
-        : { digivolveCosts: legalDigivolveCosts(validator, seat, card.instanceId, bases) }),
+        : { digivolveRoutes: legalDigivolveRoutes({ validator, seat, card, bases }) }),
     };
   });
 
@@ -207,6 +229,7 @@ export function buildBotView(state: GameState, seat: Seat): BotView | undefined 
     opponentSeat,
     phase: state.phase,
     turnSeat: state.turnSeat,
+    turnCount: state.turnCount,
     gameOver: state.gameOver === true,
     memory,
     maxAffordable,

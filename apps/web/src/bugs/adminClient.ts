@@ -30,6 +30,7 @@ export type FeedbackRecord = {
   hasReporterAccount: boolean;
   reopenedAt: number | null;
   confirmedBug: boolean;
+  hasReplay: boolean;
   hasReplayFile: boolean;
 };
 

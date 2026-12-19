@@ -252,6 +252,34 @@ export function installRankedRoutes({
     }),
   );
   app.get(
+    "/ranked/matchups/mine",
+    handle(async (req, res) => {
+      const auth = await session(req);
+      if (!auth) {
+        res.sendStatus(401);
+        return;
+      }
+      const format = req.query.format ?? "standard";
+      const origin = req.query.origin ?? "ranked";
+      const from = Number(req.query.from ?? 0);
+      const until = Number(req.query.until ?? Date.now());
+      if (
+        !isDeckFormat(format) ||
+        !["ranked", "tournament"].includes(String(origin)) ||
+        !Number.isSafeInteger(from) ||
+        !Number.isSafeInteger(until) ||
+        from < 0 ||
+        until <= from
+      ) {
+        res.status(400).json({ error: "ranked_invalid_filter" });
+        return;
+      }
+      res.json(
+        await seasons.getPersonalMatchups({ accountId: auth.account.id, format, origin: String(origin), from, until }),
+      );
+    }),
+  );
+  app.get(
     "/ranked/matchups",
     handle(async (req, res) => {
       const format = req.query.format ?? "standard";
@@ -341,6 +369,11 @@ export function installRankedRoutes({
             (region !== undefined && !isRegion(region))
           ) {
             res.status(400).json({ error: "ranked_invalid_queue" });
+            return;
+          }
+          const cooldownUntil = await accounts.getActiveMatchmakingCooldown(accountId);
+          if (cooldownUntil !== null) {
+            res.status(409).json({ error: "ranked_matchmaking_cooldown", cooldownUntil });
             return;
           }
           res.json(

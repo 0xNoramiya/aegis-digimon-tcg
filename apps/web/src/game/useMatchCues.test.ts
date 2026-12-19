@@ -2715,6 +2715,24 @@ describe("match cues", () => {
     expect(result.current.sidePanels.at(-1)?.cards).toHaveLength(4);
   });
 
+  it("holds the cards a [Security] play revealed centre-stage once the dock has left", async () => {
+    const { result, rerender } = renderCues();
+    await advance(0);
+
+    rerender([ATTACK, OPP_EFFECT_REVEAL, OPP_SECURITY_NOTICE, OPP_TAIKI_PLAY, OPP_ON_PLAY, ...TAIKI_REVEALS]);
+    await advance(DOCKED_AT_MS + CLAUSE_HOLD_MS);
+    expect(result.current.securityBranch?.state).toBe("docked");
+    expect(result.current.revealShowcase).toBeNull();
+
+    await advance(SHOWCASE_TOTAL_MS);
+    expect(result.current.securityBranch).toBeNull();
+    expect(result.current.revealShowcase).toMatchObject({
+      seat: 1,
+      sourceCardId: "BT10-087",
+      cards: TAIKI_REVEALS.map((event) => ({ cardId: event.kind === "cardRevealed" ? event.cardId : "" })),
+    });
+  });
+
   it.each([
     ["transfer", DOCK_AT_MS + 60],
     ["clause read", DOCKED_AT_MS + 20],
@@ -5899,7 +5917,7 @@ it("highlights the opponent's Plutomon when its All Turns hand-trash effect acti
 });
 
 describe("Taiki hand-play reveal on a single narration slot", () => {
-  it("holds all four cards centre-stage beside their On Play clause, with no side panel", async () => {
+  it("holds all four cards centre-stage and keeps them readable in a side panel", async () => {
     const feed = batchFeed();
     const state = {
       players: [
@@ -5959,13 +5977,107 @@ describe("Taiki hand-play reveal on a single narration slot", () => {
     rerender(feed([play, effect, ...reveals]));
     await advance(SHOWCASE_TOTAL_MS + TIMINGS.cardBurst + TIMINGS.effectSourceHold + TIMINGS.narrationCardsLag);
     expect(result.current.revealShowcase?.cards.map((card) => card.cardId)).toEqual(cardIds);
-    expect(result.current.sidePanels.some((panel) => panel.titleKey === "panel.revealedCards")).toBe(false);
+    expect(result.current.sidePanels.some((panel) => panel.titleKey === "panel.revealedCards")).toBe(true);
     expect(result.current.notices.at(-1)?.body).toMatchObject({
       variant: "effect",
       cardId: "BT10-087",
     });
     await advance(1000);
-    expect(result.current.sidePanels.some((panel) => panel.titleKey === "panel.revealedCards")).toBe(false);
+    expect(result.current.sidePanels.some((panel) => panel.titleKey === "panel.revealedCards")).toBe(true);
+  });
+
+  it("keeps the cards the opponent took readable in a side panel", async () => {
+    const feed = batchFeed();
+    const state = {
+      players: [
+        { battleArea: [], trash: [], hand: [] },
+        {
+          battleArea: [{ permanentId: "perm-4", topCard: { instanceId: "s1-40", cardId: "BT10-087" } }],
+          trash: [],
+          hand: [],
+        },
+      ],
+    } as unknown as GameState;
+    const { result, rerender } = renderHook(
+      (batches: readonly ServerBatch[]) =>
+        useMatchCues({
+          narrationLimit: 1,
+          batches,
+          state,
+          viewerSeat: VIEWER,
+          mulliganOpen: false,
+          anchors,
+          onActionRejected: vi.fn<(reason: string) => void>(),
+        }),
+      { initialProps: [] as readonly ServerBatch[] },
+    );
+    await advance(0);
+    const play: ServerEvent = {
+      kind: "cardPlayed",
+      seat: 1,
+      cardId: "BT10-087",
+      artId: "BT10-087",
+      permanentId: "perm-4",
+    };
+    const effect: ServerEvent = {
+      kind: "effectTriggered",
+      seat: 1,
+      sourceCardId: "BT10-087",
+      sourceInstanceId: "s1-40",
+      sourcePermanentId: "perm-4",
+      effectKey: "BT10-087/ir-6-0",
+      description: "[OnPlay] Reveal top 4 and add",
+      timing: "OnPlay",
+    };
+    const cardIds = ["BT19-014", "BT8-095", "AD1-006", "BT19-051"];
+    const reveals: ServerEvent[] = cardIds.map((cardId) => ({ kind: "cardRevealed", seat: 1, cardId, artId: cardId }));
+    const take: ServerEvent = {
+      kind: "cardsMoved",
+      instanceIds: ["taken"],
+      from: "deck",
+      to: "hand",
+      handAddition: "transfer",
+      seat: 1,
+      cardIds: ["BT19-014"],
+      artIds: ["BT19-014"],
+    };
+    rerender(feed([play, effect, ...reveals, take]));
+    await advance(
+      2 * SHOWCASE_TOTAL_MS + TIMINGS.cardBurst + TIMINGS.effectSourceHold + TIMINGS.narrationCardsLag + 1000,
+    );
+    expect(result.current.sidePanels.some((panel) => panel.titleKey === "panel.cardsAddedToHand")).toBe(true);
+  });
+
+  it("shows a spectator the reveals of the seat it watches from in a side panel", async () => {
+    const feed = batchFeed();
+    const state = {
+      players: [
+        { battleArea: [], trash: [], hand: [] },
+        { battleArea: [], trash: [], hand: [] },
+      ],
+    };
+    const { result, rerender } = renderHook(
+      (batches: readonly ServerBatch[]) =>
+        useMatchCues({
+          narrationLimit: 1,
+          batches,
+          state: state as unknown as GameState,
+          viewerSeat: VIEWER,
+          spectating: true,
+          mulliganOpen: false,
+          anchors,
+          onActionRejected: vi.fn<(reason: string) => void>(),
+        }),
+      { initialProps: [] as readonly ServerBatch[] },
+    );
+    await advance(0);
+    rerender(feed([{ kind: "cardRevealed", seat: VIEWER, cardId: "BT19-014", artId: "BT19-014" }]));
+    await advance(TIMINGS.narrationCardsLag + 1000);
+    expect(
+      result.current.sidePanels.some(
+        (panel) => panel.titleKey === "panel.revealedCards" && panel.cards[0]?.cardId === "BT19-014",
+      ),
+    ).toBe(true);
   });
 });
 

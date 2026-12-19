@@ -120,6 +120,8 @@ export function GameOverOverlay({
   rematch,
   friendMatchId,
   chat,
+  onContinueVsBot,
+  practice = false,
 }: ReplaySaveProps & {
   spectatorResult?: string;
   opponentDeckDialog?: (onClose: () => void) => ReactNode;
@@ -141,6 +143,10 @@ export function GameOverOverlay({
   rematch?: RematchProps;
   friendMatchId?: string;
   chat?: PostGameChat;
+  /** The opponent left for good, so the viewer may keep playing this board against a bot. */
+  onContinueVsBot?: () => void;
+  /** The game that just ended was unrated practice against a bot. */
+  practice?: boolean;
 }) {
   const { t } = useTranslation();
   const splash = gameOverSplash(result, reason);
@@ -233,6 +239,7 @@ export function GameOverOverlay({
           {title}
         </h1>
         <p className="game-result__reason">{reasonText}</p>
+        {practice ? <p className="game-result__reason">{t("overlay.practiceResult")}</p> : null}
         {!spectatorResult && (usedDeckName || opponentDeckName) ? (
           <dl className="game-result__decks">
             {usedDeckName ? (
@@ -272,9 +279,22 @@ export function GameOverOverlay({
         {rematch && !spectatorResult ? (
           <RematchPanel {...rematch} onChangeDeck={rematch.deckPicker ? () => setDeckPickerOpen(true) : undefined} />
         ) : null}
+        {onContinueVsBot && !spectatorResult ? (
+          <div className="game-result__continue">
+            <p className="game-result__reason">{t("overlay.continueVsBotHint")}</p>
+            <Button full variant="secondary" icon={Icons.Bot} onClick={onContinueVsBot}>
+              {t("overlay.continueVsBot")}
+            </Button>
+          </div>
+        ) : null}
         {keepsMatchOpen ? null : (
           <div className="game-actions-row">
-            <Button full autoFocus icon={returnsToRoom ? Icons.Link2 : Icons.Swords} onClick={onRematch}>
+            <Button
+              full
+              autoFocus={returnsToRoom || spectatorResult !== undefined}
+              icon={returnsToRoom ? Icons.Link2 : Icons.Swords}
+              onClick={onRematch}
+            >
               {t(spectatorResult ? "spectator.back" : returnsToRoom ? "overlay.backToRoom" : "overlay.findRematch")}
             </Button>
             <Button full variant="secondary" icon={Icons.LayoutDashboard} onClick={onMenu}>

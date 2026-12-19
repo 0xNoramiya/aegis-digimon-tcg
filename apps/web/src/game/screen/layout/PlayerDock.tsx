@@ -25,6 +25,8 @@ export function PlayerDock({
   showRecordedHand = false,
   revealedHand,
   timer,
+  signal,
+  clocks,
   playerName,
   playerAvatarId,
   playerAvatarUrl,
@@ -69,6 +71,8 @@ export function PlayerDock({
   onMoveHandCard?: (instanceId: string, direction: -1 | 1) => void;
   reorderDropBeforeInstanceId?: string | null;
   timer?: ReactNode;
+  signal?: ReactNode;
+  clocks?: ReactNode;
   /** The viewer's name for the line over the tray, when the screen knows it. */
   playerName?: string;
   playerAvatarId?: string;
@@ -134,9 +138,11 @@ export function PlayerDock({
           botPersonaId={playerBotPersonaId}
           side="player"
           timer={timer}
+          signal={signal}
           actingLabel={actingLabel}
         />
       ) : null}
+      {clocks}
       <div
         className="game-hand-dock"
         data-arena-region={ArenaInputRegion.HAND.value}

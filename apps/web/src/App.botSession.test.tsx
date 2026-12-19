@@ -30,6 +30,7 @@ vi.mock("./screens/Lobby", () => ({
       <button onClick={() => onStart("private_host", undefined, undefined, undefined, undefined, true)}>
         Start Unlimited private
       </button>
+      <button onClick={() => onStart("bot", undefined, "chosen-preset")}>Start preset bot</button>
       <button onClick={() => onStart("bot")}>Start a new bot match</button>
       <button onClick={() => onStart("casual", undefined, undefined, undefined, "mystery-choice")}>
         Start mystery match
@@ -228,7 +229,10 @@ it("uses server host identity and Unlimited when a reloaded private match return
   expect(rules.getAttribute("data-host")).toBe("true");
 });
 
-it("rematches the same preset a random bot deck was seated with", async () => {
+it.each([
+  ["Start a new bot match", "random"],
+  ["Start preset bot", "chosen-preset"],
+])("preserves the requested bot deck on rematch for %s", async (start, expected) => {
   window.history.replaceState(null, "", "/play");
   render(
     <I18nProvider>
@@ -245,13 +249,13 @@ it("rematches the same preset a random bot deck was seated with", async () => {
       />
     </I18nProvider>,
   );
-  fireEvent.click(await screen.findByRole("button", { name: "Start a new bot match" }));
+  fireEvent.click(await screen.findByRole("button", { name: start }));
   const firstMatch = await screen.findByTestId("match");
-  expect(firstMatch.getAttribute("data-bot-deck-id")).toBe("random");
+  expect(firstMatch.getAttribute("data-bot-deck-id")).toBe(expected);
 
   fireEvent.click(screen.getByRole("button", { name: "Rematch the seated bot" }));
 
   const rematch = await screen.findByTestId("match");
   expect(rematch).not.toBe(firstMatch);
-  expect(rematch.getAttribute("data-bot-deck-id")).toBe("seated-preset");
+  expect(rematch.getAttribute("data-bot-deck-id")).toBe(expected);
 });

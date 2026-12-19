@@ -197,6 +197,26 @@ describe("runSetup / finalizeSecurity (full deal)", () => {
     }
   });
 
+  it("sets a different security stack size for each seat when the bot handicap asks for it", () => {
+    const state = emptyState();
+    runSetup(state, {
+      seats: [
+        { sessionId: "a", displayName: "Red", deck: { ...RED_DECK } },
+        { sessionId: "b", displayName: "Blue", deck: { ...BLUE_DECK } },
+      ],
+      firstSeat: 0,
+      seed: 3,
+    });
+    const deckSizes = [0, 1].map((seat) => state.players[seat]!.deck.length);
+
+    finalizeSecurity(state, [3, 8]);
+
+    expect(state.players[0]!.security.length).toBe(3);
+    expect(state.players[1]!.security.length).toBe(8);
+    expect(state.players[0]!.deck.length).toBe(deckSizes[0]! - 3);
+    expect(state.players[1]!.deck.length).toBe(deckSizes[1]! - 8);
+  });
+
   it("gives each seat unique instance ids (no collisions across the match)", () => {
     const state = emptyState();
     runSetup(state, {

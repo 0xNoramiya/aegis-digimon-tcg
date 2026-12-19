@@ -21,6 +21,16 @@ export class RollbackHistory {
     this.inputs.push(structuredClone(input));
   }
 
+  checkpoint(engine: FingerprintSource): number {
+    this.checkpoints.set(this.inputs.length, rollbackStateFingerprint(engine));
+    return this.inputs.length;
+  }
+
+  seatDeck(seat: number) {
+    const input = this.inputs.findLast((entry) => entry.kind === "seat" && entry.seat === seat);
+    return input?.kind === "seat" ? input.deck : undefined;
+  }
+
   acceptAction(index: number): void {
     this.actions.push(index);
   }

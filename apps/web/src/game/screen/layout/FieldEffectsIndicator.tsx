@@ -246,6 +246,9 @@ export function FieldEffectsIndicator({
       <summary aria-label={`${title}: ${summary}`}>
         <span key={json} className="game-field-effects__chip">
           <Layers size={17} aria-hidden="true" />
+          <span className="game-field-effects__label" aria-hidden="true">
+            {summary}
+          </span>
           <span key={json} className="game-field-effects__count" aria-hidden="true">
             {effects.length}
           </span>

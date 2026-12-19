@@ -83,8 +83,10 @@ test("fixed slot infrastructure isolates Redis and advertises exact owning proce
   assert.equal(blue.services.api1.environment.DISCORD_CLIENT_SECRET, "literal$$dollar$${variable}");
   assert.equal(blue.services.api1.environment.AEGIS_LOG_DIR, "/logs");
   assert.equal(blue.services.api1.environment.AEGIS_LOG_MAX_BYTES, "268435456");
-  assert.match(blue.services.api1.environment.NODE_OPTIONS, /--max-old-space-size=1100/);
+  assert.match(blue.services.api1.environment.NODE_OPTIONS, /--max-old-space-size=1100 --max-semi-space-size=32/);
   assert.equal(blue.services.api1.cpus, 3);
+  assert.equal(blue.services.api1.cpu_shares, 2048);
+  assert.equal(blue.services.redis.cpu_shares, 2048);
   assert.deepEqual(blue.services.api1.volumes, [
     "/opt/aegis-rollout/routing:/deployment:ro",
     "/opt/aegis-rollout/logs:/logs",
@@ -639,4 +641,83 @@ if(args.includes('exec')){const script=args[args.indexOf('-e')+1]||'';if(script.
     calls().some((args) => args.includes("aegis-gateway")),
     false,
   );
+});
+
+test("deploy-web uploads source maps to Sentry before moving them out of the served release", (t) => {
+  const root = mkdtempSync(`${tmpdir()}/aegis-web-sentry-`);
+  t.after(() => rmSync(root, { recursive: true }));
+  mkdirSync(`${root}/bin`);
+  mkdirSync(`${root}/source`, { recursive: true });
+  writeFileSync(`${root}/source/.env`, "");
+  mkdirSync(`${root}/state/routing`, { recursive: true });
+  writeFileSync(
+    `${root}/state/routing/manifest.json`,
+    JSON.stringify({
+      version: 1,
+      capabilities: { liveRoomHandoff: true },
+      active: { slot: "blue", revision: "old-api" },
+      draining: [],
+    }),
+  );
+  writeFileSync(
+    `${root}/bin/docker`,
+    `#!/usr/bin/env node
+const fs=require('node:fs');const args=process.argv.slice(2);
+if(args.includes('config')) console.log(JSON.stringify({'x-sentry-source-maps':{auth_token:'sentry-token',org:'aegis',project:'aegis-web'},services:{api:{environment:{AEGIS_API_URL:'https://aegis.test'}}}}));
+if(args[0]==='create') console.log('static-extractor');
+if(args[0]==='cp'){const destination=args.at(-1);fs.mkdirSync(destination+'/assets',{recursive:true});fs.writeFileSync(destination+'/index.html','new web');fs.writeFileSync(destination+'/assets/index.js','asset');fs.writeFileSync(destination+'/assets/index.js.map','map');}
+`,
+    { mode: 0o755 },
+  );
+  writeFileSync(
+    `${root}/bin/sentry-cli`,
+    `#!/usr/bin/env node
+const fs=require('node:fs');const args=process.argv.slice(2);
+fs.writeFileSync(process.env.TEST_SENTRY_LOG,JSON.stringify({args,token:process.env.SENTRY_AUTH_TOKEN,mapPresent:fs.existsSync(args[2]+'/index.js.map')}));
+`,
+    { mode: 0o755 },
+  );
+  const revision = "4444444444444444444444444444444444444444";
+  const result = invokeDeployment(
+    process.execPath,
+    [
+      fileURLToPath(new URL("./deploy.mjs", import.meta.url)),
+      "deploy-web",
+      "--source",
+      `${root}/source`,
+      "--env-file",
+      `${root}/source/.env`,
+      "--state",
+      `${root}/state`,
+      "--revision",
+      revision,
+    ],
+    {
+      env: { ...process.env, PATH: `${root}/bin:${process.env.PATH}`, TEST_SENTRY_LOG: `${root}/sentry.json` },
+      encoding: "utf8",
+    },
+  );
+  assert.equal(result.status, 0, result.stderr);
+  const upload = JSON.parse(readFileSync(`${root}/sentry.json`, "utf8"));
+  assert.deepEqual(upload, {
+    args: [
+      "sourcemaps",
+      "upload",
+      `${root}/state/releases/${revision}/web/assets`,
+      "--org",
+      "aegis",
+      "--project",
+      "aegis-web",
+      "--release",
+      revision,
+      "--url-prefix",
+      "~/assets/",
+      "--no-rewrite",
+      "--no-wait",
+    ],
+    token: "sentry-token",
+    mapPresent: true,
+  });
+  assert.equal(result.stdout.includes("sentry-token"), false);
+  assert.equal(existsSync(`${root}/state/assets/index.js.map`), false);
 });

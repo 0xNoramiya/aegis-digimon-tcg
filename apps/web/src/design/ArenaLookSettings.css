@@ -266,6 +266,24 @@
   background: var(--ds-fill);
 }
 
+.aegis-arena-look__position {
+  display: grid;
+  gap: var(--ds-space-2);
+}
+
+.aegis-arena-look__slider {
+  display: grid;
+  grid-template-columns: minmax(8rem, auto) 1fr;
+  align-items: center;
+  gap: var(--ds-space-3);
+  min-height: var(--ds-touch-target);
+}
+
+.aegis-arena-look__slider > input {
+  width: 100%;
+  accent-color: var(--ds-accent);
+}
+
 .aegis-arena-look__remove {
   display: inline-flex;
   width: fit-content;

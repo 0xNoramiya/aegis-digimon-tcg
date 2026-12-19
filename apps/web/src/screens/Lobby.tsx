@@ -6,6 +6,9 @@ import type { BotSettings } from "@aegis/shared/bot/BotSettings";
 import { isBotDifficulty } from "@aegis/shared/bot/isBotDifficulty";
 import { isBotStyle } from "@aegis/shared/bot/isBotStyle";
 import { readBotSettings } from "@/bot/readBotSettings";
+import { withSecurityCount } from "@/bot/withSecurityCount";
+import { BOT_HANDICAP_MAX_SECURITY, BOT_HANDICAP_MIN_SECURITY } from "@aegis/shared/bot/BotHandicap";
+import { SECURITY_STACK_SIZE } from "@aegis/shared/rules/SECURITY_STACK_SIZE";
 import { readBotDeckPreference } from "@/bot/readBotDeckPreference";
 import { saveBotDeckPreference } from "@/bot/saveBotDeckPreference";
 import { GameModeSwitch } from "@/screens/GameModeSwitch";
@@ -27,7 +30,7 @@ import { communityDeckListing } from "@/community/communityDeckListing";
    chosen deck and the button that starts the chosen mode in reach while the
    player scrolls the deck picker. */
 
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   allCards,
   MATCH_TIMER_REFILL_SECONDS,
@@ -70,6 +73,8 @@ import { deckFormatLabel } from "@/screens/deckFormatLabel";
 import { MatchFormatSettings } from "./MatchFormatSettings";
 import { RollbackSettings } from "@/screens/RollbackSettings";
 import { GuestApprovalSettings } from "@/screens/GuestApprovalSettings";
+import { SpectatorHandsSettings } from "@/screens/SpectatorHandsSettings";
+import { MatchmakingCooldownBanner } from "@/screens/MatchmakingCooldownBanner";
 import { TurnOrderSettings } from "@/screens/TurnOrderSettings";
 import { PrivateTurnOrder } from "@aegis/shared/protocol/PrivateTurnOrder";
 import { MatchTimerSettings } from "./MatchTimerSettings";
@@ -153,6 +158,16 @@ interface LaunchAction {
 }
 
 const ACTIVE_DECK_CARD_GAP = 12;
+
+const SECURITY_SIDES = [
+  { key: "playerSecurity", label: "lobby.playerSecurity" },
+  { key: "botSecurity", label: "lobby.botSecurity" },
+] as const;
+
+const SECURITY_COUNTS = Array.from(
+  { length: BOT_HANDICAP_MAX_SECURITY - BOT_HANDICAP_MIN_SECURITY + 1 },
+  (_, index) => BOT_HANDICAP_MIN_SECURITY + index,
+);
 
 /* Scrolls only the lobby's own scroller: `scrollIntoView` would also move every
    scrollable ancestor, and the app stage around the lobby is one. The card is
@@ -242,6 +257,9 @@ export function Lobby({
   onAllowRollbackChange,
   requireGuestApproval = false,
   onRequireGuestApprovalChange,
+  spectatorsSeeHands = false,
+  onSpectatorsSeeHandsChange,
+  matchmakingCooldownUntil = null,
   turnOrder = PrivateTurnOrder.RANDOM.value,
   onTurnOrderChange,
   gameMode = GameMode.AUTOMATIC.value,
@@ -268,6 +286,9 @@ export function Lobby({
   onAllowRollbackChange?: (allow: boolean) => void;
   requireGuestApproval?: boolean;
   onRequireGuestApprovalChange?: (required: boolean) => void;
+  spectatorsSeeHands?: boolean;
+  onSpectatorsSeeHandsChange?: (enabled: boolean) => void;
+  matchmakingCooldownUntil?: number | null;
   turnOrder?: PrivateTurnOrder;
   onTurnOrderChange?: (turnOrder: PrivateTurnOrder) => void;
   timerOptions?: MatchTimerOptions;
@@ -369,6 +390,7 @@ export function Lobby({
     format?: DeckFormat;
     gameMode?: GameMode;
     turnOrder: PrivateTurnOrder;
+    spectatorsSeeHands?: boolean;
   }>();
   const [guestLookupFailed, setGuestLookupFailed] = useState(false);
   const guestCode = privateRoom?.code ?? roomCodeInput;
@@ -388,6 +410,7 @@ export function Lobby({
               format: rules.format,
               gameMode: rules.gameMode,
               turnOrder: rules.turnOrder,
+              ...(rules.spectatorsSeeHands ? { spectatorsSeeHands: true } : {}),
             });
         })
         .catch(() => {
@@ -606,7 +629,12 @@ export function Lobby({
       randomDrawVersion.current += 1;
     };
   }, [mode, format, randomPoolScope, randomSelected, betaAllowed]);
+  const cooldownActive =
+    (mode === "casual" || mode === "ranked") &&
+    typeof matchmakingCooldownUntil === "number" &&
+    matchmakingCooldownUntil > Date.now();
   const selectionLegal =
+    !cooldownActive &&
     !randomDrawing &&
     (randomSelected ? randomPoolScope === "all" || randomPool.length > 0 : deckLegal) &&
     (!privateGuest || !!privateRoom || guestRules?.code === guestCode) &&
@@ -1215,6 +1243,9 @@ export function Lobby({
                     <div className="lobby-setup__rules">
                       {matchSummary}
                       {queueActivity}
+                      {mode === "casual" || mode === "ranked" ? (
+                        <MatchmakingCooldownBanner cooldownUntil={matchmakingCooldownUntil} />
+                      ) : null}
                     </div>
                   ) : null}
                   {mode === "private" && (privateGuest || privateRoom) ? (
@@ -1233,6 +1264,9 @@ export function Lobby({
                         <p role="status">
                           {t("lobby.turnOrder.guest", { order: t(`lobby.turnOrder.${guestRules.turnOrder}`) })}
                         </p>
+                      ) : null}
+                      {!privateRoom && guestRules?.code === guestCode && guestRules.spectatorsSeeHands ? (
+                        <p role="status">{t("lobby.spectatorHands.guest")}</p>
                       ) : null}
                     </div>
                   ) : null}
@@ -1287,10 +1321,16 @@ export function Lobby({
                           <div className="lobby-match-rules">
                             {!vsBot ? <GameModeSwitch value={gameMode} onChange={onGameModeChange} /> : null}
                             {mode === "private" ? (
-                              <GuestApprovalSettings
-                                enabled={requireGuestApproval}
-                                onChange={onRequireGuestApprovalChange ?? (() => {})}
-                              />
+                              <>
+                                <GuestApprovalSettings
+                                  enabled={requireGuestApproval}
+                                  onChange={onRequireGuestApprovalChange ?? (() => {})}
+                                />
+                                <SpectatorHandsSettings
+                                  enabled={spectatorsSeeHands}
+                                  onChange={onSpectatorsSeeHandsChange ?? (() => {})}
+                                />
+                              </>
                             ) : null}
                             {gameMode !== GameMode.MANUAL.value ? (
                               <RollbackSettings
@@ -1353,6 +1393,32 @@ export function Lobby({
                                 </option>
                               ))}
                             </select>
+                            {SECURITY_SIDES.map((side) => (
+                              <Fragment key={side.key}>
+                                <label htmlFor={`lobby-${side.key}`}>{t(side.label)}</label>
+                                <select
+                                  id={`lobby-${side.key}`}
+                                  className="lobby-bot-deck-select"
+                                  value={botSettings.handicap?.[side.key] ?? SECURITY_STACK_SIZE}
+                                  onChange={(event) =>
+                                    setBotSettings((current) => ({
+                                      ...current,
+                                      handicap: withSecurityCount({
+                                        handicap: current.handicap,
+                                        side: side.key,
+                                        count: Number(event.target.value),
+                                      }),
+                                    }))
+                                  }
+                                >
+                                  {SECURITY_COUNTS.map((count) => (
+                                    <option key={count} value={count}>
+                                      {count}
+                                    </option>
+                                  ))}
+                                </select>
+                              </Fragment>
+                            ))}
                             <label htmlFor="lobby-bot-deck">{t("lobby.botDeck")}</label>
                             <select
                               id="lobby-bot-deck"

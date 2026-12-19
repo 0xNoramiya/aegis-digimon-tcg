@@ -48,6 +48,35 @@ describe("RB1-032 Hiro Amanokawa", () => {
     await turn;
   });
 
+  it("places the Gammamon under a Digi-Egg Digimon in the battle area", async () => {
+    const s = setupEngine(
+      {
+        0: {
+          battleArea: [
+            { card: "EX2-007", as: "motherDReaper" },
+            { card: "RB1-032", as: "hiro" },
+          ],
+          hand: [{ card: "RB1-005", as: "gammamon" }],
+          deck: ["RB1-011"],
+        },
+      },
+      { autoAcceptOptional: true, autoSelectCards: true },
+    );
+    const gammamonInstanceId = s.inst("gammamon").instanceId;
+    s.state.memory = 0;
+
+    const turn = s.engine.runOneTurn();
+    await advance(s.engine).waitForMainPhase(0);
+    await settle(() => s.perm("motherDReaper").stack.some((card) => card.instanceId === gammamonInstanceId));
+    await settle(() => s.state.players[0]!.hand.some((card) => card.cardId === "RB1-011"));
+
+    expect(s.perm("motherDReaper").stack.some((card) => card.instanceId === gammamonInstanceId)).toBe(true);
+    expect(s.state.memory).toBe(1);
+    expect(s.state.players[0]!.hand.map((card) => card.cardId)).toEqual(["RB1-011"]);
+    advance(s.engine).endMainPhaseIfOpen(0);
+    await turn;
+  });
+
   it("suspends and buffs the Digimon that actually digivolved into a Gammamon-text card", async () => {
     const s = setupEngine(
       {

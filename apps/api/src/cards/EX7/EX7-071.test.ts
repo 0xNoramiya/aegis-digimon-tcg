@@ -1,6 +1,7 @@
 import { getCardDefinition } from "@aegis/shared";
 import { describe, expect, it } from "vitest";
 import { hasRegisteredCompiledCard } from "../../engine/effects/interpreter.js";
+import { advance } from "../../engine/testkit/advance.js";
 import { observe } from "../../engine/testkit/observe.js";
 import { settle, setupEngine } from "../../engine/testkit/harness.js";
 import { compiled } from "./EX7-071.js";
@@ -165,5 +166,46 @@ describe("EX7-071 Hurricane Screw Shot", () => {
     );
     expect(s.state.players[1]!.battleArea).toHaveLength(2);
     expect(s.state.players[0]!.security).toHaveLength(1);
+  });
+
+  it("gains 1 memory for each of two copies trashed by one effect alongside P-180", async () => {
+    const s = setupEngine(
+      {
+        0: {
+          battleArea: [
+            {
+              card: "BT1-009",
+              as: "host",
+              under: [
+                { card: "EX7-071", as: "firstHurricane" },
+                { card: "EX7-071", as: "secondHurricane" },
+                { card: "P-180", as: "bindRedTrigger" },
+              ],
+            },
+          ],
+        },
+        1: { battleArea: [{ card: "BT1-009", dp: 7000, as: "victim" }] },
+      },
+      { autoAcceptOptional: true, autoSelectCards: true },
+    );
+    s.state.memory = 0;
+    await s.ready();
+    const trashedInstanceIds = [
+      s.inst("firstHurricane").instanceId,
+      s.inst("secondHurricane").instanceId,
+      s.inst("bindRedTrigger").instanceId,
+    ];
+
+    await advance(s.engine).verb.trashDigivolutionCards(s.perm("host").permanentId, trashedInstanceIds, {
+      byEffectSeat: 0,
+      byEffectCardId: "BT1-009",
+    });
+    await settle(() => s.state.memory === 2 && s.state.players[1]!.battleArea.length === 0);
+
+    expect(s.state.memory).toBe(2);
+    expect(s.state.players[1]!.battleArea).toHaveLength(0);
+    expect(s.state.players[0]!.trash.map(({ instanceId }) => instanceId)).toEqual(
+      expect.arrayContaining(trashedInstanceIds),
+    );
   });
 });

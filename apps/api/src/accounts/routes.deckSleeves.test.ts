@@ -66,6 +66,23 @@ describe("PUT /account/decks/:id sleeves", () => {
   });
 });
 
+describe("saved side deck", () => {
+  it("preserves suggestions through legacy edits and allows explicit clearing", async () => {
+    const sideDeck = ["BT1-010", "BT1-010", "BT1-001"];
+    expect((await putDeck({ sideDeck })).status).toBe(200);
+    await putDeck({ name: "Renamed" });
+    expect(await savedDeck()).toMatchObject({ sideDeck, mainDeck: ["BT1-010"], eggDeck: ["BT1-001"] });
+    await putDeck({ sideDeck: [] });
+    expect(await savedDeck()).toMatchObject({ sideDeck: [] });
+  });
+
+  it("rejects invalid suggestions", async () => {
+    for (const sideDeck of [null, "BT1-010", [42], ["ZZ9-999"]]) {
+      expect((await putDeck({ sideDeck })).status).toBe(400);
+    }
+  });
+});
+
 describe("saved deck format", () => {
   it("round-trips historical and Pauper format preferences through create, update and list", async () => {
     const first = await putDeck({ format: "BT13" });

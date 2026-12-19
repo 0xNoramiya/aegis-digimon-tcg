@@ -57,6 +57,17 @@ describe("chunk load recovery", () => {
     if (originalLocation) Object.defineProperty(window, "location", originalLocation);
   });
 
+  it("retries a transient module download once without replacing the screen", async () => {
+    const load = vi
+      .fn<() => Promise<ScreenModule>>()
+      .mockRejectedValueOnce(new TypeError("Failed to fetch dynamically imported module: /assets/GameScreen.js"))
+      .mockResolvedValueOnce({ Screen: ReadyScreen });
+    renderLazyScreen(load);
+    await settle();
+    expect(load).toHaveBeenCalledTimes(2);
+    expect(screen.getByText("Screen ready")).toBeTruthy();
+  });
+
   it("renders the named export once its chunk loads", async () => {
     renderLazyScreen(async () => ({ Screen: ReadyScreen }));
     await settle();

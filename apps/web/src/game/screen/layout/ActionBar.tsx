@@ -57,12 +57,5 @@ export function ActionBar({
     ) : null;
   }
 
-  return (
-    <div
-      className="game-action-bar game-action-bar--idle"
-      style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 6px 4px" }}
-    >
-      <span style={{ fontSize: 12.5, color: "var(--ds-text-3)" }}>{t("game.dragHint")}</span>
-    </div>
-  );
+  return <div className="game-action-bar game-action-bar--idle" aria-hidden />;
 }

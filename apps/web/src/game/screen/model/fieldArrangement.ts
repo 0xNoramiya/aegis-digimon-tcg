@@ -25,6 +25,7 @@ export interface FieldArrangement {
 
 export interface FieldArrangementOptions {
   groupIdenticalTamers?: boolean;
+  groupIdenticalOptions?: boolean;
   /** Whether the card is drawn turned, including the hold before an unsuspend sweep. */
   isSuspended: (permanent: Permanent) => boolean;
   /**
@@ -82,7 +83,7 @@ function compareBy<T>(...keys: ((item: T) => number | string)[]) {
 
 export function arrangeField(
   permanents: readonly Permanent[],
-  { isSuspended, isSingledOut, groupIdenticalTamers = true }: FieldArrangementOptions,
+  { isSuspended, isSingledOut, groupIdenticalTamers = true, groupIdenticalOptions = true }: FieldArrangementOptions,
 ): FieldArrangement {
   const playOrder = new Map(permanents.map((permanent, index) => [permanent.permanentId, index]));
   const indexOf = (permanent: Permanent) => playOrder.get(permanent.permanentId) ?? 0;
@@ -107,9 +108,10 @@ export function arrangeField(
   const groups: { key: string; members: Permanent[] }[] = [];
   const openGroups = new Map<string, { key: string; members: Permanent[] }>();
   for (const permanent of support) {
-    const isUngroupedTamer = !groupIdenticalTamers && supportKindRank(permanent) === 0;
+    const kindRank = supportKindRank(permanent);
+    const isUngroupedKind = (!groupIdenticalTamers && kindRank === 0) || (!groupIdenticalOptions && kindRank === 1);
     const appearance =
-      isSingledOut(permanent) || isUngroupedTamer ? undefined : appearanceKey(permanent, isSuspended(permanent));
+      isSingledOut(permanent) || isUngroupedKind ? undefined : appearanceKey(permanent, isSuspended(permanent));
     const open = appearance === undefined ? undefined : openGroups.get(appearance);
     if (open) {
       open.members.push(permanent);

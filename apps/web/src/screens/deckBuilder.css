@@ -119,6 +119,24 @@
   margin-bottom: var(--ds-space-2);
 }
 
+.deck-card-pool__destination {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin-bottom: var(--ds-space-2);
+}
+
+.deck-card-pool__destination > .deck-segmented {
+  min-width: 0;
+}
+
+.deck-card-pool__destination > .deck-segmented > button {
+  overflow-wrap: anywhere;
+  min-height: 36px;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  line-height: 1.25;
+}
+
 .deck-card-pool__hint {
   margin: 0 0 var(--ds-space-4);
   color: var(--ds-text-3);
@@ -219,7 +237,7 @@
   position: absolute;
   z-index: 2;
   top: 6px;
-  left: 6px;
+  right: 6px;
   display: grid;
   width: 24px;
   height: 24px;
@@ -245,10 +263,6 @@
   color: var(--ds-on-accent);
   border-color: var(--ds-accent);
   background: var(--ds-accent);
-}
-
-.deck-pool-card__info[data-shifted="true"] {
-  left: 48px;
 }
 
 .deck-pool-card__info::after,
@@ -1474,6 +1488,14 @@
   .deck-card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--ds-space-3);
+  }
+
+  .deck-card-pool > .deck-format-selector {
+    padding-block: var(--ds-space-1);
+  }
+
+  .deck-card-pool .deck-format-selector__header {
+    display: none;
   }
 
   .deck-card-pool .aegis-section-heading__title {

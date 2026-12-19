@@ -43,6 +43,7 @@ export interface LinkAction extends ActionBase {
    * ("to this Digimon").
    */
   recipient?: Target;
+  recipientPerCard?: boolean;
   /** Bind the selected recipient permanent for downstream relative filters in this effect. */
   bindRecipientAs?: string;
   /**

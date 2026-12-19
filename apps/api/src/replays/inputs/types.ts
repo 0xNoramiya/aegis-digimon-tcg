@@ -41,6 +41,8 @@ export interface ReplayRules {
   betaBattle: boolean;
   devScenario?: string;
   keepTurnOpenWithoutActions?: true;
+  smoothLevel3Opening?: true;
+  securityStackSizes?: [number, number];
 }
 
 export interface ReplayDeck {
@@ -119,6 +121,14 @@ interface Placed {
   stateVersion: number;
   /** Absent in records from before it was logged; the position check is then skipped. */
   engineEvents?: number;
+  atMs?: number;
+  clock?: ReplayClock;
+}
+
+export interface ReplayClock {
+  remainingMs: [number, number];
+  presentingMs: [number, number];
+  runningSeat?: Seat;
 }
 
 export type ReplayInputKind = ReplayInput["kind"];
@@ -146,19 +156,12 @@ export interface ReplayDivergence {
  */
 
 /** `replay.header`, written once when the room builds its engine. */
-export interface ReplayHeaderLine {
-  rulesPolicy?: GameRulesPolicy;
-  gameMode?: GameMode;
+export interface ReplayHeaderLine extends ReplayRules {
   replaySeq: number;
   seed: number;
   randomKey?: string;
   firstSeat?: Seat;
   serverRevision?: string;
-  deckFormat: DeckFormat;
-  unlimited: boolean;
-  betaBattle: boolean;
-  devScenario?: string;
-  keepTurnOpenWithoutActions?: true;
 }
 
 /** `replay.seat`, written after a seat is given a deck. */
@@ -178,6 +181,7 @@ export type ReplayInputLine = ReplayRoomInput & {
   stateVersion: number;
   engineEvents: number;
   site?: ReplaySite;
+  clock?: ReplayClock;
 };
 
 /*

@@ -258,7 +258,7 @@ describe("ranked season screen", () => {
     showScreen();
     fireEvent.click(screen.getByRole("button", { name: "Matchups" }));
     expect(await screen.findByText("Insufficient sample")).toBeTruthy();
-    expect(screen.getByText("Greymon")).toBeTruthy();
+    expect(within(screen.getByRole("table", { name: "Matchups" })).getByText("Greymon")).toBeTruthy();
     fireEvent.change(screen.getByLabelText("Match source"), { target: { value: "tournament" } });
   });
   it("equips a reward through the authenticated API", async () => {

@@ -1,6 +1,9 @@
+import { RECONNECT_GRACE_SECONDS } from "@aegis/shared/protocol/messages";
+import { webSentry } from "@/diagnostics/webSentry";
 import type { TournamentSpectateTarget } from "@/tournaments/TournamentSpectateTarget";
 import { SPECTATOR_ACCESS_REVOKED_CLOSE_CODE } from "@aegis/shared/protocol/spectatorAccessRevokedCloseCode";
 import { GUEST_DECLINED_CLOSE_CODE, HOST_LEFT_CLOSE_CODE } from "@aegis/shared/protocol/closeCodes";
+import { PAGE_EXIT_CLOSE_CODE } from "@aegis/shared/protocol/pageExitCloseCode";
 import { SEAT_TRANSFERRED_CLOSE_CODE } from "@aegis/shared/protocol/seatTransferredCloseCode";
 import { TOURNAMENT_CANCELLED_CLOSE_CODE } from "@aegis/shared/protocol/tournamentCancelledCloseCode";
 import { ClientErrorKind } from "@aegis/shared/clientErrors/ClientErrorKind";
@@ -55,6 +58,7 @@ import {
 } from "./reconnectSession";
 import { ResumeCancelledError, SeatLostError, resumeSeat } from "./resumeSeat";
 import { watchRoomLiveness } from "@/net/watchRoomLiveness";
+import { createLatencyStore, type LatencyStore } from "@/net/createLatencyStore";
 import type { AegisJoinOptions } from "./types";
 import { keepLocalReplay } from "../replays/local";
 import { clientErrorReporter } from "@/clientErrors/clientErrorReporter";
@@ -81,18 +85,6 @@ const FINAL_CLOSE_CODES = new Set([
 const SESSION_HEARTBEAT_MS = 5_000;
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
-const waitUntilVisible = (): Promise<void> => {
-  if (typeof document === "undefined" || !document.hidden) return Promise.resolve();
-  return new Promise((resolve) => {
-    const onVisible = () => {
-      if (document.hidden) return;
-      document.removeEventListener("visibilitychange", onVisible);
-      resolve();
-    };
-    document.addEventListener("visibilitychange", onVisible);
-  });
-};
 
 export interface DecisionSyncState {
   decision: DecisionRequest | undefined;
@@ -162,6 +154,8 @@ export interface UseRoomResult {
   replayDownload?: ReplayDownloadMessage;
   usedDeck?: UsedDeck;
   opponentDeck?: UsedDeck;
+  /** This client's own round-trip time to the match server, for the signal tooltip. */
+  latency?: LatencyStore;
 }
 
 /** Where the next game of a series is and how this player takes their seat in it. */
@@ -265,6 +259,7 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
     !disabled && !options.devScenario && loadReconnectSession() ? "reconnecting" : "connecting",
   );
   const [patchVersion, setVersion] = useState(0);
+  const [latency] = useState(createLatencyStore);
   const [snapshots, setSnapshots] = useState<readonly StateSnapshot[]>([]);
   const snapshotsRef = useRef<readonly StateSnapshot[]>([]);
   const [events, setEvents] = useState<SequencedServerEvent[]>([]);
@@ -287,18 +282,28 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
 
   useEffect(() => {
     if (disabled) return;
+    const reconnectBudgetMs = options.spectator ? RECONNECT_GRACE_SECONDS * 1000 : RECONNECT_GRACE_MS;
     let cancelled = false;
     answeredDecisionsRef.current.clear();
     setDecisionSync(emptyDecisionSync);
     setUsedDeck(undefined);
     setOpponentDeck(undefined);
 
+    function handlePageHide(event: PageTransitionEvent) {
+      const room = roomRef.current;
+      if (event.persisted || options.spectator || !room?.connection.isOpen || stateRef.current?.gameOver) {
+        return;
+      }
+      room.connection.close(PAGE_EXIT_CLOSE_CODE);
+    }
+    window.addEventListener("pagehide", handlePageHide);
     const queueAbort = new AbortController();
     let stopHeartbeat = () => {};
     let stopLiveness = () => {};
     let stopMessageRecovery = () => {};
 
     const bindRoom = (room: AegisRoom) => {
+      let disconnected = false;
       setError(undefined);
       // attemptReconnect owns recovery; the SDK's own reconnection would race it for the seat.
       room.reconnection.enabled = false;
@@ -318,18 +323,35 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
       let replayRequested = false;
       const stampSession = () => {
         if (cancelled || gameOver || roomRef.current !== room || !room.connection.isOpen) return;
-        saveReconnectSession({ ...session, savedAt: Date.now() });
+        saveReconnectSession({ ...session, matchId: room.state?.matchLogId, savedAt: Date.now() });
       };
       stampSession();
       stopHeartbeat();
       const heartbeat = setInterval(stampSession, SESSION_HEARTBEAT_MS);
       stopHeartbeat = () => clearInterval(heartbeat);
       stopLiveness();
-      stopLiveness = watchRoomLiveness({ room });
+      stopLiveness = watchRoomLiveness({
+        room,
+        report: (summary) =>
+          webSentry.connectionLatency({ ...summary, roomId: room.roomId, matchId: room.state?.matchLogId }),
+        onLatency: latency.set,
+      });
+      let lastStateResetAt: number | undefined;
+      let stateResets = 0;
       stopMessageRecovery();
       stopMessageRecovery = watchRoomMessageErrors({
         room,
-        report: (error) => clientErrorReporter.capture({ kind: ClientErrorKind.ERROR.value, error }),
+        report: (error, messageKind) => {
+          clientErrorReporter.capture({ kind: ClientErrorKind.ERROR.value, error });
+          webSentry.stateDecodeFailed({
+            error,
+            messageKind,
+            msSinceStateReset: lastStateResetAt === undefined ? undefined : Date.now() - lastStateResetAt,
+            stateResets,
+            roomId: room.roomId,
+            matchId: room.state?.matchLogId,
+          });
+        },
       });
 
       room.onMessage<UsedDeck>(OPPONENT_DECK_CHANNEL, (message) => setOpponentDeck(structuredClone(message)));
@@ -394,6 +416,8 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
       // Idle matches may publish no subsequent patch, so consume that decoded state now.
       if (room.state?.players?.length === 2) acceptState(room.state);
       room.onMessage(ROLLBACK_RESET_CHANNEL, () => {
+        lastStateResetAt = Date.now();
+        stateResets += 1;
         resetRoomState(room);
         clearPendingIntents();
         answeredDecisionsRef.current.clear();
@@ -430,13 +454,20 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
         setDecisionSync({ decision: req, confirmedDecisionId: synchronized ? req.decisionId : undefined });
       });
       room.onError((code) => {
+        webSentry.roomError({ code, roomId: room.roomId, matchId: room.state?.matchLogId });
         setStatus("error");
         setError(getConnectionErrorCode({ code }) ?? ConnectionErrorCode.SERVER_UNAVAILABLE.value);
       });
       room.onLeave((code) => {
+        if (cancelled || disconnected || roomRef.current !== room) {
+          return;
+        }
+        disconnected = true;
         stopHeartbeat();
         stopLiveness();
-        if (cancelled) return;
+        if (code === PAGE_EXIT_CLOSE_CODE) {
+          return;
+        }
         const connectionError = getConnectionErrorCode({ code });
         if (connectionError === ConnectionErrorCode.MESSAGE_TOO_LARGE.value) {
           clearPendingIntents();
@@ -453,13 +484,20 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
           hiddenAtDrop: typeof document !== "undefined" && document.hidden,
           onlineAtDrop: typeof navigator === "undefined" || navigator.onLine,
         };
-        void attemptReconnect(drop.droppedAt + RECONNECT_GRACE_MS, drop);
+        void attemptReconnect(drop.droppedAt + reconnectBudgetMs, drop);
       });
     };
 
     const attemptReconnect = async (deadline: number, drop: ConnectionDrop) => {
       const token = roomRef.current?.reconnectionToken;
       if (!token) {
+        webSentry.reconnectFailed({
+          ...drop,
+          gameOver: stateRef.current?.gameOver,
+          roomId: roomRef.current?.roomId,
+          matchId: stateRef.current?.matchLogId,
+          attempts: 0,
+        });
         clearReconnectSession();
         setStatus("closed");
         return;
@@ -481,13 +519,20 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
           },
           deadline,
           isCancelled: () => cancelled,
-          waitUntilVisible,
         });
       } catch (error) {
         if (cancelled || error instanceof ResumeCancelledError) return;
         clearPendingIntents();
         clearReconnectSession();
         setStatus("closed");
+        webSentry.reconnectFailed({
+          ...drop,
+          gameOver: stateRef.current?.gameOver,
+          roomId: saved.roomId,
+          matchId: stateRef.current?.matchLogId ?? saved.matchId,
+          attempts,
+          offlineMs: Math.max(0, Date.now() - drop.droppedAt),
+        });
         setError(ConnectionErrorCode.RECONNECT_FAILED.value);
         return;
       }
@@ -497,14 +542,21 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
       }
       bindRoom(next);
       setStatus("connected");
+      const report: ConnectionReport = {
+        closeCode: drop.closeCode,
+        offlineMs: Math.max(0, Date.now() - drop.droppedAt),
+        attempts,
+        hiddenAtDrop: drop.hiddenAtDrop,
+        onlineAtDrop: drop.onlineAtDrop,
+      };
+      webSentry.reconnectSucceeded({
+        ...report,
+        source: "socket",
+        roomId: next.roomId,
+        matchId: stateRef.current?.matchLogId,
+      });
       if (!options.spectator) {
-        next.send(CONNECTION_REPORT_CHANNEL, {
-          closeCode: drop.closeCode,
-          offlineMs: Math.max(0, Date.now() - drop.droppedAt),
-          attempts,
-          hiddenAtDrop: drop.hiddenAtDrop,
-          onlineAtDrop: drop.onlineAtDrop,
-        } satisfies ConnectionReport);
+        next.send(CONNECTION_REPORT_CHANNEL, report);
         flushIntents(next);
       }
     };
@@ -516,15 +568,35 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
       const saved = loadReconnectSession();
       if (saved) {
         setStatus("reconnecting");
+        const startedAt = Date.now();
+        let attempts = 0;
         try {
-          return await resumeSeat({
-            resume: () => resumeReconnectSession(saved),
-            deadline: Date.now() + RECONNECT_GRACE_MS,
+          const resumed = await resumeSeat({
+            resume: () => {
+              attempts += 1;
+              return resumeReconnectSession(saved);
+            },
+            deadline: startedAt + reconnectBudgetMs,
             isCancelled: () => cancelled,
-            waitUntilVisible,
           });
+          webSentry.reconnectSucceeded({
+            source: "saved_session",
+            attempts,
+            offlineMs: Math.max(0, Date.now() - saved.savedAt),
+            roomId: saved.roomId,
+            matchId: saved.matchId,
+          });
+          return resumed;
         } catch (error) {
-          if (!(error instanceof ResumeCancelledError)) clearReconnectSession();
+          if (!cancelled && !(error instanceof ResumeCancelledError)) {
+            webSentry.reconnectFailed({
+              roomId: saved.roomId,
+              matchId: saved.matchId,
+              attempts,
+              offlineMs: Math.max(0, Date.now() - startedAt),
+            });
+            clearReconnectSession();
+          }
           throw error;
         }
       }
@@ -556,6 +628,7 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
 
     return () => {
       cancelled = true;
+      window.removeEventListener("pagehide", handlePageHide);
       queueAbort.abort();
       stopMessageRecovery();
       stopHeartbeat();
@@ -605,5 +678,6 @@ export function useRoom(options: AegisJoinOptions, match?: MatchConfig, disabled
     replayDownload,
     usedDeck,
     opponentDeck,
+    latency,
   };
 }

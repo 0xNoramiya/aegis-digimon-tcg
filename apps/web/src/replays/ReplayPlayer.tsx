@@ -17,6 +17,9 @@ import { ReplayRecording } from "./ReplayRecording";
 import { Pause, Play, SkipBack, SkipForward } from "lucide-react";
 import { ReplayControls } from "@/replays/ReplayControls";
 import { ReplayTimeline } from "@/replays/ReplayTimeline";
+import { buildReplayDecisionLogEntries } from "@/replays/decisions/buildReplayDecisionLogEntries";
+import { interpolateReplayClock } from "@/replays/clock/interpolateReplayClock";
+import { useTranslatedCardName } from "@/i18n/useTranslatedCardName";
 import { useMediaQuery } from "@/design/useMediaQuery";
 import { ReplayQuickAnnotate } from "@/replays/annotations/ReplayQuickAnnotate";
 import { ReplayAnnotationPanel } from "@/replays/annotations/ReplayAnnotationPanel";
@@ -24,6 +27,9 @@ import { useReplayAnnotations } from "@/replays/annotations/useReplayAnnotations
 import { buildReplayAnnotationEntries } from "@/replays/annotations/buildReplayAnnotationEntries";
 import { ReplayLogCopyButton } from "@/replays/ReplayLogCopyButton";
 import type { DeckListing } from "@/game/decks";
+import type { ReplayPosition } from "@aegis/shared/replays/practice/ReplayPosition";
+import { buildReplayPosition } from "@/replays/practice/buildReplayPosition";
+import { isArenaTypingTarget } from "@/game/input/isArenaTypingTarget";
 
 const emptyDeck = { mainDeck: [], eggDeck: [] };
 const ANNOTATION_SHEET_QUERY = "(width < 600px)";
@@ -39,6 +45,7 @@ export function ReplayPlayer({
   initialIndex = 0,
   shareId,
   onCopyDeck,
+  onPlayFromHere,
 }: {
   replay: MatchReplay;
   onClose: () => void;
@@ -46,6 +53,7 @@ export function ReplayPlayer({
   initialIndex?: number;
   shareId?: string;
   onCopyDeck?: (deck: DeckListing) => void;
+  onPlayFromHere?: (position: ReplayPosition) => void;
 }) {
   const observer = useRef(devProbe);
   observer.current = devProbe;
@@ -74,6 +82,10 @@ export function ReplayPlayer({
         notes: annotations.notes,
       }),
     [annotations.markers, annotations.notes],
+  );
+  const practicePosition = useMemo(
+    () => (onPlayFromHere ? buildReplayPosition({ replay, index: cursor.index, seat: viewerSeat }) : undefined),
+    [onPlayFromHere, replay, cursor.index, viewerSeat],
   );
   const [controlsVisible, setControlsVisible] = useState(true);
   const [controlsInset, setControlsInset] = useState(0);
@@ -110,7 +122,12 @@ export function ReplayPlayer({
   const resultVisible = atEnd && settled && !playing;
   const endingFinished = useReplayEnding({ visible: resultVisible });
   const result = useMemo(() => getReplayResult({ replay, viewerSeat }), [replay, viewerSeat]);
-  const state = useMemo(() => playbackState(replay, cursor.index, showHand), [replay, cursor.index, showHand]);
+  const [clockProgress, setClockProgress] = useState(0);
+  const frameState = useMemo(() => playbackState(replay, cursor.index, showHand), [replay, cursor.index, showHand]);
+  const state = useMemo(
+    () => interpolateReplayClock(frameState, replay.frames[cursor.index + 1]?.state, clockProgress),
+    [frameState, replay, cursor.index, clockProgress],
+  );
   const probe = useMemo<PresentationProbe>(
     () => ({
       onQueue(next) {
@@ -169,6 +186,11 @@ export function ReplayPlayer({
     () => replay.frames.slice(0, cursor.index + 1).flatMap((frame) => frame.events),
     [replay, cursor.index],
   );
+  const getCardName = useTranslatedCardName();
+  const decisionLogEntries = useMemo(
+    () => buildReplayDecisionLogEntries({ replay, through: cursor.index, getCardName, t }),
+    [replay, cursor.index, getCardName, t],
+  );
   const events = useMemo(() => presentedFrames.flatMap((entry) => entry.events), [presentedFrames]);
   const snapshotStart = Math.min(Math.max(0, cursor.index - 39), Math.max(0, cursor.from - 1));
   const connection = useMemo(
@@ -195,6 +217,13 @@ export function ReplayPlayer({
     clock.configure(speed, playing);
     controls.current?.queue.setRate(speed);
   }, [clock, speed, playing]);
+  useEffect(() => {
+    setClockProgress(0);
+    if (!playing || !replay.frames[cursor.index]!.state.matchTimer) return;
+    const delay = Math.max(1, frameDelay(replay, cursor.index, 1, skipThinking));
+    const interval = setInterval(() => setClockProgress(Math.min(1, clock.elapsed() / delay)), 250);
+    return () => clearInterval(interval);
+  }, [clock, playing, replay, cursor.index, skipThinking]);
   useEffect(() => {
     if (!playing && !jumping) return;
     const interval = setInterval(() => {
@@ -258,6 +287,23 @@ export function ReplayPlayer({
     window.addEventListener("keydown", escape);
     return () => window.removeEventListener("keydown", escape);
   }, [historyOpen]);
+
+  useEffect(() => {
+    const shortcut = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (deckSeat !== undefined || isArenaTypingTarget(event.target)) return;
+      if (event.code === "Space") {
+        if (activatesOnSpace(event.target)) return;
+        event.preventDefault();
+        togglePlay();
+      } else if (event.key.toLowerCase() === "v") {
+        event.preventDefault();
+        setControlsVisible((visible) => !visible);
+      }
+    };
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  });
 
   useEffect(() => {
     if (pendingJump.current === undefined) return;
@@ -380,6 +426,7 @@ export function ReplayPlayer({
             key={`${cursor.epoch}-${viewerSeat}`}
             replayMode
             historyEvents={historyEvents}
+            extraLogEntries={decisionLogEntries}
             replayPlayers={replay.players}
             presentationPacing={SEQUENTIAL_PACING_ENABLED ? "sequential" : "current"}
             joinOptions={{ displayName: replay.players[viewerSeat], deck: emptyDeck }}
@@ -492,6 +539,7 @@ export function ReplayPlayer({
           title={t(controlsVisible ? "replay.controlsHide" : "replay.controlsShow")}
           aria-expanded={controlsVisible}
           aria-controls="replay-controls"
+          aria-keyshortcuts="V"
           onClick={() => setControlsVisible((visible) => !visible)}
         >
           <Icons.PlayCircle size={20} />
@@ -533,6 +581,7 @@ export function ReplayPlayer({
               className="replay-controls__icon replay-controls__play"
               onClick={togglePlay}
               aria-pressed={playing}
+              aria-keyshortcuts="Space"
               aria-label={t(playing ? "replay.pause" : "replay.play")}
               title={t(playing ? "replay.pause" : "replay.play")}
             >
@@ -655,6 +704,20 @@ export function ReplayPlayer({
                   >
                     {t("replay.flip")}
                   </Button>
+                  {onPlayFromHere && replay.decks?.every(Boolean) ? (
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      icon={Icons.Play}
+                      title={t("replay.playFromHereHint")}
+                      disabled={practicePosition === undefined}
+                      onClick={() => {
+                        if (practicePosition) onPlayFromHere(practicePosition);
+                      }}
+                    >
+                      {t("replay.playFromHere")}
+                    </Button>
+                  ) : null}
                 </div>
                 {replay.decks?.some(Boolean) ? (
                   <div className="replay-player__decks">
@@ -679,5 +742,14 @@ export function ReplayPlayer({
         </div>
       </ReplayControls>
     </section>
+  );
+}
+
+function activatesOnSpace(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  return (
+    target.closest(
+      "button, summary, [role='button'], [role='switch'], [role='slider'], [role='checkbox'], input[type='checkbox'], input[type='radio']",
+    ) !== null
   );
 }

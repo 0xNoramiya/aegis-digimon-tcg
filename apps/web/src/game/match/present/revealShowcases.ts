@@ -9,7 +9,8 @@ import { runCardReveal } from "../cardReveal";
 export interface RevealShowcaseCard {
   cardId: string;
   artId?: string;
-  /** In an outcome row: whether this card went to the opponent's hand. */
+  underTamer?: true;
+  placedUnder?: true;
   taken?: boolean;
 }
 
@@ -22,27 +23,34 @@ export interface RevealShowcase {
   cards: readonly RevealShowcaseCard[];
   /** Positions of the physical reveal occurrences in this batch. */
   eventIndices: readonly number[];
-  /** The row replays after the pick, marking which cards went to the opponent's hand. */
   outcome?: true;
 }
 
 function takenCards(event: ServerEvent, viewerSeat: Seat): { seat: Seat; cards: RevealShowcaseCard[] } | undefined {
+  const isTrashPlacedUnder = event.kind === "cardsMoved" && event.from === "trash" && event.placedUnder !== undefined;
+  const isRevealedUnderTamer = event.kind === "cardsMoved" && Boolean(event.placedUnder?.revealedUnderTamer);
   if (
     event.kind !== "cardsMoved" ||
-    event.to !== "hand" ||
+    (event.to !== "hand" && !isRevealedUnderTamer && !isTrashPlacedUnder) ||
     event.handAddition === "staging" ||
     event.seat === undefined ||
     event.seat === viewerSeat ||
     event.cardIds === undefined ||
     event.cardIds.length === 0 ||
     event.returnedPermanents !== undefined ||
-    event.fromSecurityCheck === true ||
     event.from === "security"
-  )
+  ) {
     return undefined;
+  }
   const cards = event.cardIds.map((cardId, index) => {
     const artId = event.artIds?.[index];
-    return { cardId, ...(artId ? { artId } : {}), taken: true };
+    return {
+      cardId,
+      ...(artId ? { artId } : {}),
+      taken: true,
+      ...(isRevealedUnderTamer ? { underTamer: true as const } : {}),
+      ...(isTrashPlacedUnder && !isRevealedUnderTamer ? { placedUnder: true as const } : {}),
+    };
   });
   return { seat: event.seat, cards };
 }
@@ -71,9 +79,16 @@ function markTaken(
 ): RevealShowcaseCard[] | undefined {
   const marked = row.map((card) => ({ ...card, taken: card.taken === true }));
   for (const card of taken) {
-    const match = marked.find((candidate) => !candidate.taken && candidate.cardId === card.cardId);
+    const matching = marked.filter((candidate) => !candidate.taken && candidate.cardId === card.cardId);
+    const match = matching.find((candidate) => candidate.artId === card.artId) ?? matching[0];
     if (match === undefined) return undefined;
     match.taken = true;
+    if (card.underTamer) {
+      match.underTamer = true;
+    }
+    if (card.placedUnder) {
+      match.placedUnder = true;
+    }
   }
   return marked;
 }
@@ -91,16 +106,12 @@ function markTaken(
  * it as an outcome row; one that matches no reveal shows the taken cards alone. The outcome
  * row stays remembered until the rest of it goes back to the deck, usually after the
  * opponent orders it in a later batch.
- *
- * `coveredEventIndices` collects every event a row stands in for, including that later
- * return, so the caller can leave those events out of the narration panels.
  */
 export function revealShowcasesFromEvents(
   fresh: readonly ServerEvent[],
   viewerSeat: Seat,
   nextKey: () => number,
   recentReveals: Map<Seat, RevealShowcase> = new Map(),
-  coveredEventIndices: Set<number> = new Set(),
 ): RevealShowcase[] {
   const showcases: RevealShowcase[] = [];
   for (const [eventIndex, event] of fresh.entries()) {
@@ -108,14 +119,12 @@ export function revealShowcasesFromEvents(
     if (previous?.outcome && returnedRest(event, previous)) {
       showcases[showcases.length - 1] = { ...previous, eventIndices: [...previous.eventIndices, eventIndex] };
       recentReveals.delete(previous.seat);
-      coveredEventIndices.add(eventIndex);
       continue;
     }
     const earlierOutcome =
       event.kind === "cardsMoved" && event.seat !== undefined ? recentReveals.get(event.seat) : undefined;
     if (earlierOutcome?.outcome && returnedRest(event, earlierOutcome)) {
       recentReveals.delete(earlierOutcome.seat);
-      coveredEventIndices.add(eventIndex);
       continue;
     }
     const taken = takenCards(event, viewerSeat);
@@ -129,7 +138,6 @@ export function revealShowcasesFromEvents(
           eventIndices: [...last.eventIndices, eventIndex],
         };
         if (recentReveals.get(taken.seat)?.key === last.key) recentReveals.set(taken.seat, showcases.at(-1)!);
-        coveredEventIndices.add(eventIndex);
         continue;
       }
       const reveal = recentReveals.get(taken.seat);
@@ -144,7 +152,6 @@ export function revealShowcasesFromEvents(
       };
       if (outcomeRow) recentReveals.set(taken.seat, outcome);
       showcases.push(outcome);
-      coveredEventIndices.add(eventIndex);
       continue;
     }
     if (event.kind !== "cardRevealed" || event.seat === viewerSeat) continue;
@@ -163,7 +170,6 @@ export function revealShowcasesFromEvents(
     if (reveal.key === last?.key) showcases[showcases.length - 1] = reveal;
     else showcases.push(reveal);
     recentReveals.set(event.seat, reveal);
-    coveredEventIndices.add(eventIndex);
   }
   return showcases;
 }
@@ -181,6 +187,7 @@ export function enqueueRevealShowcases({
   setRevealShowcase,
   enqueue,
   completionGates,
+  clearRevealShowcase,
 }: {
   queue: AnimationQueue;
   showcases: readonly RevealShowcase[];
@@ -188,7 +195,10 @@ export function enqueueRevealShowcases({
   setRevealShowcase: Dispatch<SetStateAction<RevealShowcase | null>>;
   enqueue: (step: AnimationStep) => void;
   completionGates?: ReadonlyMap<number, PresentationGate>;
+  clearRevealShowcase?: (key: number) => void;
 }) {
+  const clear =
+    clearRevealShowcase ?? ((key: number) => setRevealShowcase((current) => (current?.key === key ? null : current)));
   for (const showcase of showcases)
     enqueue({
       id: `reveal-showcase-${showcase.key}`,
@@ -209,7 +219,7 @@ export function enqueueRevealShowcases({
             id: `card-reveal-row-${showcase.key}`,
             duration: REVEAL_SHOWCASE_TOTAL_MS,
             show: () => setRevealShowcase(showcase),
-            clear: () => setRevealShowcase((current) => (current?.key === showcase.key ? null : current)),
+            clear: () => clear(showcase.key),
           });
         } finally {
           completionGates?.get(showcase.key)?.after?.release();

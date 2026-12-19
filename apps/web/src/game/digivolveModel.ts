@@ -279,7 +279,9 @@ function alternateDigivolveMatches(
     );
     if (evo) {
       const cost = tamerOntoSpec?.costOverride ?? evo.memoryCost;
+      const requirementIndex = matches.length > 0 ? requirements.length : undefined;
       matches.push({
+        requirementIndex,
         req: {
           cost,
           isAlternate: true,
@@ -474,6 +476,9 @@ function baseGrantedMatch(
   if (grants === undefined) return undefined;
   return grants.find((g) => {
     const t = g.target;
+    if (t.levelMin !== undefined && (handDef.level ?? 0) < t.levelMin) {
+      return false;
+    }
     const targetMatch =
       Boolean(t.namesExact?.some((n) => handDef.nameEn === n)) ||
       Boolean(t.names?.some((n) => nameIncludesToken(handDef.nameEn, n))) ||
@@ -645,6 +650,16 @@ export function getDigivolveCostOptions(
   // Alternate digivolution requirements (named paths + any derived Tamer-onto path).
   const interchangeableAlternates = new Set<EvoCostOption>();
   for (const { req, requirementIndex } of alternateDigivolveMatches(handCardId, hand, base, baseDef, viewer)) {
+    if (
+      requirementIndex !== undefined &&
+      projectedRoutes?.some((route) => route.permanentId === base.permanentId) &&
+      requirementIndex === digivolutionRequirementsFor(handCardId)?.length &&
+      !projectedRoutes.some(
+        (route) => route.permanentId === base.permanentId && route.alternateRequirementIndex === requirementIndex,
+      )
+    ) {
+      continue;
+    }
     const opponentDigimonDpMin = req.opponentDigimonDpMin;
     if (
       opponentDigimonDpMin !== undefined &&
@@ -669,7 +684,14 @@ export function getDigivolveCostOptions(
 
   // Base-granted path (ST7-03/BT6-060): a fixed-cost path the base offers this card.
   const granted = baseGrantedMatch(hand, base, viewer, opponent);
-  if (granted) {
+  if (granted?.cost === "ignoreLevel") {
+    const route = projectedRoutes?.find(
+      (candidate) => candidate.permanentId === base.permanentId && candidate.alternateRequirementIndex === -1,
+    );
+    if (route && !options.length) {
+      options.push({ type: "alternate", label: "Ignoring level", cost: route.projectedCost });
+    }
+  } else if (granted) {
     const gate = granted.target.traits?.length
       ? `[${granted.target.traits.join("/")}]`
       : (granted.target.namesExact ?? granted.target.names ?? []).join("/");

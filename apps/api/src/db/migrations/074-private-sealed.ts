@@ -1,6 +1,6 @@
 import type { Migration } from "#api/db/migrator";
 export const privateSealed: Migration = {
-  id: "067-private-sealed",
+  id: "074-private-sealed",
   up: `CREATE TABLE private_sealed_series (
     id uuid PRIMARY KEY,
     code text NOT NULL UNIQUE,

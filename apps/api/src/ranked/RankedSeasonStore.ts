@@ -13,9 +13,11 @@ import { getRankedSeason } from "#api/ranked/getRankedSeason";
 import { runRankedTransaction } from "#api/ranked/runRankedTransaction";
 import { RankedQueueStatus } from "@aegis/shared/ranked/RankedQueueStatus";
 import { RankedReportStatus } from "@aegis/shared/ranked/RankedReportStatus";
+import { PERSONAL_MATCHUP_LIMIT, type PersonalMatchup } from "@aegis/shared/ranked/PersonalMatchup";
 
 type LeaderboardParams = { seasonId?: number; format: string; region?: string; page: number; accountId?: string };
 type MatchupParams = { origin: string; format: string; region?: string; from: number; until: number; page: number };
+type PersonalMatchupParams = { accountId: string; origin: string; format: string; from: number; until: number };
 type StandingRow = {
   account_id: string;
   display_name: string;
@@ -132,6 +134,41 @@ export class RankedSeasonStore {
         }
       },
     });
+  }
+
+  async getPersonalMatchups({
+    accountId,
+    origin,
+    format,
+    from,
+    until,
+  }: PersonalMatchupParams): Promise<PersonalMatchup[]> {
+    await this.accounts.ensureReady();
+    const { rows } = await this.accounts.pool.query<{
+      archetype: string;
+      opponent_archetype: string;
+      games: string;
+      wins: string;
+      losses: string;
+      draws: string;
+    }>(
+      `SELECT archetype,opponent_archetype,COUNT(*) AS games,
+        SUM(CASE WHEN result='win' THEN 1 ELSE 0 END) AS wins,
+        SUM(CASE WHEN result='loss' THEN 1 ELSE 0 END) AS losses,
+        SUM(CASE WHEN result='draw' THEN 1 ELSE 0 END) AS draws
+       FROM competitive_match_facts
+       WHERE account_id=$1 AND origin=$2 AND format=$3 AND finished_at>=$4 AND finished_at<$5
+       GROUP BY archetype,opponent_archetype ORDER BY games DESC,archetype,opponent_archetype LIMIT $6`,
+      [accountId, origin, format, from, until, PERSONAL_MATCHUP_LIMIT],
+    );
+    return rows.map((row) => ({
+      archetype: row.archetype,
+      opponentArchetype: row.opponent_archetype,
+      games: Number(row.games),
+      wins: Number(row.wins),
+      losses: Number(row.losses),
+      draws: Number(row.draws),
+    }));
   }
 
   async getMatchups({ origin, format, region, from, until, page }: MatchupParams): Promise<RankedMatchup[]> {

@@ -196,6 +196,43 @@ button.play-log__card:focus-visible {
   transform: scale(1.6);
   transform-origin: 50% 22%;
 }
+.play-log__answers {
+  display: grid;
+  gap: var(--ds-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: play-log-answers;
+  color: var(--ds-text-2);
+  font-size: var(--ds-text-sm);
+  line-height: 1.4;
+}
+.play-log__answers li {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-width: 0;
+  counter-increment: play-log-answers;
+}
+ol.play-log__answers li::before {
+  content: counter(play-log-answers);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--play-log-tone, var(--ds-accent)) 22%, transparent);
+  color: var(--ds-text);
+  font-size: var(--ds-text-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.play-log__answers .play-log__card {
+  width: 1.75rem;
+  height: 1.75rem;
+  min-height: 0;
+}
 .play-log__line p {
   margin: 0;
   color: var(--ds-text-2);
@@ -850,6 +887,13 @@ html body .decision-board-return[data-dragged] {
   border-radius: var(--ds-radius-lg);
   background: color-mix(in srgb, var(--ds-sheet) 96%, transparent);
   box-shadow: var(--ds-shadow-raise);
+  transition:
+    opacity var(--ds-motion-fast),
+    visibility var(--ds-motion-fast);
+}
+body:has(.narration-slot[data-slot="narration-cards"] .narration-item) .fixed-match-log {
+  opacity: 0;
+  visibility: hidden;
 }
 .fixed-match-log[data-moved] {
   right: auto;

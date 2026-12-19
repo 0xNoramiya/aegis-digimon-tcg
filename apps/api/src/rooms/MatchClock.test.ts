@@ -26,6 +26,22 @@ describe("optional match clock", () => {
     expect(state.timerActiveSeat).toBe(-1);
   });
 
+  it("snapshots the clock for replays without charging anyone", () => {
+    const { state, timer } = clock();
+    expect(timer.replayClock(0)).toEqual({ remainingMs: [60_000, 60_000], presentingMs: [0, 0] });
+    timer.update(0, 0);
+    timer.presentBatch(0, [2_000, 1_000]);
+    expect(timer.replayClock(500)).toEqual({
+      remainingMs: [60_000, 60_000],
+      presentingMs: [1_500, 500],
+      runningSeat: 0,
+    });
+    expect(timer.replayClock(12_000)).toEqual({ remainingMs: [50_000, 60_000], presentingMs: [0, 0], runningSeat: 0 });
+    expect(state.timerRemaining0).toBe(60);
+    state.matchTimer = false;
+    expect(timer.replayClock(12_000)).toBeUndefined();
+  });
+
   it("charges only the player asked to act, including the defending player's response", () => {
     const { state, timer } = clock();
     timer.update(0, 0);

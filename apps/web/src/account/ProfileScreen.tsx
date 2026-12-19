@@ -1,3 +1,4 @@
+import type { ReplayPosition } from "@aegis/shared/replays/practice/ReplayPosition";
 import { useProfileTrophiesShown } from "@/achievements/useProfileTrophiesShown";
 import { TrophyCabinet } from "@/achievements/TrophyCabinet";
 import { ProfileRankedSection } from "@/ranked/ProfileRankedSection";
@@ -16,6 +17,7 @@ import { ReplayViewer, useReplayFile } from "../replays/ReplayViewer";
 import { PlaytestPanel } from "./PlaytestPanel";
 import { DriveConnectCard } from "../replays/cloud/DriveOnboarding";
 import { CloudReplayLibrary } from "../replays/cloud/CloudReplayLibrary";
+import { CopyLinkButton } from "@/screens/CopyLinkButton";
 import "./profile.css";
 
 export function ProfileScreen({
@@ -26,9 +28,11 @@ export function ProfileScreen({
   onRefreshDiscordAvatar,
   onViewingChange,
   onCopyDeck,
+  onPlayFromHere,
   avatarMenuRequest,
 }: {
   onCopyDeck?: (deck: DeckListing) => void;
+  onPlayFromHere?: (position: ReplayPosition) => void;
   account: RemoteAccount | null | undefined;
   onAccountChange?: (account: RemoteAccount) => void;
   player: PlayerIdentity;
@@ -68,7 +72,10 @@ export function ProfileScreen({
     };
   }, [account?.id, summaryVersion]);
 
-  if (file.replay) return <ReplayViewer replay={file.replay} onClose={file.close} onCopyDeck={onCopyDeck} />;
+  if (file.replay)
+    return (
+      <ReplayViewer replay={file.replay} onClose={file.close} onCopyDeck={onCopyDeck} onPlayFromHere={onPlayFromHere} />
+    );
   const openError = file.error ? (`replay.error.${file.error}` as const) : undefined;
   return (
     <main className="profile-page">
@@ -91,6 +98,13 @@ export function ProfileScreen({
         <p role="status">{t("account.loading")}</p>
       ) : account ? (
         <>
+          <section className="profile-share" aria-labelledby="profile-share-title">
+            <div>
+              <h2 id="profile-share-title">{t("community.shareProfile")}</h2>
+              <p>{t("community.shareProfileHint")}</p>
+            </div>
+            <CopyLinkButton route={{ screen: "community", communityPlayerId: account.id }} size="sm" />
+          </section>
           <ProfileRankedSection key={account.id} />
           {trophiesShown ? <TrophyCabinet accountId={account.id} /> : null}
           <DriveConnectCard signedIn />

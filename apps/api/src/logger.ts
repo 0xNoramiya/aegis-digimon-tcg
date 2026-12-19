@@ -1,3 +1,4 @@
+import { apiSentry } from "#api/diagnostics/apiSentry";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -74,6 +75,9 @@ export function addMatchReplayLogSink(sink: (matchId: string, line: string) => v
 
 function write(level: "INFO" | "ERROR", ...args: unknown[]): void {
   const store = context.getStore();
+  if (level === "ERROR") {
+    apiSentry.capture({ args, ...store });
+  }
   const replayMatchId =
     store && matchReplaySinks.size > 0 && typeof args[0] === "string" && REPLAY_LINE_NAMES.has(args[0])
       ? store.matchId
@@ -99,7 +103,7 @@ function write(level: "INFO" | "ERROR", ...args: unknown[]): void {
 export const log = (...args: unknown[]) => write("INFO", ...args);
 export const logError = (...args: unknown[]) => write("ERROR", ...args);
 export const flushLogs = async (): Promise<void> => {
-  await errorAlerts?.flush();
+  await Promise.allSettled([apiSentry.flush(), errorAlerts?.flush()]);
   await writer?.close();
   await matchReplayWriter?.close();
 };

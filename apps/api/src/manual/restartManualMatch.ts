@@ -27,6 +27,7 @@ export async function restartManualMatch({ engine, firstSeat }: Params): Promise
     ],
     firstSeat,
     seed: engine.hooks.seed ^ state.manual.restartCount,
+    smoothLevel3Opening: engine.hooks.smoothLevel3Opening,
     randomKey: `${engine.hooks.randomKey ?? "manual"}:restart:${state.manual.restartCount}`,
     onShuffled: (seat, deck) => engine.hooks.emit({ kind: "deckShuffled", seat, deck }),
   });
@@ -36,7 +37,7 @@ export async function restartManualMatch({ engine, firstSeat }: Params): Promise
   if (state.gameOver) {
     return;
   }
-  finalizeSecurity(state);
+  finalizeSecurity(state, engine.hooks.securityStackSizes);
   engine.manual.begin();
   engine.hooks.emit({ kind: "manualAction", seat: firstSeat, action: "restart prepared" });
 }

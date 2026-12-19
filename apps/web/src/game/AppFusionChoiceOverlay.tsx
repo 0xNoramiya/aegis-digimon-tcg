@@ -48,6 +48,21 @@ export function AppFusionChoiceOverlay({
 
   const resultName = getCardDefinition(resultCardId)?.nameEn ?? resultCardId;
   const hostName = getCardDefinition(hostCardId)?.nameEn ?? hostCardId;
+  const confirm = (
+    <Button full disabled={selected === undefined} onClick={() => selected && onConfirm(selected.linkedInstanceId)}>
+      {t("overlay.appFusionConfirm")}
+    </Button>
+  );
+  const normalEvolution = onNormalEvolution ? (
+    <Button full variant="secondary" onClick={onNormalEvolution}>
+      {t("overlay.appFusionNormal")}
+    </Button>
+  ) : null;
+  const cancel = (
+    <Button full variant="ghost" data-arena-cancel onClick={onCancel}>
+      {t("common.cancel")}
+    </Button>
+  );
 
   return (
     <CardPromptFrame
@@ -59,6 +74,22 @@ export function AppFusionChoiceOverlay({
       title={t("overlay.appFusionTitle")}
       description={t("overlay.appFusionDetail", { result: resultName, host: hostName })}
       onBack={onCancel}
+      actions={{
+        secondary: (
+          <>
+            {normalEvolution}
+            {cancel}
+          </>
+        ),
+        primary: confirm,
+        desktop: (
+          <div className="game-actions-row">
+            {confirm}
+            {normalEvolution}
+            {cancel}
+          </div>
+        ),
+      }}
     >
       <fieldset className="app-fusion-choice__routes">
         <legend>{t("overlay.appFusionMaterial")}</legend>
@@ -85,19 +116,6 @@ export function AppFusionChoiceOverlay({
           );
         })}
       </fieldset>
-      <div className="game-actions-row">
-        <Button full disabled={selected === undefined} onClick={() => selected && onConfirm(selected.linkedInstanceId)}>
-          {t("overlay.appFusionConfirm")}
-        </Button>
-        {onNormalEvolution ? (
-          <Button full variant="secondary" onClick={onNormalEvolution}>
-            {t("overlay.appFusionNormal")}
-          </Button>
-        ) : null}
-        <Button full variant="ghost" data-arena-cancel onClick={onCancel}>
-          {t("common.cancel")}
-        </Button>
-      </div>
     </CardPromptFrame>
   );
 }

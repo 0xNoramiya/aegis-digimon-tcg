@@ -2,7 +2,7 @@ import type { Arena3dDeviceSignals } from "@/game/arena3d/quality/Arena3dDeviceS
 
 type NavigatorWithMemory = Navigator & { deviceMemory?: number };
 
-type ProbeContext = WebGLRenderingContext | WebGL2RenderingContext;
+type ProbeContext = WebGL2RenderingContext;
 
 let cachedSignals: Arena3dDeviceSignals | null | undefined;
 
@@ -30,7 +30,7 @@ function createProbeContext(): ProbeContext | null {
   }
   try {
     const canvas = document.createElement("canvas");
-    return canvas.getContext("webgl2") ?? canvas.getContext("webgl");
+    return canvas.getContext("webgl2");
   } catch {
     return null;
   }

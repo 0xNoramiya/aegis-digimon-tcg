@@ -120,7 +120,7 @@ export class RankedStore {
             region ?? null,
             slot,
             rating,
-            JSON.stringify(deck),
+            JSON.stringify({ ...deck, sideDeck: undefined }),
             JSON.stringify(banlist),
             now,
             randomBytes(32).toString("hex"),

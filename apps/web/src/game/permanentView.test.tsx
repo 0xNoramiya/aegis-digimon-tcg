@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { CardInstance, Permanent } from "@aegis/shared";
+import { CardInstance, EffectDuration, Permanent } from "@aegis/shared";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { I18nProvider } from "../i18n";
 import { PermanentView } from "./piece";
@@ -623,6 +623,26 @@ it.each([
   expect(inspect).toHaveBeenCalledTimes(4);
 });
 
+it("marks an Option that entered the battle area this turn as new", () => {
+  const option = new Permanent();
+  option.permanentId = "placed-option";
+  option.controllerSeat = 1;
+  option.topCard = Object.assign(new CardInstance(), { instanceId: "placed-option-top", cardId: "LM-056" });
+  option.enterFieldTurnCount = 10;
+  const { container, rerender } = render(
+    <I18nProvider>
+      <PermanentView perm={option} turnCount={10} />
+    </I18nProvider>,
+  );
+  expect(container.querySelector(".game-permanent__new-option")?.textContent).toBe("New");
+  rerender(
+    <I18nProvider>
+      <PermanentView perm={option} turnCount={11} />
+    </I18nProvider>,
+  );
+  expect(container.querySelector(".game-permanent__new-option")).toBeNull();
+});
+
 it("shows all manually selected visual statuses together on the field", () => {
   const permanent = opponentWithDpDown();
   permanent.manualStatuses.push("sick", "taunt", "immune");
@@ -718,4 +738,22 @@ it("shows a retained DP reduction on a Tamer without assigning it a DP stat", ()
   expect(container.querySelector('[data-dp="down"]')?.textContent).toContain("−3K");
   expect(container.querySelector("[data-card-dp]")?.textContent).not.toContain("0");
   expect(screen.getByRole("button", { name: /Marcus Damon/ }).getAttribute("aria-label")).not.toContain("0 DP");
+});
+
+it("shows a held DP pill on a breeding-area Digimon and nowhere else", () => {
+  const perm = opponentWithDpDown();
+  perm.currentDP = perm.baseDP;
+  perm.heldDpEffectsJson = JSON.stringify([
+    { kind: "dp", value: -15000, duration: EffectDuration.UntilOpponentTurnEnd, ownerSeat: 0 },
+  ]);
+  const view = () => (
+    <I18nProvider>
+      <PermanentView perm={perm} />
+    </I18nProvider>
+  );
+  const { container, rerender } = render(view());
+  expect(container.querySelector(".game-permanent__held-dp")).toBeNull();
+  perm.inBreeding = true;
+  rerender(view());
+  expect(container.querySelector(".game-permanent__held-dp")?.textContent).toBe("−15,000 DP");
 });

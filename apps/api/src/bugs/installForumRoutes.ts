@@ -5,6 +5,7 @@ import { isForumVerdict } from "@aegis/shared/feedback/isForumVerdict";
 import { MAX_FORUM_COMMENT, MAX_FORUM_VOTE_REASON, MIN_FORUM_VOTE_REASON } from "@aegis/shared/feedback/limits";
 import type { Express, NextFunction, Request, Response } from "express";
 import type { AuthSession } from "#api/accounts/AccountStore";
+import { anonymizeReplayArchive } from "#api/bugs/anonymizeReplayArchive";
 import type { ForumStore } from "#api/bugs/ForumStore";
 import { hasBlockedCommunityText } from "#api/community/hasBlockedCommunityText";
 import { parseId } from "#api/http/parseId";
@@ -16,6 +17,7 @@ const ACCOUNT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12
 export type ForumReplaySource = {
   load: (id: number) => Promise<ReplayRecord | undefined>;
   render: (id: number, record: ReplayRecord) => Promise<Uint8Array>;
+  file?: (id: number) => Promise<Buffer | undefined>;
 };
 
 export type ForumRouteDeps = {
@@ -191,10 +193,11 @@ export function installForumRoutes({ app, board, store, session, replays }: Foru
       }
       if (!(await store.exists(id))) return reply(res, { error: "not_found" });
       const record = await replays.load(id);
-      if (!record) return reply(res, { error: "replay_not_found" });
+      const attached = record ? undefined : await replays.file?.(id);
+      if (!record && !attached) return reply(res, { error: "replay_not_found" });
       let file: Uint8Array;
       try {
-        file = await replays.render(id, record);
+        file = record ? await replays.render(id, record) : anonymizeReplayArchive(attached!);
       } catch (failure) {
         console.error("[forum] could not render replay", id, failure);
         return reply(res, { error: "replay_unavailable" });

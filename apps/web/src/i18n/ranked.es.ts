@@ -17,6 +17,12 @@ export const rankedEs = {
     "Esta es la temporada de prueba del ranked. Tu Elo y tus recompensas son reales y se mantienen en la Temporada 1. Las reglas pueden cambiar según sus comentarios.",
   "ranked.season.leaderboard": "Clasificación",
   "ranked.season.matchups": "Enfrentamientos",
+  "ranked.personalMatchups.title": "Tus enfrentamientos",
+  "ranked.personalMatchups.hint":
+    "Tu porcentaje de victorias con cada arquetipo (filas) contra cada arquetipo rival (columnas), según el origen y el periodo de arriba.",
+  "ranked.personalMatchups.empty": "Aún no hay partidas en este periodo.",
+  "ranked.personalMatchups.corner": "Tu mazo",
+  "ranked.personalMatchups.record": "{wins}V {losses}D {draws}E",
   "ranked.season.rewards": "Recompensas",
   "ranked.season.format": "Formato",
   "ranked.season.player": "Jugador",

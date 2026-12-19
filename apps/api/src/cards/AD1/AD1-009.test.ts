@@ -171,6 +171,26 @@ describe("AD1-009 BlitzGreymon", () => {
     expect(s.state.players[1]!.security).toHaveLength(0);
   });
 
+  it.each([
+    { under: [], checks: 1 },
+    { under: ["ST15-01", "EX10-006", "EX10-007", "ST15-11", "BT11-069"], checks: 2 },
+  ])("checks $checks security without Alliance", async ({ under, checks }) => {
+    const s = setupEngine({
+      0: { battleArea: [{ card: "AD1-009", as: "blitz", under }] },
+      1: { security: ["BT1-009", "BT1-009", "BT1-009", "BT1-009"] },
+    });
+    await s.ready();
+    expect(
+      s.engine.applyIntent(0, {
+        type: "attack",
+        attackerPermanentId: s.perm("blitz").permanentId,
+        target: { kind: "player" },
+      }),
+    ).toEqual({ ok: true });
+    await settle(() => s.events.some((e) => e.kind === "attackEnded"));
+    expect(s.state.players[1]!.security).toHaveLength(4 - checks);
+  });
+
   it("provides inherited Security Attack +1 to its host", async () => {
     const s = setupEngine({
       0: { battleArea: [{ card: "BT1-021", as: "host", under: ["AD1-009"] }] },

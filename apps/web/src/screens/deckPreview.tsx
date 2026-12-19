@@ -64,6 +64,7 @@ interface DeckPreviewSectionsProps {
   boundedLimits?: { isAtMax: (cardId: string) => boolean; disabled: boolean };
   format?: DeckFormat;
   arts?: Record<string, string[]>;
+  sideDeck?: { cards: CountMap; onAdd: (cardId: string) => void; onRemove: (cardId: string) => void };
   main: CountMap;
   egg: CountMap;
   coverCardId?: string;
@@ -78,6 +79,7 @@ interface DeckSection {
   label: string;
   cards: CountMap;
   cardIds: string[];
+  sideDeck?: DeckPreviewSectionsProps["sideDeck"];
 }
 
 function countCards(cards: CountMap): number {
@@ -90,6 +92,7 @@ export function DeckPreviewSections({
   format = "standard",
   main,
   egg,
+  sideDeck,
   arts,
   coverCardId,
   pairConflictCardIds = new Set<string>(),
@@ -159,6 +162,16 @@ export function DeckPreviewSections({
     },
   ].filter((section) => section.cardIds.length > 0);
 
+  if (sideDeck && countCards(sideDeck.cards) > 0) {
+    sections.push({
+      id: "side",
+      label: t("deck.side") + " · " + countCards(sideDeck.cards),
+      cards: sideDeck.cards,
+      sideDeck,
+      cardIds: sortCardIds(Object.keys(sideDeck.cards)),
+    });
+  }
+
   if (sections.length === 0) {
     return <div className="deck-preview__empty">{t("deck.addFromPool")}</div>;
   }
@@ -167,7 +180,7 @@ export function DeckPreviewSections({
   return (
     <div className="deck-preview" data-view={view}>
       {sections.map((section) => (
-        <section key={section.id} className="deck-preview__section">
+        <section key={section.id} className="deck-preview__section" aria-label={section.label}>
           <div className="deck-preview__label">{section.label}</div>
           <div className="deck-preview__cards">
             {section.cardIds.map((cardId) => (
@@ -179,11 +192,11 @@ export function DeckPreviewSections({
                 format={format}
                 artId={arts?.[cardId]?.[0]}
                 count={section.cards[cardId]!}
-                isCover={coverCardId === cardId}
-                pairConflict={pairConflictCardIds.has(cardId)}
+                isCover={!section.sideDeck && coverCardId === cardId}
+                pairConflict={!section.sideDeck && pairConflictCardIds.has(cardId)}
                 onOpen={() => onOpen(cardId)}
-                onAdd={() => onAdd(cardId)}
-                onRemove={() => onRemove(cardId)}
+                onAdd={() => (section.sideDeck?.onAdd ?? onAdd)(cardId)}
+                onRemove={() => (section.sideDeck?.onRemove ?? onRemove)(cardId)}
               />
             ))}
           </div>

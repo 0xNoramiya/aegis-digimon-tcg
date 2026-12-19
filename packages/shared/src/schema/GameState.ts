@@ -157,6 +157,7 @@ export class GameState extends Schema {
 
   /** Public, server-owned clock snapshots; -1 means both clocks are paused. */
   @type("boolean") matchTimer = false;
+  @type("boolean") spectatorsSeeHands = false;
   @type("uint16") timerStartSeconds = MATCH_TIMER_START_SECONDS;
   @type("uint16") timerRefillSeconds = 60;
   @type("uint16") timerRemaining0 = MATCH_TIMER_START_SECONDS;
@@ -194,5 +195,7 @@ export class GameState extends Schema {
   @type(ManualTable) manual = new ManualTable();
   @type("string") guestApproval: GuestApproval = GuestApproval.NOT_REQUIRED.value;
   @type("uint32") durationSeconds = 0;
+  @type("int8") continueVsBotSeat = -1;
+  @type("boolean") practiceContinuation = false;
   @type("string") rulesPolicy: GameRulesPolicy = GameRulesPolicy.CONSTRUCTED.value;
 }

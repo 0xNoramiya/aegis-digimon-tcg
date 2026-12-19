@@ -1,5 +1,6 @@
 import type { DeckStatsWindow } from "#shared/decks/DeckStatsWindow";
 import type { ReplayDecks } from "#shared/replays/ReplayDeck";
+import type { ReplayDecision } from "#shared/replays/ReplayDecision";
 import type { DeckPerformanceRecord } from "#shared/decks/DeckPerformanceRecord";
 import type { DeckHistoryDetails } from "#shared/decks/DeckHistoryDetails";
 import type { ReplayViewerSeat } from "#shared/replays/ReplayViewerSeat";
@@ -130,6 +131,7 @@ export interface ReplayFrame {
   atMs: number;
   state: GameState;
   events: SequencedServerEvent[];
+  decisions?: ReplayDecision[];
 }
 
 export interface ReplaySummary {

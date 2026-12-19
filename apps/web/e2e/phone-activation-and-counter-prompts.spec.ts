@@ -150,7 +150,7 @@ for (const viewport of [PHONE, DESKTOP]) {
       await expect(prompt).toBeVisible();
       await expect.poll(async () => (await scenario.snapshot()).combatWindow?.kind).toBe("counter");
       if (viewport === PHONE) await expectHandClear(page, prompt);
-      await prompt.getByRole("button", { name: "Pass Counter", exact: true }).click();
+      await prompt.getByRole("button", { name: "Pass", exact: true }).click();
       await expect(prompt).toHaveCount(0);
     });
   });
@@ -185,7 +185,7 @@ for (const viewport of [PHONE, DESKTOP]) {
           .poll(async () => overlaps((await source.boundingBox())!, (await prompt.boundingBox())!))
           .toBe(false);
       }
-      await prompt.getByRole("button", { name: "Pass Counter", exact: true }).click();
+      await prompt.getByRole("button", { name: "Pass", exact: true }).click();
       await expect(prompt).toHaveCount(0);
     });
   });
