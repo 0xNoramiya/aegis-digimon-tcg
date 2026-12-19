@@ -135,10 +135,8 @@ export function BreedingDock({
         </div>
       </div>
       {actionsOpen ? (
-        <div className="game-breeding-hint" style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-          <p role="status" style={{ margin: 0 }}>
-            {hint}
-          </p>
+        <div className="game-breeding-hint game-breeding-hint--actions">
+          <p role="status">{hint}</p>
           {actions}
         </div>
       ) : null}

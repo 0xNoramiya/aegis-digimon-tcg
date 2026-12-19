@@ -227,7 +227,7 @@ export function DeckEditor({
     if (eggCard && eggCount >= EGG_TARGET) {
       return;
     }
-    if (!eggCard && mainCount >= mainTarget) {
+    if (boundedPool && !eggCard && mainCount >= mainTarget) {
       return;
     }
     setArts((previous) => ({
