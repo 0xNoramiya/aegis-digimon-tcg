@@ -22,9 +22,7 @@ function setEnabled(next: boolean): void {
   current = next;
   try {
     localStorage.setItem(STORAGE_KEY, String(next));
-  } catch {
-    return;
-  }
+  } catch {}
   for (const listener of listeners) listener();
 }
 
